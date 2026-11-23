@@ -941,7 +941,10 @@ export const AdminGalleryPage: React.FC = () => {
                     {/* Quick View Button */}
                     <button
                       type="button"
-                      onClick={() => setPreviewMedia(item)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setPreviewMedia(item);
+                      }}
                       style={{
                         position: 'absolute',
                         bottom: '8px',
@@ -956,6 +959,8 @@ export const AdminGalleryPage: React.FC = () => {
                         justifyContent: 'center',
                         border: 'none',
                         cursor: 'pointer',
+                        zIndex: 2,
+                        transition: 'background 0.15s ease',
                       }}
                       title="View Fullscreen"
                     >
@@ -1106,15 +1111,33 @@ export const AdminGalleryPage: React.FC = () => {
             </div>
           }
         >
-          <div style={{ textAlign: 'center', background: '#0F172A', borderRadius: '10px', padding: '16px' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'radial-gradient(circle at center, #FFFFFF 60%, #F8FAFC 100%)',
+              border: '1.5px solid #E2E8F0',
+              borderRadius: '12px',
+              padding: '20px',
+              minHeight: '360px',
+              width: '100%',
+              boxSizing: 'border-box',
+              overflow: 'hidden',
+            }}
+          >
             <img
               src={galleryService.formatUrl(previewMedia.url)}
               alt={previewMedia.originalName}
               style={{
                 maxWidth: '100%',
-                maxHeight: '450px',
+                maxHeight: '520px',
+                width: 'auto',
+                height: 'auto',
                 objectFit: 'contain',
                 borderRadius: '8px',
+                imageRendering: '-webkit-optimize-contrast',
+                filter: 'drop-shadow(0 8px 24px rgba(15, 23, 42, 0.08))',
               }}
             />
           </div>
