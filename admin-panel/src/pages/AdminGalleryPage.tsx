@@ -856,7 +856,7 @@ export const AdminGalleryPage: React.FC = () => {
                 >
                   {/* Thumbnail */}
                   <div
-                    onClick={() => handleToggleSelect(item._id)}
+                    onClick={() => setPreviewMedia(item)}
                     style={{
                       height: '160px',
                       background: isSelected ? '#FAF5FF' : '#F8FAFC',
@@ -867,6 +867,7 @@ export const AdminGalleryPage: React.FC = () => {
                       overflow: 'hidden',
                       cursor: 'pointer',
                     }}
+                    title="Click to preview image"
                   >
                     <img
                       src={fullUrl}
@@ -905,7 +906,7 @@ export const AdminGalleryPage: React.FC = () => {
                         cursor: 'pointer',
                         boxShadow: '0 2px 5px rgba(0,0,0,0.12)',
                         transition: 'all 0.15s ease',
-                        zIndex: 2,
+                        zIndex: 3,
                       }}
                       title={isSelected ? 'Deselect image' : 'Select image for bulk actions'}
                     >
@@ -931,6 +932,7 @@ export const AdminGalleryPage: React.FC = () => {
                             display: 'flex',
                             alignItems: 'center',
                             boxShadow: '0 2px 4px rgba(0,0,0,0.06)',
+                            zIndex: 2,
                           }}
                         >
                           <span>{item.tag || item.folder || 'PRODUCT'}</span>
@@ -959,10 +961,10 @@ export const AdminGalleryPage: React.FC = () => {
                         justifyContent: 'center',
                         border: 'none',
                         cursor: 'pointer',
-                        zIndex: 2,
+                        zIndex: 3,
                         transition: 'background 0.15s ease',
                       }}
-                      title="View Fullscreen"
+                      title="View Fullscreen Preview"
                     >
                       <Eye size={14} />
                     </button>
@@ -1116,12 +1118,13 @@ export const AdminGalleryPage: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              background: 'radial-gradient(circle at center, #FFFFFF 60%, #F8FAFC 100%)',
+              background: '#FFFFFF',
               border: '1.5px solid #E2E8F0',
               borderRadius: '12px',
-              padding: '20px',
-              minHeight: '360px',
+              padding: '16px',
               width: '100%',
+              minHeight: '380px',
+              maxHeight: '65vh',
               boxSizing: 'border-box',
               overflow: 'hidden',
             }}
@@ -1130,14 +1133,12 @@ export const AdminGalleryPage: React.FC = () => {
               src={galleryService.formatUrl(previewMedia.url)}
               alt={previewMedia.originalName}
               style={{
-                maxWidth: '100%',
-                maxHeight: '520px',
-                width: 'auto',
-                height: 'auto',
+                width: '100%',
+                height: '100%',
+                maxHeight: '60vh',
                 objectFit: 'contain',
                 borderRadius: '8px',
                 imageRendering: '-webkit-optimize-contrast',
-                filter: 'drop-shadow(0 8px 24px rgba(15, 23, 42, 0.08))',
               }}
             />
           </div>
