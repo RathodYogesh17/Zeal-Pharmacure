@@ -99,6 +99,46 @@ export interface QuickWhatsAppInquiryData {
 // -------------------------------------------------------------
 // 1. Single Product Enquiry (User -> Sales Desk)
 // -------------------------------------------------------------
+export interface DirectProductWhatsAppOptions {
+  productName: string;
+  genericName?: string;
+  dosageForm?: string;
+  packaging?: string;
+  mrp?: number | string | null;
+  quantity?: string;
+  productUrl?: string;
+  authUser?: AuthenticatedUserMeta;
+}
+
+export const buildDirect1ClickWhatsAppMessage = (data: DirectProductWhatsAppOptions): string => {
+  let mrpText: string | null = null;
+  if (data.mrp !== undefined && data.mrp !== null && data.mrp !== '') {
+    const numericMrp = Number(data.mrp);
+    const displayMrp = isNaN(numericMrp) ? data.mrp : numericMrp.toLocaleString('en-IN');
+    mrpText = `Rs. ${displayMrp} / Pack`;
+  }
+
+  const lines = [
+    `*Hello Zeal Pharmacure Team,*`,
+    ``,
+    `I am interested in PCD Monopoly / Stockist Distribution rights for:`,
+    `📦 *Product:* ${data.productName}`,
+    data.genericName ? `🔬 *Composition:* ${data.genericName}` : null,
+    data.dosageForm ? `💊 *Dosage Form:* ${data.dosageForm}` : null,
+    data.packaging ? `📦 *Packaging:* ${data.packaging}` : null,
+    mrpText ? `🏷️ *MRP:* ${mrpText}` : null,
+    data.quantity ? `📊 *Target Quantity:* ${data.quantity}` : null,
+    data.authUser?.name ? `👤 *From:* ${data.authUser.name}${data.authUser.phone ? ` (${data.authUser.phone})` : ''}` : null,
+    ``,
+    `📍 *My City / State:* [Please type your city/state here]`,
+    ``,
+    `Please share the net wholesale distributor price list, promotional visual aids support, and exclusive monopoly availability for my area.`,
+    data.productUrl ? `🔗 Product Link: ${data.productUrl}` : null,
+  ].filter((line) => line !== null);
+
+  return lines.join('\n');
+};
+
 export const buildProductWhatsAppMessage = (data: ProductInquiryData): string => {
   const clientName = data.authUser?.name || data.fullName || 'Valued Associate';
   const clientPhone = data.authUser?.phone || data.phone;

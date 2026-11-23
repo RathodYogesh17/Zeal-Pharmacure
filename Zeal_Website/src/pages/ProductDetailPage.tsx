@@ -5,6 +5,7 @@ import { productService } from '../api/productService';
 import { enquiryService } from '../api/enquiryService';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { useAuth } from '../context/AuthContext';
+import { getMediaUrl } from '../utils/mediaUtils';
 import type { IProduct } from '../types';
 import {
   ProductDetailGallery,
@@ -87,6 +88,85 @@ export const ProductDetailPage: React.FC = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [slug]);
+
+  // Dynamic OpenGraph, SEO & WhatsApp Sharing Meta Tags
+  useEffect(() => {
+    if (!product) return;
+
+    // 1. Page Title
+    const pageTitle = `${product.name} (${product.dosageForm || 'Pharma'}) | Zeal Pharmacure Surat`;
+    document.title = pageTitle;
+
+    // 2. OpenGraph & Twitter Meta Tags
+    const ogTitle = `${product.name} - ${product.dosageForm || 'Formulation'} | Zeal Pharmacure`;
+    const ogDesc = `${product.genericName || product.composition || 'WHO-GMP Certified Pharmaceutical Formulation by Zeal Pharmacure Surat'}. Packaging: ${product.packaging || 'Standard Pack'}. Exclusive PCD Monopoly Rights available across India.`;
+    const galleryFirst = Array.isArray(product.mediaGallery) && product.mediaGallery[0]
+      ? (typeof product.mediaGallery[0] === 'string' ? product.mediaGallery[0] : product.mediaGallery[0]?.url)
+      : '';
+    const rawImg = product.featuredImage || galleryFirst || '';
+    const ogImage = rawImg ? getMediaUrl(rawImg) : 'https://res.cloudinary.com/dll2ppcmu/image/upload/v1791789054/zeal-pharma/logos/czdkyvkh1vtp3bgqd9il.png';
+    const ogUrl = window.location.href;
+
+    const setMeta = (attr: string, key: string, content: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('name', 'description', ogDesc);
+    setMeta('property', 'og:title', ogTitle);
+    setMeta('property', 'og:description', ogDesc);
+    setMeta('property', 'og:image', ogImage);
+    setMeta('property', 'og:image:alt', `${product.name} Packshot`);
+    setMeta('property', 'og:url', ogUrl);
+    setMeta('property', 'og:type', 'product');
+    setMeta('property', 'og:site_name', 'Zeal Pharmacure');
+
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', ogTitle);
+    setMeta('name', 'twitter:description', ogDesc);
+    setMeta('name', 'twitter:image', ogImage);
+
+    // 3. Structured JSON-LD Schema for Google & Rich Previews
+    let scriptTag = document.getElementById('zp-product-schema') as HTMLScriptElement | null;
+    if (!scriptTag) {
+      scriptTag = document.createElement('script');
+      scriptTag.id = 'zp-product-schema';
+      scriptTag.type = 'application/ld+json';
+      document.head.appendChild(scriptTag);
+    }
+    scriptTag.text = JSON.stringify({
+      '@context': 'https://schema.org/',
+      '@type': 'Product',
+      name: product.name,
+      image: [ogImage],
+      description: ogDesc,
+      brand: {
+        '@type': 'Brand',
+        name: 'Zeal Pharmacure',
+      },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'INR',
+        price: product.mrp || 0,
+        availability: 'https://schema.org/InStock',
+        seller: {
+          '@type': 'Organization',
+          name: 'Zeal Pharmacure Pvt. Ltd.',
+        },
+      },
+    });
+
+    return () => {
+      document.title = 'Zeal Pharmacure | PCD Pharma Franchise & Medicine Manufacturer Surat Gujarat';
+      const sTag = document.getElementById('zp-product-schema');
+      if (sTag) sTag.remove();
+    };
+  }, [product]);
 
   const loadProduct = async (productSlug: string) => {
     let hadCached = false;
@@ -331,19 +411,46 @@ export const ProductDetailPage: React.FC = () => {
             <strong style={{ color: '#0F172A' }}>{product.name}</strong>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const shareUrl = window.location.href;
+                const shareText = `*${product.name}* (${product.dosageForm || 'Pharma'})\n${product.genericName ? `• Composition: ${product.genericName}\n` : ''}🏢 Zeal Pharmacure Surat\n🔗 View Product & Monograph: ${shareUrl}`;
+                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
+              }}
+              className="btn btn-secondary btn-sm"
+              style={{
+                borderRadius: '6px',
+                fontSize: '12px',
+                color: '#15803D',
+                background: '#F0FDF4',
+                borderColor: '#86EFAC',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+              }}
+              title="Share on WhatsApp"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+              </svg>
+              <span>WhatsApp</span>
+            </button>
+
             <button
               type="button"
               onClick={handleCopyLink}
               className="btn btn-secondary btn-sm"
-              style={{ borderRadius: '6px', fontSize: '12.5px' }}
+              style={{ borderRadius: '6px', fontSize: '12px' }}
             >
-              {copiedLink ? <Check size={14} style={{ color: '#10B981' }} /> : <Share2 size={14} />}
-              <span>{copiedLink ? 'Link Copied!' : 'Share'}</span>
+              {copiedLink ? <Check size={13} style={{ color: '#10B981' }} /> : <Share2 size={13} />}
+              <span>{copiedLink ? 'Link Copied!' : 'Copy Link'}</span>
             </button>
 
-            <Link to="/products" className="btn btn-secondary btn-sm" style={{ borderRadius: '6px', fontSize: '12.5px' }}>
-              <ArrowLeft size={14} />
+            <Link to="/products" className="btn btn-secondary btn-sm" style={{ borderRadius: '6px', fontSize: '12px' }}>
+              <ArrowLeft size={13} />
               <span>Catalog</span>
             </Link>
           </div>

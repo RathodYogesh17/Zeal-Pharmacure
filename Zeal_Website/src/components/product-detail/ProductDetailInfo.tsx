@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Send,
-  MessageSquare,
   Download,
   ShieldCheck,
   Award,
@@ -13,14 +12,14 @@ import {
   FileText,
   IndianRupee,
   Tag,
+  Loader2,
 } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { RatingStars } from '../common/RatingStars';
 import { productService } from '../../api/productService';
 import { useAuth } from '../../context/AuthContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
-import { useEnquiryAuth } from '../../context/EnquiryAuthContext';
-import { buildProductWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
+import { buildDirect1ClickWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
 
 interface ProductDetailInfoProps {
   product: IProduct;
@@ -41,33 +40,57 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
 }) => {
   const [selectedVolume, setSelectedVolume] = useState('100 Packs');
   const [copiedShare, setCopiedShare] = useState(false);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const { user } = useAuth();
   const { settings } = useSiteSettings();
-  const { requireAuth } = useEnquiryAuth();
 
   const visualAidUrl = productService.getVisualAidUrl(product.slug || product._id);
 
-  const handleWhatsAppInquiry = () => {
-    requireAuth(() => {
-      const waText = buildProductWhatsAppMessage({
-        productName: product.name,
-        genericName: product.genericName,
-        dosageForm: product.dosageForm,
-        packaging: product.packaging,
-        mrp: product.mrp,
-        quantity: selectedVolume,
-        authUser: user ? {
-          name: user.name,
-          phone: user.phone,
-          email: user.email,
-        } : undefined,
-      });
-      const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
-      window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(waText)}`, '_blank');
-    }, {
-      title: `Inquire for ${product.name}`,
-      subtitle: 'Sign in or register to verify your credentials for official distributor pricing on WhatsApp.',
+  // 1-Click Direct WhatsApp Enquiry (Bina Login Ke)
+  const handleDirectWhatsApp = () => {
+    const waText = buildDirect1ClickWhatsAppMessage({
+      productName: product.name,
+      genericName: product.genericName || product.composition,
+      dosageForm: product.dosageForm,
+      packaging: product.packaging,
+      mrp: product.mrp,
+      quantity: selectedVolume,
+      productUrl: window.location.href,
+      authUser: user ? {
+        name: user.name,
+        phone: user.phone,
+        email: user.email,
+      } : undefined,
     });
+    const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
+    window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(waText)}`, '_blank');
+  };
+
+  // Single Product "Visual Aid / Dossier PDF" Direct Download
+  const handleDownloadVisualAid = async () => {
+    if (isDownloadingPdf) return;
+    setIsDownloadingPdf(true);
+    const endpoint = `${visualAidUrl}&download=1`;
+    try {
+      const response = await fetch(endpoint);
+      if (!response.ok) throw new Error('Visual aid service unavailable');
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      const cleanName = (product.slug || product.name || 'product')
+        .replace(/[^a-zA-Z0-9-_]/g, '_');
+      link.download = `${cleanName}-visual-aid.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1500);
+    } catch {
+      // Fallback to opening direct visual aid PDF URL in a new tab
+      window.open(visualAidUrl, '_blank');
+    } finally {
+      setIsDownloadingPdf(false);
+    }
   };
 
   const handleShareClick = () => {
@@ -76,6 +99,12 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
       setCopiedShare(true);
       setTimeout(() => setCopiedShare(false), 2500);
     }
+  };
+
+  const handleWhatsAppShare = () => {
+    const shareUrl = window.location.href;
+    const shareText = `*ZEAL PHARMACURE - ${product.name}*\n• Composition: ${product.genericName || product.composition}\n• Dosage Form: ${product.dosageForm || 'Pharma'}\n• Packaging: ${product.packaging || 'Standard Pack'}\n🏢 WHO-GMP & ISO Certified | Surat Gujarat\n🔗 View Product & Monograph: ${shareUrl}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
   };
 
   return (
@@ -321,19 +350,21 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             <span>Enquire for Stockists Distribution</span>
           </button>
 
-          {/* Quick WhatsApp Inquiry */}
+          {/* 1-Click Direct WhatsApp Enquiry (Bina Login Ke) */}
           <button
             type="button"
-            onClick={handleWhatsAppInquiry}
+            onClick={handleDirectWhatsApp}
             className="btn zp-product-action-btn-wa"
+            title="Instant WhatsApp Enquiry (No login required)"
             style={{
               borderRadius: '10px',
               padding: '13px 18px',
               fontSize: '14px',
-              fontWeight: 700,
-              color: '#047857',
-              borderColor: '#6EE7B7',
-              background: '#ECFDF5',
+              fontWeight: 800,
+              color: '#FFFFFF',
+              borderColor: '#16A34A',
+              background: 'linear-gradient(135deg, #25D366 0%, #16A34A 100%)',
+              boxShadow: '0 4px 14px rgba(37, 211, 102, 0.35)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -342,35 +373,76 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
               transition: 'all 0.2s ease',
             }}
           >
-            <MessageSquare size={16} color="#059669" />
-            <span>WhatsApp Enquiry (Verified)</span>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              style={{ flexShrink: 0 }}
+            >
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+            </svg>
+            <span>Chat on WhatsApp</span>
+            <span
+              style={{
+                background: 'rgba(255, 255, 255, 0.25)',
+                color: '#FFFFFF',
+                fontSize: '10px',
+                fontWeight: 800,
+                padding: '2px 7px',
+                borderRadius: '999px',
+                letterSpacing: '0.02em',
+                marginLeft: '2px',
+              }}
+            >
+              1-Click
+            </span>
           </button>
         </div>
 
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-          {/* Visual Aid PDF Download */}
-          <a
-            href={visualAidUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary"
+          {/* Visual Aid PDF Download with Active Download Handler */}
+          <button
+            type="button"
+            onClick={handleDownloadVisualAid}
+            disabled={isDownloadingPdf}
+            className="btn btn-secondary zp-visual-aid-btn"
             style={{
-              flex: '1 1 180px',
+              flex: '1 1 200px',
               borderRadius: '8px',
               padding: '9px 14px',
               fontSize: '12.5px',
-              fontWeight: 600,
+              fontWeight: 700,
               color: 'var(--zp-primary)',
+              borderColor: '#DDD6FE',
+              background: '#FAF5FF',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
-              textDecoration: 'none',
+              cursor: isDownloadingPdf ? 'wait' : 'pointer',
+              transition: 'all 0.15s ease',
             }}
           >
-            <Download size={14} />
-            <span>Download Visual Aid (PDF)</span>
-          </a>
+            {isDownloadingPdf ? (
+              <Loader2 size={14} className="animate-spin" />
+            ) : (
+              <Download size={14} />
+            )}
+            <span>{isDownloadingPdf ? 'Preparing Visual Aid...' : 'Download Visual Aid (PDF)'}</span>
+            <span
+              style={{
+                background: '#EDE9FE',
+                color: '#6D28D9',
+                fontSize: '9.5px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '4px',
+              }}
+            >
+              A4 Monograph
+            </span>
+          </button>
 
           {/* Bulk Quotation Selector */}
           {onToggleBulk && (
@@ -446,8 +518,32 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             <strong style={{ color: '#334155' }}>Formulation SKU:</strong> {product.productCode}
           </div>
         )}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px', flexWrap: 'wrap' }}>
           <strong style={{ color: '#334155' }}>Share:</strong>
+          <button
+            type="button"
+            onClick={handleWhatsAppShare}
+            style={{
+              background: '#F0FDF4',
+              border: '1px solid #86EFAC',
+              color: '#15803D',
+              borderRadius: '6px',
+              fontSize: '12px',
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              padding: '4px 10px',
+              transition: 'all 0.15s ease',
+            }}
+            title="Share formulation details & link on WhatsApp"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+            </svg>
+            <span>Share on WhatsApp</span>
+          </button>
           <button
             type="button"
             onClick={handleShareClick}
@@ -461,11 +557,11 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '4px',
-              padding: 0,
+              padding: '4px 6px',
             }}
           >
             <Share2 size={13} />
-            <span>{copiedShare ? 'Link Copied!' : 'Copy Dossier Link'}</span>
+            <span>{copiedShare ? 'Link Copied!' : 'Copy Link'}</span>
           </button>
         </div>
       </div>

@@ -243,16 +243,46 @@
 .zp-product-action-btn-main {
   flex: 1 1 200px;
   min-width: 0;
+  transition: all 0.2s ease;
+}
+
+.zp-product-action-btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4) !important;
 }
 
 .zp-product-action-btn-wa {
-  flex: 1 1 160px;
+  flex: 1 1 180px;
   min-width: 0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zp-product-action-btn-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45) !important;
+  filter: brightness(1.04);
+}
+
+.zp-product-action-btn-wa:active {
+  transform: translateY(0);
+}
+
+.zp-visual-aid-btn {
+  transition: all 0.2s ease;
+}
+
+.zp-visual-aid-btn:hover:not(:disabled) {
+  border-color: #7C3AED !important;
+  background: #F5F3FF !important;
+  color: #6D28D9 !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.15) !important;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 480px) {
   .zp-product-action-btn-main,
-  .zp-product-action-btn-wa {
+  .zp-product-action-btn-wa,
+  .zp-visual-aid-btn {
     flex: 1 1 100% !important;
     width: 100% !important;
   }

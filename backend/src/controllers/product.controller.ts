@@ -126,9 +126,13 @@ const downloadVisualAidPdf = async (req: Request, res: Response): Promise<void> 
       headOfficeAddress: "7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)",
     });
     const sanitizedFilename = `${product.slug || "product"}-visual-aid.pdf`;
+    const isDownload = req.query.download === "true" || req.query.download === "1";
 
     res.setHeader("Content-Type", "application/pdf");
-    res.setHeader("Content-Disposition", `inline; filename="${sanitizedFilename}"`);
+    res.setHeader(
+      "Content-Disposition",
+      `${isDownload ? "attachment" : "inline"}; filename="${sanitizedFilename}"`
+    );
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate, proxy-revalidate");
     res.setHeader("Pragma", "no-cache");
     res.setHeader("Expires", "0");

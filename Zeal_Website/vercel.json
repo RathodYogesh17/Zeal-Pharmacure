@@ -13,6 +13,17 @@
       "destination": "/sitemap.xml"
     },
     {
+      "source": "/products/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(.*WhatsApp.*|.*facebookexternalhit.*|.*Facebot.*|.*Twitterbot.*|.*TelegramBot.*|.*LinkedInBot.*|.*SkypeUriPreview.*|.*Google-InspectionTool.*)"
+        }
+      ],
+      "destination": "/api/og?slug=:slug"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
