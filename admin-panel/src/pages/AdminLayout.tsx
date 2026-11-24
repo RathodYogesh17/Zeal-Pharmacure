@@ -326,6 +326,35 @@ export const AdminLayout: React.FC = () => {
                     >
                       All Products
                     </Link>
+                    <Link
+                      to="/admin/products/visual-aid"
+                      style={{
+                        padding: '7px 10px',
+                        fontSize: '13px',
+                        borderRadius: '6px',
+                        fontWeight: location.pathname === '/admin/products/visual-aid' ? 700 : 500,
+                        color: location.pathname === '/admin/products/visual-aid' ? '#6828DC' : '#64748B',
+                        background: location.pathname === '/admin/products/visual-aid' ? '#EDE9FE' : 'transparent',
+                        textDecoration: 'none',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                      }}
+                    >
+                      <span>Visual Aid Studio</span>
+                      <span
+                        style={{
+                          fontSize: '9px',
+                          background: '#7C3AED',
+                          color: '#FFFFFF',
+                          padding: '1px 5px',
+                          borderRadius: '4px',
+                          fontWeight: 800,
+                        }}
+                      >
+                        A4
+                      </span>
+                    </Link>
                     {hasPerm('product:create') && (
                       <Link
                         to="/admin/products/new"
@@ -410,25 +439,37 @@ export const AdminLayout: React.FC = () => {
             <div style={{ padding: '0 16px 16px' }}>
               <div
                 style={{
-                  background: 'linear-gradient(135deg, #6828DC 0%, #8B5CF6 100%)',
+                  backgroundImage: `linear-gradient(135deg, rgba(76, 29, 149, 0.45) 0%, rgba(104, 40, 220, 0.30) 100%), url('/images/quality-tomorrow-bg.jpg')`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center right',
+                  backgroundRepeat: 'no-repeat',
                   borderRadius: '16px',
                   padding: '18px 16px',
                   color: '#FFFFFF',
                   position: 'relative',
                   overflow: 'hidden',
-                  boxShadow: '0 6px 18px rgba(104, 40, 220, 0.25)',
+                  border: '1px solid rgba(255, 255, 255, 0.18)',
+                  boxShadow: '0 8px 22px rgba(104, 40, 220, 0.28)',
+                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
                 }}
               >
                 <div style={{
                   fontSize: '11px',
                   fontWeight: 700,
                   letterSpacing: '0.04em',
-                  opacity: 0.9,
+                  opacity: 0.95,
                   marginBottom: '4px',
+                  textShadow: '0 1px 3px rgba(0, 0, 0, 0.4)',
                 }}>
                   Quality
                 </div>
-                <div style={{ fontSize: '15px', fontWeight: 800, lineHeight: 1.2, marginBottom: '14px' }}>
+                <div style={{
+                  fontSize: '15px',
+                  fontWeight: 800,
+                  lineHeight: 1.2,
+                  marginBottom: '14px',
+                  textShadow: '0 2px 6px rgba(0, 0, 0, 0.45)',
+                }}>
                   Drives<br />A Healthier<br />Tomorrow
                 </div>
 
@@ -443,7 +484,7 @@ export const AdminLayout: React.FC = () => {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
+                      boxShadow: '0 3px 8px rgba(0, 0, 0, 0.25)',
                     }}
                   >
                     <ArrowRight size={16} />

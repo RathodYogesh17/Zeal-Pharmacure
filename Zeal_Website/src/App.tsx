@@ -17,6 +17,7 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { CareerPage } from './pages/CareerPage';
 import { JobDetailPage } from './pages/JobDetailPage';
 import { ContactPage } from './pages/ContactPage';
+import { ProductVisualAidPage } from './pages/ProductVisualAidPage';
 
 // Customer Auth & Profile Pages
 import { LoginPage } from './pages/auth/LoginPage';
@@ -59,6 +60,9 @@ export const App: React.FC = () => {
         <BrowserRouter>
           <EnquiryAuthProvider>
             <Routes>
+            {/* Dedicated Standalone Scientific Visual Aid Studio (Print-optimized, borderless A4) */}
+            <Route path="/products/:slug/visual-aid" element={<ProductVisualAidPage />} />
+
             {/* Public Website Routes */}
             <Route path="/" element={<PublicLayout />}>
               <Route index element={<HomePage />} />

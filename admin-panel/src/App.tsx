@@ -19,6 +19,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
 const AdminProductsPage = lazy(() => import('./pages/AdminProductsPage').then(m => ({ default: m.AdminProductsPage })));
+const AdminVisualAidPage = lazy(() => import('./pages/AdminVisualAidPage').then(m => ({ default: m.AdminVisualAidPage })));
 const AdminAddProductPage = lazy(() => import('./pages/AdminAddProductPage').then(m => ({ default: m.AdminAddProductPage })));
 const AdminProductDetailPage = lazy(() => import('./pages/AdminProductDetailPage').then(m => ({ default: m.AdminProductDetailPage })));
 const AdminCategoriesPage = lazy(() => import('./pages/AdminCategoriesPage').then(m => ({ default: m.AdminCategoriesPage })));
@@ -61,6 +62,7 @@ export const App: React.FC = () => {
               >
                 <Route index element={<AdminDashboardPage />} />
                 <Route path="products" element={<AdminProductsPage />} />
+                <Route path="products/visual-aid" element={<AdminVisualAidPage />} />
                 <Route path="products/new" element={<AdminAddProductPage />} />
                 <Route path="products/edit/:id" element={<AdminAddProductPage />} />
                 <Route path="products/:id" element={<AdminProductDetailPage />} />

@@ -14,7 +14,7 @@ html {
 }
 
 html, body {
-  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif) !important;
+  font-family: var(--font-body, 'Roboto', sans-serif) !important;
   color: var(--slate-800);
   background-color: #FAFAFC;
   line-height: 1.6;
@@ -28,7 +28,7 @@ html, body {
   overflow: visible;
 }
 
-/* Headings, Titles, Banner Titles & Badges: Always Outfit */
+/* Headings, Titles, Banner Titles & Badges: Roboto / Outfit */
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6,
 .font-heading,
@@ -43,10 +43,10 @@ h1, h2, h3, h4, h5, h6,
 .btn,
 .zp-btn-primary,
 .zp-btn-emerald {
-  font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+  font-family: var(--font-heading, 'Roboto', 'Outfit', sans-serif) !important;
 }
 
-/* Ensure text inside headings inherits Outfit */
+/* Ensure text inside headings inherits font */
 h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
 .font-heading *,
 .zp-section-title *,
@@ -55,7 +55,7 @@ h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
 }
 
 p, span, a, li, label, td, th, div, blockquote, small {
-  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-body, 'Roboto', sans-serif);
 }
 
 a {
@@ -65,7 +65,7 @@ a {
 }
 
 button, input, select, textarea, optgroup, option {
-  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif) !important;
+  font-family: var(--font-body, 'Roboto', sans-serif) !important;
   font-size: inherit;
   border: none;
   outline: none;

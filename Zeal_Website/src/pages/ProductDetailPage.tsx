@@ -23,7 +23,7 @@ import { BulkEnquiryFloatingBar } from '../components/products/BulkEnquiryFloati
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { openFranchiseModal } = useSiteSettings();
+  const { openFranchiseModal, settings } = useSiteSettings();
   const { user } = useAuth();
 
   const [product, setProduct] = useState<IProduct | null>(null);
@@ -415,8 +415,23 @@ export const ProductDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                const shareUrl = window.location.href;
-                const shareText = `*${product.name}* (${product.dosageForm || 'Pharma'})\n${product.genericName ? `• Composition: ${product.genericName}\n` : ''}🏢 Zeal Pharmacure Surat\n🔗 View Product & Monograph: ${shareUrl}`;
+                const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+                const shareUrl = isLocal
+                  ? `https://zealpharmacure.com/products/${product.slug || product._id}`
+                  : window.location.href;
+
+                const phone = settings?.whatsappNumber || '+91 9909160190';
+                const lines = [
+                  `*ZEAL PHARMACURE PVT. LTD.*`,
+                  `Official Formulation Dossier & Stockist Monopoly Details:`,
+                  ``,
+                  `🔗 ${shareUrl}`,
+                  ``,
+                  `🏛 WHO-GMP & ISO Certified | Surat Central Depot`,
+                  `📞 PCD Stockist Desk: ${phone}`,
+                ];
+
+                const shareText = lines.join('\n');
                 window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
               }}
               className="btn btn-secondary btn-sm"

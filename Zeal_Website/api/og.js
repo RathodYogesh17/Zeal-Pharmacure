@@ -35,9 +35,14 @@ export default async function handler(req, res) {
     }
   }
 
+  // Lightweight Cloudinary transformation for WhatsApp crawler (< 50KB JPG for instant card preview)
+  if (imageUrl.includes('res.cloudinary.com') && imageUrl.includes('/image/upload/') && !imageUrl.includes('/c_')) {
+    imageUrl = imageUrl.replace('/image/upload/', '/image/upload/c_limit,w_800,f_jpg,q_80/');
+  }
+
   const pageUrl = slug ? `${siteOrigin}/products/${slug}` : siteOrigin;
   const pageTitle = `${name} (${dosage}) | Zeal Pharmacure Surat`;
-  const pageDesc = `${generic}. ${packaging}${mrp}Exclusive PCD Pharma Franchise & Stockist Monopoly across India. Call: +91 9909160190.`;
+  const pageDesc = `${generic}. ${packaging}${mrp}Exclusive PCD Pharma Stockist & Monopoly Distribution across India. Call: +91 9909160190.`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">

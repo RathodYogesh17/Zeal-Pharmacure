@@ -287,6 +287,15 @@ export const AdminProductDetailPage: React.FC = () => {
               <span>{duplicateLoading ? 'Cloning...' : 'Duplicate'}</span>
             </button>
 
+            <Link
+              to={`/admin/products/visual-aid?productId=${p._id || p.slug}`}
+              className="dossier-action-btn dossier-action-btn-brand"
+              style={{ background: '#059669', borderColor: '#059669', color: '#FFFFFF' }}
+            >
+              <Sparkles size={13} />
+              <span>Visual Aid Studio</span>
+            </Link>
+
             <a
               href={productService.getVisualAidUrl(p._id)}
               target="_blank"
@@ -523,6 +532,18 @@ export const AdminProductDetailPage: React.FC = () => {
             </h3>
 
             <div className="flex flex-col gap-2.5">
+              <Link
+                to={`/admin/products/visual-aid?productId=${p._id || p.slug}`}
+                className="dossier-collateral-btn"
+                style={{ background: '#F0FDF4', borderColor: '#BBF7D0' }}
+              >
+                <div className="flex items-center gap-2.5" style={{ color: '#15803D' }}>
+                  <Sparkles size={15} />
+                  <span style={{ fontWeight: 800 }}>Visual Aid Studio (A4 Designer)</span>
+                </div>
+                <span className="bg-white border border-emerald-300 px-2 py-0.5 rounded text-[10px] text-emerald-700 font-extrabold">STUDIO</span>
+              </Link>
+
               <a
                 href={productService.getVisualAidUrl(p._id)}
                 target="_blank"

@@ -1,9 +1,193 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { useSiteSettings } from '../../context/SiteSettingsContext';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { getMediaUrl } from '../../utils/mediaUtils';
 import type { IProduct } from '../../types';
+
+interface ProductShowcaseCardProps {
+  slug: string;
+  badge: string;
+  title: string;
+  dosagePackaging: string;
+  image: string;
+  fallbackImage: string;
+  theme: {
+    bg: string;
+    border: string;
+    badgeBorder: string;
+    badgeColor: string;
+    accentColor: string;
+    cardShadow: string;
+    cardHoverShadow: string;
+    bottomStripBg: string;
+    btnBg: string;
+    btnHoverBg: string;
+  };
+}
+
+const ProductShowcaseCard: React.FC<ProductShowcaseCardProps> = ({
+  slug,
+  badge,
+  title,
+  dosagePackaging,
+  image,
+  fallbackImage,
+  theme,
+}) => {
+  const [isHovered, setIsHovered] = useState(false);
+  const productUrl = `/products/${slug}`;
+
+  return (
+    <Link
+      to={productUrl}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      style={{
+        display: 'block',
+        position: 'relative',
+        borderRadius: '20px',
+        overflow: 'hidden',
+        height: '260px',
+        background: theme.bg,
+        border: `1.5px solid ${theme.border}`,
+        boxShadow: isHovered ? theme.cardHoverShadow : theme.cardShadow,
+        transform: isHovered ? 'translateY(-3px)' : 'translateY(0)',
+        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+        cursor: 'pointer',
+        textDecoration: 'none',
+      }}
+      title={`Open ${title} Product Details`}
+    >
+      {/* 1. TOP FLOATING BADGE */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '12px',
+          left: '12px',
+          zIndex: 3,
+          pointerEvents: 'none',
+        }}
+      >
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            background: 'rgba(255, 255, 255, 0.94)',
+            backdropFilter: 'blur(8px)',
+            border: `1px solid ${theme.badgeBorder}`,
+            color: theme.badgeColor,
+            fontSize: '9.5px',
+            fontWeight: 900,
+            letterSpacing: '0.04em',
+            textTransform: 'uppercase',
+            padding: '3px 10px',
+            borderRadius: '999px',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
+            fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
+          }}
+        >
+          <Sparkles size={10} color={theme.accentColor} />
+          <span>{badge}</span>
+        </span>
+      </div>
+
+      {/* 2. FULL PRODUCT IMAGE PRESENTATION (Permanent Clean View) */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '24px 16px 42px',
+        }}
+      >
+        <img
+          src={image}
+          alt={title}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+            transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+            filter: 'drop-shadow(0 10px 20px rgba(0, 0, 0, 0.08))',
+          }}
+          onError={(e) => {
+            e.currentTarget.src = fallbackImage;
+          }}
+        />
+      </div>
+
+      {/* 3. SLEEK BOTTOM TITLE STRIP & DIRECT "VIEW PRODUCT" BUTTON */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 2,
+          background: theme.bottomStripBg,
+          padding: '32px 14px 12px',
+          display: 'flex',
+          alignItems: 'flex-end',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div style={{ minWidth: 0, flex: 1, paddingRight: '8px' }}>
+          <h4
+            style={{
+              fontSize: '13px',
+              fontWeight: 900,
+              color: '#FFFFFF',
+              margin: 0,
+              lineHeight: 1.25,
+              letterSpacing: '-0.2px',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
+            }}
+          >
+            {title}
+          </h4>
+          <span style={{ fontSize: '10px', color: 'rgba(255, 255, 255, 0.85)', fontWeight: 600 }}>
+            {dosagePackaging}
+          </span>
+        </div>
+
+        {/* "VIEW PRODUCT" LINK BUTTON (Takes directly to product page) */}
+        <span
+          style={{
+            fontSize: '10.5px',
+            color: '#FFFFFF',
+            fontWeight: 800,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            background: isHovered ? theme.btnHoverBg : theme.btnBg,
+            padding: '4px 10px',
+            borderRadius: '999px',
+            flexShrink: 0,
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
+            transition: 'all 0.2s ease',
+            fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
+          }}
+        >
+          <span>View Product</span>
+          <ArrowRight
+            size={11}
+            style={{
+              transform: isHovered ? 'translateX(2px)' : 'translateX(0)',
+              transition: 'transform 0.2s ease',
+            }}
+          />
+        </span>
+      </div>
+    </Link>
+  );
+};
 
 interface ProductDetailSidebarProps {
   currentProduct: IProduct;
@@ -15,77 +199,35 @@ interface ProductDetailSidebarProps {
 export const ProductDetailSidebar: React.FC<ProductDetailSidebarProps> = ({
   currentProduct,
   relatedProducts,
-  categoryName,
-  onOpenFranchise,
 }) => {
-  const { settings } = useSiteSettings();
-  const multivitaminImg = getMediaUrl((settings as any)?.promoBanners?.productMultivitamin, '/promos/promo_multivitamin.jpg');
-  const wellnessImg = getMediaUrl((settings as any)?.promoBanners?.productWellness, '/promos/promo_wellness.jpg');
-
   // Get up to 4 products for the 2-column mini grid
   const miniGridProducts = relatedProducts.length > 0 ? relatedProducts.slice(0, 4) : [currentProduct];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-      {/* 1. GREEN PROMO BANNER (matching vertical green banner in screenshot) */}
-      <div
-        style={{
-          background: 'linear-gradient(135deg, #10B981 0%, #059669 60%, #047857 100%)',
-          borderRadius: '20px',
-          padding: '24px 20px',
-          color: '#FFFFFF',
-          textAlign: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-          boxShadow: '0 8px 24px rgba(5, 150, 105, 0.25)',
+      {/* 1. TOP SHOWCASE CARD: ZEAL'S FOOT CURE 75 GM CREAM */}
+      <ProductShowcaseCard
+        slug="zeals-foot-cure-75-gm-cream"
+        badge="Dermatology & Skin Care"
+        title="ZEAL'S FOOT CURE 75 GM CREAM"
+        dosagePackaging="Cream • 8*75 GM Tube"
+        image="/promos/promo_foot_cure.webp"
+        fallbackImage="https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946518/zeal-pharma/products/yfnk69mxxhzuxr8hi75v.png"
+        theme={{
+          bg: 'linear-gradient(135deg, #FAF5FF 0%, #F5D0FE 50%, #EDE9FE 100%)',
+          border: '#E9D5FF',
+          badgeBorder: '#D8B4FE',
+          badgeColor: '#7E22CE',
+          accentColor: '#7E22CE',
+          cardShadow: '0 8px 24px rgba(168, 85, 247, 0.12)',
+          cardHoverShadow: '0 12px 32px rgba(168, 85, 247, 0.24)',
+          bottomStripBg: 'linear-gradient(to top, rgba(74, 4, 78, 0.90) 0%, rgba(74, 4, 78, 0.55) 65%, transparent 100%)',
+          btnBg: 'rgba(255, 255, 255, 0.22)',
+          btnHoverBg: '#7E22CE',
         }}
-      >
-        <div style={{ fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#A7F3D0', marginBottom: '8px' }}>
-          By Zeal Pharmacure
-        </div>
+      />
 
-        <div style={{ width: '80px', height: '80px', margin: '0 auto 10px', background: 'rgba(255,255,255,0.15)', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <img
-            src={multivitaminImg}
-            alt="Vitamins & Supplements"
-            style={{ maxHeight: '70px', maxWidth: '70px', objectFit: 'contain' }}
-            onError={(e) => {
-              (e.currentTarget as HTMLElement).style.display = 'none';
-            }}
-          />
-        </div>
-
-        <h4 style={{ fontSize: '18px', fontWeight: 900, margin: '0 0 6px 0', lineHeight: 1.25 }}>
-          {categoryName} &amp; Chronic Care
-        </h4>
-        <p style={{ fontSize: '12px', color: '#D1FAE5', lineHeight: 1.5, margin: '0 0 16px 0' }}>
-          WHO-GMP certified oral solids &amp; tonics with high retail margins.
-        </p>
-        <button
-          type="button"
-          onClick={onOpenFranchise}
-          style={{
-            background: '#FFFFFF',
-            color: '#065F46',
-            border: 'none',
-            padding: '8px 20px',
-            borderRadius: '999px',
-            fontSize: '12px',
-            fontWeight: 800,
-            cursor: 'pointer',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12)',
-            transition: 'transform 0.2s',
-          }}
-        >
-          <span>View Range</span>
-          <ArrowRight size={13} />
-        </button>
-      </div>
-
-      {/* 2. "MORE TO LOVE" 2-COLUMN MINI PRODUCTS GRID (exact matching from screenshot!) */}
+      {/* 2. "MORE TO LOVE" 2-COLUMN MINI PRODUCTS GRID */}
       <div
         style={{
           background: '#FFFFFF',
@@ -228,60 +370,27 @@ export const ProductDetailSidebar: React.FC<ProductDetailSidebarProps> = ({
         </div>
       </div>
 
-      {/* 3. BOTTOM AMBER PROMO BANNER (matching bottom banner in screenshot) */}
-      <div
-        style={{
-          background: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #FDE68A 100%)',
-          borderRadius: '20px',
-          border: '1.5px solid #FCD34D',
-          padding: '24px 20px',
-          color: '#78350F',
-          textAlign: 'center',
-          boxShadow: '0 6px 20px rgba(245, 158, 11, 0.1)',
+      {/* 3. BOTTOM SHOWCASE CARD: CALCIZEAL-D3 60K SACHET */}
+      <ProductShowcaseCard
+        slug="calcizeal-d3-60k-sachet"
+        badge="Vitamins &amp; Supplements"
+        title="CALCIZEAL-D3 60K SACHET"
+        dosagePackaging="Sachet • 10*1 GM Sachet"
+        image="/promos/promo_calcizeal_d3.webp"
+        fallbackImage="https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946526/zeal-pharma/products/hvy3lltvqq8bo4frvpbd.png"
+        theme={{
+          bg: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #FDE68A 100%)',
+          border: '#FCD34D',
+          badgeBorder: '#FCD34D',
+          badgeColor: '#92400E',
+          accentColor: '#B45309',
+          cardShadow: '0 8px 24px rgba(245, 158, 11, 0.12)',
+          cardHoverShadow: '0 12px 32px rgba(245, 158, 11, 0.24)',
+          bottomStripBg: 'linear-gradient(to top, rgba(69, 26, 3, 0.90) 0%, rgba(69, 26, 3, 0.55) 65%, transparent 100%)',
+          btnBg: 'rgba(255, 255, 255, 0.22)',
+          btnHoverBg: '#D97706',
         }}
-      >
-        <div style={{ width: '80px', height: '80px', margin: '0 auto 10px', background: '#FFFFFF', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #FCD34D' }}>
-          <img
-            src={wellnessImg}
-            alt="Stockists Distribution"
-            style={{ maxHeight: '70px', maxWidth: '70px', objectFit: 'contain' }}
-            onError={(e) => {
-              (e.currentTarget as HTMLElement).style.display = 'none';
-            }}
-          />
-        </div>
-
-        <div style={{ fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#B45309', marginBottom: '4px' }}>
-          Stockists Distribution Rights
-        </div>
-        <h4 style={{ fontSize: '17px', fontWeight: 900, color: '#451A03', margin: '0 0 6px 0', lineHeight: 1.25 }}>
-          Authorized Stockists Rights
-        </h4>
-        <p style={{ fontSize: '12px', color: '#78350F', lineHeight: 1.5, margin: '0 0 14px 0' }}>
-          Zero intra-brand market clash. Full legal distributor rights.
-        </p>
-        <button
-          type="button"
-          onClick={onOpenFranchise}
-          style={{
-            background: '#D97706',
-            color: '#FFFFFF',
-            border: 'none',
-            padding: '8px 18px',
-            borderRadius: '999px',
-            fontSize: '12px',
-            fontWeight: 800,
-            cursor: 'pointer',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            boxShadow: '0 4px 12px rgba(217, 119, 6, 0.3)',
-          }}
-        >
-          <span>Apply for Stockists / Distribution</span>
-          <ArrowRight size={13} />
-        </button>
-      </div>
+      />
     </div>
   );
 };

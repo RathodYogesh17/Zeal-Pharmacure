@@ -12,14 +12,13 @@ import {
   FileText,
   IndianRupee,
   Tag,
-  Loader2,
 } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { RatingStars } from '../common/RatingStars';
-import { productService } from '../../api/productService';
 import { useAuth } from '../../context/AuthContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { buildDirect1ClickWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
+import { VisualAidModal } from '../visual-aid';
 
 interface ProductDetailInfoProps {
   product: IProduct;
@@ -40,11 +39,9 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
 }) => {
   const [selectedVolume, setSelectedVolume] = useState('100 Packs');
   const [copiedShare, setCopiedShare] = useState(false);
-  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+  const [isVisualAidOpen, setIsVisualAidOpen] = useState(false);
   const { user } = useAuth();
   const { settings } = useSiteSettings();
-
-  const visualAidUrl = productService.getVisualAidUrl(product.slug || product._id);
 
   // 1-Click Direct WhatsApp Enquiry (Bina Login Ke)
   const handleDirectWhatsApp = () => {
@@ -66,33 +63,6 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
     window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(waText)}`, '_blank');
   };
 
-  // Single Product "Visual Aid / Dossier PDF" Direct Download
-  const handleDownloadVisualAid = async () => {
-    if (isDownloadingPdf) return;
-    setIsDownloadingPdf(true);
-    const endpoint = `${visualAidUrl}&download=1`;
-    try {
-      const response = await fetch(endpoint);
-      if (!response.ok) throw new Error('Visual aid service unavailable');
-      const blob = await response.blob();
-      const blobUrl = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      const cleanName = (product.slug || product.name || 'product')
-        .replace(/[^a-zA-Z0-9-_]/g, '_');
-      link.download = `${cleanName}-visual-aid.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1500);
-    } catch {
-      // Fallback to opening direct visual aid PDF URL in a new tab
-      window.open(visualAidUrl, '_blank');
-    } finally {
-      setIsDownloadingPdf(false);
-    }
-  };
-
   const handleShareClick = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
@@ -102,8 +72,23 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
   };
 
   const handleWhatsAppShare = () => {
-    const shareUrl = window.location.href;
-    const shareText = `*ZEAL PHARMACURE - ${product.name}*\n• Composition: ${product.genericName || product.composition}\n• Dosage Form: ${product.dosageForm || 'Pharma'}\n• Packaging: ${product.packaging || 'Standard Pack'}\n🏢 WHO-GMP & ISO Certified | Surat Gujarat\n🔗 View Product & Monograph: ${shareUrl}`;
+    const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    const shareUrl = isLocal
+      ? `https://zealpharmacure.com/products/${product.slug || product._id}`
+      : window.location.href;
+
+    const phone = settings?.whatsappNumber || '+91 9909160190';
+    const lines = [
+      `*ZEAL PHARMACURE PVT. LTD.*`,
+      `Official Formulation Dossier & Stockist Monopoly Details:`,
+      ``,
+      `🔗 ${shareUrl}`,
+      ``,
+      `🏛 WHO-GMP & ISO Certified | Surat Central Depot`,
+      `📞 PCD Stockist Desk: ${phone}`,
+    ];
+
+    const shareText = lines.join('\n');
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
   };
 
@@ -401,11 +386,10 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         </div>
 
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-          {/* Visual Aid PDF Download with Active Download Handler */}
+          {/* Visual Aid PDF Download / MNC A4 Monograph Modal */}
           <button
             type="button"
-            onClick={handleDownloadVisualAid}
-            disabled={isDownloadingPdf}
+            onClick={() => setIsVisualAidOpen(true)}
             className="btn btn-secondary zp-visual-aid-btn"
             style={{
               flex: '1 1 200px',
@@ -420,16 +404,12 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
-              cursor: isDownloadingPdf ? 'wait' : 'pointer',
+              cursor: 'pointer',
               transition: 'all 0.15s ease',
             }}
           >
-            {isDownloadingPdf ? (
-              <Loader2 size={14} className="animate-spin" />
-            ) : (
-              <Download size={14} />
-            )}
-            <span>{isDownloadingPdf ? 'Preparing Visual Aid...' : 'Download Visual Aid (PDF)'}</span>
+            <Download size={14} />
+            <span>Download Visual Aid (PDF)</span>
             <span
               style={{
                 background: '#EDE9FE',
@@ -565,6 +545,14 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           </button>
         </div>
       </div>
+
+      {/* MNC-Grade A4 Visual Aid Studio Modal */}
+      <VisualAidModal
+        product={product}
+        categoryName={categoryName}
+        isOpen={isVisualAidOpen}
+        onClose={() => setIsVisualAidOpen(false)}
+      />
     </div>
   );
 };
