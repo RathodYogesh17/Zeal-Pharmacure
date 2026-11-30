@@ -3,7 +3,6 @@ import { useSearchParams, Link } from 'react-router-dom';
 import {
   FileText,
   Printer,
-  Download,
   Eye,
   Sparkles,
   Palette,
@@ -41,7 +40,7 @@ export const AdminVisualAidPage: React.FC = () => {
 
   // Studio Customization State (Strictly Local - Zero DB Writes)
   const [config, setConfig] = useState<IVisualAidConfig>({
-    theme: 'navy',
+    theme: 'purple',
     showMrp: true,
     showRatings: true,
     showAngleGallery: true,
@@ -134,10 +133,31 @@ export const AdminVisualAidPage: React.FC = () => {
   }, [selectedProduct]);
 
   const handlePrint = () => {
-    window.print();
+    const prev = activePreviewPage;
+    if (prev !== 0) {
+      setActivePreviewPage(0);
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => setActivePreviewPage(prev), 500);
+      }, 150);
+    } else {
+      window.print();
+    }
   };
 
   const currentTheme = VISUAL_AID_THEMES[config.theme];
+
+  const hasAnglePhotos = Boolean(
+    config.showAngleGallery &&
+    Array.isArray(selectedProduct?.mediaGallery) &&
+    selectedProduct.mediaGallery.filter((m) => Boolean(typeof m === 'string' ? m.trim() : m?.url)).length >= 2
+  );
+  const hasClinicalEssays = Boolean(config.customMoa || config.customClinicalNotes);
+  const indicationsCount =
+    (Array.isArray(selectedProduct?.indications) ? selectedProduct.indications.length : 0) +
+    (Array.isArray(selectedProduct?.indicationTags) ? selectedProduct.indicationTags.length : 0);
+  const isSinglePageForced = config.pageLayout === 'single';
+  const totalPages = isSinglePageForced ? 1 : 2;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 64px)', background: '#F8FAFC' }}>
@@ -234,80 +254,71 @@ export const AdminVisualAidPage: React.FC = () => {
 
           {/* Page Switcher */}
           <div style={{ display: 'flex', gap: '4px', background: '#F1F5F9', padding: '2px', borderRadius: '8px' }}>
-            {[
-              { id: 0, label: 'All Pages' },
-              { id: 1, label: 'Page 1' },
-              { id: 2, label: 'Page 2' },
-              { id: 3, label: 'Page 3' },
-            ].map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setActivePreviewPage(p.id)}
+            {totalPages === 1 ? (
+              <span
                 style={{
-                  border: 'none',
-                  background: activePreviewPage === p.id ? '#FFFFFF' : 'transparent',
-                  color: activePreviewPage === p.id ? '#0F172A' : '#64748B',
-                  boxShadow: activePreviewPage === p.id ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-                  fontSize: '11.5px',
-                  fontWeight: 700,
-                  padding: '4px 10px',
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  padding: '4px 12px',
+                  color: currentTheme.primary,
+                  background: '#FFFFFF',
                   borderRadius: '6px',
-                  cursor: 'pointer',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
                 }}
               >
-                {p.label}
-              </button>
-            ))}
+                1-Page Master Dossier (Auto-Fit)
+              </span>
+            ) : (
+              [
+                { id: 0, label: 'All Pages' },
+                { id: 1, label: 'Page 1' },
+                { id: 2, label: 'Page 2' },
+              ].map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setActivePreviewPage(p.id)}
+                  style={{
+                    border: 'none',
+                    background: activePreviewPage === p.id ? '#FFFFFF' : 'transparent',
+                    color: activePreviewPage === p.id ? '#0F172A' : '#64748B',
+                    boxShadow: activePreviewPage === p.id ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
+                    fontSize: '11.5px',
+                    fontWeight: 700,
+                    padding: '4px 10px',
+                    borderRadius: '6px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {p.label}
+                </button>
+              ))
+            )}
           </div>
 
-          {/* Direct Print A4 */}
+          {/* Direct Print A4 / Save as PDF (Native Vector Quality - 100% Match) */}
           <button
             type="button"
             onClick={handlePrint}
+            title="Saves as high-resolution vector PDF using Chrome's native engine (100% exact design match)"
             style={{
-              background: '#059669',
+              background: currentTheme.primary,
               color: '#FFFFFF',
               border: 'none',
               borderRadius: '8px',
-              padding: '7px 16px',
+              padding: '7px 18px',
               fontSize: '12.5px',
               fontWeight: 800,
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              boxShadow: '0 2px 6px rgba(5, 150, 105, 0.25)',
+              boxShadow: `0 2px 8px ${currentTheme.primary}40`,
             }}
           >
-            <Printer size={14} />
-            <span>Print A4 Folder</span>
+            <Printer size={15} />
+            <span>Save as PDF / Print</span>
           </button>
-
-          {/* Backend PDF Monograph Download */}
-          {selectedProduct && (
-            <a
-              href={productService.getVisualAidUrl(selectedProduct._id || selectedProduct.slug)}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                background: '#6828DC',
-                color: '#FFFFFF',
-                borderRadius: '8px',
-                padding: '7px 16px',
-                fontSize: '12.5px',
-                fontWeight: 800,
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                boxShadow: '0 2px 6px rgba(104, 40, 220, 0.25)',
-              }}
-            >
-              <Download size={14} />
-              <span>Download Monograph PDF</span>
-            </a>
-          )}
         </div>
       </div>
 
@@ -413,10 +424,10 @@ export const AdminVisualAidPage: React.FC = () => {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
               {(
                 [
-                  { id: 'navy', label: 'Royal Navy', color: '#1E1B4B' },
-                  { id: 'emerald', label: 'Clinical Emerald', color: '#065F46' },
                   { id: 'purple', label: 'Zeal Purple', color: '#6828DC' },
+                  { id: 'navy', label: 'Royal Navy', color: '#1E3A8A' },
                   { id: 'teal', label: 'Ocean Teal', color: '#115E59' },
+                  { id: 'emerald', label: 'Clinical Emerald', color: '#065F46' },
                 ] as const
               ).map((t) => {
                 const isActive = config.theme === t.id;
@@ -444,6 +455,39 @@ export const AdminVisualAidPage: React.FC = () => {
                   </button>
                 );
               })}
+            </div>
+          </div>
+
+          {/* Page Layout Mode Selector */}
+          <div>
+            <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', color: '#475569', marginBottom: '8px' }}>
+              Page Layout Mode:
+            </label>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px' }}>
+              {[
+                { id: 'auto', label: 'Auto (Fit 1 Page)' },
+                { id: 'single', label: '1 Page Only' },
+                { id: 'multi', label: '2 Pages' },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setConfig((prev) => ({ ...prev, pageLayout: opt.id as any }))}
+                  style={{
+                    padding: '7px 4px',
+                    borderRadius: '6px',
+                    border: (config.pageLayout || 'auto') === opt.id ? `2px solid ${currentTheme.primary}` : '1.5px solid #E2E8F0',
+                    background: (config.pageLayout || 'auto') === opt.id ? currentTheme.primaryLight : '#FFFFFF',
+                    color: (config.pageLayout || 'auto') === opt.id ? currentTheme.primary : '#475569',
+                    fontSize: '10px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    textAlign: 'center',
+                  }}
+                >
+                  {opt.label}
+                </button>
+              ))}
             </div>
           </div>
 

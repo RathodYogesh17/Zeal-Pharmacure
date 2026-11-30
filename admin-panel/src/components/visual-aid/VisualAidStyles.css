@@ -1,5 +1,6 @@
 /* ==========================================================================
    ZEAL PHARMACURE - MNC GRADE VISUAL AID SYSTEM (A4 Portrait & Print System)
+   Clean, Professional Clinical Dossier Design System
    ========================================================================== */
 
 /* 1. Preview Container in Studio */
@@ -26,7 +27,7 @@
   height: 297mm;
   background: #FFFFFF;
   margin: 0 auto 32px auto;
-  padding: 14mm 16mm 12mm;
+  padding: 14mm 16mm 16mm;
   box-sizing: border-box;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
   border-radius: 4px;
@@ -39,6 +40,12 @@
   font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure images do not act as block elements that push text down in html2canvas */
+.zp-a4-page img {
+  display: inline-block;
+  vertical-align: middle;
 }
 
 /* Page subtle medical background grid watermark */
@@ -67,12 +74,12 @@
   align-items: center;
   justify-content: center;
   background: radial-gradient(ellipse at center bottom, rgba(241, 245, 249, 0.9) 0%, rgba(255, 255, 255, 0.4) 70%, transparent 100%);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 14px;
 }
 
 .zp-va-packshot-img {
-  max-height: 220px;
+  max-height: 200px;
   max-width: 100%;
   object-fit: contain;
   filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.18));
@@ -85,7 +92,7 @@
   bottom: 8px;
   width: 75%;
   height: 12px;
-  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.25) 0%, transparent 80%);
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, transparent 80%);
   border-radius: 50%;
   z-index: 0;
 }
@@ -103,24 +110,24 @@
   gap: 8px;
   border-bottom: 1.5px solid #E2E8F0;
   padding-bottom: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .zp-va-section-title {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #0F172A;
   margin: 0;
 }
 
-/* 5. Indication Cards Grid */
+/* 5. Indication Cards Grid (Clean clinical styling - NO green) */
 .zp-va-indication-card {
   background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  border: 1.5px solid #E2E8F0;
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -130,27 +137,25 @@
   transition: border-color 0.15s ease;
 }
 
-/* 6. Safety Alert Matrix */
+/* 6. Clean Precautionary & Clinical Cards (Neutral slate cards - NO red/yellow) */
 .zp-va-safety-box {
-  background: #FFFBEB;
-  border: 1px solid #FDE68A;
-  border-left: 3.5px solid #F59E0B;
-  border-radius: 6px;
-  padding: 8px 10px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 11px 14px;
   font-size: 10px;
-  line-height: 1.45;
-  color: #78350F;
+  line-height: 1.5;
+  color: #334155;
 }
 
 .zp-va-rx-box {
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
-  border-left: 3.5px solid #EF4444;
-  border-radius: 6px;
-  padding: 8px 10px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 11px 14px;
   font-size: 10px;
-  line-height: 1.45;
-  color: #991B1B;
+  line-height: 1.5;
+  color: #334155;
 }
 
 /* 7. Print Media Engine (A4 Exact Paging) */
@@ -164,39 +169,48 @@
     margin: 0 !important;
     padding: 0 !important;
     background: #FFFFFF !important;
-    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
-  /* Hide entire admin UI: sidebar, navbar, controls, buttons */
-  aside,
+  /* Hide app navigation, toolbars, buttons during browser print */
+  .no-print,
+  .zp-va-studio-sidebar,
+  .zp-va-studio-header,
   header,
   nav,
-  .zp-va-sidebar-controls,
-  .zp-va-toolbar,
-  .no-print {
+  footer,
+  aside,
+  .sidebar,
+  .ant-layout-sider,
+  .ant-layout-header {
     display: none !important;
-    visibility: hidden !important;
   }
 
   .zp-va-preview-viewport {
-    background: #FFFFFF !important;
+    background: none !important;
     padding: 0 !important;
     margin: 0 !important;
     overflow: visible !important;
   }
 
+  .zp-va-document-wrapper {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
   .zp-a4-page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
     width: 210mm !important;
     height: 297mm !important;
     min-height: 297mm !important;
-    max-height: 297mm !important;
-    margin: 0 !important;
-    padding: 12mm 14mm 10mm !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    border: none !important;
-    page-break-after: always !important;
-    break-after: page !important;
+    padding: 14mm 16mm 16mm !important;
+    box-sizing: border-box !important;
   }
 
   .zp-a4-page:last-child {

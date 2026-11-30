@@ -1,7 +1,7 @@
 import React from 'react';
 import type { IProduct } from '../../types';
 import type { IVisualAidConfig } from './types';
-import { VisualAidHero } from './VisualAidHero';
+import { VisualAidHero, VisualAidMasterHeader } from './VisualAidHero';
 import { VisualAidGallery } from './VisualAidGallery';
 import { VisualAidSpecifications } from './VisualAidSpecifications';
 import { VisualAidIndications } from './VisualAidIndications';
@@ -24,40 +24,83 @@ export const VisualAidDocument: React.FC<VisualAidDocumentProps> = ({
   categoryName,
   previewPage = 0,
 }) => {
-  // Determine page count dynamically based on content density
+  // Check if product has valid extra packaging angle images
+  const galleryItems = Array.isArray(product.mediaGallery)
+    ? product.mediaGallery.filter((item) => {
+        if (!item) return false;
+        const url = typeof item === 'string' ? item : item?.url;
+        return typeof url === 'string' && url.trim().length > 0;
+      })
+    : [];
+
+  const hasGallery = config.showAngleGallery && galleryItems.length > 0;
   const hasExtendedClinical = Boolean(
     config.customMoa ||
     config.customClinicalNotes ||
-    (product.indications && product.indications.length > 3) ||
-    (product.indicationTags && product.indicationTags.length > 4)
+    (Array.isArray(product.indications) && product.indications.length > 3)
   );
 
-  const totalPages = hasExtendedClinical ? 3 : 2;
+  // Auto page calculation:
+  // If explicitly 'single' => 1 page
+  // If explicitly 'multi' => 2 pages
+  // If 'auto':
+  //   - If has extra packaging gallery angles OR extended clinical essays => 2 pages (Page 1 has gallery, Page 2 has clinical monograph)
+  //   - Otherwise standard formulation with no gallery => 1 master page (fits completely on 1 page without blank voids)
+  const totalPages = config.pageLayout === 'single'
+    ? 1
+    : config.pageLayout === 'multi'
+    ? 2
+    : (hasGallery || hasExtendedClinical)
+    ? 2
+    : 1;
 
   return (
     <div className="zp-va-document-wrapper">
       {/* =========================================================================
-          PAGE 1: BRAND IDENTITY, 3D PACKSHOT HERO & PRODUCT GALLERY
+          PAGE 1: MASTER BRAND HEADER, 3D PACKSHOT SHOWCASE, (GALLERY), SPECIFICATIONS
+          + (IF 1-PAGE: APPROVED INDICATIONS, DOSAGE & SAFETY PROFILE)
           ========================================================================= */}
       {(previewPage === 0 || previewPage === 1) && (
         <div className="zp-a4-page" id="zp-va-page-1">
-          <div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: totalPages === 1 ? '10px' : '14px' }}>
             <VisualAidHero
               product={product}
               config={config}
               categoryName={categoryName}
             />
 
-            {config.showAngleGallery && (
-              <VisualAidGallery product={product} />
+            {hasGallery && (
+              <VisualAidGallery product={product} config={config} />
             )}
 
-            {!hasExtendedClinical && (
-              <VisualAidSpecifications
-                product={product}
-                config={config}
-                categoryName={categoryName}
-              />
+            <VisualAidSpecifications
+              product={product}
+              config={config}
+              categoryName={categoryName}
+            />
+
+            {/* If Auto-Fit 1-page dossier, include Indications, Dosage, and Safety directly on Page 1 */}
+            {totalPages === 1 && (
+              <>
+                <VisualAidIndications
+                  product={product}
+                  config={config}
+                />
+
+                <VisualAidDosage
+                  product={product}
+                  config={config}
+                />
+
+                {config.showSafetyMatrix && (
+                  <VisualAidSafety
+                    product={product}
+                    config={config}
+                  />
+                )}
+
+                <VisualAidRegulatory product={product} />
+              </>
             )}
           </div>
 
@@ -70,60 +113,26 @@ export const VisualAidDocument: React.FC<VisualAidDocumentProps> = ({
       )}
 
       {/* =========================================================================
-          PAGE 2 (EXTENDED 3-PAGE FLOW): SPECIFICATIONS & APPROVED INDICATIONS
-          OR (COMPACT 2-PAGE FLOW): INDICATIONS, DOSAGE & SAFETY
+          PAGE 2 (MULTI-PAGE ONLY): MASTER BRAND HEADER, CLINICAL INDICATIONS, DOSAGE & SAFETY
           ========================================================================= */}
-      {(previewPage === 0 || previewPage === 2) && (
+      {totalPages > 1 && (previewPage === 0 || previewPage === 2) && (
         <div className="zp-a4-page" id="zp-va-page-2">
-          <div>
-            {hasExtendedClinical ? (
-              <>
-                <VisualAidSpecifications
-                  product={product}
-                  config={config}
-                  categoryName={categoryName}
-                />
-                <VisualAidIndications
-                  product={product}
-                  config={config}
-                />
-                <VisualAidMechanismOfAction config={config} />
-              </>
-            ) : (
-              <>
-                <VisualAidIndications
-                  product={product}
-                  config={config}
-                />
-                <VisualAidDosage
-                  product={product}
-                  config={config}
-                />
-                {config.showSafetyMatrix && (
-                  <VisualAidSafety
-                    product={product}
-                    config={config}
-                  />
-                )}
-                <VisualAidRegulatory product={product} />
-              </>
-            )}
-          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            {/* Same Master Corporate Header without repeating the large product banner */}
+            <VisualAidMasterHeader
+              product={product}
+              config={config}
+              categoryName={categoryName}
+              showBanner={false}
+            />
 
-          <VisualAidFooter
-            config={config}
-            currentPage={2}
-            totalPages={totalPages}
-          />
-        </div>
-      )}
+            <VisualAidIndications
+              product={product}
+              config={config}
+            />
 
-      {/* =========================================================================
-          PAGE 3 (EXTENDED FLOW ONLY): DOSAGE, SAFETY MATRIX & REGULATORY STATUTORY
-          ========================================================================= */}
-      {hasExtendedClinical && (previewPage === 0 || previewPage === 3) && (
-        <div className="zp-a4-page" id="zp-va-page-3">
-          <div>
+            <VisualAidMechanismOfAction config={config} />
+
             <VisualAidDosage
               product={product}
               config={config}
@@ -141,7 +150,7 @@ export const VisualAidDocument: React.FC<VisualAidDocumentProps> = ({
 
           <VisualAidFooter
             config={config}
-            currentPage={3}
+            currentPage={2}
             totalPages={totalPages}
           />
         </div>

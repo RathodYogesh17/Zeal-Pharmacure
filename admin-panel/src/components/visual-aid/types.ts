@@ -1,9 +1,10 @@
-import type { IProduct } from '../../types';
+export type VisualAidTheme = 'purple' | 'navy' | 'emerald' | 'teal';
 
-export type VisualAidTheme = 'navy' | 'emerald' | 'purple' | 'teal';
+export type VisualAidPageLayout = 'auto' | 'single' | 'multi';
 
 export interface IVisualAidConfig {
   theme: VisualAidTheme;
+  pageLayout?: VisualAidPageLayout; // 'auto': smart auto-fit (1 page default, 2 if extended)
   showMrp: boolean;
   showRatings: boolean;
   showAngleGallery: boolean;
@@ -26,18 +27,28 @@ export interface VisualAidThemeColors {
 }
 
 export const VISUAL_AID_THEMES: Record<VisualAidTheme, VisualAidThemeColors> = {
+  purple: {
+    primary: '#6828DC',       // Zeal Corporate Purple (Primary Brand)
+    primaryLight: '#F5F3FF',
+    primaryBorder: '#DDD6FE',
+    accent: '#7C3AED',
+    badgeBg: '#EDE9FE',
+    badgeText: '#6D28D9',
+    headerBg: '#5B21B6',
+    headerText: '#FFFFFF',
+  },
   navy: {
-    primary: '#1E1B4B',       // Deep Royal Navy
-    primaryLight: '#EEF2FF',
-    primaryBorder: '#C7D2FE',
-    accent: '#4338CA',
-    badgeBg: '#E0E7FF',
-    badgeText: '#3730A3',
-    headerBg: '#1E1B4B',
+    primary: '#1E3A8A',       // Clinical Royal Navy
+    primaryLight: '#EFF6FF',
+    primaryBorder: '#BFDBFE',
+    accent: '#2563EB',
+    badgeBg: '#DBEAFE',
+    badgeText: '#1D4ED8',
+    headerBg: '#1E3A8A',
     headerText: '#FFFFFF',
   },
   emerald: {
-    primary: '#065F46',      // Clinical Emerald Green
+    primary: '#065F46',       // Therapeutic Emerald Green
     primaryLight: '#ECFDF5',
     primaryBorder: '#A7F3D0',
     accent: '#059669',
@@ -46,18 +57,8 @@ export const VISUAL_AID_THEMES: Record<VisualAidTheme, VisualAidThemeColors> = {
     headerBg: '#064E3B',
     headerText: '#FFFFFF',
   },
-  purple: {
-    primary: '#6828DC',       // Zeal Corporate Purple
-    primaryLight: '#F5F3FF',
-    primaryBorder: '#DDD6FE',
-    accent: '#7C3AED',
-    badgeBg: '#EDE9FE',
-    badgeText: '#6D28D9',
-    headerBg: '#4C1D95',
-    headerText: '#FFFFFF',
-  },
   teal: {
-    primary: '#115E59',        // Therapeutic Deep Teal
+    primary: '#115E59',        // Pharmaceutical Deep Teal
     primaryLight: '#F0FDFA',
     primaryBorder: '#99F6E4',
     accent: '#0D9488',

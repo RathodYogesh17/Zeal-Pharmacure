@@ -30,13 +30,14 @@ export const ProductVisualAidPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   const [config, setConfig] = useState<IVisualAidConfig>({
-    theme: 'navy',
+    theme: 'purple',
     showMrp: true,
     showRatings: true,
     showAngleGallery: true,
     showSafetyMatrix: true,
     showDosageTimeline: true,
     targetAudience: 'HCP',
+    pageLayout: 'auto',
   });
 
   const [zoomScale, setZoomScale] = useState<number>(0.9);
@@ -187,7 +188,7 @@ export const ProductVisualAidPage: React.FC = () => {
           {/* Palette */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: '#1E293B', padding: '3px 8px', borderRadius: '8px', border: '1px solid #334155' }}>
             <Palette size={12} style={{ color: '#94A3B8', marginRight: '4px' }} />
-            {(['navy', 'emerald', 'purple', 'teal'] as VisualAidTheme[]).map((thm) => (
+            {(['purple', 'navy', 'teal', 'emerald'] as VisualAidTheme[]).map((thm) => (
               <button
                 key={thm}
                 type="button"
@@ -240,12 +241,13 @@ export const ProductVisualAidPage: React.FC = () => {
         </div>
 
         {/* Right: Print / Save A4 PDF Button */}
-        <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          {/* Browser Print / Save as PDF */}
           <button
             type="button"
             onClick={handlePrint}
             style={{
-              background: 'linear-gradient(135deg, #7C3AED 0%, #6828DC 100%)',
+              background: `linear-gradient(135deg, ${currentTheme.primary} 0%, ${currentTheme.accent} 100%)`,
               color: '#FFFFFF',
               border: 'none',
               borderRadius: '8px',
@@ -256,12 +258,13 @@ export const ProductVisualAidPage: React.FC = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              boxShadow: '0 4px 14px rgba(124, 58, 237, 0.45)',
+              boxShadow: `0 4px 14px ${currentTheme.primary}50`,
               transition: 'all 0.15s ease',
             }}
+            title="Print or Save as PDF via Browser"
           >
             <Printer size={14} />
-            <span>Save / Print A4 PDF</span>
+            <span>Save as PDF / Print</span>
           </button>
         </div>
       </div>

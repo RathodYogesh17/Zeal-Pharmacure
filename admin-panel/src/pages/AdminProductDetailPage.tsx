@@ -296,15 +296,13 @@ export const AdminProductDetailPage: React.FC = () => {
               <span>Visual Aid Studio</span>
             </Link>
 
-            <a
-              href={productService.getVisualAidUrl(p._id)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={`/admin/products/visual-aid?productId=${p._id || p.slug}`}
               className="dossier-action-btn dossier-action-btn-brand"
             >
               <Download size={13} />
               <span>Visual Aid PDF</span>
-            </a>
+            </Link>
           </div>
 
           <button
@@ -544,10 +542,8 @@ export const AdminProductDetailPage: React.FC = () => {
                 <span className="bg-white border border-emerald-300 px-2 py-0.5 rounded text-[10px] text-emerald-700 font-extrabold">STUDIO</span>
               </Link>
 
-              <a
-                href={productService.getVisualAidUrl(p._id)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to={`/admin/products/visual-aid?productId=${p._id || p.slug}`}
                 className="dossier-collateral-btn"
               >
                 <div className="flex items-center gap-2.5">
@@ -555,7 +551,7 @@ export const AdminProductDetailPage: React.FC = () => {
                   <span>Visual Aid Monograph PDF</span>
                 </div>
                 <span className="bg-white border border-purple-200 px-2 py-0.5 rounded text-[10px] text-brand-purple font-extrabold">PDF</span>
-              </a>
+              </Link>
 
               {p.brochureUrl && (
                 <a

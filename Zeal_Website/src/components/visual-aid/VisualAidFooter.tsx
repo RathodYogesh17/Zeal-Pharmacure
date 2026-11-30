@@ -13,62 +13,96 @@ export const VisualAidFooter: React.FC<VisualAidFooterProps> = ({
   currentPage,
   totalPages,
 }) => {
-  const theme = VISUAL_AID_THEMES[config.theme] || VISUAL_AID_THEMES.navy;
+  const theme = VISUAL_AID_THEMES[config.theme] || VISUAL_AID_THEMES.purple;
 
   return (
     <div
       style={{
-        borderTop: '1px solid #CBD5E1',
-        paddingTop: '8px',
+        borderTop: '1.5px solid #E2E8F0',
+        paddingTop: '10px',
+        paddingBottom: '2px',
         marginTop: 'auto',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        color: '#334155',
       }}
     >
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: '7.5px',
-          color: '#475569',
-          marginBottom: '4px',
+          gap: '10px',
+          flexWrap: 'nowrap',
+          overflow: 'hidden',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <strong style={{ color: theme.primary, fontWeight: 800 }}>ZEAL PHARMACURE PVT. LTD.</strong>
-          <span>•</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-            <Phone size={8} /> +91 9909160190
-          </span>
-          <span>•</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-            <Mail size={8} /> zealpharmacure@gmail.com
-          </span>
-          <span>•</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-            <Globe size={8} /> www.zealpharmacure.com
-          </span>
-        </div>
-
-        <div style={{ fontWeight: 800, color: theme.primary }}>
-          PAGE {currentPage} OF {totalPages}
-        </div>
+        <span
+          style={{
+            color: theme.primary,
+            fontWeight: 900,
+            fontSize: '11px',
+            letterSpacing: '0.02em',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          ZEAL PHARMACURE PVT. LTD.
+        </span>
+        <span style={{ color: '#CBD5E1', fontSize: '11px' }}>•</span>
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            fontSize: '10px',
+            fontWeight: 600,
+            color: '#334155',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <Phone size={11} style={{ color: theme.accent }} /> +91 9909160190
+        </span>
+        <span style={{ color: '#CBD5E1', fontSize: '11px' }}>•</span>
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            fontSize: '10px',
+            fontWeight: 600,
+            color: '#334155',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <Mail size={11} style={{ color: theme.accent }} /> zealpharmacure@gmail.com
+        </span>
+        <span style={{ color: '#CBD5E1', fontSize: '11px' }}>•</span>
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            fontSize: '10px',
+            fontWeight: 600,
+            color: '#334155',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <Globe size={11} style={{ color: theme.accent }} /> www.zealpharmacure.com
+        </span>
       </div>
 
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: '6.8px',
-          color: '#94A3B8',
+          color: theme.primary,
+          fontWeight: 800,
+          fontSize: '10px',
+          letterSpacing: '0.04em',
+          flexShrink: 0,
+          whiteSpace: 'nowrap',
         }}
       >
-        <div>
-          Reg. Office: 7015 - A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam, Surat-395010 (Gujarat, India)
-        </div>
-        <div>
-          Official HCP Detailing Monograph • For Medical Professionals Only
-        </div>
+        {totalPages === 1 ? 'OFFICIAL PRESCRIBING MONOGRAPH' : `PAGE ${currentPage} OF ${totalPages}`}
       </div>
     </div>
   );
