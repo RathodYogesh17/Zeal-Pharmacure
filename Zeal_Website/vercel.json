@@ -18,7 +18,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": "(.*WhatsApp.*|.*facebookexternalhit.*|.*Facebot.*|.*Twitterbot.*|.*TelegramBot.*|.*LinkedInBot.*|.*SkypeUriPreview.*|.*Google-InspectionTool.*)"
+          "value": "(.*WhatsApp.*|.*facebookexternalhit.*|.*Facebot.*|.*Twitterbot.*|.*TelegramBot.*|.*LinkedInBot.*|.*SkypeUriPreview.*)"
         }
       ],
       "destination": "/api/og?slug=:slug"
