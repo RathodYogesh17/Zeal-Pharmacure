@@ -198,9 +198,16 @@ const FormFieldInput: React.FC<{
   </div>
 );
 
-export const FranchiseEnquiryModal: React.FC = () => {
+export const FranchiseEnquiryModal: React.FC<{
+  forceOpen?: boolean;
+  standalone?: boolean;
+  onRequestClose?: () => void;
+  enquirySource?: string;
+}> = ({ forceOpen = false, standalone = false, onRequestClose, enquirySource = 'WEBSITE' }) => {
   const { isFranchiseModalOpen, closeFranchiseModal, settings } = useSiteSettings();
   const { user } = useAuth();
+  const isOpen = forceOpen || isFranchiseModalOpen;
+  const dismiss = onRequestClose || closeFranchiseModal;
 
   const [formData, setFormData] = useState({
     fullName: user?.name || '',
@@ -253,7 +260,7 @@ export const FranchiseEnquiryModal: React.FC = () => {
     pincode?: string;
   }>({});
 
-  if (!isFranchiseModalOpen) return null;
+  if (!isOpen) return null;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -372,7 +379,7 @@ export const FranchiseEnquiryModal: React.FC = () => {
         hasGodownFacility: formData.hasGodownFacility,
         hasTransportFacility: formData.hasTransportFacility,
         message: formData.message.trim(),
-        source: 'WEBSITE',
+        source: enquirySource,
         isConfirmed: true,
       };
 
@@ -380,10 +387,12 @@ export const FranchiseEnquiryModal: React.FC = () => {
       setSuccessMsg(
         'Your Stockists Distribution application has been submitted successfully! Our Area Business Manager has been alerted and will contact you within 24 hours.'
       );
-      setTimeout(() => {
-        closeFranchiseModal();
-        setSuccessMsg('');
-      }, 3500);
+      if (!standalone) {
+        setTimeout(() => {
+          closeFranchiseModal();
+          setSuccessMsg('');
+        }, 3500);
+      }
     } catch (err: any) {
       setErrorMsg(
         err.message || 'Failed to submit application. Please verify your contact details and try again.'
@@ -421,21 +430,22 @@ export const FranchiseEnquiryModal: React.FC = () => {
 
   return (
     <div
-      className="modal-overlay"
-      onClick={closeFranchiseModal}
+      className={standalone ? 'stockist-enquiry-page' : 'modal-overlay'}
+      onClick={standalone ? undefined : dismiss}
       style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        background: 'rgba(15, 23, 42, 0.72)',
-        backdropFilter: 'blur(8px)',
-        zIndex: 99999,
+        position: standalone ? 'relative' : 'fixed',
+        top: standalone ? undefined : 0,
+        left: standalone ? undefined : 0,
+        right: standalone ? undefined : 0,
+        bottom: standalone ? undefined : 0,
+        minHeight: standalone ? '100vh' : undefined,
+        background: standalone ? '#F8FAFC' : 'rgba(15, 23, 42, 0.72)',
+        backdropFilter: standalone ? undefined : 'blur(8px)',
+        zIndex: standalone ? 1 : 99999,
         display: 'flex',
-        alignItems: 'center',
+        alignItems: standalone ? 'flex-start' : 'center',
         justifyContent: 'center',
-        padding: '16px',
+        padding: standalone ? '32px 16px' : '16px',
       }}
     >
       <div
@@ -444,7 +454,7 @@ export const FranchiseEnquiryModal: React.FC = () => {
         style={{
           width: '100%',
           maxWidth: '820px',
-          maxHeight: '92vh',
+          maxHeight: standalone ? undefined : '92vh',
           background: '#FFFFFF',
           borderRadius: '24px',
           overflow: 'hidden',
@@ -581,7 +591,7 @@ export const FranchiseEnquiryModal: React.FC = () => {
           {/* Close Button */}
           <button
             type="button"
-            onClick={closeFranchiseModal}
+            onClick={dismiss}
             aria-label="Close dialog"
             style={{
               padding: '8px',
@@ -637,6 +647,25 @@ export const FranchiseEnquiryModal: React.FC = () => {
                   Application Dispatched to Head Office!
                 </h4>
                 <p style={{ margin: 0, fontSize: '13.5px', color: '#047857' }}>{successMsg}</p>
+                {standalone && (
+                  <button
+                    type="button"
+                    onClick={dismiss}
+                    style={{
+                      marginTop: '14px',
+                      padding: '10px 16px',
+                      border: 0,
+                      borderRadius: '9px',
+                      background: '#059669',
+                      color: '#FFFFFF',
+                      fontSize: '13px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Explore Our Website →
+                  </button>
+                )}
               </div>
             </div>
           )}

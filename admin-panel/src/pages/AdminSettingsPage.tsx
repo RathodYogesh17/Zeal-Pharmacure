@@ -50,6 +50,7 @@ export const AdminSettingsPage: React.FC = () => {
   const [testNumber, setTestNumber] = useState('919909160190');
   const [testMsgText, setTestMsgText] = useState('Hello from Zeal Pharmaceuticals Head Office! Your WhatsApp lead routing is working perfectly.');
   const [testCopied, setTestCopied] = useState(false);
+  const [stockistLinkCopied, setStockistLinkCopied] = useState(false);
 
   // Audit Logs State
   const [auditLogs, setAuditLogs] = useState<IAuditLogItem[]>([]);
@@ -364,6 +365,25 @@ export const AdminSettingsPage: React.FC = () => {
     } catch {
       // Fallback
     }
+  };
+
+  const handleCopyStockistEnquiryLink = async () => {
+    const websiteBase = (import.meta.env.VITE_WEBSITE_URL || 'https://zealpharmacure.com').replace(/\/$/, '');
+    const url = `${websiteBase}/stockist-enquiry`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const input = document.createElement('textarea');
+      input.value = url;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      input.remove();
+    }
+    setStockistLinkCopied(true);
+    window.setTimeout(() => setStockistLinkCopied(false), 3000);
   };
 
   // Audit logs loaders
@@ -1119,6 +1139,20 @@ export const AdminSettingsPage: React.FC = () => {
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', display: 'inline-block' }} />
               Live Cloud Mode (100% Serverless Ready)
             </div>
+          </div>
+
+          <div style={{ background: '#FFFFFF', border: '1.5px solid #A7F3D0', borderRadius: '16px', padding: '22px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
+            <div style={{ minWidth: 240, flex: 1 }}>
+              <h4 style={{ margin: '0 0 6px', fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>Stockist Meta Ad Enquiry Link</h4>
+              <p style={{ margin: 0, fontSize: '13px', color: '#475569', lineHeight: 1.5 }}>Copy this public landing page link and paste it as your Meta ad website destination. Visitors will land directly on the stockist enquiry form.</p>
+              <code style={{ display: 'inline-block', marginTop: '9px', color: '#047857', background: '#ECFDF5', padding: '5px 8px', borderRadius: '6px', fontSize: '12px' }}>
+                {(import.meta.env.VITE_WEBSITE_URL || 'https://zealpharmacure.com').replace(/\/$/, '')}/stockist-enquiry
+              </code>
+            </div>
+            <Button type="button" variant="primary" onClick={handleCopyStockistEnquiryLink}>
+              {stockistLinkCopied ? <Check size={16} /> : <Copy size={16} />}
+              {stockistLinkCopied ? 'Link Copied' : 'Copy Stockist Enquiry Link'}
+            </Button>
           </div>
 
           {/* Cards Grid */}
