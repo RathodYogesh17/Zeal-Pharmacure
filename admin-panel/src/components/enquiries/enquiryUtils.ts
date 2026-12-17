@@ -75,7 +75,7 @@ export const computeEnquiryStats = (enquiries: IEnquiry[]): EnquiryStats => {
   ).length;
 
   const franchiseDlVerified = enquiries.filter(
-    e => isStockistLead(e) && Boolean(e.drugLicenseNumber || e.hasDrugLicense)
+    e => isStockistLead(e) && Boolean(e.drugLicenseNumber || e.hasDrugLicense || e.drugLicenseStatus === 'YES')
   ).length;
   const franchiseLogisticsReady = enquiries.filter(
     e => isStockistLead(e) && Boolean(e.hasGodownFacility || e.hasTransportFacility)
@@ -191,8 +191,8 @@ export const exportEnquiriesCSV = (filtered: IEnquiry[], onNotify: (msg: string)
     `"${(e.city || '').replace(/"/g, '""')}"`,
     `"${(e.district || e.territoryDistrict || '').replace(/"/g, '""')}"`,
     `"${(e.state || '').replace(/"/g, '""')}"`,
-    `"${e.drugLicenseNumber || (e.hasDrugLicense ? 'Verified' : 'None')}"`,
-    `"${e.gstNumber || ''}"`,
+    `"${e.drugLicenseNumber || e.drugLicenseStatus || (e.hasDrugLicense ? 'Verified' : 'None')}"`,
+    `"${e.gstNumber || e.gstRegistrationStatus || ''}"`,
     `"${(e.investmentBudget || '').replace(/"/g, '""')}"`,
     `"${(e.pharmaExperience || e.experienceYears || '').replace(/"/g, '""')}"`,
     `"${e.status || 'NEW'}"`,

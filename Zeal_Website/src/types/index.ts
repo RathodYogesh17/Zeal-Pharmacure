@@ -180,8 +180,10 @@ export interface IFranchiseEnquiryPayload {
   businessType?: string;
   currentBusiness?: string;
   hasDrugLicense?: boolean;
+  drugLicenseStatus?: 'YES' | 'NO' | 'APPLIED';
   drugLicenseNumber?: string;
   hasGst?: boolean;
+  gstRegistrationStatus?: 'YES' | 'NO';
   gstNumber?: string;
   hasGodownFacility?: boolean;
   godownDetails?: string;
@@ -223,8 +225,10 @@ export interface IEnquiry {
   experienceYears?: string;
   pharmaExperience?: string;
   hasDrugLicense?: boolean;
+  drugLicenseStatus?: 'YES' | 'NO' | 'APPLIED' | 'NOT_SPECIFIED';
   drugLicenseNumber?: string;
   hasGst?: boolean;
+  gstRegistrationStatus?: 'YES' | 'NO' | 'NOT_SPECIFIED';
   gstNumber?: string;
   quantity?: string;
   message?: string;

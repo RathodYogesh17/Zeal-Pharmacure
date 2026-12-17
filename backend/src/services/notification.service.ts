@@ -13,7 +13,9 @@ export interface ILeadNotificationPayload {
   state: string;
   companyName?: string | undefined;
   drugLicenseNumber?: string | undefined;
+  drugLicenseStatus?: string | undefined;
   gstNumber?: string | undefined;
+  gstRegistrationStatus?: string | undefined;
   pincode?: string | undefined;
   territoryDistrict?: string | undefined;
   investmentBudget?: string | undefined;
@@ -203,8 +205,8 @@ export const formatSalesAlertMessage = (lead: ILeadNotificationPayload): string 
       `🏪 *Godown Facility:* ${lead.hasGodownFacility ? "Yes (Available)" : "To be arranged"}`,
       `🚚 *Transport Facility:* ${lead.hasTransportFacility ? "Yes (Available)" : "To be arranged"}`,
       ``,
-      `📜 *Drug License (DL):* ${dlText}`,
-      `📑 *GST Registration:* ${gstText}`,
+      `📜 *Wholesale Drug License:* ${lead.drugLicenseStatus || (lead.drugLicenseNumber ? "YES" : dlText)}${lead.drugLicenseNumber ? ` (${lead.drugLicenseNumber})` : ""}`,
+      `📑 *GST Registration:* ${lead.gstRegistrationStatus || (lead.gstNumber ? "YES" : gstText)}${lead.gstNumber ? ` (${lead.gstNumber})` : ""}`,
       lead.message ? `💬 *Applicant Message:* "${lead.message}"` : null,
       `✅ *Verification Status:* Double-Confirmed by Applicant on Website`,
       `📅 *Application Time:* ${nowTime}`,

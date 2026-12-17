@@ -71,7 +71,7 @@ const BUSINESS_TYPE_OPTIONS = [
 
 const INVESTMENT_OPTIONS = [
   { value: '₹50,000 - ₹1,00,000', label: '₹50,000 - ₹1,00,000 (Entry Level / District Starter)' },
-  { value: '₹1,00,000 - ₹2,50,000', label: '₹1,00,000 - ₹2,50,000 (Standard District Monopoly)' },
+  { value: '₹1,00,000 - ₹2,50,000', label: '₹1,00,000 - ₹2,50,000 (Standard District Distribution)' },
   { value: '₹2,50,000 - ₹5,00,000', label: '₹2,50,000 - ₹5,00,000 (Zonal Master Stockist)' },
   { value: '₹5,00,000 - ₹10,00,000', label: '₹5,00,000 - ₹10,00,000 (Regional Institutional Hub)' },
   { value: '₹10,00,000+', label: '₹10,00,000+ (Exclusive State Super-Stockist)' },
@@ -84,15 +84,26 @@ const EXPERIENCE_OPTIONS = [
   { value: '7+ Years', label: '7+ Years (Established C&F / Stockists / Distribution Partner)' },
 ];
 
+const DRUG_LICENSE_STATUS_OPTIONS = [
+  { value: 'YES', label: 'Yes' },
+  { value: 'NO', label: 'No' },
+  { value: 'APPLIED', label: 'Applied' },
+];
+
+const GST_STATUS_OPTIONS = [
+  { value: 'YES', label: 'Yes' },
+  { value: 'NO', label: 'No' },
+];
+
 const PRODUCT_DIVISIONS = [
   'General Therapeutics',
   'Tablets & Capsules',
   'Syrups & Suspensions',
   'Injections & Critical Care',
-  'Derma & Skincare',
-  'Pediatric Range',
-  'Cardiac & Diabetic',
-  'Nutraceuticals & Protein',
+  'Joint & Bone Health',
+  'Orthopedic & Mobility Care',
+  'Nutraceuticals & Health Supplements',
+  'All Product Divisions',
 ];
 
 const SectionWrapper: React.FC<{
@@ -228,8 +239,10 @@ export const FranchiseEnquiryModal: React.FC<{
     currentBusiness: '',
     interestedDivisions: ['General Therapeutics', 'Tablets & Capsules'],
     hasDrugLicense: true,
+    drugLicenseStatus: 'YES' as 'YES' | 'NO' | 'APPLIED',
     drugLicenseNumber: '',
     hasGst: true,
+    gstRegistrationStatus: 'YES' as 'YES' | 'NO',
     gstNumber: '',
     hasGodownFacility: true,
     hasTransportFacility: false,
@@ -294,6 +307,12 @@ export const FranchiseEnquiryModal: React.FC<{
   const handleSelectChange = (val: string, name?: string) => {
     if (!name) return;
     setFormData(prev => {
+      if (name === 'drugLicenseStatus') {
+        return { ...prev, drugLicenseStatus: val as 'YES' | 'NO' | 'APPLIED', hasDrugLicense: val === 'YES' };
+      }
+      if (name === 'gstRegistrationStatus') {
+        return { ...prev, gstRegistrationStatus: val as 'YES' | 'NO', hasGst: val === 'YES' };
+      }
       if (name === 'experienceYears') {
         return { ...prev, experienceYears: val, pharmaExperience: val };
       }
@@ -304,9 +323,15 @@ export const FranchiseEnquiryModal: React.FC<{
   const toggleDivision = (division: string) => {
     setFormData(prev => {
       const exists = prev.interestedDivisions.includes(division);
+      if (division === 'All Product Divisions') {
+        return {
+          ...prev,
+          interestedDivisions: exists ? [] : ['All Product Divisions'],
+        };
+      }
       const updated = exists
         ? prev.interestedDivisions.filter(d => d !== division)
-        : [...prev.interestedDivisions, division];
+        : [...prev.interestedDivisions.filter(d => d !== 'All Product Divisions'), division];
       return { ...prev, interestedDivisions: updated };
     });
   };
@@ -338,8 +363,8 @@ export const FranchiseEnquiryModal: React.FC<{
       errs.email = 'Please enter a valid email address';
     }
 
-    if (!formData.district.trim()) errs.district = 'Preferred District is required';
-    if (!formData.city.trim()) errs.city = 'City / Headquarters is required';
+    if (!formData.district.trim()) errs.district = 'Preferred District / Territory is required';
+    if (!formData.city.trim()) errs.city = 'Business City / Headquarters is required';
 
     if (Object.keys(errs).length > 0) {
       setFieldErrors(errs);
@@ -373,8 +398,10 @@ export const FranchiseEnquiryModal: React.FC<{
         currentBusiness: formData.currentBusiness.trim(),
         interestedDivisions: formData.interestedDivisions,
         hasDrugLicense: formData.hasDrugLicense,
-        drugLicenseNumber: formData.hasDrugLicense ? formData.drugLicenseNumber.trim() : '',
+        drugLicenseStatus: formData.drugLicenseStatus,
+        drugLicenseNumber: formData.drugLicenseStatus !== 'NO' ? formData.drugLicenseNumber.trim() : '',
         hasGst: formData.hasGst,
+        gstRegistrationStatus: formData.gstRegistrationStatus,
         gstNumber: formData.hasGst ? formData.gstNumber.trim() : '',
         hasGodownFacility: formData.hasGodownFacility,
         hasTransportFacility: formData.hasTransportFacility,
@@ -415,7 +442,7 @@ export const FranchiseEnquiryModal: React.FC<{
       businessType: formData.businessType,
       investmentBudget: formData.investmentBudget,
       pharmaExperience: formData.pharmaExperience,
-      drugLicenseNumber: formData.hasDrugLicense ? formData.drugLicenseNumber : undefined,
+      drugLicenseNumber: formData.drugLicenseStatus !== 'NO' ? formData.drugLicenseNumber : undefined,
       gstNumber: formData.hasGst ? formData.gstNumber : undefined,
       interestedDivisions: formData.interestedDivisions,
       message: formData.message,
@@ -502,7 +529,7 @@ export const FranchiseEnquiryModal: React.FC<{
               }}
             >
               <Sparkles size={13} color="#7C3AED" />
-              <span>STOCKISTS / DISTRIBUTION</span>
+              <span>STOCKIST &amp; DISTRIBUTORS ENQUIRY</span>
             </div>
 
             {/* Title */}
@@ -516,7 +543,7 @@ export const FranchiseEnquiryModal: React.FC<{
                 letterSpacing: '-0.3px',
               }}
             >
-              Pan-India Pharmaceutical Supply Chain
+              Become a ZEAL PHARMACURE Business Partner
             </h2>
 
             {/* Subtitle */}
@@ -529,7 +556,7 @@ export const FranchiseEnquiryModal: React.FC<{
                 fontWeight: 500,
               }}
             >
-              Exclusive territorial Stockists / Distribution network with promotional support.
+              Build Your Pharma Business with a Trusted Pharmaceutical Supply &amp; Distribution Network.
             </p>
 
             {/* Highlights Bar */}
@@ -549,7 +576,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   color: '#5B21B6',
                 }}
               >
-                <ShieldCheck size={13} color="#7C3AED" /> 100% District Monopoly
+                <ShieldCheck size={13} color="#7C3AED" /> Exclusive Territory Opportunities
               </span>
               <span
                 style={{
@@ -566,7 +593,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   color: '#065F46',
                 }}
               >
-                <Package size={13} color="#059669" /> WHO-GMP Formulations
+                <Package size={13} color="#059669" /> Quality-Assured Products
               </span>
               <span
                 style={{
@@ -583,7 +610,24 @@ export const FranchiseEnquiryModal: React.FC<{
                   color: '#5B21B6',
                 }}
               >
-                <Truck size={13} color="#7C3AED" /> Pan-India Express Delivery
+                <Truck size={13} color="#7C3AED" /> Marketing Support
+              </span>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  background: 'rgba(255, 255, 255, 0.85)',
+                  backdropFilter: 'blur(4px)',
+                  border: '1px solid #BFDBFE',
+                  padding: '3px 9px',
+                  borderRadius: '6px',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  color: '#1D4ED8',
+                }}
+              >
+                <ShieldCheck size={13} color="#2563EB" /> WHO-GMP Quality Standards
               </span>
             </div>
           </div>
@@ -695,7 +739,7 @@ export const FranchiseEnquiryModal: React.FC<{
               {/* =========================================================================
                   SECTION 1: APPLICANT & FIRM IDENTITY
               ========================================================================= */}
-              <SectionWrapper icon={<Building2 size={16} />} title="1. Applicant & Commercial Enterprise">
+              <SectionWrapper icon={<Building2 size={16} />} title="1. Business & Contact Details">
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
                   <FormFieldInput
                     label="Full Name"
@@ -778,7 +822,7 @@ export const FranchiseEnquiryModal: React.FC<{
 
                   <div>
                     <ThemedSelect
-                      label="Business Entity Structure"
+                      label="Business Constitution"
                       name="businessType"
                       value={formData.businessType}
                       options={BUSINESS_TYPE_OPTIONS}
@@ -790,9 +834,9 @@ export const FranchiseEnquiryModal: React.FC<{
               </SectionWrapper>
 
               {/* =========================================================================
-                  SECTION 2: TERRITORIAL MONOPOLY ALLOCATION
+                  SECTION 2: PREFERRED BUSINESS TERRITORY
               ========================================================================= */}
-              <SectionWrapper icon={<MapPin size={16} />} title="2. Territorial Monopoly Rights & Location">
+              <SectionWrapper icon={<MapPin size={16} />} title="2. Preferred Business Territory & Location">
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
                   <div>
                     <ThemedSelect
@@ -809,7 +853,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   </div>
 
                   <FormFieldInput
-                    label="Preferred District (Monopoly Territory)"
+                    label="Preferred District / Territory"
                     name="district"
                     required
                     placeholder="e.g. Surat, Rajkot, Jaipur, Pune"
@@ -819,7 +863,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   />
 
                   <FormFieldInput
-                    label="City / Headquarters"
+                    label="Business City / Headquarters"
                     name="city"
                     required
                     placeholder="e.g. Vadodara, Ahmedabad"
@@ -916,12 +960,15 @@ export const FranchiseEnquiryModal: React.FC<{
                     );
                   })}
                 </div>
+                <p style={{ margin: '12px 0 0', fontSize: '12px', color: '#64748B', lineHeight: 1.5 }}>
+                  Select “All Product Divisions” to express interest in the complete range. Joint &amp; Bone Health and Orthopedic &amp; Mobility Care are available as separate interests.
+                </p>
               </SectionWrapper>
 
               {/* =========================================================================
                   SECTION 5: STATUTORY LICENSES & WAREHOUSE LOGISTICS
               ========================================================================= */}
-              <SectionWrapper icon={<FileText size={16} />} title="5. Statutory Credentials & Logistics Facilities">
+              <SectionWrapper icon={<FileText size={16} />} title="5. Regulatory Credentials & Distribution Details">
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
 
                   {/* Drug License Card */}
@@ -933,28 +980,20 @@ export const FranchiseEnquiryModal: React.FC<{
                       padding: '12px 16px',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: formData.hasDrugLicense ? '8px' : '0' }}>
-                      <input
-                        type="checkbox"
-                        id="modalHasDrugLicense"
-                        name="hasDrugLicense"
-                        checked={formData.hasDrugLicense}
-                        onChange={handleChange}
-                        style={{ width: '16px', height: '16px', accentColor: '#7C3AED', cursor: 'pointer' }}
-                      />
-                      <label
-                        htmlFor="modalHasDrugLicense"
-                        style={{ fontSize: '13px', fontWeight: 700, color: '#1E293B', cursor: 'pointer' }}
-                      >
-                        I possess a valid Wholesale Drug License (Form 20B/21B)
-                      </label>
-                    </div>
+                    <ThemedSelect
+                      label="Do you hold a valid Wholesale Drug License?"
+                      name="drugLicenseStatus"
+                      value={formData.drugLicenseStatus}
+                      options={DRUG_LICENSE_STATUS_OPTIONS}
+                      onChange={handleSelectChange}
+                      icon={<FileText size={14} />}
+                    />
 
-                    {formData.hasDrugLicense && (
+                    {formData.drugLicenseStatus !== 'NO' && (
                       <input
                         type="text"
                         name="drugLicenseNumber"
-                        placeholder="Enter Drug License Number (e.g. 20B/GJ-VAD/12345)"
+                        placeholder="Drug License Number (if available)"
                         value={formData.drugLicenseNumber}
                         onChange={handleChange}
                         style={{
@@ -981,22 +1020,14 @@ export const FranchiseEnquiryModal: React.FC<{
                       padding: '12px 16px',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: formData.hasGst ? '8px' : '0' }}>
-                      <input
-                        type="checkbox"
-                        id="modalHasGst"
-                        name="hasGst"
-                        checked={formData.hasGst}
-                        onChange={handleChange}
-                        style={{ width: '16px', height: '16px', accentColor: '#7C3AED', cursor: 'pointer' }}
-                      />
-                      <label
-                        htmlFor="modalHasGst"
-                        style={{ fontSize: '13px', fontWeight: 700, color: '#1E293B', cursor: 'pointer' }}
-                      >
-                        I possess a valid GSTIN Registration Number
-                      </label>
-                    </div>
+                    <ThemedSelect
+                      label="Do you have a valid GSTIN?"
+                      name="gstRegistrationStatus"
+                      value={formData.gstRegistrationStatus}
+                      options={GST_STATUS_OPTIONS}
+                      onChange={handleSelectChange}
+                      icon={<FileText size={14} />}
+                    />
 
                     {formData.hasGst && (
                       <input
@@ -1168,7 +1199,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   margin: '4px 0 0 0',
                 }}
               >
-                🔒 All applications are reviewed by our Business Development Director. Territory exclusivity is guaranteed upon formal agreement signing.
+                🔒 Our Business Development team will review your preferred territory and discuss availability and terms. Final appointment is subject to company policy and a formal agreement.
               </p>
             </form>
           )}

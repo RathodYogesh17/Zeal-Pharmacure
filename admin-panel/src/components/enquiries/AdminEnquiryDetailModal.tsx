@@ -681,7 +681,9 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
                       margin: 0,
                     }}
                   >
-                    {enquiry.drugLicenseNumber
+                    {enquiry.drugLicenseStatus && enquiry.drugLicenseStatus !== 'NOT_SPECIFIED'
+                      ? `${enquiry.drugLicenseStatus}${enquiry.drugLicenseNumber ? ` (${enquiry.drugLicenseNumber})` : ''}`
+                      : enquiry.drugLicenseNumber
                       ? `Verified (${enquiry.drugLicenseNumber})`
                       : enquiry.hasDrugLicense
                       ? 'Registered / Yes'
@@ -695,7 +697,9 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
                     <FileText size={13} style={{ color: '#2563EB' }} /> GST Identification Number
                   </span>
                   <p style={{ fontSize: '13px', fontWeight: 800, color: '#0F172A', marginTop: '4px', margin: 0 }}>
-                    {enquiry.gstNumber || 'Not Provided'}
+                    {enquiry.gstRegistrationStatus && enquiry.gstRegistrationStatus !== 'NOT_SPECIFIED'
+                      ? `${enquiry.gstRegistrationStatus}${enquiry.gstNumber ? ` (${enquiry.gstNumber})` : ''}`
+                      : enquiry.gstNumber || 'Not Provided'}
                   </p>
                 </div>
 

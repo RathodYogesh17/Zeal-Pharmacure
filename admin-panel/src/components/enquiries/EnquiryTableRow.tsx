@@ -327,6 +327,10 @@ export const EnquiryTableRow: React.FC<EnquiryTableRowProps> = ({
                     <ShieldCheck size={13} style={{ color: '#10B981', flexShrink: 0 }} />
                     <span>DL: {enq.drugLicenseNumber}</span>
                   </span>
+                ) : enq.drugLicenseStatus && enq.drugLicenseStatus !== 'NOT_SPECIFIED' ? (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', color: enq.drugLicenseStatus === 'NO' ? '#B91C1C' : '#B45309' }}>
+                    <span>DL {enq.drugLicenseStatus}</span>
+                  </span>
                 ) : enq.hasDrugLicense ? (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', color: '#065F46' }}>
                     <CheckCircle2 size={13} style={{ color: '#10B981', flexShrink: 0 }} />
@@ -337,7 +341,7 @@ export const EnquiryTableRow: React.FC<EnquiryTableRowProps> = ({
                 )}
               </div>
               <div style={{ fontSize: '11px', color: '#64748B', lineHeight: '16px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {enq.gstNumber ? `GST: ${enq.gstNumber}` : 'GST: Pending / NA'}
+                {enq.gstNumber ? `GST: ${enq.gstNumber}` : `GST: ${enq.gstRegistrationStatus && enq.gstRegistrationStatus !== 'NOT_SPECIFIED' ? enq.gstRegistrationStatus : 'Pending / NA'}`}
               </div>
             </>
           )}

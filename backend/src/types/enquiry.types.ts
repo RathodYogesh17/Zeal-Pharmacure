@@ -130,7 +130,9 @@ export interface IFranchiseEnquiry {
   companyName?: string;
   businessType?: FranchiseBusinessType;
   drugLicenseNumber?: string;
+  drugLicenseStatus?: "YES" | "NO" | "APPLIED" | "NOT_SPECIFIED";
   gstNumber?: string;
+  gstRegistrationStatus?: "YES" | "NO" | "NOT_SPECIFIED";
   address?: string;
   city: string;
   state: string;
@@ -172,7 +174,9 @@ export interface ICreateFranchiseEnquiryRequest {
   companyName?: string;
   businessType?: FranchiseBusinessType;
   drugLicenseNumber?: string;
+  drugLicenseStatus?: "YES" | "NO" | "APPLIED";
   gstNumber?: string;
+  gstRegistrationStatus?: "YES" | "NO";
   address?: string;
   city: string;
   state: string;

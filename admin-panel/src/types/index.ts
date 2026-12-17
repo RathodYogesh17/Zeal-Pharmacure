@@ -257,8 +257,10 @@ export interface IFranchiseEnquiryPayload {
   investmentBudget: string;
   experienceYears?: string;
   hasDrugLicense?: boolean;
+  drugLicenseStatus?: 'YES' | 'NO' | 'APPLIED' | 'NOT_SPECIFIED';
   drugLicenseNumber?: string;
   hasGst?: boolean;
+  gstRegistrationStatus?: 'YES' | 'NO' | 'NOT_SPECIFIED';
   gstNumber?: string;
   message?: string;
 }
@@ -366,8 +368,10 @@ export interface IEnquiry {
   hasTransportFacility?: boolean;
   transportDetails?: string;
   hasDrugLicense?: boolean;
+  drugLicenseStatus?: 'YES' | 'NO' | 'APPLIED' | 'NOT_SPECIFIED';
   drugLicenseNumber?: string;
   hasGst?: boolean;
+  gstRegistrationStatus?: 'YES' | 'NO' | 'NOT_SPECIFIED';
   gstNumber?: string;
   quantity?: string | number | null;
   quantityUnit?: string;

@@ -38,7 +38,9 @@ const franchiseEnquirySchema = new Schema(
     // ==========================================
 
     drugLicenseNumber: { type: String, default: "", trim: true,},
+    drugLicenseStatus: { type: String, enum: ["YES", "NO", "APPLIED", "NOT_SPECIFIED"], default: "NOT_SPECIFIED" },
     gstNumber: { type: String, default: "", trim: true,},
+    gstRegistrationStatus: { type: String, enum: ["YES", "NO", "NOT_SPECIFIED"], default: "NOT_SPECIFIED" },
 
     // ==========================================
     // LOCATION

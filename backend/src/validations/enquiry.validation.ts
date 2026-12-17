@@ -90,7 +90,9 @@ const createFranchiseEnquirySchema = Joi.object({
       return res.normalized;
     })
     .optional(),
+  drugLicenseStatus: Joi.string().valid("YES", "NO", "APPLIED").optional(),
   gstNumber: Joi.string().trim().max(20).allow(null, "").optional(),
+  gstRegistrationStatus: Joi.string().valid("YES", "NO").optional(),
   address: Joi.string().trim().max(300).allow(null, "").optional(),
   city: Joi.string().trim().max(100).allow(null, "").default("General").optional(),
   state: Joi.string().trim().max(100).allow(null, "").default("Gujarat").optional(),

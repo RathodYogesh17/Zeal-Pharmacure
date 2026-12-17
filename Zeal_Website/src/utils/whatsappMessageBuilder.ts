@@ -256,7 +256,7 @@ export const buildStockistsWhatsAppMessage = (data: StockistLeadData): string =>
     data.message ? `• Note: "${data.message}"` : null,
     ``,
     `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-    `We request you to kindly share the territory availability, visual aids, and monopoly distribution terms. Thank you!`,
+    `Please share available business territories, product information, and marketing support details. Thank you!`,
   ].filter(line => line !== null);
 
   return lines.join('\n');
