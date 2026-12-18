@@ -25,7 +25,7 @@ export const HomeCertifications: React.FC<HomeCertificationsProps> = ({ certific
             </h2>
 
             <p className="zp-home-testimonials-sub">
-              Formulated in state-of-the-art cGMP cleanrooms under strict international quality validation protocols.
+              Product quality and compliance are supported through documented manufacturing standards, quality control processes and applicable regulatory requirements.
             </p>
           </div>
 

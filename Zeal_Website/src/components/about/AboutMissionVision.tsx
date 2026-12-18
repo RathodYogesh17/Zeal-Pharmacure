@@ -8,46 +8,51 @@ export interface AboutMissionVisionProps {
 }
 
 export const AboutMissionVision: React.FC<AboutMissionVisionProps> = ({ mission, vision }) => {
+  const recommendedMission = 'To provide high-quality, affordable and clinically reliable pharmaceutical formulations while building trusted relationships with doctors, healthcare professionals and distribution partners through ethical business practices.';
+  const recommendedVision = 'To become a trusted pharmaceutical marketing and distribution company across India, recognized for quality formulations, reliable supply chains, strong stockist partnerships and excellence in healthcare distribution.';
+  const missionText = !mission || /clinically efficacious allopathic|every Indian district/i.test(mission)
+    ? recommendedMission
+    : mission;
+  const visionText = !vision || /all 28 indian states|benchmark stockists distribution/i.test(vision)
+    ? recommendedVision
+    : vision;
+
   return (
-    <section style={{ background: '#FFFFFF', padding: '70px 0' }}>
-      <div className="container">
+    <section className="zp-about-mission-section">
+      <div className="container zp-about-mission-container">
         <SectionHeader
-          badge="Our Guiding Principles"
+          badge="Our Mission & Vision"
           badgeIcon={<Target size={13} />}
-          title="Mission & Vision for Ethical Distribution"
-          subtitle="Building sustainable prosperity for pharma entrepreneurs while delivering quality therapeutics patients can rely on."
+          title="Our Commitment to Quality Healthcare"
+          subtitle="Guided by quality, trust and responsible business practices."
           centered={true}
+          className="zp-about-mission-heading"
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '28px' }}>
+        <div className="zp-about-mission-grid">
           {/* Mission Card */}
-          <div
-            className="zp-card-subtle"
-            style={{ background: 'linear-gradient(135deg, #FAF5FF 0%, #FFFFFF 100%)', borderRadius: '20px', padding: '36px', border: '1.5px solid #DDD6FE', boxShadow: '0 8px 24px rgba(124, 58, 237, 0.04)', }}>
-            <div style={{ width: '52px', height: '52px', borderRadius: '14px', background: 'var(--zp-primary, #7C3AED)', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px', boxShadow: '0 4px 14px rgba(124, 58, 237, 0.25)', }}>
-              <Target size={24} />
+          <div className="zp-about-mission-card zp-about-mission-card-purple">
+            <div className="zp-about-mission-icon zp-about-mission-icon-purple">
+              <Target size={23} strokeWidth={2.1} />
             </div>
-            <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#0F172A', marginBottom: '10px' }}>
-              Our Distribution Mission
+            <h3>
+              Our Mission
             </h3>
-            <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.75, margin: 0 }}>
-              {mission || 'To market and distribute clinically tested, affordable, and top-quality allopathic and herbal formulations across every Indian district by fostering strong, ethical partnerships with local stockists and medical professionals.'}
+            <p>
+              {missionText}
             </p>
           </div>
 
           {/* Vision Card */}
-          <div
-            className="zp-card-subtle"
-            style={{ background: 'linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%)', borderRadius: '20px', padding: '36px', border: '1.5px solid #BBF7D0', boxShadow: '0 8px 24px rgba(5, 150, 105, 0.04)', }}>
-            <div
-              style={{ width: '52px', height: '52px', borderRadius: '14px', background: '#059669', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px', boxShadow: '0 4px 14px rgba(5, 150, 105, 0.25)', }}>
-              <Eye size={24} />
+          <div className="zp-about-mission-card zp-about-mission-card-green">
+            <div className="zp-about-mission-icon zp-about-mission-icon-green">
+              <Eye size={23} strokeWidth={2.1} />
             </div>
-            <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#0F172A', marginBottom: '10px' }}>
-              Our Stockist Vision
+            <h3>
+              Our Vision
             </h3>
-            <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.75, margin: 0 }}>
-              {vision || 'To establish Zeal Pharmacure as the most dependable and stockist-centric distribution network across all 28 Indian states, distinguished by transparent business ethics, rapid supply, and monopoly protection.'}
+            <p>
+              {visionText}
             </p>
           </div>
         </div>

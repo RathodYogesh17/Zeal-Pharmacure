@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { X, ShieldCheck, FileText, Lock, AlertTriangle, Phone, Mail, CheckCircle2 } from 'lucide-react';
+import { X, ShieldCheck, FileText, Lock, AlertTriangle, Phone, Mail, CheckCircle2, Truck, RotateCcw, Info } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 
-export type ComplianceTab = 'terms' | 'privacy' | 'pharmacovigilance';
+export type ComplianceTab = 'terms' | 'privacy' | 'pharmacovigilance' | 'disclaimer' | 'shipping' | 'returns';
 
 interface ComplianceModalProps {
   isOpen: boolean;
@@ -135,7 +135,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
             }}
           >
             <FileText size={15} />
-            <span>Franchise Terms</span>
+            <span>Terms &amp; Conditions</span>
           </button>
 
           <button
@@ -179,6 +179,34 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
             <AlertTriangle size={15} />
             <span>Pharmacovigilance (ADR)</span>
           </button>
+
+          {[
+            { id: 'disclaimer', label: 'Disclaimer', icon: <Info size={15} /> },
+            { id: 'shipping', label: 'Shipping & Delivery', icon: <Truck size={15} /> },
+            { id: 'returns', label: 'Return / Replacement', icon: <RotateCcw size={15} /> },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as ComplianceTab)}
+              style={{
+                padding: '12px 18px',
+                border: 'none',
+                background: 'transparent',
+                borderBottom: activeTab === tab.id ? '2px solid #7C3AED' : '2px solid transparent',
+                color: activeTab === tab.id ? '#7C3AED' : '#64748B',
+                fontWeight: activeTab === tab.id ? 700 : 500,
+                fontSize: '13.5px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          ))}
         </div>
 
         {/* Content Body */}
@@ -186,44 +214,44 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
           {activeTab === 'terms' && (
             <div>
               <h4 style={{ margin: '0 0 10px', color: '#0F172A', fontSize: '16px', fontWeight: 700 }}>
-                PCD Franchise &amp; Monopoly Distribution Terms
+                Stockist &amp; Distribution Terms and Conditions
               </h4>
               <p style={{ margin: '0 0 14px' }}>
-                Zeal Pharmacure appoints authorized Stockist / PCD Distribution partners on a mutually agreed district-wise monopoly framework.
+                Stockist and distributor opportunities, territory allocation, product availability, pricing and promotional support are confirmed individually and may be subject to company approval and a written agreement.
               </p>
 
               <div style={{ display: 'grid', gap: '12px', marginBottom: '16px' }}>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                   <CheckCircle2 size={16} color="#10B981" style={{ flexShrink: 0, marginTop: '3px' }} />
                   <div>
-                    <strong>District Monopoly Rights:</strong> Exclusive territory rights are allocated per assigned district once the initial stocking order and registration documentation are completed.
+                    <strong>Territory Allocation:</strong> Territory allocation or exclusivity, where applicable, is subject to company approval and written confirmation.
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                   <CheckCircle2 size={16} color="#10B981" style={{ flexShrink: 0, marginTop: '3px' }} />
                   <div>
-                    <strong>Documentation Requirements:</strong> Mandatory valid Wholesale Drug License (Form 20B/21B) and GST Registration Certificate prior to first dispatch.
+                    <strong>Documentation:</strong> Required business and licensing documents depend on the partnership arrangement and applicable regulations.
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                   <CheckCircle2 size={16} color="#10B981" style={{ flexShrink: 0, marginTop: '3px' }} />
                   <div>
-                    <strong>Promotional &amp; Marketing Inputs:</strong> Visual Aids, Leave Behind Leaflets (LBL), MR bags, catch covers, sample catch boxes, and order pads provided on confirmed orders.
+                    <strong>Promotional Support:</strong> Product information and marketing materials may vary by partnership arrangement and availability.
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                   <CheckCircle2 size={16} color="#10B981" style={{ flexShrink: 0, marginTop: '3px' }} />
                   <div>
-                    <strong>Dispatch SLA &amp; Transport:</strong> Orders processed and dispatched via certified temperature-controlled transport hubs within 24 to 48 hours of payment confirmation.
+                    <strong>Order Dispatch:</strong> Dispatch timelines depend on product availability, order quantity, destination and payment or credit approval. The expected schedule is confirmed with each order.
                   </div>
                 </div>
               </div>
 
               <div style={{ padding: '12px 16px', borderRadius: '10px', background: '#F1F5F9', border: '1px solid #E2E8F0' }}>
-                <strong>Territory Dispute / Clarification Helpline:</strong> Phone:{' '}
+                <strong>Business Development Contact:</strong> Phone:{' '}
                 <a href={`tel:${settings.phone}`} style={{ color: '#7C3AED', fontWeight: 600 }}>
                   {settings.phone}
                 </a>{' '}
@@ -308,6 +336,30 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
               <p style={{ fontSize: '12.5px', color: '#64748B' }}>
                 Required reporting details include: Product Brand Name, Batch Number, Manufacturing / Expiry Date, Patient Age / Gender, and Description of the observed reaction.
               </p>
+            </div>
+          )}
+
+          {activeTab === 'disclaimer' && (
+            <div>
+              <h4 style={{ margin: '0 0 10px', color: '#0F172A', fontSize: '16px', fontWeight: 700 }}>Website Disclaimer</h4>
+              <p>Website information is provided for general product and business reference. It is not a substitute for advice from a qualified healthcare professional.</p>
+              <p>Product details, composition, availability and pricing may change. Confirm current product information with our team and the product packaging before placing an order.</p>
+            </div>
+          )}
+
+          {activeTab === 'shipping' && (
+            <div>
+              <h4 style={{ margin: '0 0 10px', color: '#0F172A', fontSize: '16px', fontWeight: 700 }}>Shipping &amp; Delivery</h4>
+              <p>Dispatch schedules and delivery arrangements are confirmed per order. Timelines may depend on product availability, order quantity, destination and payment or credit approval.</p>
+              <p>Contact the business development team for the expected dispatch schedule before confirming an order.</p>
+            </div>
+          )}
+
+          {activeTab === 'returns' && (
+            <div>
+              <h4 style={{ margin: '0 0 10px', color: '#0F172A', fontSize: '16px', fontWeight: 700 }}>Return / Replacement Policy</h4>
+              <p>If an order arrives damaged, incorrect or with a product quality concern, contact our team promptly with the order details, product name and batch information.</p>
+              <p>Eligibility and resolution are confirmed in accordance with applicable regulations and the written terms for that order. Please wait for instructions before returning a product.</p>
             </div>
           )}
         </div>

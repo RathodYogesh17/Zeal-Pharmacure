@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pill, Award, Users, MapPin, Clock, FlaskConical, Truck } from 'lucide-react';
+import { Pill, Award, Users, FlaskConical, Truck } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 
 export interface IStatItem {
@@ -30,10 +30,10 @@ export const StatsBar: React.FC<StatsBarProps> = ({
 
   if (variant === 'inline') {
     const defaultAboutStats: IStatItem[] = [
-      { label: 'Distribution Legacy', value: '33+', sub: 'Dedicated Leadership', icon: <Clock size={22} style={{ color: 'var(--zp-primary, #7C3AED)' }} /> },
-      { label: 'DCGI Formulations', value: `${productCount || 500}+`, sub: 'Marketed & Distributed', icon: <FlaskConical size={22} style={{ color: 'var(--zp-primary, #7C3AED)' }} /> },
-      { label: 'Stockist Partners', value: '200+', sub: 'Across 12+ States', icon: <Users size={22} style={{ color: 'var(--zp-primary, #7C3AED)' }} /> },
-      { label: 'Distribution Reach', value: 'Pan-India', sub: 'Central Warehouse Hub', icon: <Truck size={22} style={{ color: 'var(--zp-primary, #7C3AED)' }} /> },
+      { label: 'Formulations', value: `${productCount}+`, sub: 'Product portfolio', icon: <FlaskConical size={22} style={{ color: 'var(--zp-primary, #7C3AED)' }} /> },
+      { label: 'Therapeutic Segments', value: 'Multiple', sub: 'Explore our product range', icon: <Pill size={22} style={{ color: 'var(--zp-primary, #7C3AED)' }} /> },
+      { label: 'Stockist Partnerships', value: 'B2B', sub: 'Business opportunities', icon: <Users size={22} style={{ color: 'var(--zp-primary, #7C3AED)' }} /> },
+      { label: 'Distribution', value: 'Support', sub: 'For business partners', icon: <Truck size={22} style={{ color: 'var(--zp-primary, #7C3AED)' }} /> },
     ];
     const displayItems = items || defaultAboutStats;
 
@@ -74,37 +74,37 @@ export const StatsBar: React.FC<StatsBarProps> = ({
       icon: <Pill size={24} style={{ color: 'var(--zp-primary, #7C3AED)' }} />,
       bg: '#F5F3FF',
       border: '#DDD6FE',
-      number: productCount ? `${productCount}` : '500',
+      number: `${productCount}`,
       plusColor: 'var(--zp-primary, #7C3AED)',
       label: 'Formulation Products',
-      sub: 'DCGI & Schedule M Approved',
+      sub: 'Pharmaceutical portfolio',
     },
     {
       icon: <Award size={24} style={{ color: '#059669' }} />,
       bg: '#ECFDF5',
       border: '#A7F3D0',
-      number: '33',
+      number: 'B2B',
       plusColor: '#059669',
-      label: 'Years of Experience',
-      sub: 'Dedicated Pharma Leadership',
+      label: 'Business Partnerships',
+      sub: 'Stockist & distributor opportunities',
     },
     {
       icon: <Users size={24} style={{ color: '#2563EB' }} />,
       bg: '#EFF6FF',
       border: '#BFDBFE',
-      number: '850',
+      number: 'Product',
       plusColor: '#2563EB',
-      label: 'Happy Clients & Partners',
-      sub: 'Distributors & Stockists',
+      label: 'Portfolio Information',
+      sub: 'Product and availability enquiries',
     },
     {
-      icon: <MapPin size={24} style={{ color: '#EA580C' }} />,
+      icon: <Truck size={24} style={{ color: '#EA580C' }} />,
       bg: '#FFF7ED',
       border: '#FED7AA',
-      number: '60',
+      number: 'Partner',
       plusColor: '#EA580C',
-      label: 'Cities Served',
-      sub: 'Pan-India Distribution Network',
+      label: 'Distribution Support',
+      sub: 'For stockists and distributors',
     },
   ];
   const displayItems = items || defaultHomeStats;
@@ -125,7 +125,7 @@ export const StatsBar: React.FC<StatsBarProps> = ({
               <div>
                 <div style={{ fontSize: '30px', fontWeight: 900, color: '#0F172A', lineHeight: 1.1, letterSpacing: '-0.5px' }}>
                   {s.number || s.value}
-                  <span style={{ color: s.plusColor || 'var(--zp-primary, #7C3AED)' }}>+</span>
+                  {/^\d/.test(String(s.number || s.value || '')) && <span style={{ color: s.plusColor || 'var(--zp-primary, #7C3AED)' }}>+</span>}
                 </div>
                 <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#1E293B', marginTop: '2px' }}>
                   {s.label}

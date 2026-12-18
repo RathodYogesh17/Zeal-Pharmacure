@@ -61,8 +61,8 @@ export const fallbackBanners: IBannerItem[] = [
 
 export const fallbackAbout: IAboutContent = {
   companyStory: 'Zeal Pharmacure is an ISO 9001:2015 and WHO-GMP compliant pharmaceutical enterprise dedicated to enhancing human healthcare through cutting-edge formulation sciences, rigorous clinical standards, and nationwide stockist distribution partnerships.',
-  mission: 'To formulate, produce, and deliver top-quality, affordable, and clinically efficacious allopathic and herbal medicines that doctors trust and patients rely on.',
-  vision: 'To establish Zeal Pharmacure as the benchmark Stockists Distribution Network across all 28 Indian states, empowered by high quality formulations and ethical marketing.',
+  mission: 'To provide high-quality, affordable and clinically reliable pharmaceutical formulations while building trusted relationships with doctors, healthcare professionals and distribution partners through ethical business practices.',
+  vision: 'To become a trusted pharmaceutical marketing and distribution company across India, recognized for quality formulations, reliable supply chains, strong stockist partnerships and excellence in healthcare distribution.',
   directorName: 'Board of Directors',
   directorTitle: 'Executive Leadership, Zeal Pharmacure',
   directorMessage: 'At Zeal Pharmacure, quality is never an accident; it is always the result of high intention, sincere effort, intelligent direction, and skillful execution. We welcome ambitious pharma entrepreneurs to grow with us.',
@@ -74,40 +74,43 @@ export const fallbackAbout: IAboutContent = {
   ],
 };
 
+export const fallbackFaqTitle = 'Common Questions About Zeal Pharma';
+export const fallbackFaqDescription = 'Find answers about becoming an authorized stockist or distributor, product availability, wholesale orders, business requirements and partnership support.';
+
 export const fallbackFaqs: IFaqItem[] = [
   {
     id: 'faq-1',
     category: 'Stockists Distribution',
-    question: 'Does Zeal Pharmacure provide exclusive Stockists Distribution rights?',
-    answer: 'Yes. We offer strictly protected territory rights backed by a formal Stockists Distribution Agreement to ensure you operate smoothly in your assigned territory.',
+    question: 'Does Zeal Pharmaceuticals provide exclusive Stockists Distribution rights?',
+    answer: 'Zeal Pharmacure offers stockist and distribution opportunities across eligible territories. Territory allocation and exclusivity, where applicable, are subject to company approval and a formal distribution agreement.',
     sortOrder: 1,
   },
   {
     id: 'faq-2',
     category: 'Eligibility & Licenses',
-    question: 'What legal documents are mandatory to apply as a stockist?',
-    answer: 'A valid Wholesale Drug License (Form 20B and Form 21B) along with a valid GST Registration certificate are legally required under the Drugs and Cosmetics Act.',
+    question: 'What legal documents are mandatory to apply for Stockists Distribution?',
+    answer: 'Applicants may be required to provide valid business registration details, applicable wholesale drug licence, GST registration, PAN and other relevant business documents. Final requirements depend on the business category and applicable regulations.',
     sortOrder: 2,
   },
   {
     id: 'faq-3',
     category: 'Order & Dispatch',
     question: 'How quickly are orders dispatched after confirmation?',
-    answer: 'Orders are promptly dispatched from our Surat Central Depot via trusted Pan-India pharmaceutical transport logistics with real-time consignment tracking.',
+    answer: 'Orders are processed after confirmation and applicable payment or credit approval. Dispatch timelines depend on product availability, order quantity and delivery location. Our team will share the expected dispatch schedule.',
     sortOrder: 3,
   },
   {
     id: 'faq-4',
     category: 'Promotional Support',
     question: 'What promotional inputs and marketing collaterals are provided?',
-    answer: 'We supply comprehensive promotional inputs free of charge, including A4 Clinical Visual Aids (LBLs), Catch Covers, Doctor Reminder Cards, Product Glossaries, and Medical Representative Bags.',
+    answer: 'Depending on the partnership arrangement, eligible stockists may receive product catalogues, promotional materials, product information and marketing support to help develop their local business.',
     sortOrder: 4,
   },
   {
     id: 'faq-5',
-    category: 'Investment',
-    question: 'What is the minimum initial investment required for a district franchise?',
-    answer: 'We offer flexible initial investment brackets starting from ₹50,000 to ₹5 Lakh+ depending on the district size and selected therapeutic divisions.',
+    category: 'Order & Dispatch',
+    question: 'What is the minimum initial order value for becoming a stockist?',
+    answer: 'Initial order requirements depend on the selected product portfolio and business arrangement. Contact our business development team to understand the applicable minimum order value and wholesale pricing.',
     sortOrder: 5,
   },
 ];

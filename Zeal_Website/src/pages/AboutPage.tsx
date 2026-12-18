@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
-import { StatsBar } from '../components/common';
 import {
   AboutHero,
   AboutCorporateProfile,
@@ -13,7 +12,7 @@ import {
 } from '../components/about';
 
 export const AboutPage: React.FC = () => {
-  const { about, openFranchiseModal } = useSiteSettings();
+  const { about } = useSiteSettings();
 
   useEffect(() => {
     document.title = 'About Us | Zeal Pharmacure - Legacy & Quality Excellence';
@@ -22,12 +21,9 @@ export const AboutPage: React.FC = () => {
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh', color: '#0F172A' }}>
       {/* 1. Hero Header */}
-      <AboutHero onOpenFranchiseModal={openFranchiseModal} />
+      <AboutHero />
 
-      {/* 2. Floating Distribution Stats Bar */}
-      <StatsBar variant="inline" />
-
-      {/* 3. Corporate Profile: "Who We Are" */}
+      {/* 2. Corporate Profile: "Who We Are" */}
       <AboutCorporateProfile />
 
       {/* 4. Mission & Vision */}

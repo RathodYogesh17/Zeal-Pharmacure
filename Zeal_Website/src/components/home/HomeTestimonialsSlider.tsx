@@ -120,7 +120,7 @@ export const HomeTestimonialsSlider: React.FC<HomeTestimonialsSliderProps> = ({ 
             </h2>
 
             <p className="zp-home-testimonials-sub">
-              Verified clinical experiences and commercial feedback from 850+ medical consultants, hospital practitioners, and stockists across India.
+              Hear from healthcare professionals and business partners who share their experiences with Zeal Pharmacure's products, services and business support.
             </p>
           </div>
 

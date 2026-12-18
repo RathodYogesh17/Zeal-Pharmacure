@@ -44,9 +44,9 @@ const defaultCmsSeeds: Array<{
         companyStory:
           "Zeal Pharmaceuticals is an ISO 9001:2015 and WHO-GMP compliant pharmaceutical enterprise dedicated to enhancing human healthcare through cutting-edge formulation sciences, rigorous clinical standards, and nationwide Stockists Distribution partnerships.",
         mission:
-          "To formulate, produce, and deliver top-quality, affordable, and clinically efficacious allopathic and herbal medicines that doctors trust and patients rely on.",
+          "To provide high-quality, affordable and clinically reliable pharmaceutical formulations while building trusted relationships with doctors, healthcare professionals and distribution partners through ethical business practices.",
         vision:
-          "To establish Zeal Pharmaceuticals as the benchmark Stockists Distribution Network across all 28 Indian states, empowered by high quality formulations and ethical marketing.",
+          "To become a trusted pharmaceutical marketing and distribution company across India, recognized for quality formulations, reliable supply chains, strong stockist partnerships and excellence in healthcare distribution.",
         directorName: "Board of Directors",
         directorTitle: "Executive Leadership, Zeal Pharmaceuticals",
         directorMessage:
@@ -130,51 +130,47 @@ const defaultCmsSeeds: Array<{
     {
       key: "faqs",
       slug: "faqs",
-      title: "Frequently Asked Questions (Stockists Distribution)",
-      description: "Common questions regarding Stockists Distribution, commercial terms, and orders.",
+      title: "Common Questions About Zeal Pharma",
+      description: "Find answers about becoming an authorized stockist or distributor, product availability, wholesale orders, business requirements and partnership support.",
       contentType: "FAQ",
       section: "franchise",
       content: {
-        intro: "Common questions from prospective stockists, distributors, and chemists.",
+        title: "Common Questions About Zeal Pharma",
+        description: "Find answers about becoming an authorized stockist or distributor, product availability, wholesale orders, business requirements and partnership support.",
         items: [
           {
             id: "faq-1",
             category: "Stockists Distribution",
             question: "Does Zeal Pharmaceuticals provide exclusive Stockists Distribution rights?",
-            answer:
-              "Yes. We offer strictly protected territory rights backed by a formal Stockists Distribution Agreement to ensure you operate smoothly in your assigned territory.",
+            answer: "Zeal Pharmacure offers stockist and distribution opportunities across eligible territories. Territory allocation and exclusivity, where applicable, are subject to company approval and a formal distribution agreement.",
             sortOrder: 1,
           },
           {
             id: "faq-2",
             category: "Eligibility & Licenses",
             question: "What legal documents are mandatory to apply for Stockists Distribution?",
-            answer:
-              "A valid Wholesale Drug License (Form 20B and Form 21B) along with a valid GST Registration certificate are legally required under the Drugs and Cosmetics Act.",
+            answer: "Applicants may be required to provide valid business registration details, applicable wholesale drug licence, GST registration, PAN and other relevant business documents. Final requirements depend on the business category and applicable regulations.",
             sortOrder: 2,
           },
           {
             id: "faq-3",
             category: "Order & Dispatch",
             question: "How quickly are orders dispatched after confirmation?",
-            answer:
-              "Orders are dispatched within 24 to 48 hours of confirmation via trusted pharmaceutical transport logistics with real-time consignment tracking.",
+            answer: "Orders are processed after confirmation and applicable payment or credit approval. Dispatch timelines depend on product availability, order quantity and delivery location. Our team will share the expected dispatch schedule.",
             sortOrder: 3,
           },
           {
             id: "faq-4",
             category: "Promotional Support",
             question: "What promotional inputs and marketing collaterals are provided?",
-            answer:
-              "We supply comprehensive promotional inputs free of charge, including A4 Clinical Visual Aids (LBLs), Catch Covers, Doctor Reminder Cards, Product Glossaries, and Medical Representative Bags.",
+            answer: "Depending on the partnership arrangement, eligible stockists may receive product catalogues, promotional materials, product information and marketing support to help develop their local business.",
             sortOrder: 4,
           },
           {
             id: "faq-5",
-            category: "Investment",
-            question: "What is the minimum initial investment required for Stockists Distribution?",
-            answer:
-              "We offer flexible initial investment brackets starting from ₹50,000 to ₹5 Lakh+ depending on the territory size and selected therapeutic divisions.",
+            category: "Order & Dispatch",
+            question: "What is the minimum initial order value for becoming a stockist?",
+            answer: "Initial order requirements depend on the selected product portfolio and business arrangement. Contact our business development team to understand the applicable minimum order value and wholesale pricing.",
             sortOrder: 5,
           },
         ],
@@ -349,6 +345,49 @@ const ensureCmsSeeded = async (): Promise<void> => {
 
         if (hasChanges) {
           updateFields.content = updatedContact;
+        }
+      }
+      if (seed.key === "faqs" && existing.content) {
+        const currentFaqContent = existing.content as Record<string, any>;
+        const defaultFaqContent = seed.content as Record<string, any>;
+        const currentItems = Array.isArray(currentFaqContent.items) ? currentFaqContent.items : [];
+        const defaultItems = Array.isArray(defaultFaqContent.items) ? defaultFaqContent.items : [];
+        const oldAnswerMarkers: Record<number, string[]> = {
+          1: ["Yes. We offer strictly protected territory rights backed by a formal Stockists Distribution Agreement"],
+          2: ["A valid Wholesale Drug License (Form 20B and Form 21B)"],
+          3: ["Orders are dispatched within 24 to 48 hours of confirmation", "Orders are promptly dispatched from our Surat Central Depot"],
+          4: ["We supply comprehensive promotional inputs free of charge"],
+          5: ["We offer flexible initial investment brackets starting from"],
+        };
+        let faqCopyChanged = false;
+        const updatedItems = currentItems.map((item: Record<string, any>) => {
+          const sortOrder = Number(item.sortOrder);
+          const defaultItem = defaultItems.find((candidate: Record<string, any>) => Number(candidate.sortOrder) === sortOrder);
+          const legacyAnswer = oldAnswerMarkers[sortOrder]?.some((marker) => String(item.answer || "").startsWith(marker));
+          if (!defaultItem || !legacyAnswer) return item;
+          faqCopyChanged = true;
+          return { ...item, question: defaultItem.question, answer: defaultItem.answer, category: defaultItem.category };
+        });
+
+        const updatedFaqContent = { ...currentFaqContent };
+        if (!updatedFaqContent.title || updatedFaqContent.title === "Frequently Asked Questions (Stockists Distribution)") {
+          updatedFaqContent.title = defaultFaqContent.title;
+          faqCopyChanged = true;
+        }
+        if (!updatedFaqContent.description || updatedFaqContent.description === "Common questions from prospective stockists, distributors, and chemists.") {
+          updatedFaqContent.description = defaultFaqContent.description;
+          faqCopyChanged = true;
+        }
+        if (faqCopyChanged) {
+          updatedFaqContent.items = updatedItems;
+          updateFields.content = updatedFaqContent;
+        }
+
+        if (!existing.title || existing.title === "Frequently Asked Questions (Stockists Distribution)") {
+          updateFields.title = seed.title;
+        }
+        if (!existing.description || existing.description === "Common questions regarding Stockists Distribution, commercial terms, and orders.") {
+          updateFields.description = seed.description;
         }
       }
       if (Object.keys(updateFields).length > 0) {

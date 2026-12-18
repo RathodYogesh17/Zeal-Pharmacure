@@ -6,21 +6,21 @@ import { getMediaUrl } from '../../utils/mediaUtils';
 
 export const AboutCorporateProfile: React.FC = () => {
   const { productCount, about, settings } = useSiteSettings();
-  const depotImage = getMediaUrl((about as any)?.depotImage || (settings as any)?.promoBanners?.warehouseDepot, '/banners/pharma_warehouse_depot.jpg');
-  const promoKitImage = getMediaUrl((about as any)?.marketingKitImage || (settings as any)?.promoBanners?.promotionalKit, '/banners/banner_promotional_kit.jpg');
+  const depotImage = getMediaUrl((about as any)?.depotImage || (settings as any)?.promoBanners?.warehouseDepot, '/banners/stockist_warehouse_rack.jpg');
+  const promoKitImage = getMediaUrl((about as any)?.marketingKitImage, '/promos/promo_zealcovit.jpg');
   const highlights = [
-    'Third-Party WHO-GMP Sourcing',
-    'Rigorous Batch Testing & Stability',
-    'Authorized Stockists Distribution Exclusivity',
-    'High Margin Wholesale Commercials',
+    'Pharmaceutical marketing and distribution',
+    `${productCount}+ formulations across therapeutic segments`,
+    'Stockist and distributor partnerships',
+    'Product and business support',
   ];
 
   return (
-    <section style={{ padding: '80px 0 60px', background: '#FAFAFC' }}>
+    <section className="zp-about-profile-section">
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '48px', alignItems: 'center' }}>
+        <div className="zp-about-profile-grid">
           {/* Left Text */}
-          <div>
+          <div className="zp-about-profile-copy">
             <div style={{ marginBottom: '14px' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: 'var(--zp-primary, #7C3AED)', background: 'var(--zp-primary-light, #F5F3FF)', padding: '4px 12px', borderRadius: '999px', textTransform: 'uppercase', letterSpacing: '0.06em', fontFamily: 'var(--font-heading, "Outfit", sans-serif)', }}>
                 <Building size={13} />
@@ -28,84 +28,82 @@ export const AboutCorporateProfile: React.FC = () => {
               </span>
             </div>
 
-            <h2
-              style={{ fontSize: 'clamp(26px, 3.5vw, 36px)', fontWeight: 900, color: '#0F172A', lineHeight: 1.25, marginBottom: '16px', fontFamily: 'var(--font-heading, "Outfit", sans-serif)', }}>
-              A Reliable Pharma Marketing &amp; Supply Chain Partner Since 2010
+            <h2 className="zp-about-profile-title">
+              Connecting Quality Healthcare with Trusted Distribution Partners
             </h2>
 
-            <p style={{ fontSize: '15.5px', color: '#475569', lineHeight: 1.75, marginBottom: '14px' }}>
-              Operated from our centralized hub in <strong>Surat, Gujarat (7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat))</strong>, <strong>Zeal Pharmacure</strong> operates as an ethical pharmaceutical marketing, authorized stockist network, and bulk distribution enterprise. We bridge the gap between world-class formulation science and healthcare delivery across India.
+            <p className="zp-about-profile-description">
+              <strong>Zeal Pharmacure</strong> is a pharmaceutical marketing and wholesale distribution company offering {productCount}+ formulations across multiple therapeutic segments. We are committed to supporting stockists and distribution partners through product availability information, quality-focused operations and dedicated business support.
             </p>
 
-            <p style={{ fontSize: '14.5px', color: '#64748B', lineHeight: 1.75, marginBottom: '24px' }}>
-              Rather than operating single manufacturing plants, we strategically contract our product lines to renowned <strong>WHO-GMP, ISO 9001:2015, and Schedule M certified production facilities</strong>. This third-party sourcing model enables us to offer an extensive catalog of {productCount}+ DCGI-certified products spanning Tablets, Capsules, Syrups, Softgels, Dry Syrups, and Injectables.
+            <p className="zp-about-profile-secondary">
+              Explore our product range or contact our team for current availability and partnership enquiries.
             </p>
 
             {/* Highlights */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px', marginBottom: '28px' }}>
+            <div className="zp-about-profile-highlights">
               {highlights.map((point, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div
-                    style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#EDE9FE', color: 'var(--zp-primary, #7C3AED)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, }}>
+                <div key={i} className="zp-about-profile-highlight">
+                  <div className="zp-about-profile-check">
                     <Check size={13} strokeWidth={3} />
                   </div>
-                  <span style={{ fontSize: '13.5px', fontWeight: 700, color: '#1E293B' }}>{point}</span>
+                  <span>{point}</span>
                 </div>
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div className="zp-about-profile-actions">
               <Link
                 to="/products"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 24px', borderRadius: '999px', background: 'linear-gradient(135deg, #7C3AED 0%, #5218B8 100%)',color: '#FFFFFF', fontFamily: 'var(--font-heading, "Outfit", sans-serif)', fontSize: '14px', fontWeight: 800,  textDecoration: 'none', boxShadow: '0 6px 18px rgba(124, 58, 237, 0.35)', }}>
+                className="zp-about-profile-primary-link">
                 <span>Explore Therapeutic Divisions</span>
                 <ArrowRight size={15} />
               </Link>
               <Link
                 to="/contact"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 22px', borderRadius: '999px', background: '#FFFFFF', color: '#1E293B', fontFamily: 'var(--font-heading, "Outfit", sans-serif)', fontSize: '14px', fontWeight: 700, textDecoration: 'none', border: '1.5px solid #CBD5E1', }}>
-                <span>Contact Central Depot</span>
+                className="zp-about-profile-secondary-link">
+                <span>Contact Our Team</span>
               </Link>
             </div>
           </div>
 
           {/* Right Dual Visual Showcase */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div style={{ borderRadius: '20px', overflow: 'hidden', boxShadow: '0 12px 30px rgba(15, 23, 42, 0.08)', border: '3px solid #FFFFFF', background: '#FFFFFF' }}>
+          <div className="zp-about-profile-media-list">
+            <article className="zp-about-profile-media-card">
               <img
                 src={depotImage}
-                alt="Zeal Pharma Surat Central Warehousing"
-                style={{ width: '100%', height: '230px', objectFit: 'cover', display: 'block' }}
+                alt="Pharmaceutical warehouse shelving"
+                loading="lazy"
+                decoding="async"
               />
-              <div style={{ padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className="zp-about-profile-media-caption">
                 <div>
-                  <div style={{ fontFamily: 'var(--font-heading, "Outfit", sans-serif)', fontSize: '14px', fontWeight: 800, color: '#0F172A' }}>
-                    Surat Central Logistics Depot (7015 - A, 7TH FLOOR, BTM)
-                  </div>
-                  <div style={{ fontSize: '12px', color: '#64748B' }}>Barcoded inventory ready for same-day dispatch</div>
+                  <h3>
+                    Pharmaceutical Distribution
+                  </h3>
+                  <p>Product supply and distribution support for business partners.</p>
                 </div>
-                <span style={{ fontSize: '11.5px', fontWeight: 800, color: '#059669', background: '#ECFDF5', padding: '4px 10px', borderRadius: '6px' }}>
-                  100% In-Stock
+                <span className="zp-about-profile-tag">
+                  Partner Support
                 </span>
               </div>
-            </div>
+            </article>
 
-            <div style={{ borderRadius: '20px', overflow: 'hidden', boxShadow: '0 12px 30px rgba(15, 23, 42, 0.08)', border: '3px solid #FFFFFF', background: '#FFFFFF' }}>
+            <article className="zp-about-profile-media-card">
               <img
                 src={promoKitImage}
-                alt="Zeal Pharma Promotional Support Kits"
-                style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
+                alt="Zealcovit product packaging from the Zeal Pharmacure portfolio"
+                loading="lazy"
+                decoding="async"
               />
-              <div style={{ padding: '12px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className="zp-about-profile-media-caption">
                 <div>
-                  <div style={{ fontFamily: 'var(--font-heading, "Outfit", sans-serif)', fontSize: '13.5px', fontWeight: 800, color: '#0F172A' }}>
-                    Doctor Visual Aids &amp; Marketing Inputs
-                  </div>
-                  <div style={{ fontSize: '11.5px', color: '#64748B' }}>Free promotional tools provided for Stockists / Distribution partners</div>
+                  <h3>Zeal Pharmacure Product Portfolio</h3>
+                  <p>Product information for stockist and distribution partners.</p>
                 </div>
-                <Package size={20} style={{ color: '#D97706' }} />
+                <Package size={20} aria-hidden="true" />
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { getMediaUrl } from '../../utils/mediaUtils';
 import './HomeStyles.css';
@@ -29,47 +29,16 @@ export const HomeShowcaseCards: React.FC<HomeShowcaseCardsProps> = ({ onOpenFran
             </h2>
 
             <p className="zp-home-testimonials-sub">
-              Access computerized inventory management, authorized distribution rights, and express logistics from our central warehouse.
+              Build your pharmaceutical distribution business with Zeal Pharmacure. Access a diverse product portfolio, competitive wholesale pricing and dedicated support for authorized stockists and distributors.
             </p>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <div className="zp-home-testimonials-scorecard">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div
-                  style={{
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '10px',
-                    background: '#E0F2FE',
-                    border: '1px solid #BAE6FD',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <Truck size={18} style={{ color: '#0284C7' }} />
-                </div>
-                <div>
-                  <div
-                    style={{
-                      fontFamily: 'Outfit, sans-serif',
-                      fontWeight: 900,
-                      fontSize: '15px',
-                      color: '#0F172A',
-                    }}
-                  >
-                    Express Dispatch
-                  </div>
-                  <div style={{ fontSize: '11px', color: '#0284C7', fontWeight: 700 }}>
-                    Pan-India Transit
-                  </div>
-                </div>
-              </div>
-              <div style={{ height: '24px', width: '1px', background: '#E2E8F0' }} />
-              <div style={{ fontSize: '11.5px', color: '#475569', fontWeight: 700, lineHeight: 1.3 }}>
-                <div>Pan-India Delivery</div>
-                <div style={{ color: '#059669', fontSize: '10.5px' }}>Zero Stockout Guarantee</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', fontSize: '11.5px', color: '#475569', fontWeight: 700, lineHeight: 1.3 }}>
+                <div>Reliable Order Processing</div>
+                <div>Distribution Support</div>
+                <div style={{ color: '#059669' }}>Pan-India Network</div>
               </div>
             </div>
           </div>
@@ -98,14 +67,14 @@ export const HomeShowcaseCards: React.FC<HomeShowcaseCardsProps> = ({ onOpenFran
                 className="zp-home-wide-title"
                 style={{ color: '#064E3B' }}
               >
-                Authorized District Stockist &amp; Distribution
+                Become an Authorized Stockist
               </h3>
 
               <p
                 className="zp-home-wide-desc"
                 style={{ color: '#047857' }}
               >
-                Partner as an authorized district stockist with direct depot wholesale pricing, protected trade margins, doctor detailing visual aids, and reliable Pan-India distribution dispatch.
+                Partner with Zeal Pharmacure as an authorized stockist. Get access to a growing pharmaceutical product portfolio, competitive wholesale pricing, promotional support and reliable order coordination.
               </p>
 
               <button
@@ -117,7 +86,7 @@ export const HomeShowcaseCards: React.FC<HomeShowcaseCardsProps> = ({ onOpenFran
                   boxShadow: '0 4px 14px rgba(5, 150, 105, 0.35)',
                 }}
               >
-                <span>Apply for Stockists / Distribution</span>
+                <span>Become a Stockist</span>
                 <ArrowRight size={14} />
               </button>
             </div>
@@ -152,14 +121,14 @@ export const HomeShowcaseCards: React.FC<HomeShowcaseCardsProps> = ({ onOpenFran
                 className="zp-home-wide-title"
                 style={{ color: '#2E1065' }}
               >
-                Central Logistics Hub &amp; Bulk Supply
+                Direct Depot Supply &amp; Bulk Ordering
               </h3>
 
               <p
                 className="zp-home-wide-desc"
                 style={{ color: '#4C1D95' }}
               >
-                Direct depot wholesale pricing on {productCount}+ DCGI-approved formulations in ready stock at our air-conditioned central depot. Computerized batch tracking with zero supply delays.
+                Explore our pharmaceutical product portfolio with wholesale purchasing options, organized order processing and coordinated dispatch support for stockists and distribution partners.
               </p>
 
               <Link
@@ -170,7 +139,7 @@ export const HomeShowcaseCards: React.FC<HomeShowcaseCardsProps> = ({ onOpenFran
                   boxShadow: '0 4px 14px rgba(124, 58, 237, 0.35)',
                 }}
               >
-                <span>Explore {productCount}+ Formulations</span>
+                <span>Explore Our Products</span>
                 <ArrowRight size={14} />
               </Link>
             </div>

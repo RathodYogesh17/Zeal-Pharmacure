@@ -30,7 +30,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
   fallbackFaqs = defaultFaqs,
   badge = 'Stockists Distribution FAQs',
   badgeIcon = <HelpCircle size={13} />,
-  title = 'Frequently Asked Questions',
+  title = 'Common Questions About Zeal Pharma',
   subtitle = 'Find quick answers regarding minimum order requirements, territory monopoly, and licensing.',
   footerLink,
   footerText,
@@ -72,7 +72,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               </div>
 
               <h2 className="zp-home-testimonials-title">
-                {title === 'Frequently Asked Questions' ? (
+                {title === 'Common Questions About Zeal Pharma' ? (
                   <>
                     Common Questions About <span className="highlight-gradient">Zeal Pharma</span>
                   </>

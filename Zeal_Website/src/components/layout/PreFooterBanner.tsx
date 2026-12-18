@@ -128,7 +128,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, prima
               margin: '0 0 24px 0',
             }}
           >
-            Become an authorized Stockist Distribution Partner with {settings.companyName || 'Zeal Pharmacure'}. Benefit from {productCount}+ DCGI formulations, direct brand wholesale pricing, and comprehensive promotional marketing support.
+            Become an authorized stockist or distribution partner with {settings.companyName || 'Zeal Pharmacure'}. Explore our pharmaceutical portfolio, competitive wholesale pricing and dedicated business support to grow your distribution network.
           </p>
 
           {/* 3 Mini Trust Feature Badges */}
@@ -175,7 +175,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, prima
               }}
             >
               <Award size={14} style={{ color: '#FBBF24' }} />
-              <span>Monopoly Territory Rights</span>
+              <span>Authorized Distribution Opportunities</span>
             </div>
 
             <div
@@ -194,7 +194,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, prima
               }}
             >
               <Truck size={14} style={{ color: '#60A5FA' }} />
-              <span>Pan-India Delivery</span>
+              <span>Distribution Support</span>
             </div>
           </div>
         </div>
@@ -224,10 +224,10 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, prima
                 marginBottom: '4px',
               }}
             >
-              Apply for Territory Rights
+              Become a Zeal Pharmacure Partner
             </div>
             <div style={{ fontSize: '13px', color: '#94A3B8' }}>
-              Direct brand wholesale pricing with verified WHO-GMP certificates.
+              Connect with our business development team to explore stockist and distributor opportunities in your area.
             </div>
           </div>
 
@@ -261,7 +261,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, prima
                 e.currentTarget.style.boxShadow = '0 8px 22px -3px rgba(124, 58, 237, 0.55)';
               }}
             >
-              <span>{primaryCtaText || settings.primaryCtaText || 'Apply for Stockists / Distribution'}</span>
+              <span>{primaryCtaText || 'Apply for Stockist / Distributor'}</span>
               <ArrowRight size={17} />
             </button>
 
@@ -296,7 +296,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, prima
               }}
             >
               <PhoneCall size={16} style={{ color: '#34D399' }} />
-              <span>{helplineNumber}</span>
+              <span>Call Business Team - {helplineNumber}</span>
             </a>
           </div>
         </div>

@@ -39,7 +39,7 @@ import { MediaGalleryModal, ThemeQuillEditor } from '../components/common';
 import type { ISiteSettings, IBannerItem, IAboutContent, IFaqItem, ICertificationItem } from '../types';
 
 export const AdminCmsPage: React.FC = () => {
-  const { settings, banners, about, faqs, certifications, refreshSettings } = useSiteSettings();
+  const { settings, banners, about, faqs, faqTitle, faqDescription, certifications, refreshSettings } = useSiteSettings();
 
   const [activeTab, setActiveTab] = useState<'branding' | 'contact' | 'hero' | 'about' | 'faqs' | 'certifications' | 'promos'>('branding');
   const [logoModalOpen, setLogoModalOpen] = useState(false);
@@ -54,6 +54,8 @@ export const AdminCmsPage: React.FC = () => {
 
   // FAQs State
   const [faqList, setFaqList] = useState<IFaqItem[]>(faqs);
+  const [faqHeading, setFaqHeading] = useState(faqTitle);
+  const [faqIntro, setFaqIntro] = useState(faqDescription);
   const [faqFilter, setFaqFilter] = useState<string>('ALL');
   const [isFaqModalOpen, setIsFaqModalOpen] = useState(false);
   const [editingFaq, setEditingFaq] = useState<IFaqItem | null>(null);
@@ -76,10 +78,12 @@ export const AdminCmsPage: React.FC = () => {
     if (faqs && faqs.length > 0) {
       setFaqList(faqs);
     }
+    setFaqHeading(faqTitle);
+    setFaqIntro(faqDescription);
     if (certifications && certifications.length > 0) {
       setCertList(certifications);
     }
-  }, [settings, banners, about, faqs, certifications]);
+  }, [settings, banners, about, faqs, faqTitle, faqDescription, certifications]);
 
   const currentBanner = bannerList[activeBannerIdx] || {
     id: `banner-${Date.now()}`,
@@ -259,8 +263,8 @@ export const AdminCmsPage: React.FC = () => {
 
       // 4. Update FAQs
       await contentService.updateContent('faqs', {
-        title: 'Frequently Asked Questions (Stockists Distribution)',
-        content: { items: faqList },
+        title: faqHeading,
+        content: { title: faqHeading, description: faqIntro, items: faqList },
         isActive: true,
       });
 
@@ -277,6 +281,7 @@ export const AdminCmsPage: React.FC = () => {
         localStorage.setItem('zeal_cms_banners', JSON.stringify(bannerList));
         localStorage.setItem('zeal_cms_about-us', JSON.stringify(aboutForm));
         localStorage.setItem('zeal_cms_faqs', JSON.stringify(faqList));
+        localStorage.setItem('zeal_cms_faqs_meta', JSON.stringify({ title: faqHeading, description: faqIntro }));
         localStorage.setItem('zeal_cms_certifications', JSON.stringify(certList));
       } catch {}
 
@@ -2363,9 +2368,20 @@ export const AdminCmsPage: React.FC = () => {
               </button>
             </div>
 
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px', marginBottom: '18px' }}>
+              <div>
+                <label className="cms-label"><span>Homepage FAQ Heading</span></label>
+                <input className="cms-input" value={faqHeading} onChange={(e) => setFaqHeading(e.target.value)} placeholder="Common Questions About Zeal Pharma" />
+              </div>
+              <div>
+                <label className="cms-label"><span>Homepage FAQ Description</span></label>
+                <textarea className="cms-input" rows={2} value={faqIntro} onChange={(e) => setFaqIntro(e.target.value)} placeholder="Find answers about stockists, products, orders and support." style={{ resize: 'vertical' }} />
+              </div>
+            </div>
+
             {/* Filter pills */}
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '20px' }}>
-              {['ALL', 'General', 'Stockists Distribution', 'Ordering & Delivery', 'Quality'].map((cat) => (
+              {['ALL', ...Array.from(new Set(faqList.map((faq) => faq.category).filter((category): category is string => Boolean(category))))].map((cat) => (
                 <button
                   key={cat}
                   type="button"

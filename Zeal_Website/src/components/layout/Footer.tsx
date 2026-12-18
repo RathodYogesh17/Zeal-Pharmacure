@@ -18,6 +18,18 @@ export const Footer: React.FC = () => {
   const { settings, openFranchiseModal } = useSiteSettings();
   const [complianceModalOpen, setComplianceModalOpen] = useState(false);
   const [complianceTab, setComplianceTab] = useState<ComplianceTab>('terms');
+  const corporateAddress = settings.headOfficeAddress || '7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)';
+  const corporatePhone = settings.phone || '+91 9909160190';
+  const corporateEmail = settings.email || 'zealpharmacure@gmail.com';
+  const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(corporateAddress)}`;
+  const legalLinks: { label: string; tab: ComplianceTab }[] = [
+    { label: 'Terms & Conditions', tab: 'terms' },
+    { label: 'Privacy Policy', tab: 'privacy' },
+    { label: 'Disclaimer', tab: 'disclaimer' },
+    { label: 'Shipping & Delivery Policy', tab: 'shipping' },
+    { label: 'Return / Replacement Policy', tab: 'returns' },
+    { label: 'Pharmacovigilance', tab: 'pharmacovigilance' },
+  ];
 
   const openCompliance = (tab: ComplianceTab) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -177,7 +189,7 @@ export const Footer: React.FC = () => {
                 maxWidth: '380px',
               }}
             >
-              An ISO 9001:2015 &amp; WHO-GMP certified pharmaceutical enterprise delivering research-backed therapeutics and verified Stockists / Distribution opportunities across India.
+              Zeal Pharmacure is a pharmaceutical brand focused on quality-driven healthcare products and business partnerships. We work with authorized manufacturing partners to deliver a diverse product portfolio through stockist and distribution networks.
             </p>
 
             {/* Quality Accreditations Badges */}
@@ -301,10 +313,11 @@ export const Footer: React.FC = () => {
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '11px', padding: 0, margin: 0 }}>
               {[
                 { to: '/', label: 'Home' },
-                { to: '/about', label: 'About Company' },
-                { to: '/products', label: 'Pharmaceutical Catalog' },
-                { to: '/career', label: 'Careers & Openings' },
-                { to: '/contact', label: 'Contact & Branch Offices' },
+                { to: '/about', label: 'About Us' },
+                { to: '/products', label: 'Our Products' },
+                { to: '/stockist-enquiry', label: 'Stockist / Distribution' },
+                { to: '/career', label: 'Careers' },
+                { to: '/contact', label: 'Contact Us' },
               ].map((link) => (
                 <li key={link.to}>
                   <Link
@@ -346,12 +359,13 @@ export const Footer: React.FC = () => {
             </h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '11px', padding: 0, margin: 0 }}>
               {[
-                { to: '/products?category=cardiology', label: 'Cardiology Formulations' },
-                { to: '/products?category=orthopedic', label: 'Orthopedic & Pain Relief' },
-                { to: '/products?category=diabetology', label: 'Diabetology Care' },
-                { to: '/products?category=dermatology', label: 'Dermatological Topicals' },
-                { to: '/products?category=gastroenterology', label: 'Gastroenterology' },
-                { to: '/products?category=general-medicine', label: 'General Medicine' },
+                { to: '/products?category=cardiology-and-blood-pressure', label: 'Cardiology & Blood Pressure' },
+                { to: '/products?category=diabetes-and-blood-sugar', label: 'Diabetes & Blood Sugar' },
+                { to: '/products?category=vitamins-minerals-and-supplements', label: 'Vitamins & Supplements' },
+                { to: '/products?category=orthopedics-and-pain-management', label: 'Orthopedics & Pain Management' },
+                { to: '/products?category=dermatology-and-skin-care', label: 'Dermatology & Skin Care' },
+                { to: '/products?category=gastroenterology-and-digestive-health', label: 'Gastroenterology' },
+                { to: '/products', label: 'General Medicine' },
               ].map((cat) => (
                 <li key={cat.to}>
                   <Link
@@ -411,9 +425,9 @@ export const Footer: React.FC = () => {
                 >
                   <MapPin size={15} />
                 </div>
-                <span style={{ color: '#94A3B8', lineHeight: 1.5, fontSize: '13px' }}>
-                  {settings.headOfficeAddress || '7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)'}
-                </span>
+                <a href={mapsLink} target="_blank" rel="noreferrer" style={{ color: '#94A3B8', lineHeight: 1.5, fontSize: '13px', textDecoration: 'none' }}>
+                  {corporateAddress}
+                </a>
               </div>
 
               {/* Phone */}
@@ -435,10 +449,10 @@ export const Footer: React.FC = () => {
                   <Phone size={15} />
                 </div>
                 <a
-                  href={`tel:${settings.phone || '+919909160190'}`}
+                  href={`tel:${corporatePhone.replace(/[^\d+]/g, '')}`}
                   style={{ color: '#FFFFFF', fontWeight: 700, textDecoration: 'none', fontSize: '14px' }}
                 >
-                  {settings.phone || '+91 9909160190'}
+                  {corporatePhone}
                 </a>
               </div>
 
@@ -461,10 +475,10 @@ export const Footer: React.FC = () => {
                   <Mail size={15} />
                 </div>
                 <a
-                  href={`mailto:${settings.email || 'zealpharmacure@gmail.com'}`}
+                  href={`mailto:${corporateEmail}`}
                   style={{ color: '#CBD5E1', textDecoration: 'none', fontSize: '13px' }}
                 >
-                  {settings.email || 'zealpharmacure@gmail.com'}
+                  {corporateEmail}
                 </a>
               </div>
 
@@ -535,39 +549,24 @@ export const Footer: React.FC = () => {
           <div>
             &copy; {new Date().getFullYear()}{' '}
             <strong style={{ color: '#CBD5E1', fontWeight: 700 }}>
-              {settings.companyName || 'Zeal Pharmacure Pvt. Ltd.'}
+              {settings.companyName || 'Zeal Pharmacure'}
             </strong>
-            . All Rights Reserved. WHO-GMP &amp; ISO 9001:2015 Compliant.
+            . All rights reserved.
           </div>
 
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-            <a
-              href="#franchise-terms"
-              onClick={openCompliance('terms')}
-              style={{ color: '#94A3B8', textDecoration: 'none', transition: 'color 0.2s ease', cursor: 'pointer' }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#EDE9FE')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = '#94A3B8')}
-            >
-              Franchise Terms
-            </a>
-            <a
-              href="#privacy-policy"
-              onClick={openCompliance('privacy')}
-              style={{ color: '#94A3B8', textDecoration: 'none', transition: 'color 0.2s ease', cursor: 'pointer' }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#EDE9FE')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = '#94A3B8')}
-            >
-              Privacy Policy
-            </a>
-            <a
-              href="#pharmacovigilance"
-              onClick={openCompliance('pharmacovigilance')}
-              style={{ color: '#94A3B8', textDecoration: 'none', transition: 'color 0.2s ease', cursor: 'pointer' }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#EDE9FE')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = '#94A3B8')}
-            >
-              Pharmacovigilance
-            </a>
+            {legalLinks.map((link) => (
+              <a
+                key={link.tab}
+                href={`#${link.tab}`}
+                onClick={openCompliance(link.tab)}
+                style={{ color: '#94A3B8', textDecoration: 'none', transition: 'color 0.2s ease', cursor: 'pointer' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = '#EDE9FE')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '#94A3B8')}
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

@@ -1,17 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowRight, FlaskConical, Building2, ShieldCheck, Truck, Award } from 'lucide-react';
+import { Sparkles, ArrowRight, FlaskConical, Building2, ShieldCheck, Truck } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { getMediaUrl } from '../../utils/mediaUtils';
 import './AboutStyles.css';
 
-export interface AboutHeroProps {
-  onOpenFranchiseModal: () => void;
-}
-
-export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenFranchiseModal }) => {
+export const AboutHero: React.FC = () => {
   const { productCount, about } = useSiteSettings();
-  const heroImg = getMediaUrl((about as any)?.heroImage, '/banners/about_animated_formulations.jpg');
+  const heroImg = getMediaUrl(
+    (about as any)?.heroImage || (about as any)?.depotImage || (about as any)?.promoBanners?.warehouseDepot,
+    '/banners/stockist_warehouse_rack.jpg',
+  );
   return (
     <section className="zp-about-hero-wrapper" style={{ borderBottomColor: '#A78BFA' }}>
       {/* Background Purple Shade Layer */}
@@ -61,57 +60,55 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenFranchiseModal }) =>
 
             {/* Title with Royal Lavender Highlight */}
             <h1 className="zp-about-hero-title">
-              Connecting High-Quality Formulations with{' '}
+              Connecting Quality Healthcare with{' '}
               <span
                 className="highlight"
                 style={{
                   backgroundImage: 'linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 50%, #A78BFA 100%)',
                 }}
               >
-                Trusted Healthcare Stockists
+                Trusted Distribution Partners
               </span>{' '}
-              Across India
             </h1>
 
             {/* Concise Description */}
             <p className="zp-about-hero-desc">
-              Zeal Pharmacure is an established pharmaceutical marketing and wholesale distribution powerhouse. We supply {productCount}+ DCGI-approved finished therapeutics backed by authorized territory distribution rights and reliable Pan-India distribution from our central depot.
+              Zeal Pharmacure is a pharmaceutical marketing and wholesale distribution company, offering {productCount}+ formulations with stockist partnerships and distribution support.
             </p>
 
             {/* Quick Value Metric Chips */}
             <div className="zp-about-chips-row">
               <div className="zp-about-chip">
                 <Building2 size={14} style={{ color: '#A78BFA' }} />
-                <span>Surat Central Logistics Depot</span>
+                <span>Pharmaceutical Marketing</span>
               </div>
               <div className="zp-about-chip">
                 <ShieldCheck size={14} style={{ color: '#34D399' }} />
-                <span>{productCount}+ DCGI Molecules</span>
+                <span>{productCount}+ Formulations</span>
               </div>
               <div className="zp-about-chip">
                 <Truck size={14} style={{ color: '#FBBF24' }} />
-                <span>Pan-India Distribution Network</span>
+                <span>Stockist &amp; Distributor Support</span>
               </div>
             </div>
 
             {/* Action Buttons */}
             <div className="zp-about-actions-row">
-              <button
-                type="button"
-                onClick={onOpenFranchiseModal}
+              <Link
+                to="/stockist-enquiry"
                 className="zp-about-btn-primary"
                 style={{
                   background: 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)',
                   boxShadow: '0 8px 24px -4px rgba(124, 58, 237, 0.65)',
                 }}
               >
-                <span>Apply for Stockists / Distribution</span>
+                <span>Apply for Stockist Partnership</span>
                 <ArrowRight size={15} />
-              </button>
+              </Link>
 
               <Link to="/products" className="zp-about-btn-outline">
                 <FlaskConical size={15} style={{ color: '#A78BFA' }} />
-                <span>Explore {productCount}+ Formulations</span>
+                <span>Explore Formulations</span>
               </Link>
             </div>
           </div>
@@ -130,13 +127,13 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenFranchiseModal }) =>
                 className="zp-about-floating-card-1"
                 style={{ borderColor: '#DDD6FE' }}
               >
-                <Award size={18} style={{ color: '#8B5CF6' }} />
+                <Building2 size={18} style={{ color: '#8B5CF6' }} />
                 <div>
                   <div style={{ fontSize: '12px', fontWeight: 800, color: '#0F172A' }}>
-                    100% Monopoly Rights
+                    Business Partnerships
                   </div>
                   <div style={{ fontSize: '10px', color: '#64748B' }}>
-                    District-Wise Exclusivity
+                    Stockist &amp; Distributor Support
                   </div>
                 </div>
               </div>
@@ -145,7 +142,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenFranchiseModal }) =>
               <div className="zp-about-visual-media">
                 <img
                   src={heroImg}
-                  alt="Zeal Pharmacure DCGI Approved Medicine Formulations & Therapeutics"
+                  alt="Pharmaceutical warehouse shelving"
                   className="zp-about-card-img is-active"
                 />
 
@@ -155,7 +152,7 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenFranchiseModal }) =>
                 <div className="zp-about-visual-badge-top">
                   <span
                     style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10B981', display: 'inline-block', boxShadow: '0 0 8px #10B981', }}/>
-                  <span>Stockist Depot: Ready Inventory</span>
+                  <span>Pharmaceutical Distribution</span>
                 </div>
 
                 {/* Bottom Bar Info */}
@@ -163,16 +160,16 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenFranchiseModal }) =>
                   <div>
                     <div
                       style={{ fontFamily: 'var(--font-heading, "Outfit", sans-serif)',fontSize: '13.5px', fontWeight: 800,color: '#FFFFFF',lineHeight: 1.2,}}>
-                      Surat Central Logistics Depot
+                      Zeal Pharmacure
                     </div>
                     <div style={{ fontSize: '11px', color: '#CBD5E1', fontWeight: 600 }}>
-                      7015 - A, 7TH FLOOR, BTM • Pan-India Delivery
+                      Pharmaceutical Marketing &amp; Distribution
                     </div>
                   </div>
 
                   <span
                     style={{ background: '#F5F3FF', color: '#7C3AED',fontSize: '11px', fontWeight: 800,  padding: '4px 10px',  borderRadius: '999px', textTransform: 'uppercase',whiteSpace: 'nowrap', }}>
-                    Active Hub
+                    Our Company
                   </span>
                 </div>
               </div>
@@ -185,10 +182,10 @@ export const AboutHero: React.FC<AboutHeroProps> = ({ onOpenFranchiseModal }) =>
                 <ShieldCheck size={18} style={{ color: '#8B5CF6' }} />
                 <div>
                   <div style={{ fontSize: '12px', fontWeight: 800, color: '#0F172A' }}>
-                    {productCount}+ Ready Formulations
+                    {productCount}+ Formulations
                   </div>
                   <div style={{ fontSize: '10px', color: '#64748B' }}>
-                    100% DCGI Approved Batch Stock
+                    Product Portfolio
                   </div>
                 </div>
               </div>

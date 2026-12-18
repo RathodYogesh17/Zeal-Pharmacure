@@ -1,50 +1,48 @@
 import React from 'react';
-import { ShieldCheck, Award, Users, FlaskConical, Smile, Network, Sparkles } from 'lucide-react';
-import { useSiteSettings } from '../../context/SiteSettingsContext';
+import { ShieldCheck, Pill, Users, FileCheck2, Handshake, Truck, Award, Sparkles } from 'lucide-react';
 import './HomeStyles.css';
 
 export const HomeWhyChooseUs: React.FC = () => {
-  const { productCount } = useSiteSettings();
   const cards = [
     {
-      title: 'WHO-GMP & cGMP Compliance',
-      desc: 'Formulated under rigorous international pharmaceutical guidelines ensuring zero-defect batch quality.',
+      title: 'Quality-Focused Manufacturing',
+      desc: 'Products manufactured at facilities following applicable pharmaceutical quality standards.',
       icon: <ShieldCheck size={24} style={{ color: '#2563EB' }} />,
       bg: '#EFF6FF',
       border: '#BFDBFE',
     },
     {
-      title: `${productCount}+ DCGI Formulations`,
-      desc: 'Broad therapeutic spectrum covering cardiac, derma, respiratory, orthopedic, pediatric, and chronic care.',
-      icon: <Award size={24} style={{ color: 'var(--zp-primary, #7C3AED)' }} />,
+      title: 'Diverse Product Portfolio',
+      desc: 'A wide range of pharmaceutical formulations across multiple therapeutic segments.',
+      icon: <Pill size={24} style={{ color: 'var(--zp-primary, #7C3AED)' }} />,
       bg: '#F5F3FF',
       border: '#DDD6FE',
     },
     {
-      title: 'Experienced Leadership',
-      desc: '33+ years guided by seasoned pharmaceutical executives, formulation scientists, and supply-chain leaders.',
+      title: 'Dedicated Business Support',
+      desc: 'Responsive assistance for stockist, distributor and bulk purchase enquiries.',
       icon: <Users size={24} style={{ color: '#0284C7' }} />,
       bg: '#F0F9FF',
       border: '#BAE6FD',
     },
     {
-      title: 'Modern Testing Laboratories',
-      desc: 'Every active formulation undergoes rigorous HPLC testing, microbiological screening, and stability trials.',
-      icon: <FlaskConical size={24} style={{ color: '#059669' }} />,
+      title: 'Product Documentation',
+      desc: 'Access to relevant product information, compositions and available documentation.',
+      icon: <FileCheck2 size={24} style={{ color: '#059669' }} />,
       bg: '#ECFDF5',
       border: '#A7F3D0',
     },
     {
-      title: '850+ Satisfied Partners',
-      desc: 'Trusted nationwide by authorized medical practitioners, hospital procurement units, and authorized Stockists / Distribution partners.',
-      icon: <Smile size={24} style={{ color: '#D97706' }} />,
+      title: 'Business Partnership Opportunities',
+      desc: 'Opportunities to develop long-term business relationships with Zeal Pharmacure.',
+      icon: <Handshake size={24} style={{ color: '#D97706' }} />,
       bg: '#FEF3C7',
       border: '#FDE68A',
     },
     {
-      title: 'Pan-India Express Distribution Network',
-      desc: 'Air-conditioned modern warehousing ensures seamless stock availability with zero backorders.',
-      icon: <Network size={24} style={{ color: '#DB2777' }} />,
+      title: 'Reliable Order & Distribution Support',
+      desc: 'Order coordination and distribution assistance to support business requirements.',
+      icon: <Truck size={24} style={{ color: '#DB2777' }} />,
       bg: '#FDF2F8',
       border: '#FCE7F3',
     },
@@ -62,11 +60,11 @@ export const HomeWhyChooseUs: React.FC = () => {
             </div>
 
             <h2 className="zp-home-testimonials-title">
-              Delivering Trusted <span className="highlight-gradient">Healthcare Solutions</span>
+              Why Partner with <span className="highlight-gradient">Zeal Pharmacure?</span>
             </h2>
 
             <p className="zp-home-testimonials-sub">
-              Committed to superior clinical efficacy, verified cGMP stability, and genuine stockists distribution partner protection.
+              Discover quality pharmaceutical products, a diverse product portfolio and dedicated business support designed to build strong, long-term partnerships with stockists and distributors.
             </p>
           </div>
 

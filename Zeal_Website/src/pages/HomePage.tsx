@@ -60,7 +60,7 @@ const getFallbackSlides = () => [
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const { openFranchiseModal, banners, certifications, faqs, testimonials, productCount } = useSiteSettings();
+  const { openFranchiseModal, banners, certifications, faqs, faqTitle, faqDescription, testimonials, productCount } = useSiteSettings();
 
   const [enquiryProduct, setEnquiryProduct] = useState<IProduct | null>(null);
   const [showStoryModal, setShowStoryModal] = useState(false);
@@ -192,8 +192,9 @@ export const HomePage: React.FC = () => {
       {/* 9. Franchise FAQ Accordion */}
       <FaqAccordion
         faqs={faqs}
+        title={faqTitle}
         headerType="executive"
-        subtitle="Transparent answers regarding authorized stockists distribution, minimum order requirements, and marketing collaterals."
+        subtitle={faqDescription}
       />
 
       {/* 10. Pre-Footer Monopoly Call-to-Action */}

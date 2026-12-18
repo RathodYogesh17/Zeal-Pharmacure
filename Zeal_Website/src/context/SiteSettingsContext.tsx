@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { ISiteSettings, IBannerItem, IFaqItem, ICertificationItem, IAboutContent, ITestimonialItem } from '../types';
-import { contentService, fallbackContactInfo, fallbackBanners, fallbackAbout, fallbackFaqs, fallbackCertifications } from '../api/contentService';
+import { contentService, fallbackContactInfo, fallbackBanners, fallbackAbout, fallbackFaqs, fallbackFaqTitle, fallbackFaqDescription, fallbackCertifications } from '../api/contentService';
 import { productService } from '../api/productService';
 
 export const fallbackTestimonials: ITestimonialItem[] = [
@@ -65,6 +65,8 @@ interface SiteSettingsContextType {
   banners: IBannerItem[];
   about: IAboutContent;
   faqs: IFaqItem[];
+  faqTitle: string;
+  faqDescription: string;
   certifications: ICertificationItem[];
   testimonials: ITestimonialItem[];
   productCount: number;
@@ -104,6 +106,8 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [banners, setBanners] = useState<IBannerItem[]>(() => getCachedData('banners', fallbackBanners));
   const [about, setAbout] = useState<IAboutContent>(() => getCachedData('about-us', fallbackAbout));
   const [faqs, setFaqs] = useState<IFaqItem[]>(() => getCachedData('faqs', fallbackFaqs));
+  const [faqTitle, setFaqTitle] = useState<string>(() => getCachedData('faqs_meta', { title: fallbackFaqTitle, description: fallbackFaqDescription }).title);
+  const [faqDescription, setFaqDescription] = useState<string>(() => getCachedData('faqs_meta', { title: fallbackFaqTitle, description: fallbackFaqDescription }).description);
   const [certifications, setCertifications] = useState<ICertificationItem[]>(() => getCachedData('certifications', fallbackCertifications));
   const [testimonials, setTestimonials] = useState<ITestimonialItem[]>(() => getCachedData('testimonials', fallbackTestimonials));
   const [productCount, setProductCount] = useState<number>(() => {
@@ -162,6 +166,13 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
         if (faqData?.items && Array.isArray(faqData.items)) {
           setFaqs(faqData.items);
           setCachedData('faqs', faqData.items);
+          const faqMeta = {
+            title: faqData.title || fallbackFaqTitle,
+            description: faqData.description || fallbackFaqDescription,
+          };
+          setFaqTitle(faqMeta.title);
+          setFaqDescription(faqMeta.description);
+          setCachedData('faqs_meta', faqMeta);
         }
 
         const certData = itemMap.get('certifications');
@@ -205,6 +216,8 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
         banners,
         about,
         faqs,
+        faqTitle,
+        faqDescription,
         certifications,
         testimonials,
         productCount,
