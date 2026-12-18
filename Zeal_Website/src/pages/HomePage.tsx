@@ -25,29 +25,35 @@ const DEFAULT_HERO_IMAGES = [
   '/banners/banner_promotional_kit.jpg',
 ];
 
-const getFallbackSlides = (productCount: number) => [
+const getFallbackSlides = () => [
   {
-    title: 'Partner with India’s Most Trusted Stockist Distribution Network',
-    subtitle: `Direct depot access to ${productCount}+ DCGI-approved pharmaceutical formulations with protected district margins, transparent wholesale pricing, and dedicated stockist support.`,
+    title: 'Become an Authorized Stockist with Zeal Pharmacure',
+    subtitle: 'Partner with Zeal Pharmacure to access a growing portfolio of quality pharmaceutical formulations, competitive wholesale opportunities and dedicated distribution support across India.',
     badge: 'WHO-GMP & DCGI COMPLIANT BULK DISTRIBUTION',
-    ctaText: 'Apply for Stockists Distribution',
+    ctaText: 'Become a Stockist',
     ctaLink: '/contact',
+    secondaryCtaText: 'Explore Products',
+    secondaryCtaLink: '/products',
     image: DEFAULT_HERO_IMAGES[0],
   },
   {
-    title: 'Ready Bulk Stock with Pan-India Distribution Network',
-    subtitle: 'Equipped with modern temperature-controlled warehousing at Surat ensuring computerized FEFO batch management, zero stockouts, and seamless transit across all states.',
+    title: 'Reliable Pharmaceutical Supply for Growing Distribution Businesses',
+    subtitle: 'Access a wide range of pharmaceutical formulations with organized inventory management, reliable dispatch and distribution support.',
     badge: 'PAN-INDIA DISTRIBUTION NETWORK',
-    ctaText: 'Explore Product Catalog',
+    ctaText: 'Explore Our Products',
     ctaLink: '/products',
+    secondaryCtaText: 'Become a Stockist',
+    secondaryCtaLink: '/contact',
     image: DEFAULT_HERO_IMAGES[1],
   },
   {
-    title: 'Accelerate Prescriptions with Free Visual Aids & Detailing Kits',
-    subtitle: 'Empower your field network with premium doctor visual aids, clinical LBLs, reminder cards, scientific product glossaries, and physician sample kits provided at zero cost.',
-    badge: 'COMPREHENSIVE B2B MARKETING COLLATERALS',
-    ctaText: 'Request Stockist Kit',
+    title: 'Grow Your Pharmaceutical Business with Dedicated Partner Support',
+    subtitle: 'Strengthen your market presence with promotional materials, product information resources and marketing support designed to help our distribution partners grow.',
+    badge: 'PARTNER GROWTH & MARKETING SUPPORT',
+    ctaText: 'Request Partner Support',
     ctaLink: '/contact',
+    secondaryCtaText: 'View Our Products',
+    secondaryCtaLink: '/products',
     image: DEFAULT_HERO_IMAGES[2],
   },
 ];
@@ -66,18 +72,30 @@ export const HomePage: React.FC = () => {
 
   // Combine CMS banners with default slides
   const heroSlides = useMemo(() => {
-    const fallback = getFallbackSlides(productCount);
+    const fallback = getFallbackSlides();
     if (!banners || banners.length === 0) return fallback;
-    return banners.map((b, i) => ({
-      title: b.title || fallback[0].title,
-      subtitle: b.subtitle ? b.subtitle.replace(/500\+/g, `${productCount}+`).replace(/250\+/g, `${productCount}+`) : fallback[0].subtitle,
-      badge: b.badge || fallback[0].badge,
-      ctaText: b.ctaText || 'Apply for Stockists Distribution',
-      ctaLink: b.ctaLink || '/contact',
-      image: b.imageUrl && !b.imageUrl.includes('unsplash') && (b.imageUrl.startsWith('http') || b.imageUrl.startsWith('/'))
-        ? b.imageUrl
-        : DEFAULT_HERO_IMAGES[i % DEFAULT_HERO_IMAGES.length],
-    }));
+    return banners.map((b, i) => {
+      const isLegacyCopy = i === 0
+        ? b.title?.startsWith('Partner with India')
+        : i === 1
+          ? b.title?.startsWith('Ready Bulk Stock with Pan-India Distribution Network')
+          : i === 2 && b.title?.startsWith('Accelerate Prescriptions with Free Visual Aids & Detailing Kits');
+      const defaultSlide = fallback[i] || fallback[0];
+      return {
+        title: isLegacyCopy ? defaultSlide.title : b.title || defaultSlide.title,
+        subtitle: isLegacyCopy
+          ? defaultSlide.subtitle
+          : b.subtitle ? b.subtitle.replace(/500\+/g, `${productCount}+`).replace(/250\+/g, `${productCount}+`) : defaultSlide.subtitle,
+        badge: isLegacyCopy ? defaultSlide.badge : b.badge || defaultSlide.badge,
+        ctaText: isLegacyCopy || !b.ctaText ? defaultSlide.ctaText : b.ctaText,
+        ctaLink: b.ctaLink || '/contact',
+        secondaryCtaText: isLegacyCopy ? defaultSlide.secondaryCtaText : b.secondaryCtaText,
+        secondaryCtaLink: isLegacyCopy ? defaultSlide.secondaryCtaLink : b.secondaryCtaLink,
+        image: b.imageUrl && !b.imageUrl.includes('unsplash') && (b.imageUrl.startsWith('http') || b.imageUrl.startsWith('/'))
+          ? b.imageUrl
+          : DEFAULT_HERO_IMAGES[i % DEFAULT_HERO_IMAGES.length],
+      };
+    });
   }, [banners, productCount]);
 
   useEffect(() => {

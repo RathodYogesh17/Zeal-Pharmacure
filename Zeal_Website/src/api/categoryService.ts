@@ -9,7 +9,7 @@ export const ALL_19_CATEGORIES: ICategory[] = [
   { _id: 'cat-ortho-pain', name: 'Orthopedics & Pain Management', slug: 'orthopedics-and-pain-management', productCount: 5, isActive: true },
   { _id: 'cat-derma', name: 'Dermatology & Skin Care', slug: 'dermatology-and-skin-care', productCount: 4, isActive: true },
   { _id: 'cat-thyroid', name: 'Endocrinology & Thyroid Care', slug: 'endocrinology-and-thyroid-care', productCount: 4, isActive: true },
-  { _id: 'cat-neuro-nerve', name: 'Neurology & Nerve Pain', slug: 'neurology-and-nerve-pain', productCount: 4, isActive: true },
+  { _id: 'cat-neuro-nerve', name: 'Neuropathy & Nerve Pain', slug: 'neurology-and-nerve-pain', productCount: 4, isActive: true },
   { _id: 'cat-anti-infect', name: 'Anti-infectives', slug: 'anti-infectives', productCount: 3, isActive: true },
   { _id: 'cat-neuro-brain', name: 'Neurology & Brain Health', slug: 'neurology-and-brain-health', productCount: 3, isActive: true },
   { _id: 'cat-uro', name: 'Urology & Prostate Health', slug: 'urology-and-prostate-health', productCount: 3, isActive: true },

@@ -396,6 +396,7 @@ export const AdminLayout: React.FC = () => {
               { to: '/admin/product-enquiries', title: 'Product Formulation Enquiries', label: 'Product Enquiries', icon: Pill, perm: 'product_enquiry:view' },
               { to: '/admin/stockist-enquiries', title: 'Stockist Distribution Enquiries', label: 'Stockist Enquiries', icon: Building2, perm: ['stockist_enquiry:view', 'sales_enquiry:view', 'franchise_enquiry:view'] },
               { to: '/admin/career-enquiries', title: 'Career Applications & ATS', label: 'Career Enquiries', icon: Briefcase, perm: ['job:view', 'application:view', 'career:view', 'hr:view'] },
+              { to: '/admin/careers', title: 'Career Applications & Recruitment', label: 'Career Applications', icon: Briefcase, perm: ['job:view', 'application:view', 'career:view', 'hr:view'] },
               { to: '/admin/gallery', title: 'Media Gallery & Assets', label: 'Gallery', icon: GalleryIcon, perm: ['gallery:view', 'media:view'] },
               { to: '/admin/cms', title: 'Website Content', label: 'Website Content', icon: Palette, perm: 'cms:view' },
               { to: '/admin/categories', title: 'Categories & Divisions', label: 'Categories & Divisions', icon: Layers, perm: 'category:view' },

@@ -488,20 +488,20 @@ export const ProductsPage: React.FC = () => {
     return [
       { value: 'ALL', label: 'All Therapeutic Divisions', count: products.length },
       ...categories.map(c => {
-        const liveCount =
-          categoryCounts[c.slug.toLowerCase().trim()] ||
-          categoryCounts[c.name.toLowerCase().trim()] ||
-          categoryCounts[String(c._id)] ||
-          c.productCount ||
-          0;
+        const liveCount = products.length > 0
+          ? categoryCounts[c.slug.toLowerCase().trim()] ??
+            categoryCounts[c.name.toLowerCase().trim()] ??
+            categoryCounts[String(c._id)] ??
+            0
+          : c.productCount ?? 0;
         return {
           value: c.slug,
-          label: c.name,
+          label: c.slug === 'neurology-and-nerve-pain' ? 'Neuropathy & Nerve Pain' : c.name,
           count: liveCount,
         };
       }),
     ];
-  }, [categories, products.length, categoryCounts]);
+  }, [categories, products, categoryCounts]);
 
   // Dynamic Dosage Live Counts & Options
   const dosageCounts = useMemo(() => {
@@ -560,8 +560,8 @@ export const ProductsPage: React.FC = () => {
       <section className="zp-container" style={{ marginTop: '48px', marginBottom: '64px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '26px' }}>
           <SectionHeader
-            title="Pharmaceutical Formulations Portfolio"
-            subtitle="Explore WHO-GMP finished formulations ready for wholesale dispatch and authorized stockists distribution"
+            title="Explore Our Pharmaceutical Product Portfolio"
+            subtitle="Discover our diverse range of pharmaceutical products across multiple therapeutic segments, developed to meet diverse healthcare needs."
             align="left"
             style={{ marginBottom: 0 }}
           />
@@ -801,7 +801,7 @@ export const ProductsPage: React.FC = () => {
       />
 
       {/* Pre-Footer Banner */}
-      <PreFooterBanner />
+      <PreFooterBanner heading="Grow Your Business with Zeal Pharmacure" primaryCtaText="Become a Stockist" />
 
       {/* Single Product Enquiry Modal */}
       <SingleProductEnquiryModal

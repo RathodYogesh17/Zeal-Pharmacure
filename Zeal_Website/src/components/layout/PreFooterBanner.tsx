@@ -2,7 +2,12 @@ import React from 'react';
 import { ArrowRight, PhoneCall, Sparkles, Award, Truck, CheckCircle2 } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 
-export const PreFooterBanner: React.FC = () => {
+interface PreFooterBannerProps {
+  heading?: string;
+  primaryCtaText?: string;
+}
+
+export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, primaryCtaText }) => {
   const { settings, openFranchiseModal, productCount } = useSiteSettings();
 
   const helplineNumber = settings.salesHelpline || settings.phone || '+91 9909160190';
@@ -97,17 +102,21 @@ export const PreFooterBanner: React.FC = () => {
               letterSpacing: '-0.8px',
             }}
           >
-            Let’s Build a{' '}
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 50%, #A78BFA 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              Healthier Tomorrow
-            </span>{' '}
-            Together
+            {heading || (
+              <>
+              Let’s Build a{' '}
+              <span
+                style={{
+                  background: 'linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 50%, #A78BFA 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                Healthier Tomorrow
+              </span>{' '}
+              Together
+              </>
+            )}
           </h2>
 
           <p
@@ -252,7 +261,7 @@ export const PreFooterBanner: React.FC = () => {
                 e.currentTarget.style.boxShadow = '0 8px 22px -3px rgba(124, 58, 237, 0.55)';
               }}
             >
-              <span>{settings.primaryCtaText || 'Apply for Stockists / Distribution'}</span>
+              <span>{primaryCtaText || settings.primaryCtaText || 'Apply for Stockists / Distribution'}</span>
               <ArrowRight size={17} />
             </button>
 

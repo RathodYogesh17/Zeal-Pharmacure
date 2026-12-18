@@ -123,8 +123,10 @@ export const AdminCmsPage: React.FC = () => {
       subtitle: 'Authorized stockists distribution rights across key therapeutic sectors.',
       badge: 'New Division',
       imageUrl: '',
-      ctaText: 'Enquire for Stockists',
+      ctaText: 'Become a Stockist',
       ctaLink: '/contact',
+      secondaryCtaText: 'Explore Products',
+      secondaryCtaLink: '/products',
       isActive: true,
       sortOrder: bannerList.length + 1,
     };
@@ -1231,6 +1233,17 @@ export const AdminCmsPage: React.FC = () => {
                   onChange={handleBannerChange}
                   className="cms-input"
                 />
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+              <div>
+                <label className="cms-label"><MousePointerClick size={14} style={{ color: '#64748B' }} /><span>Secondary CTA Button Text</span></label>
+                <input type="text" name="secondaryCtaText" placeholder="e.g. Explore Products" value={bannerItem.secondaryCtaText || ''} onChange={handleBannerChange} className="cms-input" />
+              </div>
+              <div>
+                <label className="cms-label"><Globe size={14} style={{ color: '#6828DC' }} /><span>Secondary CTA Button Link</span></label>
+                <input type="text" name="secondaryCtaLink" placeholder="e.g. /products" value={bannerItem.secondaryCtaLink || ''} onChange={handleBannerChange} className="cms-input" />
               </div>
             </div>
 

@@ -76,7 +76,7 @@ const PRIMARY_12_CONFIGS: PrimaryCategoryConfig[] = [
   },
   {
     slug: 'neurology-and-nerve-pain',
-    name: 'Neurology & Nerve Pain',
+    name: 'Neuropathy & Nerve Pain',
     defaultCount: 4,
     icon: <Zap size={26} strokeWidth={2.2} />,
   },
@@ -124,7 +124,7 @@ export const HomeCategoriesGrid: React.FC<HomeCategoriesGridProps> = ({ categori
     return {
       _id: liveCat?._id || cfg.slug,
       slug: liveCat?.slug || cfg.slug,
-      name: liveCat?.name || cfg.name,
+      name: cfg.slug === 'neurology-and-nerve-pain' ? cfg.name : liveCat?.name || cfg.name,
       formulationCount: `${count}+ Formulations`,
       icon: cfg.icon,
     };

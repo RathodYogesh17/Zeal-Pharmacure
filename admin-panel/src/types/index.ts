@@ -453,6 +453,8 @@ export interface IBannerItem {
   imageUrl?: string;
   ctaText?: string;
   ctaLink?: string;
+  secondaryCtaText?: string;
+  secondaryCtaLink?: string;
   sortOrder?: number;
   order?: number;
   isActive?: boolean;
