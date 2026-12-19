@@ -119,10 +119,12 @@ export const AdminCareersPage: React.FC = () => {
     experienceRequired: '1 - 3 Years',
     salaryRange: '₹3.0 LPA - ₹4.5 LPA',
     openingsCount: 2,
-    qualificationRequired: 'B.Pharma / D.Pharma / Graduate',
+    qualificationRequired: 'B.Pharma / D.Pharma (State Pharmacy Council License)',
     description: '',
-    responsibilitiesText: '• Medicine-related supervision across storage and dispatch.\n• Check incoming and outgoing batch numbers and expiry dates.\n• Maintain regulatory registers and Good Storage Practices.',
-    requirementsText: '• Relevant pharmaceutical wholesale / stockist experience.\n• Punctual, accurate, and disciplined teamwork.\n• Good communication and verification skills.',
+    responsibilitiesText:
+      '• Sales & Purchase Management\n• Manufacture Coordination\n• Product & Order Management\n• Logistics Management & Documentation\n• Supplier & Payment Coordination\n• Administrative Management',
+    requirementsText:
+      '• Good Communication & Coordination Skill\n• Knowledge of MS Excel, MS Word and Email communication\n• Strong organisational and multitasking abilities\n• Basic understanding of sales, purchase and logistics operations\n• Good follow-up, negotiation and problem-solving skills\n• Ability to manage responsibilities independently',
     applicationEmail: 'careers@zealpharma.com',
     applicationDeadline: '',
     isFeatured: false,

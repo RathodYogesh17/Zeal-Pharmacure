@@ -302,22 +302,21 @@ export const CAREER_DEPARTMENTS = [
 ] as const;
 
 export const PHARMACIST_VERIFIED_RESPONSIBILITIES = [
-  'Pharmaceutical Product Documentation.',
-  'Purchase & Inventory Coordination.',
-  'Batch Number & Expiry Monitoring.',
-  'Product Storage & Stock Management.',
-  'Third-Party Manufacturing Partner Coordination.',
-  'Regulatory Documentation & Quality Compliance.',
+  'Sales & Purchase Management',
+  'Manufacture Coordination',
+  'Product & Order Management',
+  'Logistics Management & Documentation',
+  'Supplier & Payment Coordination',
+  'Administrative Management',
 ];
 
 export const PHARMACIST_VERIFIED_ELIGIBILITY = [
-  'B.Pharm / D.Pharm with applicable registration.',
-  'Good communication and coordination skills.',
-  'Knowledge of MS Excel, MS Word and email communication.',
-  'Understanding of pharmaceutical inventory and stock management.',
-  'Strong organisational and multitasking abilities.',
-  'Basic understanding of pharmaceutical procurement and distribution operations.',
-  'Good follow-up and problem-solving skills.',
+  'Good Communication & Coordination Skill',
+  'Knowledge of MS Excel, MS Word and Email communication',
+  'Strong organisational and multitasking abilities',
+  'Basic understanding of sales, purchase and logistics operations',
+  'Good follow-up, negotiation and problem-solving skills',
+  'Ability to manage responsibilities independently',
 ];
 
 export const stripHtmlTags = (val?: string): string => {
@@ -373,7 +372,7 @@ export const normalizeJobOpeningDisplay = (job: IJobOpening): IJobOpening => {
     location: cleanedLocation,
     qualificationRequired:
       job.qualificationRequired?.trim() ||
-      'B.Pharm / D.Pharm with applicable State Pharmacy Council Registration',
+      'B.Pharma / D.Pharma (State Pharmacy Council License)',
     responsibilities:
       cleanedResponsibilities.length > 0
         ? cleanedResponsibilities
