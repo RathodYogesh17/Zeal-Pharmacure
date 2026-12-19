@@ -95,7 +95,7 @@ export const ProductDetailRelated: React.FC<ProductDetailRelatedProps> = ({
         badgeIcon={<Layers size={13} />}
         title={`Related Formulations in ${categoryName}`}
         titleLevel="h3"
-        subtitle={`Showing 4 complementary formulations matching the ${categoryName} therapeutic segment.`}
+        subtitle={`Showing ${relatedProducts.length} complementary formulation${relatedProducts.length === 1 ? '' : 's'} matching the ${categoryName} therapeutic segment.`}
         actionLink={`/products${categorySlug ? `?category=${categorySlug}` : ''}`}
         actionText={`Explore All ${categoryName}`}
         style={{ marginBottom: '24px', paddingBottom: '16px', borderBottom: '2px solid #E2E8F0' }}

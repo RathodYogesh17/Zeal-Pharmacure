@@ -147,7 +147,7 @@ export const RegisterPage: React.FC = () => {
             clearFieldError('name');
           }}
           error={fieldErrors.name}
-          placeholder="e.g. Rahul Sharma"
+          placeholder="Enter Your Full Name"
           icon={User}
         />
 
@@ -163,7 +163,7 @@ export const RegisterPage: React.FC = () => {
             clearFieldError('email');
           }}
           error={fieldErrors.email}
-          placeholder="name@example.com"
+          placeholder="Enter Your Email Address"
           icon={Mail}
         />
 
@@ -179,7 +179,7 @@ export const RegisterPage: React.FC = () => {
             clearFieldError('phone');
           }}
           error={fieldErrors.phone}
-          placeholder="e.g. 9876543210 (10 digits)"
+          placeholder="Enter Your 10-Digit Mobile Number"
           icon={Phone}
         />
 

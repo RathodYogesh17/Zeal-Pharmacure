@@ -2,6 +2,20 @@ import React from 'react';
 import { Pill, Sparkles, Droplets, Syringe } from 'lucide-react';
 import type { IJobOpening, IProduct } from '../types';
 
+export const VERIFIED_CORPORATE_ADDRESS =
+  '7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam, Surat – 395010, Gujarat, India';
+
+export const VERIFIED_GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/Fyn1U464AMUPgTPH7';
+
+export const VERIFIED_GOOGLE_MAPS_EMBED_URL =
+  'https://www.google.com/maps?q=21.1979532,72.8670327&z=16&output=embed';
+
+export const buildWhatsAppBusinessUrl = (phone: string, message: string): string => {
+  const digits = (phone || '').replace(/[^0-9]/g, '');
+  const waPhone = digits.length === 10 ? `91${digits}` : digits;
+  return `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
+};
+
 export const PACK_UNIT_OPTIONS = [
   { value: 'Boxes', label: 'Boxes' },
   { value: 'Strips', label: 'Strips' },
@@ -203,11 +217,12 @@ export const validateB2BCustomerFields = (
 
   const effectivePhone = data.phone.trim() || fallbackUser?.phone || '';
   const rawDigits = effectivePhone.replace(/[\s\-\(\)\+]/g, '');
-  const cleanPhone = rawDigits.length > 10 && rawDigits.startsWith('91') ? rawDigits.slice(2) : rawDigits;
+  const withoutCountry = rawDigits.length === 12 && rawDigits.startsWith('91') ? rawDigits.slice(2) : rawDigits;
+  const cleanPhone = withoutCountry.length === 11 && withoutCountry.startsWith('0') ? withoutCountry.slice(1) : withoutCountry;
   if (!rawDigits) {
     errors.phone = 'Mobile number is required';
-  } else if (!/^[0-9]{10}$/.test(cleanPhone)) {
-    errors.phone = 'Please enter a valid 10-digit mobile number';
+  } else if (!/^[6-9][0-9]{9}$/.test(cleanPhone)) {
+    errors.phone = 'Please enter a valid 10-digit Indian mobile number';
   }
 
   const effectiveEmail = data.email.trim() || fallbackUser?.email || '';

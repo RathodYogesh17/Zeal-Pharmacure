@@ -2,28 +2,25 @@ import React, { useState } from 'react';
 import { Building2, Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { useAuth } from '../../context/AuthContext';
+import { validateB2BCustomerFields } from '../../utils/pharmaUtils';
 import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
+
+export interface ProductLeadFormState {
+  fullName: string;
+  phone: string;
+  email: string;
+  companyName: string;
+  city: string;
+  state: string;
+  drugLicenseNumber: string;
+  quantity: string;
+  message: string;
+}
 
 interface ProductDetailLeadFormProps {
   product: IProduct;
-  leadForm: {
-    fullName: string;
-    phone: string;
-    email: string;
-    city: string;
-    state: string;
-    drugLicenseNumber: string;
-    message: string;
-  };
-  setLeadForm: React.Dispatch<React.SetStateAction<{
-    fullName: string;
-    phone: string;
-    email: string;
-    city: string;
-    state: string;
-    drugLicenseNumber: string;
-    message: string;
-  }>>;
+  leadForm: ProductLeadFormState;
+  setLeadForm: React.Dispatch<React.SetStateAction<ProductLeadFormState>>;
   submittingLead: boolean;
   leadSuccess: string;
   leadError: string;
@@ -40,54 +37,43 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
   handleLeadSubmit,
 }) => {
   const { user } = useAuth();
+  const [privacyConsent, setPrivacyConsent] = useState(true);
   const [fieldErrors, setFieldErrors] = useState<{
     fullName?: string;
     phone?: string;
     email?: string;
     city?: string;
     state?: string;
+    quantity?: string;
+    consent?: string;
   }>({});
 
-  const handleInputChange = (field: keyof typeof leadForm, val: string) => {
-    setLeadForm(prev => ({ ...prev, [field]: val }));
+  const handleInputChange = (field: keyof ProductLeadFormState, val: string) => {
+    setLeadForm((prev) => ({ ...prev, [field]: val }));
     if (fieldErrors[field as keyof typeof fieldErrors]) {
-      setFieldErrors(prev => ({ ...prev, [field]: undefined }));
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
     }
   };
 
   const onSubmitLocal = (e: React.FormEvent) => {
     e.preventDefault();
-    const errs: typeof fieldErrors = {};
+    const validation = validateB2BCustomerFields(
+      {
+        fullName: leadForm.fullName,
+        phone: leadForm.phone,
+        email: leadForm.email,
+        city: leadForm.city,
+        state: leadForm.state,
+      },
+      user
+    );
 
-    const effName = leadForm.fullName.trim() || user?.name || '';
-    if (!effName) {
-      errs.fullName = 'Full name is required';
-    } else if (effName.length < 2) {
-      errs.fullName = 'Name must be at least 2 characters';
+    const errs: typeof fieldErrors = { ...validation.errors };
+    if (!leadForm.quantity.trim()) {
+      errs.quantity = 'Required quantity is required';
     }
-
-    const effPhone = leadForm.phone.trim() || user?.phone || '';
-    const rawDigits = effPhone.replace(/[\s\-\(\)\+]/g, '');
-    const cleanPhone = rawDigits.length > 10 && rawDigits.startsWith('91') ? rawDigits.slice(2) : rawDigits;
-    if (!rawDigits) {
-      errs.phone = 'Mobile number is required';
-    } else if (!/^[0-9]{10}$/.test(cleanPhone)) {
-      errs.phone = 'Please enter a valid 10-digit mobile number';
-    }
-
-    const effEmail = leadForm.email.trim() || user?.email || '';
-    if (!effEmail) {
-      errs.email = 'Email address is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(effEmail)) {
-      errs.email = 'Please enter a valid email address';
-    }
-
-    if (!leadForm.city.trim()) {
-      errs.city = 'Target district / city is required';
-    }
-
-    if (!leadForm.state.trim()) {
-      errs.state = 'State is required';
+    if (!privacyConsent) {
+      errs.consent = 'Please accept the privacy consent before submitting';
     }
 
     if (Object.keys(errs).length > 0) {
@@ -98,12 +84,12 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
     handleLeadSubmit(e);
   };
 
-  const getInputStyle = (field: keyof typeof fieldErrors) => ({
+  const getInputStyle = (field?: keyof typeof fieldErrors) => ({
     width: '100%',
     padding: '11px 14px',
     borderRadius: '10px',
-    border: fieldErrors[field] ? '1.5px solid #EF4444' : '1.5px solid #CBD5E1',
-    boxShadow: fieldErrors[field] ? '0 0 0 3px rgba(239, 68, 68, 0.12)' : 'none',
+    border: field && fieldErrors[field] ? '1.5px solid #EF4444' : '1.5px solid #CBD5E1',
+    boxShadow: field && fieldErrors[field] ? '0 0 0 3px rgba(239, 68, 68, 0.12)' : 'none',
     fontSize: '13.5px',
     outline: 'none',
     background: '#F8FAFC',
@@ -121,7 +107,7 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
   };
 
   return (
-    <div className="zp-product-leadform-card">
+    <div id="product-stockist-enquiry-form" className="zp-product-leadform-card">
       <div
         style={{
           display: 'flex',
@@ -152,10 +138,10 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
           </div>
           <div>
             <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
-              Stockists Distribution Inquiry
+              Stockist Distribution &amp; Wholesale Enquiry
             </h3>
             <p style={{ fontSize: '13px', color: '#64748B', margin: '3px 0 0 0' }}>
-              Apply for authorized stockist rights for <strong>{product.name}</strong> in your territory.
+              Enquire for authorized stockist partnership or bulk supply of <strong>{product.name}</strong>.
             </p>
           </div>
         </div>
@@ -175,7 +161,7 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
           }}
         >
           <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981' }} />
-          Authorized Stockists Distribution Available
+          Stockist &amp; Wholesale Desk
         </div>
       </div>
 
@@ -229,7 +215,7 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
             </label>
             <input
               type="text"
-              placeholder="e.g. Ramesh Patel"
+              placeholder="Enter Your Full Name"
               value={leadForm.fullName}
               onChange={(e) => handleInputChange('fullName', e.target.value)}
               style={getInputStyle('fullName')}
@@ -239,11 +225,11 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
 
           <div>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
-              Phone / WhatsApp Number *
+              Mobile Number *
             </label>
             <input
               type="tel"
-              placeholder="+91 98765 43210"
+              placeholder="Enter Your 10-Digit Mobile Number"
               value={leadForm.phone}
               onChange={(e) => handleInputChange('phone', e.target.value)}
               style={getInputStyle('phone')}
@@ -257,12 +243,25 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
             </label>
             <input
               type="email"
-              placeholder="pharma@distributor.com"
+              placeholder="Enter Your Business Email"
               value={leadForm.email}
               onChange={(e) => handleInputChange('email', e.target.value)}
               style={getInputStyle('email')}
             />
             {renderError('email')}
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              Business / Pharmacy Name (Optional)
+            </label>
+            <input
+              type="text"
+              placeholder="Enter Your Business / Pharmacy Name"
+              value={leadForm.companyName}
+              onChange={(e) => handleInputChange('companyName', e.target.value)}
+              style={getInputStyle()}
+            />
           </div>
 
           <div>
@@ -274,26 +273,31 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
               placeholder="e.g. 20B/21B..."
               value={leadForm.drugLicenseNumber}
               onChange={(e) => handleInputChange('drugLicenseNumber', e.target.value)}
-              style={{
-                width: '100%',
-                padding: '11px 14px',
-                borderRadius: '10px',
-                border: '1.5px solid #CBD5E1',
-                fontSize: '13.5px',
-                outline: 'none',
-                background: '#F8FAFC',
-                boxSizing: 'border-box',
-              }}
+              style={getInputStyle()}
             />
           </div>
 
           <div>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
-              Target District / City *
+              Required Quantity *
             </label>
             <input
               type="text"
-              placeholder="e.g. Rajkot"
+              placeholder="e.g. 100 Packs"
+              value={leadForm.quantity}
+              onChange={(e) => handleInputChange('quantity', e.target.value)}
+              style={getInputStyle('quantity')}
+            />
+            {renderError('quantity')}
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+              District / City *
+            </label>
+            <input
+              type="text"
+              placeholder="Enter Your District / City"
               value={leadForm.city}
               onChange={(e) => handleInputChange('city', e.target.value)}
               style={getInputStyle('city')}
@@ -307,7 +311,7 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
             </label>
             <input
               type="text"
-              placeholder="e.g. Gujarat"
+              placeholder="Enter Your State"
               value={leadForm.state}
               onChange={(e) => handleInputChange('state', e.target.value)}
               style={getInputStyle('state')}
@@ -318,11 +322,11 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
 
         <div>
           <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
-            Specific Requirement / Message (Optional)
+            Purchase Requirement / Message (Optional)
           </label>
           <textarea
             rows={3}
-            placeholder={`Mention any target territory, estimated monthly volumes, or current portfolio for ${product.name}...`}
+            placeholder={`Share your target district, bulk requirement, or stockist queries for ${product.name}...`}
             value={leadForm.message}
             onChange={(e) => setLeadForm({ ...leadForm, message: e.target.value })}
             style={{
@@ -334,14 +338,33 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
               outline: 'none',
               background: '#F8FAFC',
               resize: 'vertical',
+              boxSizing: 'border-box',
             }}
           />
+        </div>
+
+        <div>
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontSize: '12.5px', color: '#475569' }}>
+            <input
+              type="checkbox"
+              checked={privacyConsent}
+              onChange={(e) => {
+                setPrivacyConsent(e.target.checked);
+                if (fieldErrors.consent) setFieldErrors((prev) => ({ ...prev, consent: undefined }));
+              }}
+              style={{ marginTop: '3px', accentColor: '#7C3AED' }}
+            />
+            <span>
+              I agree to allow Zeal Pharmacure to contact me via phone, WhatsApp, or email regarding this stockist &amp; wholesale product enquiry.
+            </span>
+          </label>
+          {renderError('consent')}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', marginTop: '4px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#64748B' }}>
             <ShieldCheck size={18} color="#10B981" style={{ flexShrink: 0 }} />
-            <span>Stockists Distribution Agreement &amp; Promotional Input Kit Included</span>
+            <span>Direct Surat Business Development Desk • Trade Pricing via Enquiry</span>
           </div>
 
           <button
@@ -361,7 +384,7 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
             }}
           >
             <Send size={16} />
-            <span>{submittingLead ? 'Submitting Details...' : 'Request Stockists Distribution'}</span>
+            <span>{submittingLead ? 'Submitting Enquiry...' : 'Submit Stockist Enquiry'}</span>
           </button>
         </div>
       </form>

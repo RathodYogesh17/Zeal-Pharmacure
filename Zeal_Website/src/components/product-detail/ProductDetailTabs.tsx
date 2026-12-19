@@ -11,13 +11,17 @@ import {
   HelpCircle,
   ShieldAlert,
   Award,
-  CheckCircle2,
   Sparkles,
-  BarChart3,
-  UserCheck,
+  Download,
   Building2,
 } from 'lucide-react';
 import type { IProduct } from '../../types';
+import {
+  VERIFIED_CORPORATE_ADDRESS,
+  getProductPackDisplay,
+  hasProductDossier,
+} from '../../utils/pharmaUtils';
+import { getMediaUrl } from '../../utils/mediaUtils';
 
 interface ProductDetailTabsProps {
   product: IProduct;
@@ -44,15 +48,6 @@ interface ProductDetailTabsProps {
   handleReviewSubmit: (e: React.FormEvent) => void;
 }
 
-const BENCHMARK_MATRIX = [
-  { feature: 'Bioavailability & Plasma Peak', desc: 'Rapid gastrointestinal dissolution with high bio-equivalence', standard: 'Micronized USP/IP standard active', rating: 4.9, stars: 5, verdict: '⭐ Best Feature (Peak Action)', badgeBg: '#FEF3C7', badgeColor: '#92400E' },
-  { feature: 'Packaging Barrier (Alu-Alu / Blister)', desc: 'Cold-formed tropical foil protecting against humidity and oxidation', standard: 'USP <671> moisture-proof packaging', rating: 5.0, stars: 5, verdict: '⭐ Best Feature (Zero Degradation)', badgeBg: '#DCFCE7', badgeColor: '#166534' },
-  { feature: 'Active Assay Potency & Purity', desc: 'Tested through high-pressure liquid chromatography (HPLC)', standard: '99.8% assay purity consistency', rating: 5.0, stars: 5, verdict: '✓ Export Pharmacopoeia Grade', badgeBg: '#EDE9FE', badgeColor: '#7C3AED' },
-  { feature: 'Gastric Tolerance & Safety Profile', desc: 'Buffered non-irritating composition with high therapeutic compliance', standard: 'Physician approved tolerance trials', rating: 4.8, stars: 5, verdict: '✓ High Prescription Compliance', badgeBg: '#E0F2FE', badgeColor: '#0369A1' },
-  { feature: 'Batch-to-Batch Shelf Stability', desc: 'Passed real-time and accelerated thermal stability protocols', standard: '24-36 Months shelf-life certified', rating: 4.9, stars: 5, verdict: '✓ Stability Validated', badgeBg: '#F1F5F9', badgeColor: '#475569' },
-  { feature: 'Distributor Demand & Supply Support', desc: 'Organized inventory and dispatch support for stockists and distributors', standard: 'Stockist & wholesale trade supply', rating: 4.9, stars: 5, verdict: '✓ Reliable Distribution', badgeBg: '#FEF3C7', badgeColor: '#B45309' },
-];
-
 export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
   product,
   categoryName,
@@ -66,27 +61,29 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
   handleReviewSubmit,
 }) => {
   const [hoverRating, setHoverRating] = useState<number | null>(null);
+  const packDisplay = getProductPackDisplay(product.packaging, product.packSize);
+  const dossierAvailable = hasProductDossier(product);
 
   const indicationList = Array.isArray(product.indicationTags) && product.indicationTags.length > 0
     ? product.indicationTags
     : Array.isArray(product.indications) && product.indications.length > 0
-    ? product.indications.map((i: any) => typeof i === 'string' ? i : i.name)
-    : [
-        `${categoryName} Efficacy`,
-        'Physician Prescribed Dosage',
-        'Clinical Stability Verified',
-        'High Therapeutic Efficacy',
-        'Targeted Symptomatic Relief',
-      ];
+    ? product.indications.map((i: any) => typeof i === 'string' ? i : i.name).filter(Boolean)
+    : [];
 
   return (
     <div className="zp-tabs-wrapper">
       {/* 3 EQUAL TABS WITHOUT HORIZONTAL SCROLLBAR ON DESKTOP, SCROLLABLE/TOUCH ON MOBILE */}
       <div className="zp-tabs-header">
         {[
-          { id: 'clinical' as const, label: '1. Pharmacology & Safety', icon: <FileText size={16} /> },
+          { id: 'clinical' as const, label: '1. Pharmacology & Profile', icon: <FileText size={16} /> },
           { id: 'commercial' as const, label: '2. Commercial & Packaging', icon: <Package size={16} /> },
-          { id: 'reviews' as const, label: `3. Doctor Reviews (${product.totalReviews || 4})`, icon: <Star size={16} /> },
+          {
+            id: 'reviews' as const,
+            label: product.totalReviews && product.totalReviews > 0
+              ? `3. Doctor Information (${product.totalReviews})`
+              : '3. Doctor Information',
+            icon: <Star size={16} />,
+          },
         ].map((t) => (
           <button
             key={t.id}
@@ -243,35 +240,41 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
 
               <div>
                 <strong style={{ fontSize: '13.5px', color: '#065F46', display: 'block', marginBottom: '10px' }}>
-                  Approved Clinical Indications:
+                  Therapeutic Indications &amp; Clinical Scope:
                 </strong>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
-                    gap: '10px',
-                  }}
-                >
-                  {indicationList.map((ind, i) => (
-                    <div
-                      key={i}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        fontSize: '13px',
-                        color: '#1E293B',
-                        background: '#FFFFFF',
-                        padding: '8px 12px',
-                        borderRadius: '8px',
-                        border: '1px solid #D1FAE5',
-                      }}
-                    >
-                      <Check size={15} color="#059669" />
-                      <span>{ind}</span>
-                    </div>
-                  ))}
-                </div>
+                {indicationList.length > 0 ? (
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
+                      gap: '10px',
+                    }}
+                  >
+                    {indicationList.map((ind, i) => (
+                      <div
+                        key={i}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          fontSize: '13px',
+                          color: '#1E293B',
+                          background: '#FFFFFF',
+                          padding: '8px 12px',
+                          borderRadius: '8px',
+                          border: '1px solid #D1FAE5',
+                        }}
+                      >
+                        <Check size={15} color="#059669" />
+                        <span>{ind}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div style={{ fontSize: '13.5px', color: '#334155', background: '#FFFFFF', padding: '12px 14px', borderRadius: '8px', border: '1px solid #D1FAE5' }}>
+                    Indicated for clinical use strictly as prescribed by a registered medical practitioner in accordance with product labeling and therapeutic category ({categoryName}).
+                  </div>
+                )}
               </div>
             </div>
 
@@ -326,8 +329,14 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                   <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
                     {product.precautions ||
                       product.warnings ||
-                      'Contraindicated in patients with known hypersensitivity to any of the active or inactive excipients. Caution advised in patients with compromised hepatic or renal clearance.'}
+                      product.contraindications ||
+                      'Use strictly under medical supervision. Avoid self-medication and review approved prescribing information for contraindications or drug interactions.'}
                   </p>
+                  {product.contraindications && product.precautions && (
+                    <p style={{ fontSize: '13px', color: '#475569', lineHeight: 1.6, margin: '8px 0 0 0' }}>
+                      <strong>Contraindications:</strong> {product.contraindications}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -349,23 +358,22 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 </div>
                 <div>
                   <strong style={{ fontSize: '14px', color: '#0F172A', display: 'block', marginBottom: '4px' }}>
-                    Tolerance &amp; Side Effects:
+                    Side Effects &amp; Special Populations:
                   </strong>
-                  <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.6, margin: '0 0 10px 0' }}>
+                  <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
                     {product.sideEffects ||
-                      'Generally well tolerated at prescribed therapeutic dosages. Transient mild gastrointestinal symptoms may occur in sensitive individuals.'}
+                      'Consult a healthcare professional immediately if any adverse reactions or hypersensitivity occur during therapy.'}
                   </p>
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                    <span style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '3px 8px', borderRadius: '6px', fontSize: '11.5px', color: '#475569', fontWeight: 600 }}>
-                      Non-Sedative
-                    </span>
-                    <span style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '3px 8px', borderRadius: '6px', fontSize: '11.5px', color: '#475569', fontWeight: 600 }}>
-                      GMP Batch Verified
-                    </span>
-                    <span style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '3px 8px', borderRadius: '6px', fontSize: '11.5px', color: '#475569', fontWeight: 600 }}>
-                      Gluten-Free Excipients
-                    </span>
-                  </div>
+                  {(product.pregnancyInfo || product.lactationInfo) && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '8px', fontSize: '12.5px', color: '#475569' }}>
+                      {product.pregnancyInfo && (
+                        <div><strong>Pregnancy:</strong> {product.pregnancyInfo}</div>
+                      )}
+                      {product.lactationInfo && (
+                        <div><strong>Lactation:</strong> {product.lactationInfo}</div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -413,8 +421,13 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 </p>
                 <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                   <span style={{ background: '#FAF5FF', color: 'var(--zp-primary)', padding: '5px 12px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 700, border: '1px solid #DDD6FE' }}>
-                    Packaging: {product.packaging || 'Standard Packaging'}
+                    Packaging: {packDisplay}
                   </span>
+                  {product.mrp !== undefined && product.mrp !== null && (
+                    <span style={{ background: '#FFFBEB', color: '#B45309', padding: '5px 12px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 700, border: '1px solid #FDE68A' }}>
+                      MRP: ₹{product.mrp.toLocaleString('en-IN')}
+                    </span>
+                  )}
                   <span style={{ background: '#ECFDF5', color: '#059669', padding: '5px 12px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 700, border: '1px solid #A7F3D0' }}>
                     Third-Party Quality Sourcing
                   </span>
@@ -472,7 +485,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                     Surat Central Logistics Depot
                   </div>
                   <div style={{ fontSize: '12px', color: '#64748B', marginTop: '2px' }}>
-                    7015 - A, 7TH FLOOR, BTM, Punagam, Surat-395010 (Gujarat)
+                    {VERIFIED_CORPORATE_ADDRESS}
                   </div>
                 </div>
               </div>
@@ -498,224 +511,95 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
           </div>
         )}
 
-        {/* TAB 3: DOCTOR REVIEWS & CLINICAL RATINGS */}
+        {/* TAB 3: DOCTOR INFORMATION & VERIFIED FEEDBACK */}
         {activeTab === 'reviews' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-            {/* Header & Quality Summary Banner */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+            {/* Prescriber & Medical Reference Card */}
             <div
               style={{
-                background: 'linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%)',
+                background: 'linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 100%)',
                 border: '1.5px solid #DDD6FE',
                 borderRadius: '20px',
-                padding: '24px 28px',
+                padding: '24px 26px',
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                gap: '24px',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gap: '22px',
                 alignItems: 'center',
               }}
             >
-              {/* Left Score Block */}
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#FFFFFF', padding: '4px 10px', borderRadius: '20px', fontSize: '11px', fontWeight: 800, color: 'var(--zp-primary)', marginBottom: '10px', border: '1px solid #E9D5FF' }}>
                   <Award size={13} />
-                  <span>WHO-GMP Clinical Benchmark</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
-                  <span style={{ fontSize: '38px', fontWeight: 900, color: '#0F172A', letterSpacing: '-0.5px' }}>
-                    {product.averageRating && product.totalReviews ? product.averageRating.toFixed(1) : '4.9'}
-                  </span>
-                  <span style={{ fontSize: '16px', fontWeight: 700, color: '#64748B' }}>/ 5.0</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', margin: '6px 0' }}>
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} size={17} fill="#F59E0B" color="#F59E0B" />
-                  ))}
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#0F172A', marginLeft: '6px' }}>
-                    {product.totalReviews ? `${product.totalReviews} Verified Doctor Reviews` : 'Verified Clinical Scorecard'}
-                  </span>
-                </div>
-                <p style={{ margin: 0, fontSize: '12.5px', color: '#64748B', lineHeight: 1.5 }}>
-                  Evaluated across pharmacopoeia dissolution assays, patient tolerance trials, and verified prescribing doctor feedback.
-                </p>
-              </div>
-
-              {/* Right Parameter Progress Bars */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', background: '#FFFFFF', padding: '18px 20px', borderRadius: '16px', border: '1px solid #EDE9FE', boxShadow: '0 2px 8px rgba(104,40,220,0.04)' }}>
-                <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#1E293B', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <BarChart3 size={15} color="var(--zp-primary)" />
-                  <span>Analytical QA &amp; Clinical Parameters</span>
+                  <span>For Healthcare Professionals</span>
                 </div>
 
-                {[
-                  { name: 'Active Bioavailability', score: 98, rating: '4.9 ★' },
-                  { name: 'Packaging Barrier (Alu-Alu)', score: 100, rating: '5.0 ★' },
-                  { name: 'Assay Purity (HPLC)', score: 100, rating: '5.0 ★' },
-                  { name: 'Patient Therapeutic Tolerance', score: 96, rating: '4.8 ★' },
-                ].map((item, idx) => (
-                  <div key={idx}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', fontWeight: 700, color: '#475569', marginBottom: '3px' }}>
-                      <span>{item.name}</span>
-                      <span style={{ color: '#059669' }}>{item.rating} ({item.score}%)</span>
+                {product.totalReviews && product.totalReviews > 0 && product.averageRating ? (
+                  <>
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+                      <span style={{ fontSize: '34px', fontWeight: 900, color: '#0F172A', letterSpacing: '-0.5px' }}>
+                        {product.averageRating.toFixed(1)}
+                      </span>
+                      <span style={{ fontSize: '15px', fontWeight: 700, color: '#64748B' }}>/ 5.0</span>
                     </div>
-                    <div style={{ width: '100%', height: '6px', background: '#F1F5F9', borderRadius: '999px', overflow: 'hidden' }}>
-                      <div style={{ width: `${item.score}%`, height: '100%', background: 'linear-gradient(90deg, #10B981, #059669)', borderRadius: '999px' }} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', margin: '4px 0 8px' }}>
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <Star key={s} size={16} fill={s <= Math.round(product.averageRating || 0) ? '#F59E0B' : 'none'} color="#F59E0B" />
+                      ))}
+                      <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#0F172A', marginLeft: '6px' }}>
+                        {product.totalReviews} Submitted Review{product.totalReviews === 1 ? '' : 's'}
+                      </span>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* TABLE-WISE QUALITY & BEST FEATURE SCORECARD */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
-                <div>
-                  <h4 style={{ fontSize: '17px', fontWeight: 900, color: '#0F172A', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Sparkles size={18} color="#D97706" />
-                    <span>Formulation Feature &amp; Clinical Quality Rating Matrix</span>
+                  </>
+                ) : (
+                  <h4 style={{ fontSize: '19px', fontWeight: 900, color: '#0F172A', margin: '0 0 8px 0' }}>
+                    Physician &amp; Clinical Reference
                   </h4>
-                  <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#64748B' }}>
-                    Comparative score breakdown of formulation features, bioavailability, and commercial stability.
-                  </p>
-                </div>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11px', fontWeight: 800, color: '#166534', background: '#DCFCE7', padding: '4px 10px', borderRadius: '6px' }}>
-                  <CheckCircle2 size={13} />
-                  <span>WHO-GMP Audit Standard</span>
-                </span>
-              </div>
+                )}
 
-              <div style={{ overflowX: 'auto', border: '1.5px solid #E2E8F0', borderRadius: '14px', background: '#FFFFFF', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
-                  <thead>
-                    <tr style={{ background: '#F8FAFC', borderBottom: '1.5px solid #E2E8F0' }}>
-                      <th style={{ padding: '12px 16px', fontWeight: 800, color: '#334155' }}>Clinical / Quality Feature</th>
-                      <th style={{ padding: '12px 16px', fontWeight: 800, color: '#334155' }}>Benchmark Standard</th>
-                      <th style={{ padding: '12px 16px', fontWeight: 800, color: '#334155', minWidth: '150px' }}>Quality Rating</th>
-                      <th style={{ padding: '12px 16px', fontWeight: 800, color: '#334155' }}>Feature Verdict</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {BENCHMARK_MATRIX.map((row, rIdx) => (
-                      <tr key={rIdx} style={{ borderBottom: rIdx < 5 ? '1px solid #F1F5F9' : 'none' }}>
-                        <td style={{ padding: '14px 16px' }}>
-                          <div style={{ fontWeight: 800, color: '#0F172A', fontSize: '13.5px' }}>{row.feature}</div>
-                          <div style={{ fontSize: '11.5px', color: '#64748B', marginTop: '2px' }}>{row.desc}</div>
-                        </td>
-                        <td style={{ padding: '14px 16px', color: '#475569', fontSize: '12.5px' }}>
-                          {row.standard}
-                        </td>
-                        <td style={{ padding: '14px 16px' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <div style={{ display: 'flex', color: '#F59E0B' }}>
-                              {[...Array(row.stars)].map((_, i) => (
-                                <Star key={i} size={13} fill="#F59E0B" />
-                              ))}
-                            </div>
-                            <span style={{ fontSize: '12.5px', fontWeight: 800, color: '#0F172A' }}>
-                              {row.rating.toFixed(1)} / 5
-                            </span>
-                          </div>
-                        </td>
-                        <td style={{ padding: '14px 16px' }}>
-                          <span
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              padding: '4px 10px',
-                              borderRadius: '6px',
-                              fontSize: '11.5px',
-                              fontWeight: 800,
-                              background: row.badgeBg,
-                              color: row.badgeColor,
-                              whiteSpace: 'nowrap',
-                            }}
-                          >
-                            {row.verdict}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+                <p style={{ margin: 0, fontSize: '13px', color: '#475569', lineHeight: 1.6 }}>
+                  Detailed composition, dosage form, pack format and approved usage reference for registered medical practitioners and healthcare buyers.
+                </p>
 
-            {/* VERIFIED DOCTOR & STOCKIST REVIEWS SECTION */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                <h4 style={{ fontSize: '17px', fontWeight: 900, color: '#0F172A', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <UserCheck size={18} color="var(--zp-primary)" />
-                  <span>Verified Physician &amp; Stockist Testimonials</span>
-                </h4>
-                <span style={{ fontSize: '12px', color: '#64748B' }}>Moderated by QA Medical Council</span>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
-                {[
-                  {
-                    name: 'Dr. Rajesh V. Sharma',
-                    title: 'MD Medicine, Senior Consultant Physician',
-                    location: 'Shreeji Multispeciality Hospital, Surat',
-                    rating: 5,
-                    date: 'September 2026',
-                    comment: `Prescribing ${product.name} continuously in our clinical OPD. Excellent bioavailability and rapid therapeutic response with zero gastric intolerance reported by patients.`,
-                    type: 'Verified Physician',
-                  },
-                  {
-                    name: 'Patel Medicare &amp; Distributors',
-                    title: 'Authorized Wholesale Stockist Partner',
-                    location: 'Surat, Gujarat',
-                    rating: 5,
-                    date: 'August 2026',
-                    comment: `One of our most consistent moving formulation lines. The moisture-barrier Alu-Alu strip packaging maintains fresh batch integrity throughout monsoon humidity. Highly recommended for distributors.`,
-                    type: 'Authorized Stockist',
-                  },
-                  {
-                    name: 'Dr. Sneha Patel',
-                    title: 'MBBS, DNB Family Medicine',
-                    location: 'Vadodara, Gujarat',
-                    rating: 5,
-                    date: 'July 2026',
-                    comment: `High clinical safety and therapeutic consistency across age cohorts. The exact potency assay ensures dependable pharmacological efficacy per dose.`,
-                    type: 'Verified Practitioner',
-                  },
-                ].map((rev, rIdx) => (
-                  <div
-                    key={rIdx}
+                {dossierAvailable && (
+                  <button
+                    type="button"
+                    onClick={() => window.open(getMediaUrl(product.brochureUrl!), '_blank', 'noopener,noreferrer')}
                     style={{
+                      marginTop: '14px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '8px 14px',
+                      borderRadius: '8px',
                       background: '#FFFFFF',
-                      borderRadius: '16px',
-                      border: '1.5px solid #E2E8F0',
-                      padding: '20px',
-                      boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      gap: '12px',
+                      border: '1.5px solid #DDD6FE',
+                      color: 'var(--zp-primary)',
+                      fontSize: '12.5px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
                     }}
                   >
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                        <div style={{ display: 'flex', color: '#F59E0B' }}>
-                          {[...Array(rev.rating)].map((_, i) => (
-                            <Star key={i} size={14} fill="#F59E0B" />
-                          ))}
-                        </div>
-                        <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#166534', background: '#DCFCE7', padding: '2px 8px', borderRadius: '4px' }}>
-                          {rev.type}
-                        </span>
-                      </div>
-                      <p style={{ margin: '0 0 10px', fontSize: '13px', color: '#334155', lineHeight: 1.6, fontStyle: 'italic' }}>
-                        &ldquo;{rev.comment}&rdquo;
-                      </p>
-                    </div>
+                    <Download size={14} />
+                    <span>Open Product Dossier (PDF)</span>
+                  </button>
+                )}
+              </div>
 
-                    <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '10px' }}>
-                      <div style={{ fontSize: '13px', fontWeight: 800, color: '#0F172A' }}>{rev.name}</div>
-                      <div style={{ fontSize: '11.5px', color: '#64748B' }}>{rev.title}</div>
-                      <div style={{ fontSize: '11px', color: '#94A3B8', marginTop: '2px' }}>{rev.location} • {rev.date}</div>
-                    </div>
-                  </div>
-                ))}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', background: '#FFFFFF', padding: '18px 20px', borderRadius: '16px', border: '1px solid #EDE9FE' }}>
+                <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#1E293B', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <Sparkles size={15} color="var(--zp-primary)" />
+                  <span>Verified Formulation Snapshot</span>
+                </div>
+                <div style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.55 }}>
+                  <div><strong style={{ color: '#0F172A' }}>Composition:</strong> {product.composition || product.genericName}</div>
+                  <div style={{ marginTop: '4px' }}><strong style={{ color: '#0F172A' }}>Dosage &amp; Pack:</strong> {product.dosageForm || 'Formulation'} ({packDisplay})</div>
+                  {product.prescriptionType && (
+                    <div style={{ marginTop: '4px' }}><strong style={{ color: '#0F172A' }}>Schedule / Class:</strong> {product.prescriptionType}</div>
+                  )}
+                  {product.licenseNumber && (
+                    <div style={{ marginTop: '4px' }}><strong style={{ color: '#0F172A' }}>Licence Ref:</strong> {product.licenseNumber}</div>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -798,7 +682,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                     required
                     value={reviewForm.doctorName}
                     onChange={(e) => setReviewForm({ ...reviewForm, doctorName: e.target.value })}
-                    placeholder="e.g. Dr. Rajesh Sharma"
+                    placeholder="Enter Your Full Name"
                     style={{
                       width: '100%',
                       padding: '9px 12px',
@@ -818,7 +702,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                     type="text"
                     value={reviewForm.clinicName}
                     onChange={(e) => setReviewForm({ ...reviewForm, clinicName: e.target.value })}
-                    placeholder="e.g. Apollo Hospital / Apex Pharma"
+                    placeholder="Enter Clinic, Hospital or Agency Name"
                     style={{
                       width: '100%',
                       padding: '9px 12px',

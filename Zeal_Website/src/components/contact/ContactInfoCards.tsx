@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mail, MapPin, MessageSquare, PhoneCall, ExternalLink } from 'lucide-react';
 import type { ISiteSettings } from '../../types';
+import { VERIFIED_GOOGLE_MAPS_URL, buildWhatsAppBusinessUrl } from '../../utils/pharmaUtils';
 import './ContactStyles.css';
 
 export interface ContactInfoCardsProps {
@@ -9,9 +10,10 @@ export interface ContactInfoCardsProps {
 
 export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) => {
   const corporatePhone = settings.phone || '+91 9909160190';
-  const cleanPhone = corporatePhone.replace(/[^0-9]/g, '');
+  const whatsappPhone = settings.whatsappNumber || corporatePhone;
+  const telPhone = corporatePhone.replace(/[^+\d]/g, '');
   const corporateEmail = settings.email || 'zealpharmacure@gmail.com';
-  const googleMapsUrl = 'https://maps.app.goo.gl/Fyn1U464AMUPgTPH7';
+  const googleMapsUrl = VERIFIED_GOOGLE_MAPS_URL;
 
   const channels = [
     {
@@ -21,15 +23,15 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
       iconShadow: '0 4px 14px rgba(5, 150, 105, 0.15)',
       badgeText: 'DIRECT CALL',
       badgeStyle: { color: '#059669', background: '#ECFDF5', border: '1px solid #A7F3D0' },
-      title: 'Distribution Helpline',
-      desc: 'Speak directly with our regional territory distribution manager.',
-      detailLabel: 'Helpline Number',
+      title: 'Stockist & Distribution Enquiries',
+      desc: 'Speak directly with our business team regarding authorized stockist opportunities and distribution partnerships.',
+      detailLabel: 'Business Helpline',
       detailValue: corporatePhone,
       valueBg: '#F0FDF4',
       valueBorder: '#BBF7D0',
       valueLabelColor: '#059669',
-      btnText: 'Call Helpline',
-      btnHref: `tel:${corporatePhone}`,
+      btnText: 'Call Business Team',
+      btnHref: `tel:${telPhone}`,
       btnBg: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
       btnShadow: '0 4px 14px rgba(16, 185, 129, 0.28)',
     },
@@ -38,17 +40,20 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
       iconColor: '#16A34A',
       iconBg: '#F0FDF4',
       iconShadow: '0 4px 14px rgba(22, 163, 74, 0.15)',
-      badgeText: 'INSTANT CHAT',
+      badgeText: 'WHATSAPP BUSINESS',
       badgeStyle: { color: '#15803D', background: '#F0FDF4', border: '1px solid #BBF7D0' },
-      title: 'WhatsApp Business',
-      desc: 'Get instant product catalog, wholesale price list & stockist terms.',
+      title: 'WhatsApp Business Support',
+      desc: 'Connect with our team for pharmaceutical product information, wholesale enquiries and business assistance.',
       detailLabel: 'WhatsApp Direct',
-      detailValue: corporatePhone,
+      detailValue: whatsappPhone,
       valueBg: '#F0FDF4',
       valueBorder: '#BBF7D0',
       valueLabelColor: '#16A34A',
       btnText: 'Chat on WhatsApp',
-      btnHref: `https://wa.me/${cleanPhone}?text=${encodeURIComponent('Hello Zeal Pharmacure, I would like to inquire about stockist distribution and product catalog.')}`,
+      btnHref: buildWhatsAppBusinessUrl(
+        whatsappPhone,
+        'Hello Zeal Pharmacure, I would like information regarding your pharmaceutical products and wholesale distribution.'
+      ),
       targetBlank: true,
       btnBg: 'linear-gradient(135deg, #25D366 0%, #16A34A 100%)',
       btnShadow: '0 4px 14px rgba(37, 211, 102, 0.28)',
@@ -58,17 +63,17 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
       iconColor: '#0284C7',
       iconBg: '#F0F9FF',
       iconShadow: '0 4px 14px rgba(2, 132, 199, 0.15)',
-      badgeText: 'TENDERS & RFQ',
+      badgeText: 'INSTITUTIONAL & B2B',
       badgeStyle: { color: '#0369A1', background: '#F0F9FF', border: '1px solid #BAE6FD' },
-      title: 'Corporate Email',
-      desc: 'Submit institutional tender RFQs, contracts and commercial inquiries.',
+      title: 'Corporate & Institutional Enquiries',
+      desc: 'Contact us regarding institutional supplies, bulk requirements and corporate business collaborations.',
       detailLabel: 'Official Email',
       detailValue: corporateEmail,
       valueBg: '#F0F9FF',
       valueBorder: '#BAE6FD',
       valueLabelColor: '#0284C7',
       btnText: 'Send Email',
-      btnHref: `mailto:${corporateEmail}`,
+      btnHref: `mailto:${corporateEmail}?subject=${encodeURIComponent('Business / Institutional Supply Enquiry - Zeal Pharmacure')}`,
       btnBg: 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)',
       btnShadow: '0 4px 14px rgba(2, 132, 199, 0.28)',
     },
@@ -77,12 +82,12 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
       iconColor: 'var(--zp-primary)',
       iconBg: '#F5F3FF',
       iconShadow: '0 4px 14px rgba(124, 58, 237, 0.15)',
-      badgeText: 'CENTRAL DEPOT',
+      badgeText: 'CORPORATE & DEPOT',
       badgeStyle: { color: 'var(--zp-primary)', background: '#F5F3FF', border: '1px solid #DDD6FE' },
-      title: 'Surat Central Depot & Head Office',
-      desc: '7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)',
-      detailLabel: 'Depot Location',
-      detailValue: '7015 - A, BTM, Punagam, Surat',
+      title: 'Registered Corporate Office & Depot',
+      desc: 'Visit or locate our Surat corporate office and central distribution depot.',
+      detailLabel: 'Surat Office & Depot',
+      detailValue: '7015-A, 7th Floor, BTM, Punagam, Surat – 395010',
       valueBg: '#F5F3FF',
       valueBorder: '#DDD6FE',
       valueLabelColor: 'var(--zp-primary)',

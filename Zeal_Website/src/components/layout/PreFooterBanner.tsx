@@ -4,10 +4,11 @@ import { useSiteSettings } from '../../context/SiteSettingsContext';
 
 interface PreFooterBannerProps {
   heading?: string;
+  description?: string;
   primaryCtaText?: string;
 }
 
-export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, primaryCtaText }) => {
+export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, description, primaryCtaText }) => {
   const { settings, openFranchiseModal, productCount } = useSiteSettings();
 
   const helplineNumber = settings.salesHelpline || settings.phone || '+91 9909160190';
@@ -128,7 +129,8 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, prima
               margin: '0 0 24px 0',
             }}
           >
-            Become an authorized stockist or distribution partner with {settings.companyName || 'Zeal Pharmacure'}. Explore our pharmaceutical portfolio, competitive wholesale pricing and dedicated business support to grow your distribution network.
+            {description ||
+              `Become an authorized stockist or distribution partner with ${settings.companyName || 'Zeal Pharmacure'}. Explore our pharmaceutical portfolio, competitive wholesale pricing and dedicated business support to grow your distribution network.`}
           </p>
 
           {/* 3 Mini Trust Feature Badges */}
@@ -156,7 +158,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, prima
               }}
             >
               <CheckCircle2 size={14} style={{ color: '#34D399' }} />
-              <span>{productCount}+ DCGI Formulations</span>
+              <span>{productCount}+ Pharmaceutical Formulations</span>
             </div>
 
             <div

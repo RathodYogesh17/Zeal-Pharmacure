@@ -16,14 +16,21 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
   setActiveImage,
 }) => {
   const [isZoomModalOpen, setIsZoomModalOpen] = useState(false);
+  const [isModalZoomed, setIsModalZoomed] = useState(false);
+  const [failedImages, setFailedImages] = useState<string[]>([]);
   const [slideDirection, setSlideDirection] = useState<'next' | 'prev' | null>(null);
+
+  useEffect(() => {
+    setFailedImages([]);
+    setIsModalZoomed(false);
+  }, [product._id]);
 
   // Collect all gallery images: featuredImage + mediaGallery items (deduplicated & normalized)
   const galleryImages = useMemo(() => {
     const list: string[] = [];
     if (product.featuredImage) {
       const url = getMediaUrl(product.featuredImage);
-      if (url && !list.includes(url)) {
+      if (url && !list.includes(url) && !failedImages.includes(url)) {
         list.push(url);
       }
     }
@@ -31,22 +38,29 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
       product.mediaGallery.forEach((item) => {
         const rawUrl = typeof item === 'object' && (item as any)?.url ? (item as any).url : String(item);
         const url = getMediaUrl(rawUrl);
-        if (url && !list.includes(url)) {
+        if (url && !list.includes(url) && !failedImages.includes(url)) {
           list.push(url);
         }
       });
     }
     return list;
-  }, [product]);
+  }, [product, failedImages]);
 
-  const currentDisplayImage = getMediaUrl(activeImage || product.featuredImage || galleryImages[0] || '');
+  const rawDisplay = getMediaUrl(activeImage || product.featuredImage || galleryImages[0] || '');
+  const currentDisplayImage = failedImages.includes(rawDisplay) ? (galleryImages[0] || '') : rawDisplay;
   const currentIndex = Math.max(0, galleryImages.findIndex((img) => img === currentDisplayImage));
+
+  const markImageFailed = useCallback((url: string) => {
+    if (!url) return;
+    setFailedImages((prev) => (prev.includes(url) ? prev : [...prev, url]));
+  }, []);
 
   // Navigation handlers
   const handlePrev = useCallback((e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     if (galleryImages.length <= 1) return;
     const newIndex = currentIndex === 0 ? galleryImages.length - 1 : currentIndex - 1;
+    setIsModalZoomed(false);
     setSlideDirection('prev');
     setActiveImage(galleryImages[newIndex]);
   }, [currentIndex, galleryImages, setActiveImage]);
@@ -55,6 +69,7 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
     if (e) e.stopPropagation();
     if (galleryImages.length <= 1) return;
     const newIndex = currentIndex === galleryImages.length - 1 ? 0 : currentIndex + 1;
+    setIsModalZoomed(false);
     setSlideDirection('next');
     setActiveImage(galleryImages[newIndex]);
   }, [currentIndex, galleryImages, setActiveImage]);
@@ -135,6 +150,7 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
             key={currentDisplayImage}
             src={currentDisplayImage}
             alt={`${product.name} view ${currentIndex + 1}`}
+            onError={() => markImageFailed(currentDisplayImage)}
             style={{
               maxHeight: '100%',
               maxWidth: '100%',
@@ -342,6 +358,7 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
                 <img
                   src={imgUrl}
                   alt={`${product.name} thumbnail ${index + 1}`}
+                  onError={() => markImageFailed(imgUrl)}
                   style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                 />
               </button>
@@ -455,6 +472,9 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
                 key={currentDisplayImage}
                 src={currentDisplayImage}
                 alt={`${product.name} angle ${currentIndex + 1}`}
+                onClick={() => setIsModalZoomed((prev) => !prev)}
+                onError={() => markImageFailed(currentDisplayImage)}
+                title={isModalZoomed ? 'Click to reset zoom' : 'Click to zoom in'}
                 className={
                   slideDirection === 'next' ? 'zp-gallery-slide-right' : slideDirection === 'prev' ? 'zp-gallery-slide-left' : ''
                 }
@@ -465,6 +485,9 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
                   imageRendering: '-webkit-optimize-contrast',
                   filter: 'drop-shadow(0 14px 28px rgba(15, 23, 42, 0.16))',
                   userSelect: 'none',
+                  cursor: isModalZoomed ? 'zoom-out' : 'zoom-in',
+                  transform: isModalZoomed ? 'scale(1.65)' : 'scale(1)',
+                  transition: 'transform 0.25s ease',
                 }}
               />
             </div>

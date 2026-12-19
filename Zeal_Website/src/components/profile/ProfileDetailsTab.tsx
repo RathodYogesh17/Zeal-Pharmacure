@@ -217,7 +217,7 @@ export const ProfileDetailsTab: React.FC<ProfileDetailsTabProps> = ({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Dr. Ramesh Patel"
+                placeholder="Enter Your Full Name"
                 className="zp-input"
               />
             </div>
@@ -228,7 +228,7 @@ export const ProfileDetailsTab: React.FC<ProfileDetailsTabProps> = ({
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="e.g. +91 98765 43210"
+                placeholder="Enter Your 10-Digit Mobile Number"
                 className="zp-input"
               />
             </div>
@@ -265,7 +265,7 @@ export const ProfileDetailsTab: React.FC<ProfileDetailsTabProps> = ({
                     type="text"
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    placeholder="e.g. Patel Medicare & Distributors"
+                    placeholder="Enter Your Firm / Agency Name"
                     className="zp-input"
                   />
                 </div>
@@ -343,7 +343,7 @@ export const ProfileDetailsTab: React.FC<ProfileDetailsTabProps> = ({
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                placeholder="e.g. Surat / Ahmedabad / Indore"
+                placeholder="Enter Your City / Town"
                 className="zp-input"
               />
             </div>
@@ -354,7 +354,7 @@ export const ProfileDetailsTab: React.FC<ProfileDetailsTabProps> = ({
                 type="text"
                 value={stateName}
                 onChange={(e) => setStateName(e.target.value)}
-                placeholder="e.g. Gujarat / Rajasthan / MP"
+                placeholder="Enter Your State"
                 className="zp-input"
               />
             </div>

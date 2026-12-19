@@ -118,7 +118,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
             type="text"
             required
             disabled={disabled}
-            placeholder="e.g. Ramesh Patel / Patel Medicos"
+            placeholder="Enter Your Full Name"
             value={formData.fullName}
             onChange={(e) => onChange('fullName', e.target.value)}
             style={getInputStyle('fullName')}
@@ -137,7 +137,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
             type="tel"
             required
             disabled={disabled}
-            placeholder="e.g. 9876543210 (10 digits)"
+            placeholder="Enter Your 10-Digit Mobile Number"
             value={formData.phone}
             onChange={(e) => onChange('phone', e.target.value)}
             style={getInputStyle('phone')}
@@ -159,7 +159,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
             type="email"
             required
             disabled={disabled}
-            placeholder="e.g. pharma@distributor.com"
+            placeholder="Enter Your Email Address"
             value={formData.email}
             onChange={(e) => onChange('email', e.target.value)}
             style={getInputStyle('email')}
@@ -178,7 +178,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
             <input
               type="text"
               disabled={disabled}
-              placeholder="e.g. Patel Healthcare Agency"
+              placeholder="Enter Your Business / Pharmacy Name"
               value={formData.companyName || ''}
               onChange={(e) => onChange('companyName', e.target.value)}
               style={getInputStyle('companyName')}
@@ -201,7 +201,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
             type="text"
             required
             disabled={disabled}
-            placeholder="e.g. Surat, Indore, Varanasi"
+            placeholder="Enter Your City / District"
             value={formData.city}
             onChange={(e) => onChange('city', e.target.value)}
             style={getInputStyle('city')}
@@ -220,7 +220,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
             type="text"
             required
             disabled={disabled}
-            placeholder="e.g. Gujarat, Madhya Pradesh"
+            placeholder="Enter Your State"
             value={formData.state}
             onChange={(e) => onChange('state', e.target.value)}
             style={getInputStyle('state')}

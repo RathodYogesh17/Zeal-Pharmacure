@@ -192,6 +192,7 @@ export interface IFranchiseEnquiryPayload {
   hasTransportFacility?: boolean;
   transportDetails?: string;
   interestedDivisions?: string[];
+  interestedProducts?: string[];
   message?: string;
   source?: string;
   isConfirmed?: boolean;
@@ -202,8 +203,15 @@ export interface IGeneralEnquiryPayload {
   fullName: string;
   email: string;
   phone: string;
+  companyName?: string;
   city?: string;
   state?: string;
+  district?: string;
+  territoryDistrict?: string;
+  preferredTerritory?: string;
+  investmentBudget?: string;
+  quantity?: string | number;
+  quantityUnit?: string;
   subject?: string;
   message: string;
   enquiryType?: string;

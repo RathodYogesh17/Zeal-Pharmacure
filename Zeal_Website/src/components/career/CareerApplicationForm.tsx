@@ -309,7 +309,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
   return (
     <div id="application-form-card" style={{ width: '100%' }}>
       <div
-        style={{ background: '#FFFFFF', borderRadius: '24px', border: '1.5px solid #E2E8F0', padding: '28px 24px', boxShadow: '0 8px 30px rgba(15, 23, 42, 0.06)', }}>
+        style={{ background: '#FFFFFF', borderRadius: '24px', border: '1.5px solid #E2E8F0', padding: 'clamp(22px, 3vw, 30px) clamp(18px, 3vw, 28px)', boxShadow: '0 8px 30px rgba(15, 23, 42, 0.06)', }}>
         {/* Form Header */}
         <div style={{ marginBottom: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
@@ -411,7 +411,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {/* Full Name */}
           <div>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
@@ -420,7 +420,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
             <input
               type="text"
               name="fullName"
-              placeholder="e.g. Rahul Patel"
+              placeholder="Enter Your Full Name"
               value={form.fullName}
               onChange={handleChange}
               className="zp-form-input"
@@ -452,7 +452,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
               <input
                 type="email"
                 name="email"
-                placeholder="name@email.com"
+                placeholder="Enter Your Email Address"
                 value={form.email}
                 onChange={handleChange}
                 className="zp-form-input"
@@ -482,7 +482,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
               <input
                 type="tel"
                 name="phone"
-                placeholder="98765 43210"
+                placeholder="Enter Your 10-Digit Mobile Number"
                 value={form.phone}
                 onChange={handleChange}
                 className="zp-form-input"
@@ -515,7 +515,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
               <input
                 type="text"
                 name="currentCity"
-                placeholder="e.g. Surat"
+                placeholder="Enter Your Current City"
                 value={form.currentCity}
                 onChange={handleChange}
                 className="zp-form-input"
@@ -530,7 +530,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
               <input
                 type="text"
                 name="currentState"
-                placeholder="e.g. Gujarat"
+                placeholder="Enter Your Current State"
                 value={form.currentState}
                 onChange={handleChange}
                 className="zp-form-input"
@@ -575,7 +575,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
               <input
                 type="text"
                 name="currentCompany"
-                placeholder="Company / Agency"
+                placeholder="Enter Current Company Name"
                 value={form.currentCompany}
                 onChange={handleChange}
                 className="zp-form-input"
@@ -590,7 +590,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
               <input
                 type="text"
                 name="currentDesignation"
-                placeholder="e.g. Senior MR / Pharmacist"
+                placeholder="Enter Your Current Role / Title"
                 value={form.currentDesignation}
                 onChange={handleChange}
                 className="zp-form-input"

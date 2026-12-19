@@ -12,8 +12,8 @@ export const fallbackContactInfo: ISiteSettings = {
   email: 'zealpharmacure@gmail.com',
   salesEmail: 'zealpharmacure@gmail.com',
   whatsappNumber: '+91 9909160190',
-  headOfficeAddress: '7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)',
-  plantAddress: '7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)',
+  headOfficeAddress: '7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam, Surat – 395010, Gujarat, India',
+  plantAddress: '7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam, Surat – 395010, Gujarat, India',
   workingHours: '',
   gstNumber: '',
   drugLicenseNumber: '',
@@ -76,18 +76,27 @@ export const fallbackAbout: IAboutContent = {
 export const fallbackFaqTitle = 'Common Questions About Zeal Pharmacure';
 export const fallbackFaqDescription = 'Find answers about becoming an authorized stockist or distributor, product availability, wholesale orders, business requirements and partnership support.';
 
+export const PRODUCT_BULK_PURCHASE_FAQ: IFaqItem = {
+  id: 'faq-6',
+  category: 'Individual & Bulk Orders',
+  question: 'Can I purchase individual products or place bulk orders without becoming a stockist?',
+  answer:
+    'Yes. Product availability and purchase requirements can be discussed with our business team. Buyers can contact us for individual product enquiries, multiple-product requirements and bulk pharmaceutical supply, subject to applicable sales terms.',
+  sortOrder: 6,
+};
+
 export const fallbackFaqs: IFaqItem[] = [
   {
     id: 'faq-1',
-    category: 'Stockists Distribution',
-    question: 'Does Zeal Pharmacure provide exclusive Stockists Distribution rights?',
+    category: 'Stockist Distribution',
+    question: 'Does Zeal Pharmacure provide exclusive Stockist Distribution rights?',
     answer: 'Zeal Pharmacure offers stockist and distribution opportunities across eligible territories. Territory allocation and exclusivity, where applicable, are subject to company approval and a formal distribution agreement.',
     sortOrder: 1,
   },
   {
     id: 'faq-2',
     category: 'Eligibility & Licenses',
-    question: 'What legal documents are mandatory to apply for Stockists Distribution?',
+    question: 'What legal documents are mandatory to apply for Stockist Distribution?',
     answer: 'Applicants may be required to provide valid business registration details, applicable wholesale drug licence, GST registration, PAN and other relevant business documents. Final requirements depend on the business category and applicable regulations.',
     sortOrder: 2,
   },
@@ -112,7 +121,16 @@ export const fallbackFaqs: IFaqItem[] = [
     answer: 'Initial order requirements depend on the selected product portfolio and business arrangement. Contact our business development team to understand the applicable minimum order value and wholesale pricing.',
     sortOrder: 5,
   },
+  PRODUCT_BULK_PURCHASE_FAQ,
 ];
+
+export const mergeContactFaqs = (cmsFaqs?: IFaqItem[]): IFaqItem[] => {
+  const source = cmsFaqs && cmsFaqs.length > 0 ? cmsFaqs : fallbackFaqs;
+  const hasBulkFaq = source.some((item) =>
+    (item.question || '').toLowerCase().includes('without becoming a stockist')
+  );
+  return hasBulkFaq ? source : [...source, PRODUCT_BULK_PURCHASE_FAQ];
+};
 
 export const fallbackCertifications: ICertificationItem[] = QUALITY_STANDARDS.map((item) => ({
   id: item.id,

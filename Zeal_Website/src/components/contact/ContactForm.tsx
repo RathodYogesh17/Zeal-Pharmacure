@@ -1,29 +1,110 @@
-import React, { useState, useEffect } from 'react';
-import { Send, User, Mail, Phone } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Send, User, Mail, Phone, Building2, MapPin, Package, Layers } from 'lucide-react';
 import { enquiryService } from '../../api/enquiryService';
 import { useAuth } from '../../context/AuthContext';
+import { validateB2BCustomerFields } from '../../utils/pharmaUtils';
 import { FormInput, FormTextarea, Button, FormAlert, ThemedSelect } from '../common';
 import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
 
-const INQUIRY_SUBJECT_OPTIONS = [
-  { value: 'Stockist Distribution Network Monopoly', label: 'Stockist Distribution Monopoly', subtitle: 'Exclusive territory marketing & distribution rights' },
-  { value: 'Wholesale Bulk Purchase', label: 'Hospital / Bulk Institutional Supply', subtitle: 'Rate contracts, tender supply & institutional orders' },
-  { value: 'Third Party Manufacturing', label: 'Third Party Formulation Contract', subtitle: 'Custom contract manufacturing under your own brand' },
-  { value: 'General Query', label: 'General Corporate Query', subtitle: 'Other inquiries, partnerships or feedback' },
+export type ContactInquiryNature =
+  | 'Stockist / Distributor Partnership'
+  | 'Single Product Enquiry'
+  | 'Multiple Products / Bulk Purchase'
+  | 'Institutional / Hospital Supply'
+  | 'Pharmaceutical Product Information'
+  | 'General Business Enquiry'
+  | 'Other Enquiry';
+
+const INQUIRY_SUBJECT_OPTIONS: Array<{
+  value: ContactInquiryNature;
+  label: string;
+  subtitle: string;
+}> = [
+  {
+    value: 'Stockist / Distributor Partnership',
+    label: 'Stockist / Distributor Partnership',
+    subtitle: 'Authorized territory distribution & stockist onboarding',
+  },
+  {
+    value: 'Single Product Enquiry',
+    label: 'Single Product Enquiry',
+    subtitle: 'Wholesale pricing, pack details & availability for one product',
+  },
+  {
+    value: 'Multiple Products / Bulk Purchase',
+    label: 'Multiple Products / Bulk Purchase',
+    subtitle: 'Multi-item commercial order or wholesale bulk purchase',
+  },
+  {
+    value: 'Institutional / Hospital Supply',
+    label: 'Institutional / Hospital Supply',
+    subtitle: 'Hospital tenders, institution sourcing & bulk supply contracts',
+  },
+  {
+    value: 'Pharmaceutical Product Information',
+    label: 'Pharmaceutical Product Information',
+    subtitle: 'Composition, dosage form, packaging & product dossiers',
+  },
+  {
+    value: 'General Business Enquiry',
+    label: 'General Business Enquiry',
+    subtitle: 'Corporate collaborations & general business discussions',
+  },
+  {
+    value: 'Other Enquiry',
+    label: 'Other Enquiry',
+    subtitle: 'Any other questions or assistance needed',
+  },
 ];
 
-export const ContactForm: React.FC = () => {
-  const { user } = useAuth();
+interface ContactFormFields {
+  fullName: string;
+  email: string;
+  phone: string;
+  companyName: string;
+  city: string;
+  state: string;
+  subject: ContactInquiryNature;
+  territoryDistrict: string;
+  expectedVolume: string;
+  productName: string;
+  productRequirements: string;
+  quantity: string;
+  supplyRequirements: string;
+  message: string;
+}
 
-  const [formData, setFormData] = useState({
-    fullName: user?.name || '',
-    email: user?.email || '',
-    phone: user?.phone || '',
-    city: '',
-    state: '',
-    subject: 'Stockist Distribution Network Monopoly',
-    message: '',
-  });
+type ContactFieldErrors = Partial<Record<keyof ContactFormFields, string>>;
+
+export interface ContactFormProps {
+  selectedSubject?: ContactInquiryNature;
+}
+
+const getInitialFormState = (
+  user: { name?: string; email?: string; phone?: string } | null | undefined,
+  subject: ContactInquiryNature = 'Stockist / Distributor Partnership'
+): ContactFormFields => ({
+  fullName: user?.name || '',
+  email: user?.email || '',
+  phone: user?.phone || '',
+  companyName: '',
+  city: '',
+  state: '',
+  subject,
+  territoryDistrict: '',
+  expectedVolume: '',
+  productName: '',
+  productRequirements: '',
+  quantity: '',
+  supplyRequirements: '',
+  message: '',
+});
+
+export const ContactForm: React.FC<ContactFormProps> = ({ selectedSubject }) => {
+  const { user } = useAuth();
+  const [formData, setFormData] = useState<ContactFormFields>(() =>
+    getInitialFormState(user, selectedSubject || 'Stockist / Distributor Partnership')
+  );
 
   useEffect(() => {
     if (user) {
@@ -36,56 +117,120 @@ export const ContactForm: React.FC = () => {
     }
   }, [user]);
 
+  useEffect(() => {
+    if (selectedSubject) {
+      setFormData((prev) => ({ ...prev, subject: selectedSubject }));
+      setFieldErrors({});
+    }
+  }, [selectedSubject]);
+
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
-  const [fieldErrors, setFieldErrors] = useState<{
-    fullName?: string;
-    email?: string;
-    phone?: string;
-    message?: string;
-  }>({});
+  const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
+
+  const isSubmittingRef = useRef(false);
+  const lastSubmittedRef = useRef<string>('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    if (fieldErrors[name as keyof typeof fieldErrors]) {
-      setFieldErrors(prev => ({ ...prev, [name]: undefined }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name as keyof ContactFieldErrors]) {
+      setFieldErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const handleInquiryTypeChange = (val: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      subject: val as ContactInquiryNature,
+      territoryDistrict: '',
+      expectedVolume: '',
+      productName: '',
+      productRequirements: '',
+      quantity: '',
+      supplyRequirements: '',
+    }));
+    setFieldErrors({});
+  };
+
+  const buildStructuredMessage = (data: ContactFormFields): string => {
+    const details: string[] = [];
+    if (data.subject === 'Stockist / Distributor Partnership') {
+      if (data.territoryDistrict.trim()) details.push(`Target Territory/District: ${data.territoryDistrict.trim()}`);
+      if (data.expectedVolume.trim()) details.push(`Expected Monthly Volume: ${data.expectedVolume.trim()}`);
+    } else if (data.subject === 'Single Product Enquiry') {
+      if (data.productName.trim()) details.push(`Product Name: ${data.productName.trim()}`);
+      if (data.quantity.trim()) details.push(`Required Quantity: ${data.quantity.trim()}`);
+    } else if (data.subject === 'Multiple Products / Bulk Purchase') {
+      if (data.productRequirements.trim()) details.push(`Product Requirements: ${data.productRequirements.trim()}`);
+      if (data.quantity.trim()) details.push(`Expected Quantity: ${data.quantity.trim()}`);
+    } else if (data.subject === 'Institutional / Hospital Supply') {
+      if (data.companyName.trim()) details.push(`Institution / Company: ${data.companyName.trim()}`);
+      if (data.supplyRequirements.trim()) details.push(`Supply Requirements: ${data.supplyRequirements.trim()}`);
+    }
+    return details.length > 0
+      ? `${details.join(' | ')}\n\nMessage: ${data.message.trim()}`
+      : data.message.trim();
+  };
+
+  const mapBackendEnquiryType = (subject: ContactInquiryNature): string => {
+    switch (subject) {
+      case 'Stockist / Distributor Partnership':
+        return 'FRANCHISE';
+      case 'Single Product Enquiry':
+        return 'SINGLE_PRODUCT';
+      case 'Multiple Products / Bulk Purchase':
+      case 'Institutional / Hospital Supply':
+        return 'BULK_PRODUCT';
+      default:
+        return 'GENERAL';
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmittingRef.current) return;
+
     setErrorMsg('');
     setSuccessMsg('');
 
-    const errs: { fullName?: string; email?: string; phone?: string; message?: string } = {};
+    const validation = validateB2BCustomerFields(
+      {
+        fullName: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        city: formData.city,
+        state: formData.state,
+      },
+      user
+    );
 
-    const effectiveName = formData.fullName.trim() || user?.name || '';
-    if (!effectiveName) {
-      errs.fullName = 'Full name is required';
-    } else if (effectiveName.length < 2) {
-      errs.fullName = 'Name must be at least 2 characters';
-    }
+    const errs: ContactFieldErrors = {
+      ...validation.errors,
+    };
 
-    const effectiveEmail = formData.email.trim() || user?.email || '';
-    if (!effectiveEmail) {
-      errs.email = 'Email address is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(effectiveEmail)) {
-      errs.email = 'Please enter a valid email address';
-    }
-
-    const rawDigits = (formData.phone.trim() || user?.phone || '').replace(/[\s\-\(\)\+]/g, '');
-    const cleanPhone = rawDigits.length > 10 && rawDigits.startsWith('91') ? rawDigits.slice(2) : rawDigits;
-
-    if (!rawDigits) {
-      errs.phone = 'Mobile number is required';
-    } else if (!/^[0-9]{10}$/.test(cleanPhone)) {
-      errs.phone = 'Please enter a valid 10-digit mobile number';
+    if (formData.subject === 'Single Product Enquiry') {
+      if (!formData.productName.trim()) errs.productName = 'Product name is required';
+      if (!formData.quantity.trim()) errs.quantity = 'Required quantity is required';
+    } else if (formData.subject === 'Multiple Products / Bulk Purchase') {
+      if (!formData.productRequirements.trim()) {
+        errs.productRequirements = 'Please specify the required products';
+      }
+      if (!formData.quantity.trim()) errs.quantity = 'Expected quantity is required';
+    } else if (formData.subject === 'Institutional / Hospital Supply') {
+      if (!formData.companyName.trim()) {
+        errs.companyName = 'Institution or company name is required';
+      }
+      if (!formData.supplyRequirements.trim()) {
+        errs.supplyRequirements = 'Please specify institutional supply requirements';
+      }
     }
 
     if (!formData.message.trim()) {
-      errs.message = 'Please describe your inquiry or requirements';
+      errs.message = 'Please enter your message';
+    } else if (formData.message.trim().length < 5) {
+      errs.message = 'Message must be at least 5 characters';
     }
 
     if (Object.keys(errs).length > 0) {
@@ -93,53 +238,78 @@ export const ContactForm: React.FC = () => {
       return;
     }
 
+    const { effectiveName, cleanPhone, effectiveEmail } = validation.sanitized;
+    const structuredMessage = buildStructuredMessage(formData);
+    const fingerprint = `${effectiveEmail.toLowerCase()}|${cleanPhone}|${formData.subject}|${structuredMessage}`;
+
+    if (lastSubmittedRef.current === fingerprint) {
+      setErrorMsg('You have already submitted this enquiry. Our business team will contact you shortly.');
+      return;
+    }
+
+    isSubmittingRef.current = true;
     setSubmitting(true);
-    setErrorMsg('');
-    setSuccessMsg('');
 
     try {
+      const numericQtyMatch = formData.quantity.trim().match(/^(\d+(?:\.\d+)?)\s*(.*)$/);
+      const numericQty = numericQtyMatch ? Number(numericQtyMatch[1]) : undefined;
+      const qtyUnitText = numericQtyMatch && numericQtyMatch[2]
+        ? numericQtyMatch[2].trim()
+        : formData.quantity.trim();
+
       await enquiryService.submitContactEnquiry({
         name: effectiveName,
         fullName: effectiveName,
         email: effectiveEmail,
         phone: cleanPhone,
-        city: formData.city.trim() || 'General',
-        state: formData.state.trim() || 'Gujarat',
+        companyName: formData.companyName.trim() || undefined,
+        city: formData.city.trim(),
+        state: formData.state.trim(),
+        district: formData.territoryDistrict.trim() || formData.city.trim(),
+        territoryDistrict: formData.territoryDistrict.trim() || undefined,
+        preferredTerritory: formData.territoryDistrict.trim() || undefined,
+        investmentBudget: formData.expectedVolume.trim() || undefined,
+        quantity: numericQty,
+        quantityUnit: qtyUnitText ? qtyUnitText.slice(0, 50) : undefined,
         subject: formData.subject,
-        message: formData.message.trim(),
-        enquiryType: 'GENERAL',
-        source: 'WEBSITE',
+        message: structuredMessage,
+        enquiryType: mapBackendEnquiryType(formData.subject),
+        source: 'CONTACT_PAGE',
       });
-      setSuccessMsg('Thank you for reaching out to Zeal Pharmacure. Our regional business executive will contact you shortly.');
-      setFormData({
-        fullName: user?.name || '',
-        email: user?.email || '',
-        phone: user?.phone || '',
-        city: '',
-        state: '',
-        subject: 'Stockist Distribution Network Monopoly',
-        message: '',
-      });
+
+      lastSubmittedRef.current = fingerprint;
+      setSuccessMsg(
+        'Thank you for contacting Zeal Pharmacure. Your business enquiry has been received and our team will connect with you shortly.'
+      );
+      setFormData(getInitialFormState(user, formData.subject));
       setFieldErrors({});
     } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to submit enquiry. Please verify your details and try again.');
+      setErrorMsg(
+        err?.message || 'Unable to submit your enquiry right now. Please verify your details and try again.'
+      );
     } finally {
+      isSubmittingRef.current = false;
       setSubmitting(false);
     }
   };
 
+  const isStockist = formData.subject === 'Stockist / Distributor Partnership';
+  const isSingleProduct = formData.subject === 'Single Product Enquiry';
+  const isBulkPurchase = formData.subject === 'Multiple Products / Bulk Purchase';
+  const isInstitutional = formData.subject === 'Institutional / Hospital Supply';
+
   return (
-    <div className="zp-card-box" style={{ padding: '36px', borderRadius: '20px' }}>
+    <div className="zp-card-box" style={{ padding: 'clamp(22px, 4vw, 36px)', borderRadius: '20px' }}>
       <div style={{ marginBottom: '24px' }}>
         <span className="zp-badge-purple" style={{ fontSize: '12px', padding: '4px 12px', marginBottom: '8px' }}>
           <Send size={13} />
-          <span>Direct Inquiry Channel</span>
+          <span>Direct Business Enquiry</span>
         </span>
         <h3 style={{ fontSize: '24px', fontWeight: 800, color: '#0F172A', fontFamily: 'var(--font-heading, "Outfit", sans-serif)' }}>
-          Send Us a Message
+          Send Us a Business Enquiry
         </h3>
-        <p style={{ fontSize: '13.5px', color: '#64748B', marginTop: '4px' }}>
-          Fill out your details below and our commercial division will provide product catalogs and pricing.
+        <p style={{ fontSize: '13.5px', color: '#64748B', marginTop: '4px', lineHeight: 1.55 }}>
+          Tell us about your pharmaceutical product requirements or distribution interests. Our business team will connect with you.
         </p>
       </div>
 
@@ -163,7 +333,7 @@ export const ContactForm: React.FC = () => {
           label="Full Name"
           name="fullName"
           required
-          placeholder="e.g. Dr. Amit Sharma / Sharma Medicals"
+          placeholder="Enter Your Full Name"
           value={formData.fullName}
           onChange={handleChange}
           error={fieldErrors.fullName}
@@ -176,7 +346,7 @@ export const ContactForm: React.FC = () => {
             type="email"
             name="email"
             required
-            placeholder="amit@example.com"
+            placeholder="Enter Your Email Address"
             value={formData.email}
             onChange={handleChange}
             error={fieldErrors.email}
@@ -188,7 +358,7 @@ export const ContactForm: React.FC = () => {
             type="tel"
             name="phone"
             required
-            placeholder="10-digit mobile number"
+            placeholder="Enter Your 10-Digit Mobile Number"
             value={formData.phone}
             onChange={handleChange}
             error={fieldErrors.phone}
@@ -196,21 +366,36 @@ export const ContactForm: React.FC = () => {
           />
         </div>
 
+        {!isInstitutional && (
+          <FormInput
+            label="Company / Business Name (Optional)"
+            name="companyName"
+            placeholder="Enter Your Business / Company Name"
+            value={formData.companyName}
+            onChange={handleChange}
+            leftIcon={<Building2 size={16} />}
+          />
+        )}
+
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
           <FormInput
             label="City / District"
             name="city"
-            placeholder="e.g. Surat / Mumbai"
+            required
+            placeholder="Enter Your City / District"
             value={formData.city}
             onChange={handleChange}
+            error={fieldErrors.city}
           />
 
           <FormInput
             label="State"
             name="state"
-            placeholder="e.g. Gujarat / Maharashtra"
+            required
+            placeholder="Enter Your State"
             value={formData.state}
             onChange={handleChange}
+            error={fieldErrors.state}
           />
         </div>
 
@@ -219,21 +404,113 @@ export const ContactForm: React.FC = () => {
             label="Nature of Inquiry"
             required
             value={formData.subject}
-            onChange={(val) => setFormData((prev) => ({ ...prev, subject: val }))}
+            onChange={handleInquiryTypeChange}
             options={INQUIRY_SUBJECT_OPTIONS}
             placeholder="Select nature of inquiry"
             searchable={false}
           />
         </div>
 
+        {isStockist && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+            <FormInput
+              label="Target Territory / District"
+              name="territoryDistrict"
+              placeholder="Enter Target Territory / District"
+              value={formData.territoryDistrict}
+              onChange={handleChange}
+              leftIcon={<MapPin size={16} />}
+            />
+            <FormInput
+              label="Expected Monthly Business Volume"
+              name="expectedVolume"
+              placeholder="e.g. ₹1–3 Lakhs / Month"
+              value={formData.expectedVolume}
+              onChange={handleChange}
+            />
+          </div>
+        )}
+
+        {isSingleProduct && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+            <FormInput
+              label="Product Name"
+              name="productName"
+              required
+              placeholder="Enter Product Name"
+              value={formData.productName}
+              onChange={handleChange}
+              error={fieldErrors.productName}
+              leftIcon={<Package size={16} />}
+            />
+            <FormInput
+              label="Required Quantity"
+              name="quantity"
+              required
+              placeholder="e.g. 50 Boxes"
+              value={formData.quantity}
+              onChange={handleChange}
+              error={fieldErrors.quantity}
+            />
+          </div>
+        )}
+
+        {isBulkPurchase && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+            <FormInput
+              label="Product Requirements"
+              name="productRequirements"
+              required
+              placeholder="e.g. ACLOZ-SP, AMLOAL-AT, ZEALCOVIT"
+              value={formData.productRequirements}
+              onChange={handleChange}
+              error={fieldErrors.productRequirements}
+              leftIcon={<Layers size={16} />}
+            />
+            <FormInput
+              label="Expected Quantity"
+              name="quantity"
+              required
+              placeholder="e.g. 200 Boxes / Mixed Assortment"
+              value={formData.quantity}
+              onChange={handleChange}
+              error={fieldErrors.quantity}
+            />
+          </div>
+        )}
+
+        {isInstitutional && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+            <FormInput
+              label="Institution / Hospital / Company Name"
+              name="companyName"
+              required
+              placeholder="Enter Institution / Hospital / Company Name"
+              value={formData.companyName}
+              onChange={handleChange}
+              error={fieldErrors.companyName}
+              leftIcon={<Building2 size={16} />}
+            />
+            <FormInput
+              label="Supply Requirements"
+              name="supplyRequirements"
+              required
+              placeholder="e.g. Monthly tender / bulk tablet & syrup supply"
+              value={formData.supplyRequirements}
+              onChange={handleChange}
+              error={fieldErrors.supplyRequirements}
+            />
+          </div>
+        )}
+
         <FormTextarea
-          label="Your Message / Preferred District"
+          label="Your Message"
           name="message"
           required
           rows={4}
-          maxLength={500}
+          maxLength={600}
           showCount
-          placeholder="Please mention your preferred territory/district, expected monthly volume, or specific therapeutic formulations..."
+          placeholder="Please share details about your enquiry, preferred products, or business requirements..."
           value={formData.message}
           onChange={handleChange}
           error={fieldErrors.message}
@@ -244,11 +521,12 @@ export const ContactForm: React.FC = () => {
           variant="primary"
           size="lg"
           loading={submitting}
+          disabled={submitting}
           leftIcon={<Send size={16} />}
           fullWidth
           style={{ marginTop: '6px' }}
         >
-          Submit Inquiry
+          Submit Business Enquiry
         </Button>
       </form>
     </div>

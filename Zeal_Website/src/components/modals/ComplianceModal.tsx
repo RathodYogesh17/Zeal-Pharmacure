@@ -85,7 +85,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
                 Regulatory Compliance & Legal Policies
               </h3>
               <p style={{ margin: 0, fontSize: '12px', opacity: 0.85 }}>
-                WHO-GMP &amp; ISO 9001:2015 Compliant Pharmaceutical Standards
+                Quality Management &amp; Third-Party Manufacturing Compliance
               </p>
             </div>
           </div>

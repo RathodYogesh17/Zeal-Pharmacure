@@ -625,7 +625,7 @@ export const CareerPage: React.FC = () => {
       </section>
 
       {/* 4. Main Job Vacancies List Section */}
-      <div id="openings" className="container" style={{ padding: '52px 24px 64px' }}>
+      <div id="openings" className="container" style={{ padding: '52px 24px 56px' }}>
         {/* Section Header */}
         <SectionHeader
           badge="Current Openings Catalog"
@@ -878,8 +878,8 @@ export const CareerPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 5. Full Width Perks & Culture Banner with Generous Spacing */}
-        <div style={{ marginTop: '64px', marginBottom: '40px' }}>
+        {/* 5. Full Width Perks & Culture Banner with Balanced Top & Bottom Spacing */}
+        <div style={{ marginTop: '56px', marginBottom: '0' }}>
           <CareerPerksBanner />
         </div>
       </div>

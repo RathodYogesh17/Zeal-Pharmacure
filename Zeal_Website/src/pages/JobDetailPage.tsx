@@ -802,9 +802,7 @@ export const JobDetailPage: React.FC = () => {
         </div>
 
         {/* 3. Perks Banner */}
-        <div style={{ marginBottom: '56px' }}>
-          <CareerPerksBanner />
-        </div>
+        <CareerPerksBanner />
       </div>
 
       {/* 4. 5-Step Hiring Process */}

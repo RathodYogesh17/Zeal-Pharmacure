@@ -21,14 +21,19 @@ import { validateB2BCustomerFields, PACK_UNIT_OPTIONS } from '../../utils/pharma
 interface SingleProductEnquiryModalProps {
   product: IProduct | null;
   onClose: () => void;
+  initialQuantity?: string;
+  enquiryTypeLabel?: string;
 }
 
 export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps> = ({
   product,
   onClose,
+  initialQuantity,
+  enquiryTypeLabel,
 }) => {
   const { user } = useAuth();
   const { settings } = useSiteSettings();
+  const isSubmittingRef = React.useRef(false);
 
   const [quantityCount, setQuantityCount] = useState<number | string>(100);
   const [selectedUnit, setSelectedUnit] = useState<string>('Boxes');
@@ -57,6 +62,23 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
     }
   }, [user]);
 
+  React.useEffect(() => {
+    if (!product) return;
+    if (initialQuantity && initialQuantity.trim()) {
+      const match = initialQuantity.trim().match(/^(\d+)/);
+      const count = match ? Number(match[1]) : 100;
+      const lower = initialQuantity.toLowerCase();
+      const unit = lower.includes('box') ? 'Boxes' : lower.includes('strip') ? 'Strips' : 'Boxes';
+      setQuantityCount(count);
+      setSelectedUnit(unit);
+      setFormData((prev) => ({ ...prev, quantity: `${count} ${unit}` }));
+    } else {
+      setQuantityCount(100);
+      setSelectedUnit('Boxes');
+      setFormData((prev) => ({ ...prev, quantity: '100 Boxes' }));
+    }
+  }, [product, initialQuantity]);
+
   const [loading, setLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -72,6 +94,7 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmittingRef.current) return;
 
     const validation = validateB2BCustomerFields(formData, user);
     if (!validation.isValid) {
@@ -80,11 +103,12 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
     }
     const { effectiveName, cleanPhone, effectiveEmail } = validation.sanitized;
 
+    isSubmittingRef.current = true;
     setLoading(true);
     setErrorMsg('');
     try {
       await enquiryService.submitProductEnquiry({
-        enquiryType: 'SINGLE_PRODUCT',
+        enquiryType: Number(quantityCount) >= 50 ? 'BULK_PRODUCT' : 'SINGLE_PRODUCT',
         productId: product._id,
         product: product._id,
         productSlug: product.slug,
@@ -95,17 +119,18 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
         companyName: formData.companyName.trim() || undefined,
         city: formData.city.trim(),
         state: formData.state.trim(),
-        quantity: formData.quantity,
+        quantity: Number(quantityCount) || undefined,
+        quantityUnit: selectedUnit,
         drugLicenseNumber: formData.drugLicenseNumber.trim() || undefined,
         gstNumber: formData.gstNumber.trim() || undefined,
         message:
           formData.message.trim() ||
-          `Wholesale B2B enquiry for ${product.name} (${product.genericName || ''}) - Pack: ${product.packaging || 'Standard Pack'}`,
+          `${enquiryTypeLabel || 'Wholesale / Product Enquiry'} for ${product.name} (${product.genericName || ''}) - Qty: ${formData.quantity} - Pack: ${product.packaging || 'Standard Pack'}`,
         source: 'PRODUCT_PAGE',
       });
 
       setSuccessMsg(
-        `Thank you! Your inquiry for ${product.name} has been registered. Our Area Sales Manager will connect with you via Phone & WhatsApp with distributor net rates.`
+        `Thank you! Your enquiry for ${product.name} (${formData.quantity}) has been registered. Our business team will connect with you shortly.`
       );
 
       setTimeout(() => {
@@ -115,6 +140,7 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
     } catch (err: any) {
       setErrorMsg(err.message || 'Failed to submit enquiry. Please check your contact information and try again.');
     } finally {
+      isSubmittingRef.current = false;
       setLoading(false);
     }
   };
@@ -194,7 +220,7 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
                   {product.dosageForm || 'Formulation'}
                 </span>
                 <span className="zp-badge-green" style={{ fontSize: '11px', padding: '3px 8px' }}>
-                  Stockists Distribution Ready
+                  {enquiryTypeLabel || 'Wholesale & Stockist Supply'}
                 </span>
                 {product.prescriptionType && (
                   <span

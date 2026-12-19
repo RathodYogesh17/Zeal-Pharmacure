@@ -11,18 +11,20 @@ import {
 } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { getMediaUrl } from '../../utils/mediaUtils';
+import { buildWhatsAppBusinessUrl } from '../../utils/pharmaUtils';
 import './ContactStyles.css';
 
 export interface ContactHeroProps {
   onOpenFranchise: () => void;
-  onScrollToForm: () => void;
+  onLocateHub: () => void;
 }
 
-export const ContactHero: React.FC<ContactHeroProps> = ({ onOpenFranchise, onScrollToForm }) => {
+export const ContactHero: React.FC<ContactHeroProps> = ({ onOpenFranchise, onLocateHub }) => {
   const { settings, about, productCount } = useSiteSettings();
   const depotImg = getMediaUrl((settings as any)?.promoBanners?.warehouseDepot || (about as any)?.depotImage, '/banners/pharma_warehouse_depot.jpg');
   const corporatePhone = settings.phone || '+91 9909160190';
-  const cleanPhone = corporatePhone.replace(/[^0-9]/g, '');
+  const whatsappPhone = settings.whatsappNumber || corporatePhone;
+  const telPhone = corporatePhone.replace(/[^+\d]/g, '');
 
   return (
     <section className="zp-contact-hero">
@@ -35,15 +37,15 @@ export const ContactHero: React.FC<ContactHeroProps> = ({ onOpenFranchise, onScr
           <div className="zp-contact-hero-left">
             <div className="zp-contact-hero-badge">
               <ShieldCheck size={16} style={{ color: '#34D399' }} />
-              <span>WHO-GMP DIRECT CORPORATE &amp; STOCKIST HUB</span>
+              <span>SURAT CORPORATE OFFICE &amp; DISTRIBUTION HUB</span>
             </div>
 
             <h1 className="zp-contact-hero-title">
-              Direct Corporate &amp; <span>Central Warehouse Hub</span>
+              Connect with <span>Zeal Pharmacure</span> for Business &amp; Distribution Enquiries
             </h1>
 
             <p className="zp-contact-hero-desc">
-              Connect directly with Zeal Pharmacure for authorized district stockist rights, {productCount}+ DCGI-approved formulations, institutional hospital supply contracts, and reliable Pan-India distribution from our central distribution warehouse.
+              Connect with our Surat-based pharmaceutical marketing and distribution team for stockist partnerships, bulk product enquiries, institutional supplies and business collaborations across India.
             </p>
 
             {/* 3 Quick Stat Badges */}
@@ -53,7 +55,7 @@ export const ContactHero: React.FC<ContactHeroProps> = ({ onOpenFranchise, onScr
                   <Warehouse size={16} />
                 </div>
                 <div>
-                  <div className="zp-contact-stat-label">Central Depot Hub</div>
+                  <div className="zp-contact-stat-label">Central Operations</div>
                   <div className="zp-contact-stat-value">Surat, Gujarat</div>
                 </div>
               </div>
@@ -64,7 +66,7 @@ export const ContactHero: React.FC<ContactHeroProps> = ({ onOpenFranchise, onScr
                 </div>
                 <div>
                   <div className="zp-contact-stat-label">Formulations</div>
-                  <div className="zp-contact-stat-value">{productCount}+ Molecules</div>
+                  <div className="zp-contact-stat-value">{productCount}+ Products</div>
                 </div>
               </div>
 
@@ -74,7 +76,7 @@ export const ContactHero: React.FC<ContactHeroProps> = ({ onOpenFranchise, onScr
                 </div>
                 <div>
                   <div className="zp-contact-stat-label">Distribution Reach</div>
-                  <div className="zp-contact-stat-value">Pan-India Delivery</div>
+                  <div className="zp-contact-stat-value">Pan-India Network</div>
                 </div>
               </div>
             </div>
@@ -87,11 +89,14 @@ export const ContactHero: React.FC<ContactHeroProps> = ({ onOpenFranchise, onScr
                 className="zp-contact-btn-primary"
               >
                 <Sparkles size={16} />
-                <span>Apply for Stockists / Distribution</span>
+                <span>Apply for Stockist / Distributor</span>
               </button>
 
               <a
-                href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent('Hello Zeal Pharmacure, I would like to inquire about stockist distribution and product catalog.')}`}
+                href={buildWhatsAppBusinessUrl(
+                  whatsappPhone,
+                  'Hello Zeal Pharmacure, I would like to inquire about stockist partnerships, wholesale products and distribution details.'
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="zp-contact-btn-whatsapp"
@@ -101,12 +106,12 @@ export const ContactHero: React.FC<ContactHeroProps> = ({ onOpenFranchise, onScr
               </a>
 
               <a
-                href={`tel:${corporatePhone}`}
+                href={`tel:${telPhone}`}
                 className="zp-contact-btn-call"
-                title={`Call ${corporatePhone}`}
+                title={`Call Business Team: ${corporatePhone}`}
               >
                 <Phone size={15} style={{ color: '#60A5FA' }} />
-                <span>{corporatePhone}</span>
+                <span>Call Business Team</span>
               </a>
             </div>
           </div>
@@ -131,16 +136,16 @@ export const ContactHero: React.FC<ContactHeroProps> = ({ onOpenFranchise, onScr
               <div className="zp-contact-hero-depot-info">
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 800, color: '#FFFFFF', fontFamily: 'var(--font-heading, "Outfit", sans-serif)' }}>
-                    Surat Central Logistics &amp; Distribution Depot
+                    Surat Corporate Office &amp; Central Depot
                   </div>
                   <div style={{ fontSize: '11.5px', color: '#94A3B8' }}>
-                    7015 - A, 7TH FLOOR, BTM, Punagam, Surat
+                    7015-A, 7th Floor, BTM, Punagam, Surat – 395010
                   </div>
                 </div>
 
                 <button
                   type="button"
-                  onClick={onScrollToForm}
+                  onClick={onLocateHub}
                   style={{
                     background: 'rgba(255, 255, 255, 0.16)',
                     border: '1px solid rgba(255, 255, 255, 0.25)',

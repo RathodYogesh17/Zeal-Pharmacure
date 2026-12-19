@@ -11,19 +11,33 @@ import {
   Mail,
 } from 'lucide-react';
 import type { ISiteSettings } from '../../types';
+import {
+  VERIFIED_CORPORATE_ADDRESS,
+  VERIFIED_GOOGLE_MAPS_URL,
+  VERIFIED_GOOGLE_MAPS_EMBED_URL,
+} from '../../utils/pharmaUtils';
 
 export interface ContactBranchesMapProps {
   settings: ISiteSettings;
 }
 
+const normalizeAddrForCompare = (val?: string) =>
+  (val || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
 export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings }) => {
   const corporatePhone = settings.phone || '+91 9909160190';
+  const telPhone = corporatePhone.replace(/[^+\d]/g, '');
   const corporateEmail = settings.email || 'zealpharmacure@gmail.com';
-  const googleMapsUrl = 'https://maps.app.goo.gl/Fyn1U464AMUPgTPH7';
+  const googleMapsUrl = VERIFIED_GOOGLE_MAPS_URL;
+  const officeAddress = settings.headOfficeAddress?.trim() || VERIFIED_CORPORATE_ADDRESS;
+  const depotAddress = settings.plantAddress?.trim() || officeAddress;
+  const hasSeparateDepot =
+    Boolean(settings.plantAddress?.trim()) &&
+    normalizeAddrForCompare(depotAddress) !== normalizeAddrForCompare(officeAddress);
 
   return (
     <div id="central-depot-location" className="zp-flex-col" style={{ gap: '24px' }}>
-      {/* Interactive Google Map Frame with Exact Surat Coordinates */}
+      {/* Interactive Google Map Frame with Verified Surat Coordinates */}
       <div className="zp-card-box" style={{ padding: 0, overflow: 'hidden', borderRadius: '22px', border: '1.5px solid #E2E8F0', boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)' }}>
         {/* Map Header */}
         <div
@@ -56,10 +70,10 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
             </div>
             <div>
               <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', fontFamily: 'var(--font-heading, "Outfit", sans-serif)' }}>
-                Surat Central Depot (Puna Gam)
+                Registered Corporate Office &amp; Depot (Surat)
               </div>
               <div style={{ fontSize: '12px', color: '#64748B' }}>
-                7015 - A, 7TH FLOOR, BTM, Near Sitanagar Chowk
+                7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam
               </div>
             </div>
           </div>
@@ -90,23 +104,19 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
         </div>
 
         {/* Embedded Google Maps Frame */}
-        <div style={{ height: '280px', width: '100%', position: 'relative' }}>
+        <div style={{ height: '300px', width: '100%', position: 'relative', background: '#F1F5F9' }}>
           <iframe
-            title="Zeal Pharmacure Central Depot - 7015 BTM Puna Gam Surat"
-            width="100%"
-            height="100%"
-            frameBorder="0"
-            scrolling="no"
-            marginHeight={0}
-            marginWidth={0}
-            src="https://maps.google.com/maps?q=21.1979532,72.8670327+(Zeal+Pharmacure+-+7015+BTM+Market,+Puna+Gam,+Surat)&t=&z=17&ie=UTF8&iwloc=B&output=embed"
-            style={{ border: 0, width: '100%', height: '100%' }}
+            title="Zeal Pharmacure - 7015-A BTM, Punagam, Surat"
+            src={VERIFIED_GOOGLE_MAPS_EMBED_URL}
+            style={{ border: 0, width: '100%', height: '100%', display: 'block' }}
             loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
       </div>
 
-      {/* Single Official Depot & Corporate Headquarters Card */}
+      {/* Official Corporate Office & Depot Card */}
       <div
         className="zp-card-box"
         style={{
@@ -135,7 +145,7 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
                 fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
               }}
             >
-              Central Corporate &amp; Distribution Depot
+              Registered Office &amp; Central Distribution Depot
             </span>
             <h4
               style={{
@@ -165,7 +175,7 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
             }}
           >
             <ShieldCheck size={15} />
-            <span>WHO-GMP Authorized</span>
+            <span>Surat Marketing &amp; Distribution</span>
           </div>
         </div>
 
@@ -177,16 +187,32 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
             </div>
             <div>
               <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                Depot &amp; Registered Address
+                {hasSeparateDepot ? 'Registered Corporate Office Address' : 'Registered Corporate Office & Depot Address'}
               </div>
               <div style={{ fontSize: '13.5px', color: '#1E293B', fontWeight: 600, lineHeight: 1.5, marginTop: '2px' }}>
-                7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)
+                {officeAddress}
               </div>
               <div style={{ fontSize: '12px', color: '#059669', fontWeight: 600, marginTop: '3px' }}>
-                Landmark: Beside RajMahal Mall
+                Landmark: Beside RajMahal Mall, Near Sitanagar Chowk
               </div>
             </div>
           </div>
+
+          {hasSeparateDepot && (
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#ECFDF5', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
+                <Truck size={16} />
+              </div>
+              <div>
+                <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Central Distribution Depot Address
+                </div>
+                <div style={{ fontSize: '13.5px', color: '#1E293B', fontWeight: 600, lineHeight: 1.5, marginTop: '2px' }}>
+                  {depotAddress}
+                </div>
+              </div>
+            </div>
+          )}
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', paddingTop: '8px', borderTop: '1px solid #F1F5F9' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -194,8 +220,8 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
                 <PhoneCall size={14} />
               </div>
               <div>
-                <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>Distribution Hotline</div>
-                <a href={`tel:${corporatePhone}`} style={{ fontSize: '13px', fontWeight: 700, color: '#0F172A', textDecoration: 'none' }}>
+                <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>Business Helpline</div>
+                <a href={`tel:${telPhone}`} style={{ fontSize: '13px', fontWeight: 700, color: '#0F172A', textDecoration: 'none' }}>
                   {corporatePhone}
                 </a>
               </div>

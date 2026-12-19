@@ -14,11 +14,10 @@
 
 @media (min-width: 981px) {
   .zp-contact-hero {
-    min-height: 570px;
-    height: 570px;
+    min-height: 550px;
     display: flex;
     align-items: center;
-    padding: 0 !important;
+    padding: 44px 0 !important;
   }
 }
 
@@ -461,7 +460,8 @@
   gap: 8px;
   color: #FFFFFF;
   transition: transform 0.2s ease, filter 0.2s ease;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
 }
 
 .zp-contact-seamless-btn:hover {

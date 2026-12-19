@@ -367,7 +367,7 @@ export const EnquiryAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
                     name="email"
                     autoComplete="email"
                     required
-                    placeholder="your.email@example.com"
+                    placeholder="Enter Your Email Address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     icon={Mail}
@@ -403,7 +403,7 @@ export const EnquiryAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
                     name="fullName"
                     autoComplete="name"
                     required
-                    placeholder="e.g. Rahul Sharma"
+                    placeholder="Enter Your Full Name"
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
                     icon={User}
@@ -416,7 +416,7 @@ export const EnquiryAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
                     name="phone"
                     autoComplete="tel"
                     required
-                    placeholder="+91 9876543210"
+                    placeholder="Enter Your 10-Digit Mobile Number"
                     value={regPhone}
                     onChange={(e) => setRegPhone(e.target.value)}
                     icon={Phone}
@@ -429,7 +429,7 @@ export const EnquiryAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
                     name="regEmail"
                     autoComplete="email"
                     required
-                    placeholder="rahul@example.com"
+                    placeholder="Enter Your Email Address"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     icon={Mail}

@@ -25,26 +25,35 @@ import {
   hasProductDossier,
 } from '../../utils/pharmaUtils';
 import { getMediaUrl } from '../../utils/mediaUtils';
+import { VisualAidModal } from '../visual-aid';
 
 interface ProductDetailInfoProps {
   product: IProduct;
   categoryName: string;
-  onEnquire: () => void;
+  selectedVolume: string;
+  onVolumeChange: (volume: string) => void;
+  onWholesaleEnquiry: (quantity: string) => void;
+  onIndividualEnquiry: () => void;
+  onStockistEnquiry: () => void;
   isBulkSelected?: boolean;
   onToggleBulk?: () => void;
 }
 
-const VOLUME_OPTIONS = ['50 Packs', '100 Packs', '250 Packs', '500 Packs', '1000+ Packs'];
+const VOLUME_OPTIONS = ['10 Packs', '50 Packs', '100 Packs', '250 Packs', '500 Packs', '1000+ Packs'];
 
 export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
   product,
   categoryName,
-  onEnquire,
+  selectedVolume,
+  onVolumeChange,
+  onWholesaleEnquiry,
+  onIndividualEnquiry,
+  onStockistEnquiry,
   isBulkSelected = false,
   onToggleBulk,
 }) => {
-  const [selectedVolume, setSelectedVolume] = useState('100 Packs');
   const [copiedShare, setCopiedShare] = useState(false);
+  const [isVisualAidOpen, setIsVisualAidOpen] = useState(false);
   const { user } = useAuth();
   const { settings } = useSiteSettings();
   const stockInfo = getProductStockDisplay(product.availabilityStatus);
@@ -148,16 +157,32 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         </h1>
 
         {/* Generic Molecule / Salt */}
-        <div
-          style={{
-            fontSize: '14.5px',
-            color: 'var(--zp-primary)',
-            fontWeight: 700,
-            lineHeight: 1.4,
-          }}
-        >
-          {product.genericName}
-        </div>
+        {product.genericName && (
+          <div
+            style={{
+              fontSize: '14.5px',
+              color: 'var(--zp-primary)',
+              fontWeight: 700,
+              lineHeight: 1.4,
+            }}
+          >
+            {product.genericName}
+          </div>
+        )}
+
+        {/* Short Product Description (shown directly from DB when available) */}
+        {product.shortDescription && product.shortDescription.trim() && (
+          <p
+            style={{
+              fontSize: '13.5px',
+              color: '#475569',
+              lineHeight: 1.6,
+              margin: '8px 0 0 0',
+            }}
+          >
+            {product.shortDescription}
+          </p>
+        )}
       </div>
 
       {/* 2. Doctor Ratings & Quality Certification Summary */}
@@ -311,42 +336,55 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         </p>
       </div>
 
-      {/* 5. Target Order Volume Selector Chips (Replacing size/color dropdowns) */}
+      {/* 5. Pack Size & Bulk Quantity Selector */}
       <div>
-        <div style={{ fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '8px' }}>
-          Select Target Dispatch Quantity:
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
+          <div style={{ fontSize: '12px', fontWeight: 700, color: '#475569' }}>
+            Select Required Pack Quantity <span style={{ color: '#64748B', fontWeight: 600 }}>({packDisplay})</span>:
+          </div>
+          <span style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--zp-primary)', background: '#FAF5FF', border: '1px solid #DDD6FE', padding: '2px 10px', borderRadius: '999px' }}>
+            Selected: {selectedVolume}
+          </span>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {VOLUME_OPTIONS.map((vol) => (
-            <button
-              key={vol}
-              type="button"
-              onClick={() => setSelectedVolume(vol)}
-              style={{
-                padding: '7px 14px',
-                borderRadius: '8px',
-                fontSize: '12.5px',
-                fontWeight: 700,
-                border: selectedVolume === vol ? '1.5px solid var(--zp-primary)' : '1px solid #CBD5E1',
-                background: selectedVolume === vol ? '#FAF5FF' : '#FFFFFF',
-                color: selectedVolume === vol ? 'var(--zp-primary)' : '#475569',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-              }}
-            >
-              {vol}
-            </button>
-          ))}
+          {VOLUME_OPTIONS.map((vol) => {
+            const isSelected = selectedVolume === vol;
+            return (
+              <button
+                key={vol}
+                type="button"
+                onClick={() => onVolumeChange(vol)}
+                style={{
+                  padding: '7px 14px',
+                  borderRadius: '8px',
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  border: isSelected ? '1.5px solid var(--zp-primary)' : '1px solid #CBD5E1',
+                  background: isSelected ? '#FAF5FF' : '#FFFFFF',
+                  color: isSelected ? 'var(--zp-primary)' : '#475569',
+                  boxShadow: isSelected ? '0 2px 8px rgba(124, 58, 237, 0.14)' : 'none',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                {isSelected && <Check size={13} strokeWidth={2.5} />}
+                <span>{vol}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* 6. Commercial Action Buttons */}
+      {/* 6. Commercial Action Buttons (Wholesale Primary + Stockist & Individual Options + WhatsApp Secondary) */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div className="zp-product-action-buttons">
-          {/* Main Primary Enquiry Button */}
+          {/* Primary Prominent CTA: Wholesale / Bulk Purchase Enquiry */}
           <button
             type="button"
-            onClick={onEnquire}
+            onClick={() => onWholesaleEnquiry(selectedVolume)}
             className="btn btn-primary zp-product-action-btn-main"
             style={{
               borderRadius: '10px',
@@ -361,15 +399,15 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             }}
           >
             <Send size={16} />
-            <span>Wholesale / Product Enquiry</span>
+            <span>Wholesale / Bulk Purchase Enquiry</span>
           </button>
 
-          {/* 1-Click Direct WhatsApp Enquiry (Bina Login Ke) */}
+          {/* Secondary Communication Option: 1-Click Direct WhatsApp Enquiry */}
           <button
             type="button"
             onClick={handleDirectWhatsApp}
             className="btn zp-product-action-btn-wa"
-            title="Instant WhatsApp Enquiry (No login required)"
+            title="Secondary quick communication via WhatsApp"
             style={{
               borderRadius: '10px',
               padding: '13px 18px',
@@ -396,40 +434,111 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             >
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
             </svg>
-            <span>Chat on WhatsApp</span>
-            <span
-              style={{
-                background: 'rgba(255, 255, 255, 0.25)',
-                color: '#FFFFFF',
-                fontSize: '10px',
-                fontWeight: 800,
-                padding: '2px 7px',
-                borderRadius: '999px',
-                letterSpacing: '0.02em',
-                marginLeft: '2px',
-              }}
-            >
-              1-Click
-            </span>
+            <span>WhatsApp Enquiry</span>
           </button>
         </div>
 
+        {/* Distinction Row: Stockist / Distributor vs Individual Product Enquiry + Dossier + Bulk Basket */}
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={onStockistEnquiry}
+            className="btn btn-secondary"
+            style={{
+              flex: '1 1 185px',
+              borderRadius: '8px',
+              padding: '9px 14px',
+              fontSize: '12.5px',
+              fontWeight: 700,
+              color: '#065F46',
+              borderColor: '#A7F3D0',
+              background: '#ECFDF5',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+            }}
+          >
+            <Award size={14} color="#059669" />
+            <span>Stockist / Distributor Enquiry</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onIndividualEnquiry}
+            className="btn btn-secondary"
+            style={{
+              flex: '1 1 175px',
+              borderRadius: '8px',
+              padding: '9px 14px',
+              fontSize: '12.5px',
+              fontWeight: 700,
+              color: '#334155',
+              borderColor: '#CBD5E1',
+              background: '#FFFFFF',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+            }}
+          >
+            <Send size={13} />
+            <span>Individual Product Enquiry</span>
+          </button>
+
+          {/* Product Visual Aid Studio Modal (A4 Monograph) */}
+          <button
+            type="button"
+            onClick={() => setIsVisualAidOpen(true)}
+            className="btn btn-secondary zp-visual-aid-btn"
+            style={{
+              flex: '1 1 200px',
+              borderRadius: '8px',
+              padding: '9px 14px',
+              fontSize: '12.5px',
+              fontWeight: 700,
+              color: 'var(--zp-primary)',
+              borderColor: '#DDD6FE',
+              background: '#FAF5FF',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              cursor: 'pointer',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            <FileText size={14} />
+            <span>Product Visual Aid</span>
+            <span
+              style={{
+                background: '#EDE9FE',
+                color: '#6D28D9',
+                fontSize: '9.5px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '4px',
+              }}
+            >
+              A4 Monograph
+            </span>
+          </button>
+
           {/* Genuine Product Dossier PDF (Hidden when unavailable) */}
           {dossierAvailable && (
             <button
               type="button"
               onClick={handleOpenDossier}
-              className="btn btn-secondary zp-visual-aid-btn"
+              className="btn btn-secondary"
               style={{
-                flex: '1 1 200px',
+                flex: '1 1 180px',
                 borderRadius: '8px',
                 padding: '9px 14px',
                 fontSize: '12.5px',
                 fontWeight: 700,
-                color: 'var(--zp-primary)',
-                borderColor: '#DDD6FE',
-                background: '#FAF5FF',
+                color: '#4338CA',
+                borderColor: '#C7D2FE',
+                background: '#EEF2FF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -450,7 +559,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
               onClick={onToggleBulk}
               className="btn btn-secondary"
               style={{
-                flex: '1 1 180px',
+                flex: '1 1 175px',
                 borderRadius: '8px',
                 padding: '9px 14px',
                 fontSize: '12.5px',
@@ -564,6 +673,14 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Product Scientific Visual Aid Studio Modal */}
+      <VisualAidModal
+        product={product}
+        categoryName={categoryName}
+        isOpen={isVisualAidOpen}
+        onClose={() => setIsVisualAidOpen(false)}
+      />
     </div>
   );
 };

@@ -254,7 +254,7 @@ export const ForgotPasswordPage: React.FC = () => {
               clearFieldError('email');
             }}
             error={fieldErrors.email}
-            placeholder="name@example.com"
+            placeholder="Enter Your Email Address"
             icon={Mail}
           />
           <AuthSubmitButton label="Send Reset Code" loading={isLoading} />

@@ -745,7 +745,7 @@ export const FranchiseEnquiryModal: React.FC<{
                     label="Full Name"
                     name="fullName"
                     required
-                    placeholder="e.g. Rajesh Kumar Sharma"
+                    placeholder="Enter Your Full Name"
                     value={formData.fullName}
                     onChange={handleChange}
                     error={fieldErrors.fullName}
@@ -756,7 +756,7 @@ export const FranchiseEnquiryModal: React.FC<{
                     name="phone"
                     type="tel"
                     required
-                    placeholder="10-digit mobile number"
+                    placeholder="Enter Your 10-Digit Mobile Number"
                     value={formData.phone}
                     onChange={handleChange}
                     error={fieldErrors.phone}
@@ -806,7 +806,7 @@ export const FranchiseEnquiryModal: React.FC<{
                     name="email"
                     type="email"
                     required
-                    placeholder="name@pharmaagency.com"
+                    placeholder="Enter Your Email Address"
                     value={formData.email}
                     onChange={handleChange}
                     error={fieldErrors.email}
@@ -815,7 +815,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   <FormFieldInput
                     label="Business / Pharmacy Name (Optional)"
                     name="companyName"
-                    placeholder="e.g. Om Sai Medical Agencies"
+                    placeholder="Enter Your Business / Pharmacy Name"
                     value={formData.companyName}
                     onChange={handleChange}
                   />
@@ -856,7 +856,7 @@ export const FranchiseEnquiryModal: React.FC<{
                     label="Target Territory"
                     name="district"
                     required
-                    placeholder="e.g. Surat, Rajkot, Jaipur, Pune"
+                    placeholder="Enter Your Target Territory / District"
                     value={formData.district}
                     onChange={handleChange}
                     error={fieldErrors.district}
@@ -866,7 +866,7 @@ export const FranchiseEnquiryModal: React.FC<{
                     label="City"
                     name="city"
                     required
-                    placeholder="e.g. Surat, Vadodara"
+                    placeholder="Enter Your City"
                     value={formData.city}
                     onChange={handleChange}
                     error={fieldErrors.city}
@@ -876,7 +876,7 @@ export const FranchiseEnquiryModal: React.FC<{
                     label="Pincode / Postal Code"
                     name="pincode"
                     maxLength={10}
-                    placeholder="e.g. 390001"
+                    placeholder="Enter Pincode (e.g. 395010)"
                     value={formData.pincode}
                     onChange={handleChange}
                     error={fieldErrors.pincode}
@@ -915,7 +915,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   <FormFieldInput
                     label="Current Occupation / Line of Business"
                     name="currentBusiness"
-                    placeholder="e.g. Retail Chemist, Wholesale Distributor, Ex-MR"
+                    placeholder="Enter Current Occupation or Business"
                     value={formData.currentBusiness}
                     onChange={handleChange}
                   />

@@ -46,6 +46,9 @@ export const ProductDetailPage: React.FC = () => {
   // Enquiry Modals
   const initialBulk = React.useMemo(() => loadBulkSelectionState<IProduct>(), []);
   const [enquiryProduct, setEnquiryProduct] = useState<IProduct | null>(null);
+  const [selectedVolume, setSelectedVolume] = useState<string>('100 Packs');
+  const [modalInitialQty, setModalInitialQty] = useState<string>('100 Packs');
+  const [modalEnquiryLabel, setModalEnquiryLabel] = useState<string>('Wholesale / Bulk Purchase Enquiry');
   const [bulkProducts, setBulkProducts] = useState<IProduct[]>(initialBulk.products);
   const [bulkQuantities, setBulkQuantities] = useState<Record<string, number>>(initialBulk.quantities);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
@@ -70,19 +73,23 @@ export const ProductDetailPage: React.FC = () => {
   const [reviewSuccess, setReviewSuccess] = useState('');
   const [reviewError, setReviewError] = useState('');
 
-  // Quick Inline Lead Form
+  // Quick Inline Stockist Lead Form
   const [leadForm, setLeadForm] = useState({
     fullName: user?.name || '',
     phone: user?.phone || '',
     email: user?.email || '',
+    companyName: '',
     city: '',
     state: '',
     drugLicenseNumber: '',
+    quantity: '100 Packs',
     message: '',
   });
   const [submittingLead, setSubmittingLead] = useState(false);
   const [leadSuccess, setLeadSuccess] = useState('');
   const [leadError, setLeadError] = useState('');
+  const isSubmittingLeadRef = React.useRef(false);
+  const lastLeadFingerprintRef = React.useRef('');
 
   useEffect(() => {
     if (user) {
@@ -283,9 +290,30 @@ export const ProductDetailPage: React.FC = () => {
     setBulkQuantities((prev) => ({ ...prev, [id]: Math.max(1, qty) }));
   };
 
-  const handleOpenSingleEnquiry = () => {
+  const handleVolumeChange = (vol: string) => {
+    setSelectedVolume(vol);
+    setLeadForm((prev) => ({ ...prev, quantity: vol }));
+  };
+
+  const handleWholesaleEnquiry = (quantity: string) => {
     if (!product) return;
+    setModalInitialQty(quantity || selectedVolume);
+    setModalEnquiryLabel('Wholesale / Bulk Purchase Enquiry');
     setEnquiryProduct(product);
+  };
+
+  const handleIndividualEnquiry = () => {
+    if (!product) return;
+    setModalInitialQty('1 Box');
+    setModalEnquiryLabel('Individual Product Enquiry');
+    setEnquiryProduct(product);
+  };
+
+  const handleScrollToStockistForm = () => {
+    const formEl = document.getElementById('product-stockist-enquiry-form');
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const handleOpenBulkModal = () => {
@@ -294,34 +322,58 @@ export const ProductDetailPage: React.FC = () => {
 
   const handleLeadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!product) return;
+    if (!product || isSubmittingLeadRef.current) return;
 
+    const effName = leadForm.fullName.trim() || user?.name || '';
+    const effPhone = leadForm.phone.trim() || user?.phone || '';
+    const effEmail = leadForm.email.trim() || user?.email || '';
+    const effQty = leadForm.quantity.trim() || selectedVolume;
+    const msg = `Product: ${product.name} (${product.genericName || ''}) | Required Qty: ${effQty}${leadForm.message.trim() ? ` | Notes: ${leadForm.message.trim()}` : ''}`.trim();
+    const fingerprint = `${effEmail.toLowerCase()}|${effPhone}|${product._id}|${effQty}|${msg}`;
+
+    if (lastLeadFingerprintRef.current === fingerprint) {
+      setLeadError('You have already submitted this enquiry. Our business team will contact you shortly.');
+      return;
+    }
+
+    isSubmittingLeadRef.current = true;
     setSubmittingLead(true);
     setLeadSuccess('');
     setLeadError('');
 
     try {
       await enquiryService.submitFranchiseEnquiry({
-        ...leadForm,
-        fullName: leadForm.fullName.trim() || user?.name || '',
-        phone: leadForm.phone.trim() || user?.phone || '',
-        email: leadForm.email.trim() || user?.email || '',
-        message: `Inquiry regarding ${product.name} (${product.genericName || ''}). ${leadForm.message}`.trim(),
+        fullName: effName,
+        phone: effPhone,
+        email: effEmail,
+        companyName: leadForm.companyName.trim() || undefined,
+        city: leadForm.city.trim(),
+        state: leadForm.state.trim(),
+        drugLicenseNumber: leadForm.drugLicenseNumber.trim() || undefined,
+        interestedProducts: [product._id],
+        message: msg,
+        source: 'PRODUCT_PAGE',
       });
-      setLeadSuccess('Your Stockists Distribution inquiry has been registered! Our Regional Business Manager will contact you shortly.');
+      lastLeadFingerprintRef.current = fingerprint;
+      setLeadSuccess(
+        `Thank you! Your stockist & wholesale enquiry for ${product.name} (${effQty}) has been submitted. Our business team will contact you shortly.`
+      );
       setLeadForm({
         fullName: user?.name || '',
         phone: user?.phone || '',
         email: user?.email || '',
+        companyName: '',
         city: '',
         state: '',
         drugLicenseNumber: '',
+        quantity: selectedVolume,
         message: '',
       });
     } catch (err: any) {
       console.error('Failed to submit lead:', err);
       setLeadError(err?.message || 'Failed to submit inquiry. Please try again.');
     } finally {
+      isSubmittingLeadRef.current = false;
       setSubmittingLead(false);
     }
   };
@@ -498,7 +550,11 @@ export const ProductDetailPage: React.FC = () => {
           <ProductDetailInfo
             product={product}
             categoryName={categoryName}
-            onEnquire={handleOpenSingleEnquiry}
+            selectedVolume={selectedVolume}
+            onVolumeChange={handleVolumeChange}
+            onWholesaleEnquiry={handleWholesaleEnquiry}
+            onIndividualEnquiry={handleIndividualEnquiry}
+            onStockistEnquiry={handleScrollToStockistForm}
             isBulkSelected={isCurrentInBulk}
             onToggleBulk={() => handleToggleBulk(product)}
           />
@@ -544,21 +600,25 @@ export const ProductDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 4. FULL WIDTH SECTION 1: Gamified Promo Banner (Win Your District Stockist Monopoly in 4 Moves) */}
+        {/* 4. FULL WIDTH SECTION 1: Stockist Partnership Promo Banner */}
         <div style={{ width: '100%', marginBottom: '40px' }}>
           <ProductDetailPromoBanner
-            onClaimMonopoly={handleOpenSingleEnquiry}
+            onClaimMonopoly={openFranchiseModal}
             categoryName={categoryName}
           />
         </div>
 
-        {/* 5. FULL WIDTH SECTION 2: Dynamic Related Formulations (Related Formulations in Dental & Oral Care) */}
+        {/* 5. FULL WIDTH SECTION 2: Dynamic Related Formulations */}
         <div style={{ width: '100%', marginBottom: '40px' }}>
           <ProductDetailRelated
             currentProduct={product}
             categoryName={categoryName}
             categorySlug={categorySlug}
-            onEnquireProduct={(p) => setEnquiryProduct(p)}
+            onEnquireProduct={(p) => {
+              setModalInitialQty('100 Packs');
+              setModalEnquiryLabel('Wholesale / Product Enquiry');
+              setEnquiryProduct(p);
+            }}
             bulkSelectedIds={bulkProducts.map((b) => b._id)}
             onToggleBulk={handleToggleBulk}
           />
@@ -634,10 +694,12 @@ export const ProductDetailPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Single Product Enquiry Modal */}
+      {/* Single Product / Wholesale Enquiry Modal */}
       <SingleProductEnquiryModal
         product={enquiryProduct}
         onClose={() => setEnquiryProduct(null)}
+        initialQuantity={modalInitialQty}
+        enquiryTypeLabel={modalEnquiryLabel}
       />
 
       {/* Bulk Product Enquiry Modal */}

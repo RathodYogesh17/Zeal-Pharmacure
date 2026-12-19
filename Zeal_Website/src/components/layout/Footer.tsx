@@ -12,16 +12,19 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
+import { VERIFIED_CORPORATE_ADDRESS, VERIFIED_GOOGLE_MAPS_URL } from '../../utils/pharmaUtils';
 import { ComplianceModal, type ComplianceTab } from '../modals/ComplianceModal';
 
 export const Footer: React.FC = () => {
   const { settings, openFranchiseModal } = useSiteSettings();
   const [complianceModalOpen, setComplianceModalOpen] = useState(false);
   const [complianceTab, setComplianceTab] = useState<ComplianceTab>('terms');
-  const corporateAddress = settings.headOfficeAddress || '7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)';
+  const corporateAddress = settings.headOfficeAddress || VERIFIED_CORPORATE_ADDRESS;
   const corporatePhone = settings.phone || '+91 9909160190';
   const corporateEmail = settings.email || 'zealpharmacure@gmail.com';
-  const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(corporateAddress)}`;
+  const mapsLink = settings.headOfficeAddress?.trim() && !settings.headOfficeAddress.includes('Punagam') && !settings.headOfficeAddress.includes('PUNAGAM')
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(corporateAddress)}`
+    : VERIFIED_GOOGLE_MAPS_URL;
   const legalLinks: { label: string; tab: ComplianceTab }[] = [
     { label: 'Terms & Conditions', tab: 'terms' },
     { label: 'Privacy Policy', tab: 'privacy' },
@@ -216,7 +219,7 @@ export const Footer: React.FC = () => {
                 }}
               >
                 <ShieldCheck size={12} style={{ color: '#A78BFA' }} />
-                <span>WHO-GMP Certified</span>
+                <span>WHO-GMP Mfg. Partners</span>
               </span>
 
               <span
@@ -234,7 +237,7 @@ export const Footer: React.FC = () => {
                 }}
               >
                 <Award size={12} style={{ color: '#A78BFA' }} />
-                <span>ISO 9001:2015</span>
+                <span>ISO 9001:2015 QMS</span>
               </span>
 
               <span
@@ -252,7 +255,7 @@ export const Footer: React.FC = () => {
                 }}
               >
                 <CheckCircle2 size={12} style={{ color: '#A78BFA' }} />
-                <span>FDCA Compliant</span>
+                <span>Drug Licence &amp; FSSAI</span>
               </span>
             </div>
 
@@ -507,28 +510,30 @@ export const Footer: React.FC = () => {
                 </div>
               ) : null}
 
-              {/* Compact GST verification badge */}
-              <div
-                style={{
-                  marginTop: '4px',
-                  padding: '7px 11px',
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  borderRadius: '7px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '7px',
-                  fontSize: '11.5px',
-                  color: '#94A3B8',
-                  width: 'fit-content',
-                }}
-              >
-                <span style={{ color: '#A78BFA', fontWeight: 800 }}>GSTIN:</span>
-                <span style={{ color: '#E2E8F0', letterSpacing: '0.4px' }}>
-                  {settings.gstNumber || '24AAACZ1234F1Z5'}
-                </span>
-                <span style={{ color: '#64748B' }}>• Gujarat</span>
-              </div>
+              {/* Compact verified GST badge (shown only when configured in CMS) */}
+              {settings.gstNumber && settings.gstNumber.trim() ? (
+                <div
+                  style={{
+                    marginTop: '4px',
+                    padding: '7px 11px',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    borderRadius: '7px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    fontSize: '11.5px',
+                    color: '#94A3B8',
+                    width: 'fit-content',
+                  }}
+                >
+                  <span style={{ color: '#A78BFA', fontWeight: 800 }}>GSTIN:</span>
+                  <span style={{ color: '#E2E8F0', letterSpacing: '0.4px' }}>
+                    {settings.gstNumber}
+                  </span>
+                  <span style={{ color: '#64748B' }}>• Gujarat</span>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

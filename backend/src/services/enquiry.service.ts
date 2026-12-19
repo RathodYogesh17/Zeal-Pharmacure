@@ -139,14 +139,40 @@ const createProductEnquiry = async (body: ICreateProductEnquiryRequest) => {
       ? Number(body.quantity) || null
       : null;
 
+  const normalizedEmail = body.email.trim().toLowerCase();
+  const normalizedPhone = body.phone.trim();
+  const normalizedMessage = (body as any).subject
+    ? `[Subject: ${(body as any).subject}] ${body.message || ""}`.trim()
+    : body.message?.trim() || "";
+
+  // Prevent accidental duplicate submissions within 2 minutes
+  const recentDuplicate = await ProductEnquiry.findOne({
+    isDeleted: false,
+    email: normalizedEmail,
+    phone: normalizedPhone,
+    enquiryType: detectedType,
+    message: normalizedMessage,
+    createdAt: { $gte: new Date(Date.now() - 2 * 60 * 1000) },
+  })
+    .populate(productEnquiryPopulate)
+    .lean();
+
+  if (recentDuplicate) {
+    return {
+      ...recentDuplicate,
+      enquiryCategory: "PRODUCT",
+      duplicatePrevented: true,
+    };
+  }
+
   const enquiry = await ProductEnquiry.create({
     enquiryType: detectedType as any,
     product: resolvedProductId,
     products: bulkItems,
     name: (body.name || (body as any).fullName || "Valued Client").trim(),
-    email: body.email.trim().toLowerCase(),
-    phone: body.phone.trim(),
-    whatsappNumber: body.whatsappNumber?.trim() || body.phone.trim(),
+    email: normalizedEmail,
+    phone: normalizedPhone,
+    whatsappNumber: body.whatsappNumber?.trim() || normalizedPhone,
     companyName: body.companyName?.trim() || "",
     drugLicenseNumber: normalizedDl,
     gstNumber: body.gstNumber?.trim() || "",
@@ -155,9 +181,7 @@ const createProductEnquiry = async (body: ICreateProductEnquiryRequest) => {
     pincode: body.pincode?.trim() || "",
     quantity: parsedQty,
     quantityUnit: body.quantityUnit?.trim() || "",
-    message: (body as any).subject
-      ? `[Subject: ${(body as any).subject}] ${body.message || ""}`.trim()
-      : body.message?.trim() || "",
+    message: normalizedMessage,
     status: "NEW" as const,
     source: (["WEBSITE", "PRODUCT_PAGE", "BULK_ENQUIRY", "CONTACT_PAGE", "FRANCHISE_PAGE", "ADMIN", "OTHER"].includes(body.source as string) ? body.source : "WEBSITE") as any,
     isConfirmed: body.isConfirmed !== false,
@@ -265,11 +289,34 @@ const createFranchiseEnquiry = async (body: ICreateFranchiseEnquiryRequest) => {
     }
   }
 
+  const normalizedEmail = body.email.trim().toLowerCase();
+  const normalizedPhone = body.phone.trim();
+  const normalizedMessage = body.message?.trim() || "";
+
+  // Prevent accidental duplicate submissions within 2 minutes
+  const recentDuplicate = await FranchiseEnquiry.findOne({
+    isDeleted: false,
+    email: normalizedEmail,
+    phone: normalizedPhone,
+    message: normalizedMessage,
+    createdAt: { $gte: new Date(Date.now() - 2 * 60 * 1000) },
+  })
+    .populate(franchiseEnquiryPopulate)
+    .lean();
+
+  if (recentDuplicate) {
+    return {
+      ...recentDuplicate,
+      enquiryCategory: "FRANCHISE",
+      duplicatePrevented: true,
+    };
+  }
+
   const enquiry = await FranchiseEnquiry.create({
     name: (body.name || (body as any).fullName || "Valued Applicant").trim(),
-    email: body.email.trim().toLowerCase(),
-    phone: body.phone.trim(),
-    whatsappNumber: body.whatsappNumber?.trim() || body.phone.trim(),
+    email: normalizedEmail,
+    phone: normalizedPhone,
+    whatsappNumber: body.whatsappNumber?.trim() || normalizedPhone,
     companyName: body.companyName?.trim() || "",
     businessType: (body.businessType as any) || "INDIVIDUAL",
     drugLicenseNumber: normalizedDl,
