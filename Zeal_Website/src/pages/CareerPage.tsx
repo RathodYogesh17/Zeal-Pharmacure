@@ -29,7 +29,7 @@ import {
   CareerWorkflowSection,
 } from '../components/career';
 import { ThemedSelect } from '../components/common/ThemedSelect';
-import { Pagination, SectionHeader } from '../components/common';
+import { Pagination, SectionHeader, PageLoader } from '../components/common';
 import { normalizeJobOpeningDisplay } from '../utils/pharmaUtils';
 
 interface CareerCategoryDef {
@@ -638,14 +638,12 @@ export const CareerPage: React.FC = () => {
 
         {/* Loading State */}
         {loading ? (
-          <div style={{ padding: '60px 24px', textAlign: 'center', color: '#7C3AED' }}>
-            <div style={{ width: '40px', height: '40px', margin: '0 auto 12px' }} className="pulse-dot">
-              <Briefcase size={40} />
-            </div>
-            <p style={{ fontWeight: 700, fontSize: '15px', color: '#0F172A' }}>
-              Loading verified database openings...
-            </p>
-          </div>
+          <PageLoader
+            title="Loading verified openings..."
+            subtitle="Fetching active career opportunities at Zeal Pharmacure"
+            icon={<Briefcase size={26} color="#7C3AED" />}
+            padding="60px 24px"
+          />
         ) : filteredJobs.length === 0 ? (
           /* Empty State - Rich Themed Card with Generous Breathing Room */
           <div

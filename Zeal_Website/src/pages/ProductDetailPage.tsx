@@ -20,6 +20,7 @@ import '../components/product-detail/ProductDetailStyles.css';
 import { SingleProductEnquiryModal } from '../components/modals/SingleProductEnquiryModal';
 import { BulkProductEnquiryModal } from '../components/modals/BulkProductEnquiryModal';
 import { BulkEnquiryFloatingBar } from '../components/products/BulkEnquiryFloatingBar';
+import { PageLoader } from '../components/common';
 import {
   buildProductShareLines,
   getProductPackDisplay,
@@ -413,11 +414,12 @@ export const ProductDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--zp-primary)' }}>
-        <Pill size={42} className="pulse-dot" style={{ marginBottom: '16px' }} />
-        <h3 style={{ fontSize: '19px', fontWeight: 800, color: '#0F172A' }}>Loading Formulation Dossier...</h3>
-        <p style={{ fontSize: '13.5px', color: '#64748B' }}>Fetching clinical pharmacology specifications</p>
-      </div>
+      <PageLoader
+        title="Loading Formulation Dossier..."
+        subtitle="Fetching product composition, pack details & specifications"
+        icon={<Pill size={26} color="#7C3AED" />}
+        minHeight="60vh"
+      />
     );
   }
 

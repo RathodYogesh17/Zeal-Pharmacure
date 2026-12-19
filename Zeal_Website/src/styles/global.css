@@ -315,3 +315,41 @@ img {
     box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
   }
 }
+
+/* Brand-aligned purple circular page loader */
+.zp-loader-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #FAF5FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.12);
+}
+
+.zp-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid #EDE9FE;
+  border-top-color: #7C3AED;
+  animation: zpLoaderSpin 0.85s linear infinite;
+}
+
+.zp-loader-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7C3AED;
+}
+
+@keyframes zpLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -20,6 +20,7 @@ import { CareerApplicationForm } from '../components/career/CareerApplicationFor
 import { CareerPerksBanner } from '../components/career/CareerPerksBanner';
 import { CareerHiringProcess } from '../components/career/CareerHiringProcess';
 import { normalizeJobOpeningDisplay } from '../utils/pharmaUtils';
+import { PageLoader } from '../components/common';
 import '../components/career/CareerStyles.css';
 
 export const JobDetailPage: React.FC = () => {
@@ -64,13 +65,14 @@ export const JobDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div style={{ background: '#FAFAFC', minHeight: '80vh', padding: '120px 24px', textAlign: 'center' }}>
-        <div style={{ width: '48px', height: '48px', margin: '0 auto 16px', color: '#7C3AED' }} className="pulse-dot">
-          <Briefcase size={48} />
-        </div>
-        <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#0F172A' }}>Loading Job Details...</h3>
-        <p style={{ color: '#64748B', fontSize: '14px' }}>Fetching official opening requirements &amp; application form...</p>
-      </div>
+      <PageLoader
+        title="Loading Job Details..."
+        subtitle="Fetching official opening requirements & application form..."
+        icon={<Briefcase size={26} color="#7C3AED" />}
+        minHeight="80vh"
+        background="#FAFAFC"
+        padding="100px 24px"
+      />
     );
   }
 

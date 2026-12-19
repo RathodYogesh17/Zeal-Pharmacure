@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pill } from 'lucide-react';
+import { PageLoader } from '../PageLoader';
 
 export interface ProductSkeletonGridProps {
   count?: number;
@@ -15,12 +16,11 @@ export const ProductSkeletonGrid: React.FC<ProductSkeletonGridProps> = ({
 }) => {
   if (mode === 'spinner') {
     return (
-      <div style={{ padding: '60px 0', textAlign: 'center', color: 'var(--zp-primary, #7C3AED)' }}>
-        <Pill size={40} className="pulse-dot" style={{ margin: '0 auto 12px' }} />
-        <div style={{ fontWeight: 800, fontSize: '16px', color: '#0F172A' }}>
-          {spinnerText}
-        </div>
-      </div>
+      <PageLoader
+        title={spinnerText}
+        icon={<Pill size={26} color="#7C3AED" />}
+        padding="60px 0"
+      />
     );
   }
 
