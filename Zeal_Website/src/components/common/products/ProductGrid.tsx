@@ -11,6 +11,7 @@ export interface ProductGridProps {
   spinnerText?: string;
   onEnquire?: (product: IProduct) => void;
   onViewDossier?: (product: IProduct) => void;
+  onViewDetails?: (product: IProduct) => void;
   bulkSelectedIds?: string[];
   onToggleBulk?: (product: IProduct) => void;
   emptyState?: React.ReactNode;
@@ -27,6 +28,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
   spinnerText = 'Loading Formulations...',
   onEnquire = () => {},
   onViewDossier = () => {},
+  onViewDetails,
   bulkSelectedIds = [],
   onToggleBulk,
   emptyState,
@@ -70,6 +72,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
           product={prod}
           onEnquire={onEnquire}
           onViewDossier={onViewDossier}
+          onViewDetails={onViewDetails}
           isBulkSelected={bulkSelectedIds.includes(prod._id)}
           onToggleBulk={onToggleBulk}
         />

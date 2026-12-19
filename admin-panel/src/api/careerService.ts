@@ -31,6 +31,15 @@ export const careerService = {
     }
   },
 
+  async adminGetJobs(): Promise<IJobOpening[]> {
+    try {
+      const res = await request<{ jobs: IJobOpening[] }>('/careers/admin/jobs?limit=200');
+      return res.data?.jobs || [];
+    } catch {
+      return this.getJobs();
+    }
+  },
+
   async applyForJob(formData: FormData): Promise<{ applicationId: string; message: string }> {
     const res = await request<{ applicationId: string; message: string }>('/careers/apply', {
       method: 'POST',

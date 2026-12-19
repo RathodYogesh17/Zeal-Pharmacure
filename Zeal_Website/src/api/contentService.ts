@@ -1,4 +1,5 @@
 import { request } from './apiClient';
+import { QUALITY_STANDARDS } from '../constants/qualityStandards';
 import type { ICmsItem, ISiteSettings, IBannerItem, IFaqItem, ICertificationItem, IAboutContent } from '../types';
 
 export const fallbackContactInfo: ISiteSettings = {
@@ -14,8 +15,8 @@ export const fallbackContactInfo: ISiteSettings = {
   headOfficeAddress: '7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)',
   plantAddress: '7015 - A, 7TH FLOOR, BTM, NEAR SITANAGAR CHOWK, PUNAGAM, SURAT-395010 (Gujarat)',
   workingHours: '',
-  gstNumber: '24AAACZ1234F1Z5',
-  drugLicenseNumber: '20B-123456 / 21B-123456',
+  gstNumber: '',
+  drugLicenseNumber: '',
   primaryCtaText: 'Enquire Now',
   primaryCtaLink: '/contact',
 };
@@ -60,28 +61,26 @@ export const fallbackBanners: IBannerItem[] = [
 ];
 
 export const fallbackAbout: IAboutContent = {
-  companyStory: 'Zeal Pharmacure is an ISO 9001:2015 and WHO-GMP compliant pharmaceutical enterprise dedicated to enhancing human healthcare through cutting-edge formulation sciences, rigorous clinical standards, and nationwide stockist distribution partnerships.',
+  companyStory: 'Zeal Pharmacure is a pharmaceutical marketing and distribution company based in Surat, Gujarat, working with quality-focused manufacturing partners and nationwide stockist distribution networks.',
   mission: 'To provide high-quality, affordable and clinically reliable pharmaceutical formulations while building trusted relationships with doctors, healthcare professionals and distribution partners through ethical business practices.',
   vision: 'To become a trusted pharmaceutical marketing and distribution company across India, recognized for quality formulations, reliable supply chains, strong stockist partnerships and excellence in healthcare distribution.',
-  directorName: 'Board of Directors',
-  directorTitle: 'Executive Leadership, Zeal Pharmacure',
-  directorMessage: 'At Zeal Pharmacure, quality is never an accident; it is always the result of high intention, sincere effort, intelligent direction, and skillful execution. We welcome ambitious pharma entrepreneurs to grow with us.',
+  directorName: 'Leadership Team',
+  directorTitle: 'Zeal Pharmacure',
+  directorMessage: 'At Zeal Pharmacure, we are committed to making quality-focused pharmaceutical products accessible through a reliable distribution network. We believe in building long-term partnerships with stockists and distributors through consistent product quality, dependable supply and ethical business practices. Together, we aim to grow while contributing to better healthcare accessibility.',
   stats: [
-    { label: 'Approved Formulations', value: '18+', icon: 'Pill' },
-    { label: 'Active Stockist Partners', value: '650+', icon: 'Users' },
-    { label: 'States & UTs Covered', value: '22+', icon: 'MapPin' },
-    { label: 'WHO-GMP Certified', value: '100%', icon: 'ShieldCheck' },
+    { label: 'Pharmaceutical Formulations', value: '130+', icon: 'Pill' },
+    { label: 'Location', value: 'Surat, Gujarat', icon: 'MapPin' },
   ],
 };
 
-export const fallbackFaqTitle = 'Common Questions About Zeal Pharma';
+export const fallbackFaqTitle = 'Common Questions About Zeal Pharmacure';
 export const fallbackFaqDescription = 'Find answers about becoming an authorized stockist or distributor, product availability, wholesale orders, business requirements and partnership support.';
 
 export const fallbackFaqs: IFaqItem[] = [
   {
     id: 'faq-1',
     category: 'Stockists Distribution',
-    question: 'Does Zeal Pharmaceuticals provide exclusive Stockists Distribution rights?',
+    question: 'Does Zeal Pharmacure provide exclusive Stockists Distribution rights?',
     answer: 'Zeal Pharmacure offers stockist and distribution opportunities across eligible territories. Territory allocation and exclusivity, where applicable, are subject to company approval and a formal distribution agreement.',
     sortOrder: 1,
   },
@@ -115,40 +114,13 @@ export const fallbackFaqs: IFaqItem[] = [
   },
 ];
 
-export const fallbackCertifications: ICertificationItem[] = [
-  {
-    id: 'who-gmp',
-    title: 'WHO-GMP Certification',
-    code: 'GMP/FDCA/WHO-COMPLIANT',
-    issuer: 'Food and Drugs Control Administration (FDCA)',
-    validUntil: 'Permanent / Ongoing Compliance',
-    description: 'Certified for adherence to international World Health Organization Good Manufacturing Practices for solid orals, liquids, and topical formulations.',
-  },
-  {
-    id: 'iso-9001',
-    title: 'ISO 9001:2015 Quality Management System',
-    code: 'ISO-QMS-9001',
-    issuer: 'International Organization for Standardization',
-    validUntil: 'Current',
-    description: 'Certified QMS covering pharmaceutical design, formulation development, quality control testing, and national logistics.',
-  },
-  {
-    id: 'glp',
-    title: 'Good Laboratory Practices (GLP)',
-    code: 'GLP-LAB-STABILITY',
-    issuer: 'National Quality Council',
-    validUntil: 'Current',
-    description: 'Fully equipped analytical testing laboratory featuring modern HPLC, dissolution testing apparatus, and microbiological incubators.',
-  },
-  {
-    id: 'schedule-m',
-    title: 'Schedule M Compliance',
-    code: 'SCH-M/DRUGS-COSMETICS-ACT',
-    issuer: 'State Drug Regulatory Authority',
-    validUntil: 'Current',
-    description: 'Strict compliance with Indian Drugs & Cosmetics Act Schedule M requirements for cleanrooms, AHUs, and sterile water systems.',
-  },
-];
+export const fallbackCertifications: ICertificationItem[] = QUALITY_STANDARDS.map((item) => ({
+  id: item.id,
+  title: item.title,
+  issuer: '',
+  validUntil: '',
+  description: item.description,
+}));
 
 export const contentService = {
   async getPublicContentList(): Promise<ICmsItem[]> {

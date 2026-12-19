@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight,Sparkles, Building,} from 'lucide-react';
 import type { IJobOpening } from '../../types';
+import { stripHtmlTags } from '../../utils/pharmaUtils';
 
 export interface CareerJobListItemProps {
   job: IJobOpening;
@@ -92,8 +93,8 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
         {job.title}
       </h3>
 
-      {/* Third Row: Inline Details (Exact same layout as screenshot) */}
-      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '20px', fontSize: '13px', color: '#475569', marginBottom: '16px', }}>
+      {/* Third Row: Inline Details */}
+      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '18px', fontSize: '13px', color: '#475569', marginBottom: '12px' }}>
         {job.salaryRange && (
           <div>
             <strong style={{ color: '#0F172A' }}>Salary:</strong>{' '}
@@ -103,7 +104,7 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
 
         <div>
           <strong style={{ color: '#0F172A' }}>Openings:</strong> {job.openingsCount || 1}{' '}
-          {job.openingsCount === 1 ? 'Vacancy' : 'Vacancies'}
+          {(job.openingsCount || 1) === 1 ? 'Vacancy' : 'Vacancies'}
         </div>
 
         <div>
@@ -112,23 +113,64 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
         </div>
 
         <div>
-          <strong style={{ color: '#0F172A' }}>Location:</strong> Surat Central Godown
+          <strong style={{ color: '#0F172A' }}>Location:</strong> {job.location || 'Surat, Gujarat'}
         </div>
       </div>
 
-      {/* Bottom Row / Actions (Schedule/Note style on left, View & Apply on right) */}
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', paddingTop: '12px', borderTop: '1px solid #F1F5F9', }}>
-        {/* Left: Division Badge */}
+      {/* Job Description & Qualification Preview */}
+      {job.description && (
+        <p
+          style={{
+            fontSize: '13px',
+            color: '#475569',
+            lineHeight: 1.55,
+            margin: '0 0 12px 0',
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }}
+        >
+          {stripHtmlTags(job.description).replace(/\s+/g, ' ')}
+        </p>
+      )}
+
+      {(job.qualificationRequired || (job.responsibilities && job.responsibilities.length > 0)) && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px', fontSize: '12px', color: '#475569' }}>
+          {job.qualificationRequired && (
+            <span style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '4px 10px', borderRadius: '8px' }}>
+              <strong style={{ color: '#0F172A' }}>Qualification:</strong> {job.qualificationRequired}
+            </span>
+          )}
+          {job.responsibilities &&
+            job.responsibilities.slice(0, 3).map((resp, idx) => (
+              <span
+                key={idx}
+                style={{ background: '#F5F3FF', border: '1px solid #DDD6FE', color: '#5B21B6', padding: '4px 10px', borderRadius: '8px', fontWeight: 600 }}
+              >
+                {idx === 0 && <strong style={{ color: '#4C1D95' }}>Key Responsibility: </strong>}
+                {resp}
+              </span>
+            ))}
+          {job.responsibilities && job.responsibilities.length > 3 && (
+            <span style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', color: '#047857', padding: '4px 10px', borderRadius: '8px', fontWeight: 700 }}>
+              +{job.responsibilities.length - 3} more responsibilities
+            </span>
+          )}
+        </div>
+      )}
+
+      {/* Bottom Row / Actions */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', paddingTop: '12px', borderTop: '1px solid #F1F5F9' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#64748B' }}>
           <Building size={14} color="#7C3AED" />
-          <span>Zeal Pharma • Wholesale Stockist Distribution</span>
+          <span>Zeal Pharmacure • {job.department || 'Surat Operations'}</span>
         </div>
 
-        {/* Right: View Details & Apply Button */}
         <button
           type="button"
-          onClick={(e) => {e.stopPropagation(); handleOpenDetail();}}
-          style={{ fontSize: '12.5px', padding: '7px 16px', borderRadius: '8px', background: 'linear-gradient(135deg, #7C3AED 0%, #7C3AED 100%)', color: '#FFFFFF', border: 'none',fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', boxShadow: '0 3px 10px rgba(124, 58, 237, 0.24)', transition: 'all 0.15s ease',}}
+          onClick={(e) => { e.stopPropagation(); handleOpenDetail(); }}
+          style={{ fontSize: '12.5px', padding: '8px 18px', borderRadius: '8px', background: 'linear-gradient(135deg, #7C3AED 0%, #7C3AED 100%)', color: '#FFFFFF', border: 'none', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', boxShadow: '0 3px 10px rgba(124, 58, 237, 0.24)', transition: 'all 0.15s ease' }}
           onMouseEnter={(e) => {
             e.currentTarget.style.boxShadow = '0 5px 14px rgba(124, 58, 237, 0.35)';
           }}
@@ -136,7 +178,7 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
             e.currentTarget.style.boxShadow = '0 3px 10px rgba(124, 58, 237, 0.24)';
           }}
         >
-          <span>View Details &amp; Apply</span>
+          <span>Apply Now</span>
           <ArrowRight size={14} />
         </button>
       </div>

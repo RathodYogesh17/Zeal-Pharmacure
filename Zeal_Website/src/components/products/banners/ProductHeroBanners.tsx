@@ -3,6 +3,7 @@ import { Sparkles, Send, ArrowRight } from 'lucide-react';
 import { useSiteSettings } from '../../../context/SiteSettingsContext';
 import { getMediaUrl } from '../../../utils/mediaUtils';
 import { resolveProductBanners, THEME_PALETTES } from '../../../utils/productBannerMatcher';
+import { buildDirect1ClickWhatsAppMessage } from '../../../utils/whatsappMessageBuilder';
 import type { IProduct } from '../../../types';
 import './ProductBanners.css';
 
@@ -11,6 +12,7 @@ export interface ProductHeroBannersProps {
   onEnquireProduct: (p: IProduct) => void;
   onOpenFranchise: () => void;
   onScrollToCatalog: () => void;
+  onViewProduct?: (p: IProduct) => void;
 }
 
 export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
@@ -18,6 +20,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
   onEnquireProduct,
   onOpenFranchise,
   onScrollToCatalog,
+  onViewProduct,
 }) => {
   const { settings } = useSiteSettings();
   const [activeBannerDot, setActiveBannerDot] = useState(0);
@@ -29,15 +32,15 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
     {
       badge: banners.multivitamin.badge,
       title: banners.multivitamin.title,
-      subtitle: banners.multivitamin.subtitle || 'High-Bioavailability Formulations Ready for Authorized Stockists Distribution.',
+      subtitle: banners.multivitamin.subtitle || 'Multivitamin, Multimineral, Grape Seed Extract & Antioxidant Tablets.',
       image: banners.multivitamin.image,
       product: banners.multivitamin.product,
       theme: banners.multivitamin.theme,
     },
     {
-      badge: 'PREMIUM EXTRACTION THERAPEUTICS',
+      badge: 'WELLNESS & IMMUNITY RANGE',
       title: 'Herbal Wellness &\nImmunity Boosters',
-      subtitle: 'Certified Active Formulations with Exclusive Territorial Distribution Protection.',
+      subtitle: 'Quality-focused formulations supported by third-party manufacturing partnerships and reliable supply.',
       image: getMediaUrl((settings as any)?.promoBanners?.productHeroSlide2 || (settings as any)?.promoBanners?.productWellness, '/promos/promo_wellness.jpg'),
       product: banners.nutraceuticals.product,
       theme: banners.nutraceuticals.theme || THEME_PALETTES.pink,
@@ -94,20 +97,24 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
 
   const handleWhatsAppSlide = () => {
     const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
-    const prodName = currentSlide.product?.name || currentSlide.title.replace('\n', ' ');
-    const waText = [
-      `*Hello Zeal Pharmacure Team,*`,
-      ``,
-      `I am interested in PCD Monopoly / Stockist Distribution rights for:`,
-      `📦 *Formulation:* ${prodName}`,
-      currentSlide.product?.genericName ? `🔬 *Composition:* ${currentSlide.product.genericName}` : null,
-      ``,
-      `📍 *My City / State:* [Please enter your City / State here]`,
-      ``,
-      `Please share the net wholesale distributor price list, promotional visual aids kit, and exclusive monopoly availability for my area.`,
-      `Thank you!`,
-    ].filter(Boolean).join('\n');
+    const prod = currentSlide.product;
+    const prodName = prod?.name || currentSlide.title.replace('\n', ' ');
+    const waText = buildDirect1ClickWhatsAppMessage({
+      productName: prodName,
+      genericName: prod?.genericName || prod?.composition,
+      dosageForm: prod?.dosageForm,
+      packaging: prod?.packaging,
+      mrp: prod?.mrp,
+    });
     window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(waText)}`, '_blank');
+  };
+
+  const handleViewDetailsSlide = () => {
+    if (currentSlide.product && onViewProduct) {
+      onViewProduct(currentSlide.product);
+    } else {
+      onScrollToCatalog();
+    }
   };
 
   const handleEnquireCard = (p: IProduct | null) => {
@@ -199,7 +206,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                 }}
               >
                 <Send size={13} />
-                <span>Enquire Monopoly</span>
+                <span>Wholesale Enquiry</span>
               </button>
 
               <button
@@ -225,12 +232,12 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="#16A34A">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
                 </svg>
-                <span>WhatsApp</span>
+                <span>WhatsApp Enquiry</span>
               </button>
 
               <button
                 type="button"
-                onClick={onScrollToCatalog}
+                onClick={handleViewDetailsSlide}
                 className="zp-btn-pill-outline"
                 style={{
                   padding: '11px 20px',
@@ -243,7 +250,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                   boxShadow: '0 2px 6px rgba(0, 0, 0, 0.04)',
                 }}
               >
-                Catalog
+                View Product Details
               </button>
             </div>
           </div>
@@ -320,7 +327,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                 border: '1px solid #E9D5FF',
                 letterSpacing: '0.5px',
               }}>
-                STOCKISTS DISTRIBUTION
+                STOCKIST &amp; DISTRIBUTOR
               </span>
               <h3 style={{
                 fontSize: '20px',
@@ -330,16 +337,16 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                 marginBottom: '8px',
                 letterSpacing: '-0.2px',
               }}>
-                Pan-India Pharmaceutical Supply Chain
+                Become a Zeal Pharmacure Stockist
               </h3>
               <p style={{
                 fontSize: '12.5px',
-                color: '#64748B',
+                color: '#475569',
                 margin: '0 0 14px',
-                lineHeight: 1.4,
+                lineHeight: 1.5,
                 fontWeight: 500,
               }}>
-                Exclusive territorial Stockists Distribution network with promotional support.
+                Partner with us to access our growing pharmaceutical product portfolio, reliable supply support and business development opportunities.
               </p>
               <button
                 type="button"
@@ -347,52 +354,45 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                 className="zp-btn-emerald"
               >
                 <Send size={12} />
-                <span>Apply for Stockists / Distribution</span>
+                <span>Apply for Stockist / Distributor Partnership</span>
               </button>
             </div>
           </div>
 
           {/* Bottom Split 2 Cards (Calcizeal-D3 Sachet & Foot Cure Cream with Product-Matched Themes) */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          <div className="zp-hero-promo-grid">
             {dynamicPromoCards.map((card, idx) => (
               <div
                 key={idx}
+                className="zp-hero-promo-card"
                 style={{
                   background: card.bg,
-                  borderRadius: '18px',
                   border: `1.5px solid ${card.border}`,
-                  padding: '18px 16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '8px',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  minHeight: '140px',
-                  transition: 'background 0.3s ease, border-color 0.3s ease',
                 }}
               >
-                <div style={{ zIndex: 2, flex: 1, minWidth: 0, paddingRight: '4px' }}>
-                  <span
-                    style={{
-                      display: 'inline-block',
-                      marginBottom: '6px',
-                      ...card.tagStyle,
-                    }}
-                  >
-                    {card.tag}
-                  </span>
-                  <h4 style={{
-                    fontSize: '13.5px',
-                    fontWeight: 900,
-                    color: 'var(--zp-text-dark)',
-                    lineHeight: 1.25,
-                    marginBottom: '8px',
-                    letterSpacing: '-0.2px',
-                    wordBreak: 'break-word',
-                  }}>
-                    {card.title}
-                  </h4>
+                <div style={{ zIndex: 2, flex: 1, minWidth: 0, paddingRight: '4px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'space-between', height: '100%' }}>
+                  <div>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        marginBottom: '6px',
+                        ...card.tagStyle,
+                      }}
+                    >
+                      {card.tag}
+                    </span>
+                    <h4 style={{
+                      fontSize: '13.5px',
+                      fontWeight: 900,
+                      color: 'var(--zp-text-dark)',
+                      lineHeight: 1.25,
+                      marginBottom: '10px',
+                      letterSpacing: '-0.2px',
+                      wordBreak: 'break-word',
+                    }}>
+                      {card.title}
+                    </h4>
+                  </div>
                   <button
                     type="button"
                     onClick={() => handleEnquireCard(card.product)}
@@ -404,9 +404,9 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                       fontWeight: 800,
                       cursor: 'pointer',
                       padding: 0,
-                      display: 'flex',
+                      display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '3px',
+                      gap: '4px',
                       transition: 'color 0.2s ease',
                     }}
                   >
@@ -429,7 +429,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                   <img
                     src={card.image}
                     alt={card.alt}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '14px' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '14px', imageRendering: '-webkit-optimize-contrast' }}
                   />
                 </div>
               </div>

@@ -64,7 +64,7 @@ careerRouter.post(
 
 // Job Openings Management
 careerRouter.get(
-  ["/jobs", "/admin/jobs"],
+  "/admin/jobs",
   authMiddleware,
   requirePermissions(PERMISSIONS.JOB_VIEW),
   validateQuery(jobQuerySchema),

@@ -1,8 +1,9 @@
 import React, { useMemo } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Building2 } from 'lucide-react';
 import { useSiteSettings } from '../../../context/SiteSettingsContext';
 import { resolveProductBanners } from '../../../utils/productBannerMatcher';
 import type { IProduct } from '../../../types';
+import { PromoBannerCard } from './PromoBannerCard';
 import './ProductBanners.css';
 
 export interface ProductBottomBannersProps {
@@ -17,43 +18,12 @@ export const ProductBottomBanners: React.FC<ProductBottomBannersProps> = ({
   onOpenFranchise,
 }) => {
   const { settings } = useSiteSettings();
-
   const banners = useMemo(() => resolveProductBanners(products, settings), [products, settings]);
 
-  const dynamicBanners = useMemo(() => [
-    {
-      tag: banners.pediatricDivision.badge,
-      tagStyle: banners.pediatricDivision.theme.tagStyle,
-      title: banners.pediatricDivision.title,
-      desc: banners.pediatricDivision.desc || 'Tested palatable dry syrups, oral drops, and child clinical healthcare range.',
-      btnText: banners.pediatricDivision.product?.name?.toUpperCase().includes('ACLOZ')
-        ? 'Enquire Formulation'
-        : 'Enquire Pediatric Range',
-      btnBg: banners.pediatricDivision.theme.btnBg,
-      btnShadow: banners.pediatricDivision.theme.btnShadow,
-      bg: banners.pediatricDivision.theme.bg,
-      border: banners.pediatricDivision.theme.border,
-      shadow: banners.pediatricDivision.theme.shadow,
-      image: banners.pediatricDivision.image,
-      alt: banners.pediatricDivision.title,
-      product: banners.pediatricDivision.product,
-    },
-    {
-      tag: banners.dermaCare.badge,
-      tagStyle: banners.dermaCare.theme.tagStyle,
-      title: banners.dermaCare.title,
-      desc: banners.dermaCare.desc || 'Premium body butters, antifungal creams, and moisturizers.',
-      btnText: 'Enquire Derma',
-      btnBg: banners.dermaCare.theme.btnBg,
-      btnShadow: banners.dermaCare.theme.btnShadow,
-      bg: banners.dermaCare.theme.bg,
-      border: banners.dermaCare.theme.border,
-      shadow: banners.dermaCare.theme.shadow,
-      image: banners.dermaCare.image,
-      alt: banners.dermaCare.title,
-      product: banners.dermaCare.product,
-    },
-  ], [banners]);
+  const bottomList = [
+    banners.pediatricDivision,
+    banners.dermaCare,
+  ];
 
   const handleBannerAction = (product: IProduct | null) => {
     if (product && onEnquireProduct) {
@@ -64,52 +34,49 @@ export const ProductBottomBanners: React.FC<ProductBottomBannersProps> = ({
   };
 
   return (
-    <section className="zp-container" style={{ marginTop: '52px' }}>
+    <section className="zp-container" style={{ marginTop: '36px' }}>
       <div className="zp-bottom-banners-grid">
-        {dynamicBanners.map((banner, idx) => (
-          <div
-            key={idx}
-            className="zp-bottom-promo-card"
-            style={{
-              background: banner.bg,
-              border: `1.5px solid ${banner.border}`,
-              boxShadow: banner.shadow,
-              transition: 'background 0.35s ease, border-color 0.35s ease',
-            }}
-          >
-            <div className="zp-bottom-promo-content">
-              <span className="zp-bottom-promo-tag" style={banner.tagStyle}>
-                {banner.tag}
-              </span>
-              <h3 className="zp-bottom-promo-title">
-                {banner.title}
-              </h3>
-              <p className="zp-bottom-promo-desc">
-                {banner.desc}
-              </p>
-              <button
-                type="button"
-                onClick={() => handleBannerAction(banner.product)}
-                className="zp-bottom-promo-btn"
-                style={{
-                  background: banner.btnBg,
-                  boxShadow: banner.btnShadow,
-                }}
-              >
-                <span>{banner.btnText}</span>
-                <ArrowRight size={14} />
-              </button>
-            </div>
-            <div className="zp-bottom-promo-img-wrap">
-              <div className="zp-bottom-promo-glow" />
-              <img
-                src={banner.image}
-                alt={banner.alt}
-                className="zp-bottom-promo-img"
-              />
-            </div>
-          </div>
+        {bottomList.map((banner, idx) => (
+          <PromoBannerCard
+            key={banner.product?._id || banner.title || idx}
+            banner={banner}
+            variant="bottom"
+            onAction={handleBannerAction}
+          />
         ))}
+      </div>
+
+      {/* Wholesale Stockist Partnership Strip */}
+      <div className="zp-wholesale-strip" style={{ marginTop: '36px' }}>
+        <div>
+          <span className="zp-wholesale-strip-label">
+            <Building2 size={12} />
+            <span>WHOLESALE PARTNERSHIP</span>
+          </span>
+          <h3 className="zp-wholesale-strip-heading">
+            Interested in Stocking Zeal Pharmacure Products?
+          </h3>
+          <p className="zp-wholesale-strip-desc">
+            Explore our pharmaceutical portfolio and connect with us for stockist and distributor opportunities across India.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onOpenFranchise}
+          className="zp-btn-primary"
+          style={{
+            padding: '13px 24px',
+            borderRadius: '999px',
+            fontSize: '13.5px',
+            fontWeight: 800,
+            whiteSpace: 'nowrap',
+            boxShadow: '0 6px 18px rgba(124, 58, 237, 0.25)',
+          }}
+        >
+          <span>Become a Stockist / Distributor</span>
+          <ArrowRight size={15} />
+        </button>
       </div>
     </section>
   );

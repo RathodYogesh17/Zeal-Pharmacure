@@ -4,7 +4,14 @@ import type { IAuthenticatedUser } from "./user.types";
 
 export type PrescriptionType = "Rx" | "OTC" | "Schedule H" | "Schedule H1" | "General";
 export type ProductStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
-export type AvailabilityStatus = "AVAILABLE" | "OUT_OF_STOCK" | "COMING_SOON" | "DISCONTINUED";
+export type AvailabilityStatus =
+  | "AVAILABLE"
+  | "IN_STOCK"
+  | "LIMITED_STOCK"
+  | "OUT_OF_STOCK"
+  | "ON_REQUEST"
+  | "COMING_SOON"
+  | "DISCONTINUED";
 
 export interface IProductMediaItem {
   url: string;

@@ -5,9 +5,9 @@ export const CareerWorkflowSection: React.FC = () => {
   const workflowPhases = [
     {
       phase: '01',
-      title: 'Bulk Sourcing & Purchasing',
-      roles: 'Purchase Manager & Inward Team',
-      desc: 'Direct procurement orders placed with accredited WHO-GMP manufacturers across India, negotiating competitive bulk rates.',
+      title: 'Product Sourcing & Partner Selection',
+      roles: 'Sourcing & Vendor Coordination',
+      desc: 'Work with approved third-party pharmaceutical manufacturing partners.',
       icon: <Factory size={22} />,
       bg: '#F5F3FF',
       border: '#DDD6FE',
@@ -15,9 +15,9 @@ export const CareerWorkflowSection: React.FC = () => {
     },
     {
       phase: '02',
-      title: 'Statutory Inspection & Pharmacist Approval',
-      roles: 'Registered Pharmacist & QA Specialist',
-      desc: 'Rigorous batch test report verification, temperature data validation, physical seal checks, and FEFO registration.',
+      title: 'Pharmaceutical Quality Documentation',
+      roles: 'Pharmacy & Compliance Coordination',
+      desc: 'Coordinate product documentation and applicable quality requirements.',
       icon: <ShieldCheck size={22} />,
       bg: '#ECFDF5',
       border: '#A7F3D0',
@@ -25,9 +25,9 @@ export const CareerWorkflowSection: React.FC = () => {
     },
     {
       phase: '03',
-      title: 'Surat Central Depot Storage',
-      roles: 'Inventory Supervisor & Store Officers',
-      desc: 'Systematic placement within air-conditioned warehouse racks following First-Expiry, First-Out (FEFO) protocols.',
+      title: 'Stock & Inventory Management',
+      roles: 'Inventory & Store Operations',
+      desc: 'Monitor stock availability, batch details and expiry information.',
       icon: <Warehouse size={22} />,
       bg: '#FFF7ED',
       border: '#FED7AA',
@@ -35,9 +35,9 @@ export const CareerWorkflowSection: React.FC = () => {
     },
     {
       phase: '04',
-      title: 'Order Processing & Verification',
-      roles: 'Order Pickers & Verification Officers',
-      desc: 'Computerized picking slip generation, double-verification of batch and expiry, and shock-resistant safety packaging.',
+      title: 'Central Distribution Operations',
+      roles: 'Warehouse & Order Processing',
+      desc: 'Coordinate warehouse activities, order processing and dispatch.',
       icon: <CheckCircle2 size={22} />,
       bg: '#EFF6FF',
       border: '#BFDBFE',
@@ -45,9 +45,9 @@ export const CareerWorkflowSection: React.FC = () => {
     },
     {
       phase: '05',
-      title: 'Pan-India Dispatch & Logistics Network',
-      roles: 'Logistics Fleet & Dispatch Executives',
-      desc: 'Immediate handover to verified logistics partners with active tracking dockets for door-to-door pan-India delivery.',
+      title: 'Stockist Network & Delivery',
+      roles: 'Dispatch & Distribution Support',
+      desc: 'Support distribution partners and pharmaceutical supply across India.',
       icon: <Truck size={22} />,
       bg: '#FDF2F8',
       border: '#FCE7F3',
@@ -59,22 +59,22 @@ export const CareerWorkflowSection: React.FC = () => {
     {
       name: 'Inventory Software & ERP',
       icon: <Database size={18} style={{ color: 'var(--zp-primary, #7C3AED)' }} />,
-      role: 'Real-time stock ledger, batch/expiry master updates, inwards data entry, and audit reporting.',
+      role: 'Real-time stock tracking, batch and expiry records, purchase entries, and operational inventory reporting.',
     },
     {
-      name: 'Accounts & GST Billing',
+      name: 'Accounts & Billing',
       icon: <CreditCard size={18} style={{ color: '#059669' }} />,
-      role: 'Tax invoice generation, GST e-way bills, distributor ledger reconciliations, and supplier payments.',
+      role: 'Tax invoicing, GST billing, distributor ledger reconciliation, and financial administration.',
     },
     {
       name: 'Registered Pharmacist & Compliance',
       icon: <ShieldCheck size={18} style={{ color: '#0284C7' }} />,
-      role: 'Drug Act compliance, schedule register maintenance, batch quarantine, and storage audits.',
+      role: 'Pharmaceutical documentation, batch verification, storage coordination, and applicable regulatory compliance.',
     },
     {
       name: 'Warehouse Operations & Dispatch',
       icon: <Warehouse size={18} style={{ color: '#D97706' }} />,
-      role: 'Godown supervision, manpower scheduling, picking speed, FEFO rotation, and facility hygiene.',
+      role: 'Organized stock storage, order picking, packaging coordination, and timely dispatch execution.',
     },
   ];
 
@@ -85,16 +85,16 @@ export const CareerWorkflowSection: React.FC = () => {
         <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 48px' }}>
           <div
             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#FAF5FF', border: '1.5px solid #DDD6FE',  borderRadius: '999px', padding: '6px 18px', fontSize: '12.5px', fontWeight: 800, color:'var(--zp-primary, #7C3AED)',marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.04em', fontFamily: 'var(--font-heading, "Outfit", sans-serif)',}}>
-            <span>Third-Party Pharmaceutical Wholesale Stockist Model</span>
+            <span>Pharmaceutical Marketing &amp; Distribution Operations</span>
           </div>
 
           <h2
             style={{ fontSize: 'clamp(26px, 3.2vw, 36px)', fontWeight: 900, color: '#0F172A', lineHeight: 1.25, letterSpacing: '-0.02em', marginBottom: '14px', fontFamily: 'var(--font-heading, "Outfit", sans-serif)', }}>
-            End-to-End Operational Workflow
+            How Our Surat Team Works Together
           </h2>
 
           <p style={{ fontSize: '15px', color: '#64748B', lineHeight: 1.6, margin: 0, fontFamily: 'var(--font-body, "Plus Jakarta Sans", sans-serif)' }}>
-            Zeal Pharma operates strictly as an <strong>Authorized Third-Party Medicine Stockist &amp; Wholesale Distributor</strong>. We procure bulk supplies directly from WHO-GMP accredited manufacturers and coordinate seamless quality-inspected delivery across India.
+            Zeal Pharmacure markets its own branded pharmaceutical formulations manufactured through third-party manufacturing partners and coordinates wholesale distribution from our Surat operations.
           </p>
         </div>
 
@@ -153,7 +153,7 @@ export const CareerWorkflowSection: React.FC = () => {
               Parallel Operations &amp; Support Departments
             </h3>
             <p style={{ fontSize: '13.5px', color: '#64748B', margin: 0 }}>
-              Operating seamlessly alongside our central godown floor to maintain strict drug regulatory compliance and zero-delay invoicing.
+              Operating seamlessly alongside our Surat central warehouse to maintain regulatory compliance and timely invoicing.
             </p>
           </div>
 

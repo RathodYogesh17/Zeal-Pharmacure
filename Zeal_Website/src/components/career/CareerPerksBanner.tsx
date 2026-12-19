@@ -11,23 +11,23 @@ export const CareerPerksBanner: React.FC = () => {
   const perks = [
     {
       icon: <TrendingUp size={24} color="#7C3AED" />,
-      title: 'Fast-Track Meritocracy',
-      desc: 'Transparent biannual performance evaluations with accelerated promotions for outstanding field performers and formulation scientists.',
+      title: 'Career Growth & Progression',
+      desc: 'Opportunities to develop professional skills across pharmaceutical marketing, sales and distribution.',
     },
     {
       icon: <FlaskConical size={24} color="#059669" />,
-      title: 'WHO-GMP Innovation Labs',
-      desc: 'Work hands-on with cutting-edge analytical testing, HPLC instrumentation, and fully automated pharmaceutical manufacturing systems.',
+      title: 'Quality-Focused Operations',
+      desc: 'Work with quality-conscious pharmaceutical sourcing and distribution processes.',
     },
     {
       icon: <Award size={24} color="#D97706" />,
-      title: 'Uncapped Field Incentives',
-      desc: 'Industry-leading daily allowances, quarterly performance bonuses, and annual international leadership conferences for high-achievers.',
+      title: 'Performance-Based Rewards',
+      desc: 'Recognition based on performance, contribution and business achievements.',
     },
     {
       icon: <HeartPulse size={24} color="#2563EB" />,
-      title: 'Family Health & Mediclaim',
-      desc: 'Comprehensive group mediclaim insurance, annual preventive executive checkups, and wellness assistance for you and your dependents.',
+      title: 'Supportive Workplace Culture',
+      desc: 'A collaborative work environment with opportunities for professional development.',
     },
   ];
 
@@ -41,11 +41,11 @@ export const CareerPerksBanner: React.FC = () => {
         </div>
 
         <h3 style={{fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 900, color: '#0F172A', margin: '0 0 8px 0', letterSpacing: '-0.02em',}}>
-          Why Build Your Career at Zeal Pharma?
+          Why Build Your Career at Zeal Pharmacure?
         </h3>
 
         <p style={{ fontSize: '13.5px', color: '#64748B', lineHeight: 1.5, margin: 0 }}>
-          We foster an inspiring environment where clinical integrity, scientific curiosity, and commercial leadership thrive together.
+          We foster a collaborative environment where ethical pharmaceutical marketing, organized operations, and individual ownership thrive together.
         </p>
       </div>
 

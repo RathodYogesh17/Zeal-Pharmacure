@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Menu, X, User as UserIcon, LogOut, ChevronDown, ShieldCheck, ExternalLink, ChevronRight } from 'lucide-react';
+import { ArrowRight, Menu, X, User as UserIcon, LogOut, ChevronDown, ShieldCheck, ExternalLink, ChevronRight, Building2, MessageSquare } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { useAuth } from '../../context/AuthContext';
 import { UserAvatar } from '../common';
@@ -10,6 +10,7 @@ export const Navbar: React.FC = () => {
   const { user, isAuthenticated, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [enquiryChooserOpen, setEnquiryChooserOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -518,7 +519,8 @@ export const Navbar: React.FC = () => {
           )}
 
           <button
-            onClick={openFranchiseModal}
+            type="button"
+            onClick={() => setEnquiryChooserOpen(true)}
             className="btn btn-primary"
             style={{
               padding: '11px 22px',
@@ -527,7 +529,7 @@ export const Navbar: React.FC = () => {
               borderRadius: '999px',
             }}
           >
-            <span>{settings.primaryCtaText || 'Apply for Stockists / Distribution'}</span>
+            <span>Enquire Now</span>
             <ArrowRight size={16} />
           </button>
 
@@ -647,16 +649,218 @@ export const Navbar: React.FC = () => {
             </Link>
           ))}
           <button
+            type="button"
             onClick={() => {
               setMobileMenuOpen(false);
-              openFranchiseModal();
+              setEnquiryChooserOpen(true);
             }}
             className="btn btn-primary"
             style={{ marginTop: '10px', width: '100%', borderRadius: '8px' }}
           >
-            <span>Apply for Stockists / Distribution</span>
+            <span>Enquire Now</span>
             <ArrowRight size={16} />
           </button>
+        </div>
+      )}
+
+      {/* Enquiry Selection Modal (Prioritizes Stockist & Distributor Enquiries) */}
+      {enquiryChooserOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="zp-enquiry-chooser-title"
+          onClick={() => setEnquiryChooserOpen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 2000,
+            background: 'rgba(15, 23, 42, 0.55)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '480px',
+              background: '#FFFFFF',
+              borderRadius: '22px',
+              border: '1.5px solid #DDD6FE',
+              boxShadow: '0 24px 48px rgba(15, 23, 42, 0.22)',
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                padding: '20px 24px 16px',
+                borderBottom: '1px solid #F1F5F9',
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'space-between',
+                gap: '12px',
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    color: '#7C3AED',
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    marginBottom: '4px',
+                    fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
+                  }}
+                >
+                  Zeal Pharmacure • Enquiry Desk
+                </div>
+                <h3
+                  id="zp-enquiry-chooser-title"
+                  style={{
+                    margin: 0,
+                    fontSize: '20px',
+                    fontWeight: 800,
+                    color: '#0F172A',
+                    fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
+                  }}
+                >
+                  How would you like to enquire?
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEnquiryChooserOpen(false)}
+                aria-label="Close enquiry selection"
+                style={{
+                  background: '#F8FAFC',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: '8px',
+                  padding: '6px',
+                  color: '#64748B',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ padding: '20px 24px 24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {/* Priority Option: Stockist / Distributor Enquiry */}
+              <button
+                type="button"
+                onClick={() => {
+                  setEnquiryChooserOpen(false);
+                  openFranchiseModal();
+                }}
+                style={{
+                  width: '100%',
+                  textAlign: 'left',
+                  padding: '18px',
+                  borderRadius: '16px',
+                  border: '1.5px solid #7C3AED',
+                  background: 'linear-gradient(135deg, #FAF5FF 0%, #FFFFFF 100%)',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '14px',
+                  boxShadow: '0 6px 18px rgba(124, 58, 237, 0.12)',
+                }}
+              >
+                <div
+                  style={{
+                    width: '42px',
+                    height: '42px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #7C3AED 0%, #5218B8 100%)',
+                    color: '#FFFFFF',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  <Building2 size={20} />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '4px' }}>
+                    <span style={{ fontSize: '15.5px', fontWeight: 800, color: '#0F172A', fontFamily: 'var(--font-heading, "Outfit", sans-serif)' }}>
+                      Stockist &amp; Distributor Enquiry
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '10px',
+                        fontWeight: 800,
+                        background: '#7C3AED',
+                        color: '#FFFFFF',
+                        padding: '2px 8px',
+                        borderRadius: '999px',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.04em',
+                      }}
+                    >
+                      Priority
+                    </span>
+                  </div>
+                  <p style={{ margin: 0, fontSize: '13px', color: '#475569', lineHeight: 1.5 }}>
+                    Apply for authorized stockist or pharmaceutical distribution partnerships in your territory.
+                  </p>
+                </div>
+              </button>
+
+              {/* Secondary Option: Product / General Contact Enquiry */}
+              <button
+                type="button"
+                onClick={() => {
+                  setEnquiryChooserOpen(false);
+                  navigate('/contact#contact-form-section');
+                }}
+                style={{
+                  width: '100%',
+                  textAlign: 'left',
+                  padding: '16px 18px',
+                  borderRadius: '16px',
+                  border: '1.5px solid #E2E8F0',
+                  background: '#FFFFFF',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '14px',
+                }}
+              >
+                <div
+                  style={{
+                    width: '42px',
+                    height: '42px',
+                    borderRadius: '12px',
+                    background: '#F0FDF4',
+                    border: '1px solid #BBF7D0',
+                    color: '#059669',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  <MessageSquare size={20} />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A', marginBottom: '4px', fontFamily: 'var(--font-heading, "Outfit", sans-serif)' }}>
+                    Product &amp; General Business Enquiry
+                  </div>
+                  <p style={{ margin: 0, fontSize: '13px', color: '#64748B', lineHeight: 1.5 }}>
+                    Connect with our Surat team for product availability, formulation details, or trade questions.
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

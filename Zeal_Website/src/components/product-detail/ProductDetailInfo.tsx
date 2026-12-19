@@ -18,7 +18,13 @@ import { RatingStars } from '../common/RatingStars';
 import { useAuth } from '../../context/AuthContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { buildDirect1ClickWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
-import { VisualAidModal } from '../visual-aid';
+import {
+  buildProductShareLines,
+  getProductPackDisplay,
+  getProductStockDisplay,
+  hasProductDossier,
+} from '../../utils/pharmaUtils';
+import { getMediaUrl } from '../../utils/mediaUtils';
 
 interface ProductDetailInfoProps {
   product: IProduct;
@@ -39,9 +45,11 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
 }) => {
   const [selectedVolume, setSelectedVolume] = useState('100 Packs');
   const [copiedShare, setCopiedShare] = useState(false);
-  const [isVisualAidOpen, setIsVisualAidOpen] = useState(false);
   const { user } = useAuth();
   const { settings } = useSiteSettings();
+  const stockInfo = getProductStockDisplay(product.availabilityStatus);
+  const packDisplay = getProductPackDisplay(product.packaging, product.packSize);
+  const dossierAvailable = hasProductDossier(product);
 
   // 1-Click Direct WhatsApp Enquiry (Bina Login Ke)
   const handleDirectWhatsApp = () => {
@@ -78,18 +86,14 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
       : window.location.href;
 
     const phone = settings?.whatsappNumber || '+91 9909160190';
-    const lines = [
-      `*ZEAL PHARMACURE PVT. LTD.*`,
-      `Official Formulation Dossier & Stockist Monopoly Details:`,
-      ``,
-      `🔗 ${shareUrl}`,
-      ``,
-      `🏛 WHO-GMP & ISO Certified | Surat Central Depot`,
-      `📞 PCD Stockist Desk: ${phone}`,
-    ];
-
-    const shareText = lines.join('\n');
+    const shareText = buildProductShareLines(shareUrl, phone).join('\n');
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
+  };
+
+  const handleOpenDossier = () => {
+    if (product.brochureUrl && product.brochureUrl.trim()) {
+      window.open(getMediaUrl(product.brochureUrl), '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
@@ -135,7 +139,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             }}
           >
             <ShieldCheck size={13} />
-            <span>WHO-GMP Certified</span>
+            <span>{product.manufacturer ? 'Third-Party Quality Partner' : 'Quality-Focused Partner Sourcing'}</span>
           </span>
         </div>
 
@@ -170,7 +174,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         <RatingStars
           rating={product.averageRating}
           totalReviews={product.totalReviews}
-          fallbackText="WHO-GMP Quality Certified"
+          fallbackText="Quality-Focused Formulation"
           size={14}
         />
         {product.totalReviews && product.totalReviews > 0 ? (
@@ -179,17 +183,39 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           </span>
         ) : (
           <span style={{ fontSize: '12px', color: '#64748B' }}>
-            Analytical Lab Tested • DCGI Standards
+            Pack Size: {packDisplay}
           </span>
         )}
-        <span style={{ fontSize: '12px', color: '#10B981', fontWeight: 700 }}>
-          ● In Ready Stock for Distribution
+        <span
+          style={{
+            fontSize: '12px',
+            color: stockInfo.textColor,
+            background: stockInfo.badgeBg,
+            border: `1px solid ${stockInfo.badgeBorder}`,
+            padding: '2px 9px',
+            borderRadius: '999px',
+            fontWeight: 800,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '5px',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-block',
+              width: '7px',
+              height: '7px',
+              borderRadius: '50%',
+              background: stockInfo.dotColor,
+            }}
+          />
+          {stockInfo.label}
         </span>
       </div>
 
       {/* MRP Price Box — shown only when MRP is set (compact box on one side) */}
       {product.mrp !== undefined && product.mrp !== null && (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
           <div className="zp-mrp-detail-box">
             <div className="zp-mrp-detail-label">
               <Tag size={13} />
@@ -201,6 +227,9 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             </div>
             <span className="zp-mrp-detail-note">Incl. all taxes</span>
           </div>
+          <span style={{ fontSize: '11.5px', color: '#64748B', fontWeight: 500 }}>
+            Maximum Retail Price only. Authorized stockist &amp; wholesale trade pricing is shared via enquiry.
+          </span>
         </div>
       )}
 
@@ -227,19 +256,19 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         >
           <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Check size={15} style={{ color: '#059669', flexShrink: 0 }} />
-            <span><strong>High Bioavailability:</strong> Tested clinical stability &amp; superior dissolution rate.</span>
+            <span><strong>Brand Quality Focus:</strong> Manufactured through third-party pharmaceutical manufacturing partners.</span>
           </li>
           <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Check size={15} style={{ color: '#059669', flexShrink: 0 }} />
-            <span><strong>Stockists Distribution Protected:</strong> Zero internal competition in your assigned territory.</span>
+            <span><strong>Wholesale &amp; Stockist Supply:</strong> Trade pricing shared through our Stockist &amp; Wholesale Enquiry desk.</span>
           </li>
           <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Check size={15} style={{ color: '#059669', flexShrink: 0 }} />
-            <span><strong>Promotional Tools Included:</strong> Free visual aids, LBLs, reminder cards, and MR bags.</span>
+            <span><strong>Product Dossier &amp; Visual Aid:</strong> Dedicated product information sheet available per formulation.</span>
           </li>
           <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Check size={15} style={{ color: '#059669', flexShrink: 0 }} />
-            <span><strong>Pan-India Dispatch:</strong> Temperature-controlled central warehouse dispatch with nationwide logistics network.</span>
+            <span><strong>Surat-Based Distribution:</strong> Organized logistics dispatch from Zeal Pharmacure, Surat, Gujarat.</span>
           </li>
         </ul>
       </div>
@@ -332,7 +361,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             }}
           >
             <Send size={16} />
-            <span>Enquire for Stockists Distribution</span>
+            <span>Wholesale / Product Enquiry</span>
           </button>
 
           {/* 1-Click Direct WhatsApp Enquiry (Bina Login Ke) */}
@@ -386,43 +415,33 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         </div>
 
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-          {/* Visual Aid PDF Download / MNC A4 Monograph Modal */}
-          <button
-            type="button"
-            onClick={() => setIsVisualAidOpen(true)}
-            className="btn btn-secondary zp-visual-aid-btn"
-            style={{
-              flex: '1 1 200px',
-              borderRadius: '8px',
-              padding: '9px 14px',
-              fontSize: '12.5px',
-              fontWeight: 700,
-              color: 'var(--zp-primary)',
-              borderColor: '#DDD6FE',
-              background: '#FAF5FF',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
-              cursor: 'pointer',
-              transition: 'all 0.15s ease',
-            }}
-          >
-            <Download size={14} />
-            <span>Download Visual Aid (PDF)</span>
-            <span
+          {/* Genuine Product Dossier PDF (Hidden when unavailable) */}
+          {dossierAvailable && (
+            <button
+              type="button"
+              onClick={handleOpenDossier}
+              className="btn btn-secondary zp-visual-aid-btn"
               style={{
-                background: '#EDE9FE',
-                color: '#6D28D9',
-                fontSize: '9.5px',
-                fontWeight: 800,
-                padding: '1px 6px',
-                borderRadius: '4px',
+                flex: '1 1 200px',
+                borderRadius: '8px',
+                padding: '9px 14px',
+                fontSize: '12.5px',
+                fontWeight: 700,
+                color: 'var(--zp-primary)',
+                borderColor: '#DDD6FE',
+                background: '#FAF5FF',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px',
+                cursor: 'pointer',
+                transition: 'all 0.15s ease',
               }}
             >
-              A4 Monograph
-            </span>
-          </button>
+              <Download size={14} />
+              <span>View Product Dossier (PDF)</span>
+            </button>
+          )}
 
           {/* Bulk Quotation Selector */}
           {onToggleBulk && (
@@ -455,9 +474,9 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
       {/* 7. Trust Badges Strip (matching photo under buttons) */}
       <div className="zp-trust-badges-strip">
         {[
-          { icon: <Truck size={16} color="var(--zp-primary)" />, label: 'Pan-India Delivery' },
-          { icon: <Award size={16} color="#059669" />, label: 'Stockists Distribution', border: true },
-          { icon: <FileText size={16} color="#D97706" />, label: 'Free Visual Aids' },
+          { icon: <Truck size={16} color="var(--zp-primary)" />, label: 'Surat Distribution Hub' },
+          { icon: <Award size={16} color="#059669" />, label: 'Stockist & Wholesale', border: true },
+          { icon: <FileText size={16} color="#D97706" />, label: 'Product Dossier Ready' },
         ].map((b, idx) => (
           <div
             key={idx}
@@ -491,7 +510,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           <strong style={{ color: '#334155' }}>Category:</strong> {categoryName}
         </div>
         <div>
-          <strong style={{ color: '#334155' }}>Dosage &amp; Packaging:</strong> {product.dosageForm || 'Dosage'} ({product.packaging || 'Standard Pack'})
+          <strong style={{ color: '#334155' }}>Dosage &amp; Pack Size:</strong> {product.dosageForm || 'Dosage'} ({packDisplay})
         </div>
         {product.productCode && (
           <div>
@@ -545,14 +564,6 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           </button>
         </div>
       </div>
-
-      {/* MNC-Grade A4 Visual Aid Studio Modal */}
-      <VisualAidModal
-        product={product}
-        categoryName={categoryName}
-        isOpen={isVisualAidOpen}
-        onClose={() => setIsVisualAidOpen(false)}
-      />
     </div>
   );
 };

@@ -25,6 +25,7 @@ export interface B2BCustomerFieldsProps {
   messagePlaceholder?: string;
   nameLabel?: string;
   phoneLabel?: string;
+  companyLabel?: string;
   compact?: boolean;
   disabled?: boolean;
 }
@@ -41,6 +42,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
   messagePlaceholder = 'Share your district territory preference, marketing plan, or queries...',
   nameLabel = 'YOUR NAME / FIRM NAME *',
   phoneLabel = 'PHONE / WHATSAPP NUMBER *',
+  companyLabel = 'BUSINESS / PHARMACY NAME',
   compact = false,
   disabled = false,
 }) => {
@@ -171,7 +173,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
           <div>
             <label style={labelStyle}>
               <Building2 size={13} color="#7C3AED" />
-              <span>COMPANY / DISTRIBUTOR FIRM NAME</span>
+              <span>{companyLabel}</span>
             </label>
             <input
               type="text"

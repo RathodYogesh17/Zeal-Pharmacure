@@ -7,6 +7,45 @@ export interface CareerHeroProps {
   totalJobs: number;
 }
 
+const HERO_INFO_CARDS = [
+  {
+    themeClass: 'zp-career-stat-card-purple',
+    iconClass: 'zp-career-stat-icon-purple',
+    labelClass: 'zp-career-label-purple',
+    icon: Users,
+    label: 'TEAM STRENGTH',
+    value: '23+ Members',
+    sub: 'Dedicated Business & Operations Team',
+  },
+  {
+    themeClass: 'zp-career-stat-card-emerald',
+    iconClass: 'zp-career-stat-icon-emerald',
+    labelClass: 'zp-career-label-emerald',
+    icon: Building2,
+    label: 'HEAD OFFICE & DEPOT',
+    value: 'Surat, Gujarat',
+    sub: 'Central Distribution Operations',
+  },
+  {
+    themeClass: 'zp-career-stat-card-cyan',
+    iconClass: 'zp-career-stat-icon-cyan',
+    labelClass: 'zp-career-label-cyan',
+    icon: ShieldCheck,
+    label: 'STORAGE PRACTICES',
+    value: 'GSDP & FEFO',
+    sub: 'Quality-focused Inventory Management',
+  },
+  {
+    themeClass: 'zp-career-stat-card-amber',
+    iconClass: 'zp-career-stat-icon-amber',
+    labelClass: 'zp-career-label-amber',
+    icon: Truck,
+    label: 'DISTRIBUTION NETWORK',
+    value: 'Pan-India',
+    sub: 'Wholesale Distribution Network',
+  },
+];
+
 export const CareerHero: React.FC<CareerHeroProps> = ({ totalJobs }) => {
   return (
     <section className="zp-career-hero-wrapper">
@@ -17,14 +56,23 @@ export const CareerHero: React.FC<CareerHeroProps> = ({ totalJobs }) => {
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         {/* Breadcrumb Navigation */}
         <nav
-          style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px',  color: '#CBD5E1',  marginBottom: '28px', fontFamily: 'var(--font-heading, "Outfit", sans-serif)', }}>
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            fontSize: '13px',
+            color: '#CBD5E1',
+            marginBottom: '26px',
+            fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
+          }}
+        >
           <Link to="/" style={{ color: '#E9D5FF', textDecoration: 'none', fontWeight: 600 }}>
             Home
           </Link>
           <ChevronRight size={14} color="#94A3B8" />
           <span style={{ color: '#CBD5E1' }}>Company</span>
           <ChevronRight size={14} color="#94A3B8" />
-          <span style={{ color: '#FFFFFF', fontWeight: 800 }}>Careers &amp; Opportunities</span>
+          <span style={{ color: '#FFFFFF', fontWeight: 800 }}>Careers</span>
         </nav>
 
         <div className="zp-career-hero-grid">
@@ -36,83 +84,115 @@ export const CareerHero: React.FC<CareerHeroProps> = ({ totalJobs }) => {
             </div>
 
             <h1 className="zp-career-hero-title">
-              Pharmaceutical Wholesale &amp; <span className="highlight">Stockist Distribution</span> Careers
+              Build Your Career with <span className="highlight">Zeal Pharmacure</span>
             </h1>
 
             <p className="zp-career-hero-desc">
-              Join our team of dedicated supply-chain professionals, registered pharmacists, warehouse, and logistics specialists at our Surat Central Distribution Depot. We procure bulk medicines directly from accredited pharma manufacturers and reliably deliver to pharmacies, clinics, and hospitals nationwide.
+              Grow with a pharmaceutical marketing and distribution company committed to quality, reliable supply and stronger healthcare partnerships across India. Join our team and contribute to pharmaceutical operations, business development and healthcare distribution.
             </p>
 
-            {/* 4 Trust Metric Cards (Redesigned 2x2 Glassmorphic Bento Cards) */}
+            {/* 4 Information Cards */}
             <div className="zp-career-stats-grid">
-              <div className="zp-career-stat-card zp-career-stat-card-purple">
-                <div className="zp-career-stat-icon-wrap zp-career-stat-icon-purple">
-                  <Users size={20} />
-                </div>
-                <div className="zp-career-stat-info">
-                  <span className="zp-career-stat-label zp-career-label-purple">Team Strength</span>
-                  <span className="zp-career-stat-val">23+ Staff Members</span>
-                  <span className="zp-career-stat-sub">Pharma &amp; Logistics Team</span>
-                </div>
-              </div>
-
-              <div className="zp-career-stat-card zp-career-stat-card-emerald">
-                <div className="zp-career-stat-icon-wrap zp-career-stat-icon-emerald">
-                  <Building2 size={20} />
-                </div>
-                <div className="zp-career-stat-info">
-                  <span className="zp-career-stat-label zp-career-label-emerald">Central Depot Hub</span>
-                  <span className="zp-career-stat-val">Surat, Gujarat</span>
-                  <span className="zp-career-stat-sub">Primary Wholesale Godown</span>
-                </div>
-              </div>
-
-              <div className="zp-career-stat-card zp-career-stat-card-cyan">
-                <div className="zp-career-stat-icon-wrap zp-career-stat-icon-cyan">
-                  <ShieldCheck size={20} />
-                </div>
-                <div className="zp-career-stat-info">
-                  <span className="zp-career-stat-label zp-career-label-cyan">Quality Protocol</span>
-                  <span className="zp-career-stat-val">GSDP &amp; FEFO</span>
-                  <span className="zp-career-stat-sub">Certified Storage Standards</span>
-                </div>
-              </div>
-
-              <div className="zp-career-stat-card zp-career-stat-card-amber">
-                <div className="zp-career-stat-icon-wrap zp-career-stat-icon-amber">
-                  <Truck size={20} />
-                </div>
-                <div className="zp-career-stat-info">
-                  <span className="zp-career-stat-label zp-career-label-amber">Distribution Reach</span>
-                  <span className="zp-career-stat-val">Pan-India Delivery</span>
-                  <span className="zp-career-stat-sub">Gujarat &amp; Interstate Network</span>
-                </div>
-              </div>
+              {HERO_INFO_CARDS.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div key={card.label} className={`zp-career-stat-card ${card.themeClass}`}>
+                    <div className={`zp-career-stat-icon-wrap ${card.iconClass}`}>
+                      <Icon size={20} />
+                    </div>
+                    <div className="zp-career-stat-info">
+                      <span className={`zp-career-stat-label ${card.labelClass}`}>{card.label}</span>
+                      <span className="zp-career-stat-val">{card.value}</span>
+                      <span className="zp-career-stat-sub">{card.sub}</span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          {/* Right Spotlight Card */}
+          {/* Right Career Openings Card */}
           <div>
             <div className="zp-career-spotlight-card">
               <div className="zp-career-spotlight-icon">
                 <Briefcase size={28} />
               </div>
 
-              <div className="zp-career-spotlight-number">
-                {totalJobs > 0 ? `${totalJobs}+ Openings` : 'Direct Hiring'}
+              <div
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  color: '#A7F3D0',
+                  marginBottom: '6px',
+                }}
+              >
+                {totalJobs > 0
+                  ? `${totalJobs} Active ${totalJobs === 1 ? 'Vacancy' : 'Vacancies'}`
+                  : 'Open Talent Pool'}
               </div>
 
-              <p className="zp-career-spotlight-sub">
-                {totalJobs > 0
-                  ? 'Current verified career vacancies across our distribution, accounts, and pharmacist divisions.'
-                  : 'Submit your profile directly to our Talent Acquisition team for department allocations and upcoming expansions.'}
+              <h2
+                style={{
+                  fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
+                  fontSize: 'clamp(22px, 2.4vw, 27px)',
+                  fontWeight: 900,
+                  color: '#FFFFFF',
+                  lineHeight: 1.25,
+                  margin: '0 0 10px 0',
+                }}
+              >
+                Explore Career Opportunities
+              </h2>
+
+              <p className="zp-career-spotlight-sub" style={{ margin: '0 0 20px 0' }}>
+                Discover available positions and become part of the Zeal Pharmacure team.
               </p>
 
-              <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'center' }}>
-                <a href="#openings"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 24px', borderRadius: '999px', background: 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)', color: '#FFFFFF', fontFamily: 'var(--font-heading, "Outfit", sans-serif)', fontSize: '13.5px',  fontWeight: 800, textDecoration: 'none',  boxShadow: '0 4px 16px rgba(124, 58, 237, 0.45)',}}>
-                  <span>View Available Positions</span>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
+                <a
+                  href="#openings"
+                  onClick={(e) => {
+                    const el = document.getElementById('openings');
+                    if (el) {
+                      e.preventDefault();
+                      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '12px 24px',
+                    borderRadius: '999px',
+                    background: 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)',
+                    color: '#FFFFFF',
+                    fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
+                    fontSize: '13.5px',
+                    fontWeight: 800,
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 16px rgba(124, 58, 237, 0.45)',
+                  }}
+                >
+                  <span>Explore Career Opportunities</span>
                   <ArrowRight size={14} />
+                </a>
+
+                <a
+                  href="#apply-resume"
+                  style={{
+                    fontSize: '12px',
+                    color: '#CBD5E1',
+                    lineHeight: 1.5,
+                    textDecoration: 'none',
+                    maxWidth: '300px',
+                  }}
+                >
+                  Don&apos;t see a suitable opening?{' '}
+                  <strong style={{ color: '#A7F3D0', textDecoration: 'underline' }}>
+                    Submit your resume for future opportunities.
+                  </strong>
                 </a>
               </div>
             </div>

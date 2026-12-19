@@ -576,7 +576,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   color: '#5B21B6',
                 }}
               >
-                <ShieldCheck size={13} color="#7C3AED" /> Exclusive Territory Opportunities
+                <ShieldCheck size={13} color="#7C3AED" /> Growing Distribution Network
               </span>
               <span
                 style={{
@@ -627,7 +627,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   color: '#1D4ED8',
                 }}
               >
-                <ShieldCheck size={13} color="#2563EB" /> WHO-GMP Quality Standards
+                <ShieldCheck size={13} color="#2563EB" /> Quality-Focused Manufacturing Partners
               </span>
             </div>
           </div>
@@ -813,7 +813,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   />
 
                   <FormFieldInput
-                    label="Firm / Agency Name (Optional)"
+                    label="Business / Pharmacy Name (Optional)"
                     name="companyName"
                     placeholder="e.g. Om Sai Medical Agencies"
                     value={formData.companyName}
@@ -822,7 +822,7 @@ export const FranchiseEnquiryModal: React.FC<{
 
                   <div>
                     <ThemedSelect
-                      label="Business Constitution"
+                      label="Business Type"
                       name="businessType"
                       value={formData.businessType}
                       options={BUSINESS_TYPE_OPTIONS}
@@ -853,7 +853,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   </div>
 
                   <FormFieldInput
-                    label="Preferred District / Territory"
+                    label="Target Territory"
                     name="district"
                     required
                     placeholder="e.g. Surat, Rajkot, Jaipur, Pune"
@@ -863,10 +863,10 @@ export const FranchiseEnquiryModal: React.FC<{
                   />
 
                   <FormFieldInput
-                    label="Business City / Headquarters"
+                    label="City"
                     name="city"
                     required
-                    placeholder="e.g. Vadodara, Ahmedabad"
+                    placeholder="e.g. Surat, Vadodara"
                     value={formData.city}
                     onChange={handleChange}
                     error={fieldErrors.city}
@@ -981,7 +981,7 @@ export const FranchiseEnquiryModal: React.FC<{
                     }}
                   >
                     <ThemedSelect
-                      label="Do you hold a valid Wholesale Drug License?"
+                      label="Applicable Drug Licence Details"
                       name="drugLicenseStatus"
                       value={formData.drugLicenseStatus}
                       options={DRUG_LICENSE_STATUS_OPTIONS}
@@ -1162,7 +1162,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   ) : (
                     <>
                       <Send size={16} />
-                      <span>Apply for Stockists / Distribution</span>
+                      <span>Apply for Stockist / Distributor Partnership</span>
                     </>
                   )}
                 </button>

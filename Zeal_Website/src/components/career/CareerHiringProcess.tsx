@@ -7,7 +7,7 @@ export const CareerHiringProcess: React.FC = () => {
       step: '01',
       icon: <FileCheck size={22} color="var(--zp-primary)" />,
       title: 'Application Review',
-      desc: 'Our Talent Acquisition team carefully reviews your resume against the department vacancy criteria within 48 business hours.',
+      desc: 'Our HR team reviews your application and resume against the role requirements as part of shortlisting.',
     },
     {
       step: '02',
@@ -19,7 +19,7 @@ export const CareerHiringProcess: React.FC = () => {
       step: '03',
       icon: <BrainCircuit size={22} color="#2563EB" />,
       title: 'Technical Assessment',
-      desc: 'In-depth assessment with the Department Head covering therapeutic domain expertise, field sales experience, or analytical QA skills.',
+      desc: 'Role-dependent assessment with the Department Head for specialized roles covering pharmaceutical compliance, domain knowledge, or operational skills.',
     },
     {
       step: '04',

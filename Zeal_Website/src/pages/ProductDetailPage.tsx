@@ -20,6 +20,13 @@ import '../components/product-detail/ProductDetailStyles.css';
 import { SingleProductEnquiryModal } from '../components/modals/SingleProductEnquiryModal';
 import { BulkProductEnquiryModal } from '../components/modals/BulkProductEnquiryModal';
 import { BulkEnquiryFloatingBar } from '../components/products/BulkEnquiryFloatingBar';
+import {
+  buildProductShareLines,
+  getProductPackDisplay,
+  loadBulkSelectionState,
+  saveBulkSelectionState,
+  toggleBulkSelectionItem,
+} from '../utils/pharmaUtils';
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -37,9 +44,19 @@ export const ProductDetailPage: React.FC = () => {
   const [categoryProducts, setCategoryProducts] = useState<IProduct[]>([]);
 
   // Enquiry Modals
+  const initialBulk = React.useMemo(() => loadBulkSelectionState<IProduct>(), []);
   const [enquiryProduct, setEnquiryProduct] = useState<IProduct | null>(null);
-  const [bulkProducts, setBulkProducts] = useState<IProduct[]>([]);
+  const [bulkProducts, setBulkProducts] = useState<IProduct[]>(initialBulk.products);
+  const [bulkQuantities, setBulkQuantities] = useState<Record<string, number>>(initialBulk.quantities);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+
+  useEffect(() => {
+    saveBulkSelectionState({
+      products: bulkProducts,
+      quantities: bulkQuantities,
+      units: initialBulk.units,
+    });
+  }, [bulkProducts, bulkQuantities, initialBulk.units]);
 
   // Reviews state
   const [reviewForm, setReviewForm] = useState({
@@ -99,7 +116,7 @@ export const ProductDetailPage: React.FC = () => {
 
     // 2. OpenGraph & Twitter Meta Tags
     const ogTitle = `${product.name} - ${product.dosageForm || 'Formulation'} | Zeal Pharmacure`;
-    const ogDesc = `${product.genericName || product.composition || 'WHO-GMP Certified Pharmaceutical Formulation by Zeal Pharmacure Surat'}. Packaging: ${product.packaging || 'Standard Pack'}. Exclusive PCD Monopoly Rights available across India.`;
+    const ogDesc = `${product.genericName || product.composition || 'Pharmaceutical Formulation by Zeal Pharmacure, Surat'}. Packaging: ${getProductPackDisplay(product.packaging, product.packSize)}. Available for stockist and wholesale enquiries.`;
     const galleryFirst = Array.isArray(product.mediaGallery) && product.mediaGallery[0]
       ? (typeof product.mediaGallery[0] === 'string' ? product.mediaGallery[0] : product.mediaGallery[0]?.url)
       : '';
@@ -153,16 +170,21 @@ export const ProductDetailPage: React.FC = () => {
         '@type': 'Offer',
         priceCurrency: 'INR',
         price: product.mrp || 0,
-        availability: 'https://schema.org/InStock',
+        availability:
+          product.availabilityStatus === 'OUT_OF_STOCK'
+            ? 'https://schema.org/OutOfStock'
+            : product.availabilityStatus === 'LIMITED_STOCK'
+              ? 'https://schema.org/LimitedAvailability'
+              : 'https://schema.org/InStock',
         seller: {
           '@type': 'Organization',
-          name: 'Zeal Pharmacure Pvt. Ltd.',
+          name: 'Zeal Pharmacure',
         },
       },
     });
 
     return () => {
-      document.title = 'Zeal Pharmacure | PCD Pharma Franchise & Medicine Manufacturer Surat Gujarat';
+      document.title = 'Zeal Pharmacure | Pharmaceutical Marketing & Distribution — Surat, Gujarat';
       const sTag = document.getElementById('zp-product-schema');
       if (sTag) sTag.remove();
     };
@@ -253,14 +275,12 @@ export const ProductDetailPage: React.FC = () => {
   };
 
   const handleToggleBulk = (p: IProduct) => {
-    setBulkProducts((prev) => {
-      const exists = prev.some((item) => item._id === p._id);
-      if (exists) {
-        return prev.filter((item) => item._id !== p._id);
-      } else {
-        return [...prev, p];
-      }
-    });
+    setBulkProducts((prev) => toggleBulkSelectionItem(prev, p));
+    setBulkQuantities((prev) => (prev[p._id] ? prev : { ...prev, [p._id]: 100 }));
+  };
+
+  const handleBulkQtyChange = (id: string, qty: number) => {
+    setBulkQuantities((prev) => ({ ...prev, [id]: Math.max(1, qty) }));
   };
 
   const handleOpenSingleEnquiry = () => {
@@ -421,17 +441,7 @@ export const ProductDetailPage: React.FC = () => {
                   : window.location.href;
 
                 const phone = settings?.whatsappNumber || '+91 9909160190';
-                const lines = [
-                  `*ZEAL PHARMACURE PVT. LTD.*`,
-                  `Official Formulation Dossier & Stockist Monopoly Details:`,
-                  ``,
-                  `🔗 ${shareUrl}`,
-                  ``,
-                  `🏛 WHO-GMP & ISO Certified | Surat Central Depot`,
-                  `📞 PCD Stockist Desk: ${phone}`,
-                ];
-
-                const shareText = lines.join('\n');
+                const shareText = buildProductShareLines(shareUrl, phone).join('\n');
                 window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
               }}
               className="btn btn-secondary btn-sm"
@@ -633,17 +643,30 @@ export const ProductDetailPage: React.FC = () => {
       {/* Bulk Product Enquiry Modal */}
       <BulkProductEnquiryModal
         products={bulkProducts}
+        availableProducts={[product, ...relatedProducts]}
+        initialQuantities={bulkQuantities}
+        onQuantityChange={handleBulkQtyChange}
         isOpen={isBulkModalOpen}
         onClose={() => setIsBulkModalOpen(false)}
+        onAddProduct={handleToggleBulk}
         onRemoveProduct={(id) => setBulkProducts((prev) => prev.filter((p) => p._id !== id))}
-        onClearAll={() => setBulkProducts([])}
+        onClearAll={() => {
+          setBulkProducts([]);
+          setBulkQuantities({});
+        }}
       />
 
       {/* Floating Bulk Enquiry Bar */}
       <BulkEnquiryFloatingBar
-        selectedCount={bulkProducts.length}
+        selectedProducts={bulkProducts}
+        quantities={bulkQuantities}
+        onQuantityChange={handleBulkQtyChange}
+        onRemoveProduct={(id) => setBulkProducts((prev) => prev.filter((p) => p._id !== id))}
         onOpenModal={handleOpenBulkModal}
-        onClearAll={() => setBulkProducts([])}
+        onClearAll={() => {
+          setBulkProducts([]);
+          setBulkQuantities({});
+        }}
       />
     </div>
   );

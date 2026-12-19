@@ -235,7 +235,13 @@ export const AdminProductDetailPage: React.FC = () => {
               </span>
 
               <span className="dossier-badge-stock">
-                {p.availabilityStatus === 'AVAILABLE' ? 'IN STOCK' : p.availabilityStatus || 'AVAILABLE'}
+                {p.availabilityStatus === 'AVAILABLE' || p.availabilityStatus === 'IN_STOCK'
+                  ? 'IN STOCK'
+                  : p.availabilityStatus === 'LIMITED_STOCK'
+                    ? 'LIMITED STOCK'
+                    : p.availabilityStatus === 'OUT_OF_STOCK'
+                      ? 'OUT OF STOCK'
+                      : 'ON REQUEST'}
               </span>
 
               {p.isNewLaunch && (

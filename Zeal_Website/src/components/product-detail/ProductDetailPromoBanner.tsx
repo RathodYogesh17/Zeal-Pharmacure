@@ -18,13 +18,13 @@ export const ProductDetailPromoBanner: React.FC<ProductDetailPromoBannerProps> =
   const handleDirectWhatsAppMonopoly = () => {
     const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
     const waText = [
-      `*Hello Zeal Pharmacure Franchise Desk,*`,
+      `*Hello Zeal Pharmacure Stockist Desk,*`,
       ``,
-      `I am interested in securing exclusive territorial PCD Monopoly rights for the *${categoryName}* range in my district.`,
+      `I am interested in Stockist / Distributor partnership opportunities for the *${categoryName}* range in my area.`,
       ``,
-      `📍 *My District / City:* [Please type your city/state here]`,
+      `📍 *My City / State:* [Please type your city/state here]`,
       ``,
-      `Kindly share your product list, net price structure, and monopoly eligibility criteria.`,
+      `Kindly share your product list, wholesale pricing terms, and stockist onboarding process.`,
       `Thank you!`,
     ].join('\n');
     window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(waText)}`, '_blank');
@@ -59,7 +59,7 @@ export const ProductDetailPromoBanner: React.FC<ProductDetailPromoBannerProps> =
             }}
           >
             <Award size={14} />
-            <span>EXCLUSIVE TERRITORY MONOPOLY RIGHTS</span>
+            <span>STOCKIST &amp; DISTRIBUTOR PARTNERSHIP</span>
           </div>
 
           <span
@@ -74,7 +74,7 @@ export const ProductDetailPromoBanner: React.FC<ProductDetailPromoBannerProps> =
               fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
             }}
           >
-            High Margin {categoryName} Range
+            {categoryName} Range
           </span>
         </div>
 
@@ -90,7 +90,7 @@ export const ProductDetailPromoBanner: React.FC<ProductDetailPromoBannerProps> =
             marginBottom: '10px',
           }}
         >
-          Secure Exclusive Distribution Rights for Your District
+          Partner with Zeal Pharmacure in Your Territory
         </h3>
 
         <p
@@ -102,22 +102,22 @@ export const ProductDetailPromoBanner: React.FC<ProductDetailPromoBannerProps> =
             marginBottom: '20px',
           }}
         >
-          Partner directly with Zeal Pharmacure. Enjoy 100% territorial price protection, zero internal competition, full promotional visual aids, and reliable Pan-India distribution dispatch from our Surat Central Depot.
+          Partner with Zeal Pharmacure (Surat, Gujarat) to distribute our pharmaceutical portfolio, access wholesale trade pricing, and receive organized supply support from our central logistics operations.
         </p>
 
         {/* Key Feature Checks */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginBottom: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#065F46' }}>
             <CheckCircle2 size={15} style={{ color: '#059669' }} />
-            <span>Zero Competitor Guarantee</span>
+            <span>Reliable Supply Support</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#065F46' }}>
             <CheckCircle2 size={15} style={{ color: '#059669' }} />
-            <span>Direct Brand Wholesale Pricing</span>
+            <span>Wholesale Distribution Pricing</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#065F46' }}>
             <ShieldCheck size={15} style={{ color: '#059669' }} />
-            <span>WHO-GMP &amp; DCGI Approved</span>
+            <span>Quality-Focused Manufacturing Partners</span>
           </div>
         </div>
 
@@ -143,7 +143,7 @@ export const ProductDetailPromoBanner: React.FC<ProductDetailPromoBannerProps> =
               transition: 'all 0.2s ease',
             }}
           >
-            <span>Apply for Monopoly Territory</span>
+            <span>Apply for Stockist / Distributor</span>
             <ArrowRight size={15} />
           </button>
 
@@ -191,7 +191,7 @@ export const ProductDetailPromoBanner: React.FC<ProductDetailPromoBannerProps> =
       >
         <img
           src={bannerImg}
-          alt="Zeal Pharma Monopoly Formulations"
+          alt="Zeal Pharmacure Stockist Formulations"
           style={{
             width: '100%',
             height: '100%',

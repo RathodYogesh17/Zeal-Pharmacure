@@ -92,7 +92,7 @@ const createProductSchema = Joi.object({
   countryOfOrigin: Joi.string().trim().max(100).default("India").optional(),
   mrp: Joi.number().min(0).allow(null, "").optional(),
   availabilityStatus: Joi.string()
-    .valid("AVAILABLE", "OUT_OF_STOCK", "COMING_SOON", "DISCONTINUED")
+    .valid("AVAILABLE", "IN_STOCK", "LIMITED_STOCK", "OUT_OF_STOCK", "ON_REQUEST", "COMING_SOON", "DISCONTINUED")
     .default("AVAILABLE")
     .optional(),
   featuredImage: Joi.string().allow(null, "").optional(),
@@ -165,7 +165,7 @@ const updateProductSchema = Joi.object({
   countryOfOrigin: Joi.string().trim().max(100).optional(),
   mrp: Joi.number().min(0).allow(null, "").optional(),
   availabilityStatus: Joi.string()
-    .valid("AVAILABLE", "OUT_OF_STOCK", "COMING_SOON", "DISCONTINUED")
+    .valid("AVAILABLE", "IN_STOCK", "LIMITED_STOCK", "OUT_OF_STOCK", "ON_REQUEST", "COMING_SOON", "DISCONTINUED")
     .optional(),
   featuredImage: Joi.string().allow(null, "").optional(),
   featuredImageId: Joi.string().hex().length(24).allow(null, "").optional(),
@@ -210,7 +210,7 @@ const productQuerySchema = Joi.object({
     .valid("Rx", "OTC", "Schedule H", "Schedule H1", "General")
     .optional(),
   availabilityStatus: Joi.string()
-    .valid("AVAILABLE", "OUT_OF_STOCK", "COMING_SOON", "DISCONTINUED")
+    .valid("AVAILABLE", "IN_STOCK", "LIMITED_STOCK", "OUT_OF_STOCK", "ON_REQUEST", "COMING_SOON", "DISCONTINUED")
     .optional(),
   status: Joi.string().valid("DRAFT", "PUBLISHED", "ARCHIVED").optional(),
   isFeatured: Joi.string().valid("true", "false").optional(),

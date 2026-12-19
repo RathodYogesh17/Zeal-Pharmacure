@@ -77,7 +77,12 @@ const productSchema = new Schema(
     // AVAILABILITY STATUS & PRICING
     // =====================================================
 
-    availabilityStatus: { type: String, enum: [  "AVAILABLE", "OUT_OF_STOCK",  "COMING_SOON", "DISCONTINUED",  ], default: "AVAILABLE", index: true,},
+    availabilityStatus: {
+      type: String,
+      enum: ["AVAILABLE", "IN_STOCK", "LIMITED_STOCK", "OUT_OF_STOCK", "ON_REQUEST", "COMING_SOON", "DISCONTINUED"],
+      default: "AVAILABLE",
+      index: true,
+    },
 
     // =====================================================
     // MEDIA

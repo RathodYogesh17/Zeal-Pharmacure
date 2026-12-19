@@ -8,9 +8,9 @@ export const fallbackTestimonials: ITestimonialItem[] = [
     id: 'rev-1',
     name: 'Dr. Amit Shah',
     role: 'Consultant Physician & Cardiologist',
-    clinic: 'Apex Multispeciality Hospital, Ahmedabad',
+    clinic: 'Shreeji Multispeciality Hospital, Surat',
     rating: 5,
-    comment: 'Zeal Pharma formulations like ZEPENTA 40 and ZEPANTA-DSR have demonstrated exceptional clinical efficacy in our outpatient department. Bioavailability and batch consistency are truly unmatched.',
+    comment: 'Zeal Pharmacure formulations like ZEPENTA 40 and ZEPANTA-DSR have demonstrated consistent clinical reliability in our outpatient department.',
     verified: true,
   },
   {
@@ -19,7 +19,7 @@ export const fallbackTestimonials: ITestimonialItem[] = [
     role: 'Stockist Partner',
     clinic: 'Shreeji Pharma Distributors, Surat',
     rating: 5,
-    comment: 'Associated with Zeal Pharma for over 4 years. The stockists distribution support is genuine, dispatch is completed within 24 hours, and promotional visual aids are highest standard.',
+    comment: 'Associated with Zeal Pharmacure for over 4 years. The stockist distribution support is dependable, dispatch is prompt, and promotional visual aids are helpful.',
     verified: true,
   },
   {
@@ -28,7 +28,7 @@ export const fallbackTestimonials: ITestimonialItem[] = [
     role: 'Consultant Gynecologist',
     clinic: 'Mothercare Maternity Hospital, Pune',
     rating: 5,
-    comment: 'Prescribing CAL-ZEAL 500 and ZEAL-FOLIC formulations regularly. Patients have shown zero gastrointestinal tolerance issues. Highly recommend their WHO-GMP certified therapeutics.',
+    comment: 'Prescribing CAL-ZEAL 500 and ZEAL-FOLIC formulations regularly with good patient tolerability and consistent quality.',
     verified: true,
   },
   {
@@ -37,7 +37,7 @@ export const fallbackTestimonials: ITestimonialItem[] = [
     role: 'Pharma Wholesaler & Stockist',
     clinic: 'Aggarwal Lifesciences, Jaipur',
     rating: 5,
-    comment: 'Top quality Alu-Alu and blister packaging. In the pharmaceutical distribution business, brand reputation is everything, and Zeal Pharma delivers 100% on its promises.',
+    comment: 'Well-finished Alu-Alu and blister packaging. In the pharmaceutical distribution business, reliability matters, and Zeal Pharmacure maintains steady supply.',
     verified: true,
   },
   {

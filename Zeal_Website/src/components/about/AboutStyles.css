@@ -854,3 +854,630 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
+
+/* ==========================================================================
+   About Page: Growth Timeline Section (2010–2026)
+   ========================================================================== */
+
+.zp-about-timeline-section {
+  background: #FFFFFF;
+  padding: clamp(56px, 7vw, 88px) 0;
+  overflow: hidden;
+}
+
+.zp-about-timeline-container {
+  max-width: 980px !important;
+}
+
+.zp-about-timeline-heading {
+  margin-bottom: clamp(32px, 4.5vw, 48px) !important;
+}
+
+.zp-about-timeline-heading > div {
+  max-width: 720px;
+}
+
+.zp-about-timeline-heading h2 {
+  margin-bottom: 10px !important;
+}
+
+.zp-about-timeline-track {
+  position: relative;
+}
+
+.zp-about-timeline-spine {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  bottom: 28px;
+  width: 3.5px;
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.85) 0%, rgba(139, 92, 246, 0.65) 50%, rgba(5, 150, 105, 0.85) 100%);
+  transform: translateX(-50%);
+  border-radius: 999px;
+}
+
+.zp-about-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.5vw, 36px);
+}
+
+.zp-about-timeline-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.zp-about-timeline-row.is-left {
+  justify-content: flex-start;
+}
+
+.zp-about-timeline-row.is-right {
+  justify-content: flex-end;
+}
+
+.zp-about-timeline-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.zp-about-timeline-node.is-purple {
+  background: linear-gradient(145deg, #8B5CF6 0%, #6D28D9 100%);
+  box-shadow: 0 0 0 6px #FAF5FF, 0 4px 12px rgba(124, 58, 237, 0.24);
+}
+
+.zp-about-timeline-node.is-green {
+  background: linear-gradient(145deg, #10B981 0%, #059669 100%);
+  box-shadow: 0 0 0 6px #F0FDF4, 0 4px 12px rgba(5, 150, 105, 0.22);
+}
+
+.zp-about-timeline-card {
+  width: calc(50% - 42px);
+  min-height: 184px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-sizing: border-box;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.045);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.zp-about-timeline-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+
+.zp-about-timeline-card.is-purple {
+  background: linear-gradient(135deg, rgba(250, 245, 255, 0.85) 0%, #FFFFFF 80%);
+  border: 1.5px solid #DDD6FE;
+}
+
+.zp-about-timeline-card.is-green {
+  background: linear-gradient(135deg, rgba(240, 253, 244, 0.9) 0%, #FFFFFF 80%);
+  border: 1.5px solid #BBF7D0;
+}
+
+.zp-about-timeline-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.zp-about-timeline-year {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+
+.zp-about-timeline-year.is-purple {
+  color: var(--zp-primary, #7C3AED);
+}
+
+.zp-about-timeline-year.is-green {
+  color: #059669;
+}
+
+.zp-about-timeline-badge {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.zp-about-timeline-badge.is-purple {
+  background: #EDE9FE;
+  color: var(--zp-primary, #7C3AED);
+}
+
+.zp-about-timeline-badge.is-green {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.zp-about-timeline-card-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 17px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.35;
+  margin: 0 0 8px 0;
+}
+
+.zp-about-timeline-card-desc {
+  font-size: 13.75px;
+  color: #475569;
+  line-height: 1.68;
+  margin: 0;
+}
+
+/* Final CTA Block Below Timeline */
+.zp-about-timeline-cta {
+  margin-top: clamp(40px, 5vw, 56px);
+  padding: clamp(26px, 4vw, 36px) clamp(22px, 4vw, 40px);
+  border-radius: 22px;
+  border: 1.5px solid #DDD6FE;
+  background: linear-gradient(135deg, rgba(250, 245, 255, 0.9) 0%, #FFFFFF 52%, rgba(240, 253, 244, 0.9) 100%);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.zp-about-timeline-cta-copy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.zp-about-timeline-cta-copy h3 {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: clamp(20px, 2.5vw, 25px);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.25;
+  margin: 0 0 8px 0;
+}
+
+.zp-about-timeline-cta-copy p {
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.zp-about-timeline-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 26px;
+  min-height: 48px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #7C3AED 0%, #5218B8 100%);
+  color: #FFFFFF;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zp-about-timeline-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(124, 58, 237, 0.32);
+}
+
+/* Tablet Adjustments */
+@media (max-width: 960px) {
+  .zp-about-timeline-card {
+    width: calc(50% - 34px);
+    min-height: 196px;
+    padding: 22px 22px;
+  }
+
+  .zp-about-timeline-year {
+    font-size: 19px;
+  }
+}
+
+/* Mobile Single-Column Left-Aligned Timeline */
+@media (max-width: 767px) {
+  .zp-about-timeline-spine {
+    left: 22px;
+    top: 24px;
+    bottom: 24px;
+    transform: none;
+  }
+
+  .zp-about-timeline-list {
+    gap: 20px;
+  }
+
+  .zp-about-timeline-row.is-left,
+  .zp-about-timeline-row.is-right {
+    justify-content: flex-start;
+    padding-left: 60px;
+    align-items: flex-start;
+  }
+
+  .zp-about-timeline-node {
+    left: 0;
+    top: 22px;
+    transform: none;
+    width: 44px;
+    height: 44px;
+  }
+
+  .zp-about-timeline-card {
+    width: 100%;
+    min-height: 0;
+    padding: 20px 20px;
+    border-radius: 16px;
+  }
+
+  .zp-about-timeline-card-top {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .zp-about-timeline-cta {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .zp-about-timeline-cta-copy {
+    flex: 1 1 100%;
+  }
+
+  .zp-about-timeline-cta-btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   About Page: Leadership Perspective Section
+   ========================================================================== */
+
+.zp-about-leadership-section {
+  background: #FAF5FF;
+  padding: clamp(52px, 6vw, 76px) 0;
+}
+
+.zp-about-leadership-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1.5px solid #DDD6FE;
+  padding: clamp(24px, 4vw, 38px);
+  box-shadow: 0 14px 36px rgba(124, 58, 237, 0.075);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(26px, 4vw, 42px);
+  align-items: center;
+}
+
+.zp-about-leadership-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.zp-about-leadership-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--zp-primary, #7C3AED);
+  background: var(--zp-primary-light, #F5F3FF);
+  padding: 5px 13px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+  width: fit-content;
+}
+
+.zp-about-leadership-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: clamp(23px, 3.2vw, 30px);
+  font-weight: 900;
+  color: #0F172A;
+  line-height: 1.22;
+  margin: 0 0 16px 0;
+}
+
+.zp-about-leadership-quote {
+  position: relative;
+  padding-left: 18px;
+  border-left: 3px solid #8B5CF6;
+  margin-bottom: 22px;
+}
+
+.zp-about-leadership-quote p,
+.zp-about-leadership-quote div {
+  font-size: 15px;
+  color: #334155;
+  line-height: 1.72;
+  margin: 0;
+}
+
+.zp-about-leadership-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.zp-about-leadership-role {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 17px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.3;
+}
+
+.zp-about-leadership-company {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--zp-primary, #7C3AED);
+  line-height: 1.35;
+}
+
+.zp-about-leadership-support {
+  font-size: 12.5px;
+  color: #64748B;
+  font-weight: 500;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.zp-about-leadership-media {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zp-about-leadership-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid #EDE9FE;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  background: #FFFFFF;
+}
+
+.zp-about-leadership-frame img {
+  width: 100%;
+  height: clamp(240px, 26vw, 290px);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.zp-about-leadership-caption {
+  background: #FAF5FF;
+  border: 1px solid #E9D5FF;
+  border-radius: 12px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zp-about-leadership-caption span {
+  font-size: 12.5px;
+  color: #4C1D95;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .zp-about-leadership-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .zp-about-leadership-frame img {
+    height: clamp(230px, 46vw, 310px);
+  }
+}
+
+@media (max-width: 640px) {
+  .zp-about-leadership-card {
+    padding: 22px 20px;
+    border-radius: 20px;
+  }
+
+  .zp-about-leadership-quote {
+    padding-left: 14px;
+    margin-bottom: 18px;
+  }
+
+  .zp-about-leadership-quote p,
+  .zp-about-leadership-quote div {
+    font-size: 14.25px;
+    line-height: 1.68;
+  }
+
+  .zp-about-leadership-frame img {
+    height: 220px;
+  }
+}
+
+/* ==========================================================================
+   About Page: Quality Assurance & Regulatory Compliance Section
+   ========================================================================== */
+
+.zp-about-certs-section {
+  background: #FFFFFF;
+  padding: clamp(56px, 6.5vw, 80px) 0;
+  border-top: 1.5px solid #E2E8F0;
+  border-bottom: 1.5px solid #E2E8F0;
+}
+
+.zp-about-certs-heading {
+  margin-bottom: clamp(28px, 4vw, 42px) !important;
+}
+
+.zp-about-certs-heading > div {
+  max-width: 720px;
+}
+
+.zp-about-certs-heading h2 {
+  margin-bottom: 10px !important;
+}
+
+.zp-about-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.zp-about-cert-card {
+  background: #F8FAFC;
+  border-radius: 16px;
+  padding: 24px 18px;
+  border: 1.5px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  min-height: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.zp-about-cert-card:hover {
+  border-color: #DDD6FE;
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.07);
+  transform: translateY(-2px);
+}
+
+.zp-about-cert-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.zp-about-cert-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #EDE9FE;
+  color: var(--zp-primary, #7C3AED);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  flex-shrink: 0;
+}
+
+.zp-about-cert-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.35;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 8px 0;
+}
+
+.zp-about-cert-desc {
+  font-size: 12.75px;
+  color: #475569;
+  line-height: 1.62;
+  margin: 0;
+}
+
+.zp-about-cert-action {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #E2E8F0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.zp-about-cert-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #F5F3FF;
+  color: var(--zp-primary, #7C3AED);
+  border: 1px solid #DDD6FE;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.zp-about-cert-btn:hover {
+  background: #EDE9FE;
+  border-color: #C4B5FD;
+}
+
+@media (max-width: 1140px) {
+  .zp-about-certs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .zp-about-certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .zp-about-cert-title {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .zp-about-certs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zp-about-cert-card {
+    padding: 22px 18px;
+  }
+}

@@ -54,6 +54,39 @@
   }
 }
 
+.zp-hero-promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.zp-hero-promo-card {
+  border-radius: 18px;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  min-height: 148px;
+  height: 100%;
+  box-sizing: border-box;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+}
+
+.zp-hero-promo-card:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  .zp-hero-promo-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
 /* ========================================================
    Middle Banners (3 Cards)
    ======================================================== */
@@ -81,12 +114,14 @@
 .zp-middle-promo-card {
   position: relative;
   border-radius: 22px;
-  padding: 24px;
+  padding: 22px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 190px;
+  min-height: 205px;
+  height: 100%;
+  box-sizing: border-box;
   overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -104,12 +139,18 @@
   z-index: 2;
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 100%;
+  gap: 12px;
 }
 
 .zp-middle-promo-tag {
   display: inline-block;
   font-family: var(--font-heading, 'Outfit', sans-serif);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
   padding: 3px 9px;
@@ -120,21 +161,37 @@
 
 .zp-middle-promo-title {
   font-family: var(--font-heading, 'Outfit', sans-serif);
-  font-size: clamp(17px, 1.6vw, 19px);
+  font-size: clamp(17px, 1.55vw, 19px);
   font-weight: 800;
   color: #0F172A;
   line-height: 1.25;
-  margin-bottom: 14px;
+  margin: 0 0 8px 0;
   letter-spacing: -0.3px;
+}
+
+.zp-middle-promo-desc {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.48;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .zp-middle-promo-btn {
   font-family: var(--font-heading, 'Outfit', sans-serif);
   border: none;
-  padding: 8px 18px;
+  padding: 9px 18px;
+  min-height: 38px;
   border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -271,10 +328,12 @@
 .zp-bottom-promo-btn {
   font-family: var(--font-heading, 'Outfit', sans-serif);
   border: none;
-  padding: 10px 22px;
+  padding: 9px 20px;
+  min-height: 38px;
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -348,5 +407,63 @@
     width: 130px;
     align-self: center;
     margin-bottom: 4px;
+  }
+}
+
+/* ========================================================
+   Wholesale Partnership Strip (Below Featured Banners)
+   ======================================================== */
+.zp-wholesale-strip {
+  background: linear-gradient(135deg, #FAF5FF 0%, #FFFFFF 55%, #F0FDF4 100%);
+  border: 1.5px solid #E9D5FF;
+  border-radius: 22px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.06);
+}
+
+.zp-wholesale-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #6D28D9;
+  background: #FFFFFF;
+  border: 1px solid #DDD6FE;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.zp-wholesale-strip-heading {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 900;
+  color: #0F172A;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  margin: 0 0 6px 0;
+}
+
+.zp-wholesale-strip-desc {
+  font-size: 14px;
+  color: #475569;
+  font-weight: 500;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 620px;
+}
+
+@media (max-width: 640px) {
+  .zp-wholesale-strip {
+    padding: 22px 18px;
+    border-radius: 18px;
   }
 }

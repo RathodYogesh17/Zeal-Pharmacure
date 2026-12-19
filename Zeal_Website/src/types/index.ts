@@ -54,9 +54,11 @@ export interface IProduct {
   licenseNumber?: string;
   countryOfOrigin?: string;
   mrp?: number | null;
+  availabilityStatus?: 'AVAILABLE' | 'IN_STOCK' | 'LIMITED_STOCK' | 'OUT_OF_STOCK' | 'ON_REQUEST' | 'COMING_SOON' | 'DISCONTINUED';
   featuredImage?: string | null;
   mediaGallery?: Array<any>;
   brochureUrl?: string | null;
+  brochureName?: string;
   averageRating?: number;
   totalReviews?: number;
   isFeatured?: boolean;
@@ -315,6 +317,8 @@ export interface ICertificationItem {
   issuer: string;
   validUntil: string;
   description: string;
+  documentUrl?: string;
+  actionType?: 'certificate' | 'licence';
 }
 
 export interface ITestimonialItem {

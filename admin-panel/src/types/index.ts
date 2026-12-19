@@ -112,7 +112,7 @@ export interface IProduct {
   licenseNumber?: string;
   countryOfOrigin?: string;
   mrp?: number | null;
-  availabilityStatus?: 'AVAILABLE' | 'OUT_OF_STOCK' | 'COMING_SOON' | 'DISCONTINUED';
+  availabilityStatus?: 'AVAILABLE' | 'IN_STOCK' | 'LIMITED_STOCK' | 'OUT_OF_STOCK' | 'ON_REQUEST' | 'COMING_SOON' | 'DISCONTINUED';
   featuredImage?: string | null;
   featuredImageId?: string | null;
   mediaGallery?: Array<IProductMediaItem | string>;

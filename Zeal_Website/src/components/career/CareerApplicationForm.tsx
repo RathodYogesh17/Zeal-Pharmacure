@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {FileText,CheckCircle2, AlertCircle, UploadCloud, Send, ShieldCheck,X, Briefcase, MapPin, MessageCircle,} from 'lucide-react';
+import {FileText,CheckCircle2, AlertCircle, UploadCloud, Send, X, Briefcase, MapPin, MessageCircle,} from 'lucide-react';
 import { careerService } from '../../api/careerService';
 import type { IJobOpening } from '../../types';
 import { ThemedSelect } from '../common/ThemedSelect';
@@ -17,6 +17,7 @@ export interface CareerApplicationFormProps {
 }
 
 import { CAREER_ROLE_PRESETS, ZEAL_SINGLE_LOCATION } from '../../constants/careerPresets';
+import { CAREER_DEPARTMENTS } from '../../utils/pharmaUtils';
 
 const DEFAULT_POSITIONS = CAREER_ROLE_PRESETS.map((p, idx) => ({
   _id: `preset-role-${idx + 1}`,
@@ -36,6 +37,30 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
   const { user } = useAuth();
   const allPositions = jobs && jobs.length > 0 ? jobs : DEFAULT_POSITIONS;
   const hrWhatsAppNumber = (settings?.whatsappNumber || settings?.hrHelpline || '919909160190').replace(/[^0-9]/g, '');
+  const [internalJobId, setInternalJobId] = useState(selectedJobId || 'general-opening');
+  const [internalJobTitle, setInternalJobTitle] = useState(selectedJobTitle || 'General / Future Opportunity');
+  const [selectedDepartment, setSelectedDepartment] = useState<string>(
+    targetJob?.department || CAREER_DEPARTMENTS[0]
+  );
+
+  React.useEffect(() => {
+    if (selectedJobId) setInternalJobId(selectedJobId);
+    if (selectedJobTitle) setInternalJobTitle(selectedJobTitle);
+  }, [selectedJobId, selectedJobTitle]);
+
+  React.useEffect(() => {
+    if (targetJob?.department) {
+      setSelectedDepartment(targetJob.department);
+    }
+  }, [targetJob]);
+
+  const activeJobId = onJobSelect ? (selectedJobId || internalJobId) : internalJobId;
+  const activeJobTitle = onJobSelect ? (selectedJobTitle || internalJobTitle) : internalJobTitle;
+
+  const departmentOptions = useMemo(
+    () => CAREER_DEPARTMENTS.map((dept) => ({ value: dept, label: dept })),
+    []
+  );
 
   const positionOptions = useMemo(() => {
     const list = allPositions.map((p) => ({
@@ -55,11 +80,20 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
   }, [allPositions]);
 
   const experienceOptions = [
-    { value: 'Fresher', label: 'Fresher (0 - 1 Year)' },
-    { value: '1-3 Years', label: '1 - 3 Years' },
-    { value: '3-5 Years', label: '3 - 5 Years' },
-    { value: '5-8 Years', label: '5 - 8 Years' },
-    { value: '8+ Years', label: '8+ Years (Leadership)' },
+    { value: 'Fresher (0-1 Year)', label: 'Fresher (0 - 1 Year)' },
+    { value: '1-2 Years', label: '1 - 2 Years' },
+    { value: '2-5 Years', label: '2 - 5 Years' },
+    { value: '5+ Years', label: '5+ Years' },
+  ];
+
+  const qualificationOptions = [
+    { value: 'B.Pharm (State Pharmacy Council Registered)', label: 'B.Pharm (Registered Pharmacist)' },
+    { value: 'D.Pharm (State Pharmacy Council Registered)', label: 'D.Pharm (Registered Pharmacist)' },
+    { value: 'M.Pharm', label: 'M.Pharm' },
+    { value: 'B.Com / M.Com', label: 'B.Com / M.Com' },
+    { value: 'BBA / MBA', label: 'BBA / MBA' },
+    { value: 'B.Sc / M.Sc', label: 'B.Sc / M.Sc' },
+    { value: 'Any Graduate / Diploma', label: 'Any Graduate / Diploma' },
   ];
 
   const [form, setForm] = useState({
@@ -69,8 +103,8 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
     whatsappNumber: user?.phone || '',
     currentCity: '',
     currentState: '',
-    qualification: '',
-    totalExperience: '1-3 Years',
+    qualification: 'B.Pharm (State Pharmacy Council Registered)',
+    totalExperience: '1-2 Years',
     currentCompany: '',
     currentDesignation: '',
     currentCtc: '',
@@ -92,6 +126,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
   }, [user]);
 
   const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [consentGiven, setConsentGiven] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState('');
   const [submitError, setSubmitError] = useState('');
@@ -100,6 +135,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
     email?: string;
     phone?: string;
     resumeFile?: string;
+    consent?: string;
   }>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -158,6 +194,12 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
 
     if (!resumeFile) {
       errs.resumeFile = 'Please attach your PDF or DOCX resume';
+    } else if (!/\.(pdf|doc|docx)$/i.test(resumeFile.name)) {
+      errs.resumeFile = 'Resume must be a PDF, DOC, or DOCX file';
+    }
+
+    if (!consentGiven) {
+      errs.consent = 'Please accept the privacy & application consent checkbox';
     }
 
     if (Object.keys(errs).length > 0) {
@@ -168,9 +210,10 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
     setSubmitting(true);
 
     try {
-      const effectiveJobId = targetJob?._id || selectedJobId;
-      const effectiveJobTitle = targetJob?.title || selectedJobTitle || 'General Application';
-      const effectiveDept = targetJob?.department || 'Distribution & Operations';
+      const effectiveJobId = targetJob?._id || activeJobId;
+      const effectiveJobTitle = targetJob?.title || activeJobTitle || 'General / Future Opportunity';
+      const matchedJob = allPositions.find((p) => p._id === effectiveJobId);
+      const effectiveDept = targetJob?.department || matchedJob?.department || selectedDepartment || 'Pharmacy & Quality Check';
 
       const formData = new FormData();
       formData.append('fullName', effName);
@@ -186,7 +229,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
       formData.append('jobTitle', effectiveJobTitle);
       formData.append('department', effectiveDept);
 
-      if (effectiveJobId) {
+      if (effectiveJobId && /^[0-9a-fA-F]{24}$/.test(effectiveJobId)) {
         formData.append('jobOpeningId', effectiveJobId);
         formData.append('jobId', effectiveJobId);
       }
@@ -208,7 +251,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
       await careerService.applyForJob(formData);
 
       setSubmitSuccess(
-        `Your application for "${effectiveJobTitle}" has been received! Our Talent Acquisition team will review your profile against the criteria within 48 business hours.`
+        `Your application for "${effectiveJobTitle}" has been received! Our HR team will review your profile and get back to you after shortlisting.`
       );
 
       setForm({
@@ -218,8 +261,8 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
         whatsappNumber: user?.phone || '',
         currentCity: '',
         currentState: '',
-        qualification: '',
-        totalExperience: '1-3 Years',
+        qualification: 'B.Pharm (State Pharmacy Council Registered)',
+        totalExperience: '1-2 Years',
         currentCompany: '',
         currentDesignation: '',
         currentCtc: '',
@@ -240,8 +283,8 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
 
   const handleWhatsAppApply = () => {
     const waText = buildCareerWhatsAppMessage({
-      jobTitle: targetJob?.title || selectedJobTitle || 'General Application',
-      department: targetJob?.department || 'Operations & Distribution',
+      jobTitle: targetJob?.title || activeJobTitle || 'General / Future Opportunity',
+      department: targetJob?.department || 'Operations & Support',
       fullName: form.fullName.trim() || user?.name || 'Candidate',
       phone: form.phone.trim() || user?.phone || '',
       email: form.email.trim() || user?.email || '',
@@ -280,7 +323,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
                 {targetJob ? 'Apply for this Vacancy' : 'Direct HR Application'}
               </h3>
               <span style={{ fontSize: '11.5px', color: '#10B981', fontWeight: 700 }}>
-                ● Fast-Track 48-Hour HR Review
+                ● Direct HR Application Review
               </span>
             </div>
           </div>
@@ -309,26 +352,40 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
             </div>
           ) : (
             <div
-              style={{ background: '#F8FAFC', borderRadius: '10px', padding: '10px 12px', border: '1px solid #E2E8F0', marginTop: '10px', }}>
-              <label style={{display: 'block', fontSize: '11px', fontWeight: 800, color: '#64748B', textTransform: 'uppercase',marginBottom: '4px', }}>
-                Target Position:
-              </label>
-              <ThemedSelect
-                value={selectedJobId}
-                onChange={(id) => {
-                  const match = allPositions.find((j) => j._id === id);
-                  if (onJobSelect) {
-                    onJobSelect(
-                      id,
-                      match?.title || (id === 'general-opening' ? 'General Application' : '')
-                    );
-                  }
-                }}
-                options={positionOptions}
-                searchable={true}
-                searchPlaceholder="Type to search department roles..."
-                placeholder="Select target job position..."
-              />
+              style={{ background: '#F8FAFC', borderRadius: '10px', padding: '12px', border: '1px solid #E2E8F0', marginTop: '10px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '10px' }}
+            >
+              <div>
+                <label style={{ display: 'block', fontSize: '11px', fontWeight: 800, color: '#64748B', textTransform: 'uppercase', marginBottom: '4px' }}>
+                  Position Applied For:
+                </label>
+                <ThemedSelect
+                  value={activeJobId}
+                  onChange={(id) => {
+                    const match = allPositions.find((j) => j._id === id);
+                    const nextTitle = match?.title || (id === 'general-opening' ? 'General / Future Opportunity' : '');
+                    setInternalJobId(id);
+                    setInternalJobTitle(nextTitle);
+                    if (match?.department) setSelectedDepartment(match.department);
+                    onJobSelect?.(id, nextTitle);
+                  }}
+                  options={positionOptions}
+                  searchable={true}
+                  searchPlaceholder="Type to search department roles..."
+                  placeholder="Select position applied for..."
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '11px', fontWeight: 800, color: '#64748B', textTransform: 'uppercase', marginBottom: '4px' }}>
+                  Department:
+                </label>
+                <ThemedSelect
+                  value={selectedDepartment}
+                  onChange={(dept) => setSelectedDepartment(dept)}
+                  options={departmentOptions}
+                  placeholder="Select department..."
+                />
+              </div>
             </div>
           )}
         </div>
@@ -387,7 +444,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
           </div>
 
           {/* Email & Phone Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+          <div className="zp-career-form-grid-2col">
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
                 Email Address <span style={{ color: '#EF4444' }}>*</span>
@@ -486,16 +543,13 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
           <div className="zp-career-form-grid-2col">
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                Highest Qualification
+                Qualification
               </label>
-              <input
-                type="text"
-                name="qualification"
-                placeholder="B.Pharma / D.Pharma / B.Sc"
+              <ThemedSelect
                 value={form.qualification}
-                onChange={handleChange}
-                className="zp-form-input"
-                style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '13.5px', outline: 'none', boxSizing: 'border-box' }}
+                onChange={(val) => setForm((p) => ({ ...p, qualification: val }))}
+                options={qualificationOptions}
+                searchable={false}
               />
             </div>
 
@@ -578,15 +632,15 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
             </div>
           </div>
 
-          {/* Cover Note / Brief Pitch */}
+          {/* Short Introduction / Cover Note */}
           <div>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-              Candidate Brief Pitch / Cover Note
+              Short Introduction / Cover Note
             </label>
             <textarea
               name="coverNote"
               rows={2}
-              placeholder="Highlight relevant pharma distribution, batch handling, or sales achievements..."
+              placeholder="Introduce yourself and highlight relevant pharmaceutical sales, marketing, operations, accounts, or logistics experience..."
               value={form.coverNote}
               onChange={handleChange}
               className="zp-form-input"
@@ -668,10 +722,29 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
             )}
           </div>
 
-          {/* Privacy & Trust Badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: '#64748B', marginTop: '4px' }}>
-            <ShieldCheck size={14} color="#10B981" style={{ flexShrink: 0 }} />
-            <span>Strict confidentiality. Your profile is shared only with our internal Talent Committee.</span>
+          {/* Privacy Consent Checkbox */}
+          <div style={{ marginTop: '4px' }}>
+            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '9px', fontSize: '12px', color: '#475569', cursor: 'pointer', lineHeight: 1.45 }}>
+              <input
+                type="checkbox"
+                checked={consentGiven}
+                onChange={(e) => {
+                  setConsentGiven(e.target.checked);
+                  if (e.target.checked && fieldErrors.consent) {
+                    setFieldErrors((prev) => ({ ...prev, consent: undefined }));
+                  }
+                }}
+                style={{ marginTop: '2px', accentColor: '#7C3AED', width: '15px', height: '15px', flexShrink: 0 }}
+              />
+              <span>
+                I consent to Zeal Pharmacure reviewing my career application details and contacting me regarding recruitment opportunities. <span style={{ color: '#EF4444' }}>*</span>
+              </span>
+            </label>
+            {fieldErrors.consent && (
+              <span style={{ fontSize: '12px', color: '#DC2626', fontWeight: 500, marginTop: '4px', display: 'block' }}>
+                {fieldErrors.consent}
+              </span>
+            )}
           </div>
 
           {/* Submit Button */}

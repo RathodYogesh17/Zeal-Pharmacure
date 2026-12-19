@@ -19,7 +19,7 @@ import type { IJobOpening } from '../types';
 import { CareerApplicationForm } from '../components/career/CareerApplicationForm';
 import { CareerPerksBanner } from '../components/career/CareerPerksBanner';
 import { CareerHiringProcess } from '../components/career/CareerHiringProcess';
-import { PreFooterBanner } from '../components/layout/PreFooterBanner';
+import { normalizeJobOpeningDisplay } from '../utils/pharmaUtils';
 import '../components/career/CareerStyles.css';
 
 export const JobDetailPage: React.FC = () => {
@@ -44,7 +44,7 @@ export const JobDetailPage: React.FC = () => {
     try {
       const data = await careerService.getJobBySlug(jobSlug);
       if (data) {
-        setJob(data);
+        setJob(normalizeJobOpeningDisplay(data));
       } else {
         setError('Job vacancy not found');
       }
@@ -318,12 +318,12 @@ export const JobDetailPage: React.FC = () => {
                     color: '#FDE68A',
                     padding: '5px 14px',
                     borderRadius: '999px',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                  }}
-                >
-                  ⚡ Fast-Track 48-Hour HR Review
-                </span>
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                }}
+              >
+                ISO 9001:2015 &amp; FSSAI Registered
+              </span>
               </div>
 
               {/* Title */}
@@ -489,10 +489,10 @@ export const JobDetailPage: React.FC = () => {
               </div>
               <div>
                 <div style={{ fontSize: '11px', color: '#CBD5E1', fontWeight: 600, textTransform: 'uppercase' }}>
-                  Verification
+                  Business Model
                 </div>
                 <div style={{ fontSize: '13px', fontWeight: 800, color: '#FFFFFF' }}>
-                  WHO-GMP Compliant Depot
+                  Marketing &amp; Distribution
                 </div>
               </div>
             </div>
@@ -529,7 +529,7 @@ export const JobDetailPage: React.FC = () => {
                   Hiring Status
                 </div>
                 <div style={{ fontSize: '13px', fontWeight: 800, color: '#FFFFFF' }}>
-                  Active &amp; Urgent Requisition
+                  Active Career Opening
                 </div>
               </div>
             </div>
@@ -563,10 +563,10 @@ export const JobDetailPage: React.FC = () => {
               </div>
               <div>
                 <div style={{ fontSize: '11px', color: '#CBD5E1', fontWeight: 600, textTransform: 'uppercase' }}>
-                  Response Time
+                  Selection Process
                 </div>
                 <div style={{ fontSize: '13px', fontWeight: 800, color: '#FFFFFF' }}>
-                  48 Hours Feedback
+                  Structured HR Screening
                 </div>
               </div>
             </div>
@@ -769,21 +769,21 @@ export const JobDetailPage: React.FC = () => {
                 </div>
 
                 <div style={{ background: '#F8FAFC', padding: '14px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '11px', color: '#10B981', fontWeight: 800, textTransform: 'uppercase' }}>Quality Standard</div>
-                  <div style={{ fontSize: '16px', fontWeight: 900, color: '#0F172A', marginTop: '2px' }}>WHO-GMP Certified</div>
-                  <div style={{ fontSize: '12px', color: '#64748B', marginTop: '4px' }}>Ethical pharmaceutical distribution</div>
+                  <div style={{ fontSize: '11px', color: '#10B981', fontWeight: 800, textTransform: 'uppercase' }}>Storage &amp; Handling</div>
+                  <div style={{ fontSize: '16px', fontWeight: 900, color: '#0F172A', marginTop: '2px' }}>GSDP &amp; FEFO</div>
+                  <div style={{ fontSize: '12px', color: '#64748B', marginTop: '4px' }}>Quality-focused inventory management</div>
                 </div>
 
                 <div style={{ background: '#F8FAFC', padding: '14px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
                   <div style={{ fontSize: '11px', color: '#2563EB', fontWeight: 800, textTransform: 'uppercase' }}>Career Progression</div>
-                  <div style={{ fontSize: '16px', fontWeight: 900, color: '#0F172A', marginTop: '2px' }}>Meritocracy Appraisals</div>
-                  <div style={{ fontSize: '12px', color: '#64748B', marginTop: '4px' }}>Yearly merit reviews &amp; incentives</div>
+                  <div style={{ fontSize: '16px', fontWeight: 900, color: '#0F172A', marginTop: '2px' }}>Growth Opportunities</div>
+                  <div style={{ fontSize: '12px', color: '#64748B', marginTop: '4px' }}>Structured reviews &amp; incentives</div>
                 </div>
 
                 <div style={{ background: '#F8FAFC', padding: '14px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '11px', color: '#D97706', fontWeight: 800, textTransform: 'uppercase' }}>National Reach</div>
-                  <div style={{ fontSize: '16px', fontWeight: 900, color: '#0F172A', marginTop: '2px' }}>18+ Indian States</div>
-                  <div style={{ fontSize: '12px', color: '#64748B', marginTop: '4px' }}>Pan-India stockist network</div>
+                  <div style={{ fontSize: '11px', color: '#D97706', fontWeight: 800, textTransform: 'uppercase' }}>Head Office</div>
+                  <div style={{ fontSize: '16px', fontWeight: 900, color: '#0F172A', marginTop: '2px' }}>Surat, Gujarat</div>
+                  <div style={{ fontSize: '12px', color: '#64748B', marginTop: '4px' }}>Pan-India distribution network</div>
                 </div>
               </div>
             </div>
@@ -809,9 +809,6 @@ export const JobDetailPage: React.FC = () => {
 
       {/* 4. 5-Step Hiring Process */}
       <CareerHiringProcess />
-
-      {/* 5. Pre-Footer Banner */}
-      <PreFooterBanner />
     </div>
   );
 };

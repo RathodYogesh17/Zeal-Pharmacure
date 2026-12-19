@@ -14,6 +14,7 @@ import {
   Minus,
   BadgePercent,
   Pill,
+  Search,
 } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { enquiryService } from '../../api/enquiryService';
@@ -22,21 +23,35 @@ import { useAuth } from '../../context/AuthContext';
 import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
 import { B2BCustomerFields } from '../common/forms';
 import { buildBulkBatchWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
-import { validateB2BCustomerFields } from '../../utils/pharmaUtils';
+import {
+  validateB2BCustomerFields,
+  PACK_UNIT_OPTIONS,
+  getProductPackDisplay,
+} from '../../utils/pharmaUtils';
 import { getMediaUrl } from '../../utils/mediaUtils';
 
 interface BulkProductEnquiryModalProps {
   products: IProduct[];
+  availableProducts?: IProduct[];
+  initialQuantities?: Record<string, number>;
+  initialUnits?: Record<string, string>;
+  onQuantityChange?: (id: string, qty: number) => void;
   isOpen: boolean;
   onClose: () => void;
+  onAddProduct?: (product: IProduct) => void;
   onRemoveProduct: (id: string) => void;
   onClearAll: () => void;
 }
 
 export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = ({
   products,
+  availableProducts = [],
+  initialQuantities,
+  initialUnits,
+  onQuantityChange,
   isOpen,
   onClose,
+  onAddProduct,
   onRemoveProduct,
   onClearAll,
 }) => {
@@ -66,9 +81,22 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
     }
   }, [user]);
 
-  const [quantities, setQuantities] = useState<Record<string, number>>({});
-  const [quantityUnits, setQuantityUnits] = useState<Record<string, string>>({});
+  const [quantities, setQuantities] = useState<Record<string, number>>(initialQuantities || {});
+  const [quantityUnits, setQuantityUnits] = useState<Record<string, string>>(initialUnits || {});
+  const [productSearch, setProductSearch] = useState('');
   const [loading, setLoading] = useState(false);
+
+  React.useEffect(() => {
+    if (isOpen && initialQuantities) {
+      setQuantities((prev) => ({ ...prev, ...initialQuantities }));
+    }
+  }, [isOpen, initialQuantities]);
+
+  React.useEffect(() => {
+    if (isOpen && initialUnits) {
+      setQuantityUnits((prev) => ({ ...prev, ...initialUnits }));
+    }
+  }, [isOpen, initialUnits]);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [fieldErrors, setFieldErrors] = useState<{
@@ -89,14 +117,18 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
   };
 
   const handleQtyChange = (id: string, val: number) => {
-    const safeVal = Math.max(1, isNaN(val) ? 100 : val);
+    const safeVal = isNaN(val) || val < 0 ? 0 : Math.floor(val);
     setQuantities((prev) => ({ ...prev, [id]: safeVal }));
+    if (safeVal >= 1) {
+      onQuantityChange?.(id, safeVal);
+    }
   };
 
   const handleStepQty = (id: string, step: number) => {
-    const current = quantities[id] || 100;
+    const current = quantities[id] ?? 100;
     const nextVal = Math.max(1, current + step);
     setQuantities((prev) => ({ ...prev, [id]: nextVal }));
+    onQuantityChange?.(id, nextVal);
   };
 
   const handleUnitChange = (id: string, unit: string) => {
@@ -106,7 +138,16 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (products.length === 0) {
-      setErrorMsg('Please select at least one product for bulk stockist enquiry.');
+      setErrorMsg('Please select at least one product for bulk enquiry.');
+      return;
+    }
+
+    const invalidProduct = products.find((p) => {
+      const q = quantities[p._id] ?? 100;
+      return !Number.isFinite(q) || q < 1;
+    });
+    if (invalidProduct) {
+      setErrorMsg(`Please enter a valid quantity (minimum 1) for ${invalidProduct.name}.`);
       return;
     }
 
@@ -147,7 +188,7 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
       });
 
       setSuccessMsg(
-        `Your bulk enquiry for ${products.length} formulations has been submitted successfully! Wholesale stockist rates, territory monopoly verification & batch dispatch schedules are being prepared.`
+        `Your bulk enquiry for ${products.length} formulations has been submitted successfully! Wholesale stockist rates, territory availability & batch dispatch schedules are being prepared.`
       );
       setTimeout(() => {
         onClearAll();
@@ -366,6 +407,82 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
             )}
           </div>
 
+          {onAddProduct && availableProducts.length > 0 && (
+            <div style={{ marginBottom: '10px', position: 'relative' }}>
+              <div style={{ position: 'relative' }}>
+                <Search
+                  size={14}
+                  color="#7C3AED"
+                  style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
+                />
+                <input
+                  type="text"
+                  value={productSearch}
+                  onChange={(e) => setProductSearch(e.target.value)}
+                  placeholder="Search and add products to bulk enquiry (e.g. ZEALCOVIT, CALCIZEAL)..."
+                  style={{
+                    width: '100%',
+                    padding: '9px 12px 9px 34px',
+                    borderRadius: '10px',
+                    border: '1.5px solid #DDD6FE',
+                    background: '#FAF5FF',
+                    fontSize: '12.5px',
+                    fontWeight: 600,
+                    color: '#0F172A',
+                    outline: 'none',
+                    boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+              {(() => {
+                const selectedIds = new Set(products.map((p) => p._id));
+                const q = productSearch.trim().toLowerCase();
+                const candidates = availableProducts
+                  .filter((p) => !selectedIds.has(p._id))
+                  .filter((p) => !q || `${p.name} ${p.composition || ''}`.toLowerCase().includes(q))
+                  .slice(0, q ? 8 : 4);
+                if (candidates.length === 0) return null;
+                return (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '6px',
+                      marginTop: '8px',
+                    }}
+                  >
+                    {candidates.map((cand) => (
+                      <button
+                        key={cand._id}
+                        type="button"
+                        onClick={() => {
+                          onAddProduct(cand);
+                          setProductSearch('');
+                        }}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          padding: '4px 10px',
+                          borderRadius: '999px',
+                          border: '1px solid #DDD6FE',
+                          background: '#FFFFFF',
+                          color: '#5B21B6',
+                          fontSize: '11.5px',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <Plus size={12} />
+                        <span>{cand.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
           <div
             style={{
               background: '#F8FAFC',
@@ -399,7 +516,7 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {products.map((p) => {
-                  const qty = quantities[p._id] || 100;
+                  const qty = quantities[p._id] ?? 100;
                   const unit = quantityUnits[p._id] || 'Boxes';
 
                   return (
@@ -465,7 +582,7 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
                             {p.name}
                           </div>
                           <div style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 600 }}>
-                            {p.packaging || 'Standard Pack'} &bull; {p.dosageForm || 'Formulation'}
+                            {getProductPackDisplay(p.packaging, p.packSize)} &bull; {p.dosageForm || 'Formulation'}
                           </div>
                         </div>
                       </div>
@@ -505,8 +622,10 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
                           <input
                             type="number"
                             min="1"
-                            value={qty}
-                            onChange={(e) => handleQtyChange(p._id, parseInt(e.target.value, 10))}
+                            value={qty === 0 ? '' : qty}
+                            onChange={(e) =>
+                              handleQtyChange(p._id, e.target.value === '' ? 0 : parseInt(e.target.value, 10))
+                            }
                             style={{
                               width: '58px',
                               textAlign: 'center',
@@ -514,7 +633,7 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
                               border: 'none',
                               fontSize: '12px',
                               fontWeight: 800,
-                              color: '#0F172A',
+                              color: qty < 1 ? '#DC2626' : '#0F172A',
                               outline: 'none',
                             }}
                           />
@@ -555,13 +674,11 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
                             cursor: 'pointer',
                           }}
                         >
-                          <option value="Boxes">Boxes</option>
-                          <option value="Strips">Strips</option>
-                          <option value="Bottles / Syrup">Bottles / Syrup</option>
-                          <option value="Tablets / Capsules">Tablets / Capsules</option>
-                          <option value="Vials / Injections">Vials / Injections</option>
-                          <option value="Tubes">Tubes (Ointment/Gel)</option>
-                          <option value="Cartons">Cartons</option>
+                          {PACK_UNIT_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
                         </select>
 
                         <button

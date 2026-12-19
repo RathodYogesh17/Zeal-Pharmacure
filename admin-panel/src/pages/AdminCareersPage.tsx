@@ -26,6 +26,7 @@ import {
   Sparkles,
   Layers,
   MessageSquare,
+  Edit3,
 } from 'lucide-react';
 import { careerService } from '../api/careerService';
 import { productService } from '../api/productService';
@@ -44,10 +45,11 @@ import {
   AdvancedWhatsAppModal,
   ZealLoader,
 } from '../components/common';
-import { useCareersDataQuery } from '../hooks/queries/useCareersQuery';
+import { useCareersDataQuery, useCareerMutations } from '../hooks/queries/useCareersQuery';
 
 export const AdminCareersPage: React.FC = () => {
   const { data: careersQueryData, isLoading: loadingCareers, isFetching, refetch } = useCareersDataQuery();
+  const { invalidate: invalidateCareers } = useCareerMutations();
 
   const [jobs, setJobs] = useState<IJobOpening[]>(() => careersQueryData?.jobs || []);
   const [viewCandidateModal, setViewCandidateModal] = useState<ICareerApplication | null>(null);
@@ -81,8 +83,9 @@ export const AdminCareersPage: React.FC = () => {
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  // New Job Modal State
+  // New / Edit Job Modal State
   const [isJobModalOpen, setIsJobModalOpen] = useState(false);
+  const [editingJobId, setEditingJobId] = useState<string | null>(null);
   const [creatingJob, setCreatingJob] = useState(false);
   const [showJobSeo, setShowJobSeo] = useState(false);
   const [jobTitleError, setJobTitleError] = useState('');
@@ -165,7 +168,47 @@ export const AdminCareersPage: React.FC = () => {
     refetch();
   };
 
-  const handleCreateJob = async (e: React.FormEvent) => {
+  const handleOpenCreateJob = () => {
+    setEditingJobId(null);
+    setSelectedPresetRole('');
+    setJobTitleError('');
+    setShowJobSeo(false);
+    setJobForm(initialJobForm);
+    setIsJobModalOpen(true);
+  };
+
+  const handleOpenEditJob = (job: IJobOpening) => {
+    setEditingJobId(job._id);
+    setSelectedPresetRole('');
+    setJobTitleError('');
+    setShowJobSeo(Boolean(job.seo?.metaTitle || job.seo?.metaDescription));
+    setJobForm({
+      title: job.title || '',
+      department: job.department || 'Pharmacy & Quality Check',
+      location: job.location || ZEAL_SINGLE_LOCATION,
+      jobType: job.jobType || 'FULL_TIME',
+      experienceRequired: job.experienceRequired || '1 - 3 Years',
+      salaryRange: job.salaryRange || '',
+      openingsCount: job.openingsCount || 1,
+      qualificationRequired: job.qualificationRequired || '',
+      description: job.description || '',
+      responsibilitiesText: (job.responsibilities || []).map((r) => `• ${r}`).join('\n'),
+      requirementsText: (job.requirements || []).map((r) => `• ${r}`).join('\n'),
+      applicationEmail: job.applicationEmail || 'careers@zealpharma.com',
+      applicationDeadline: job.applicationDeadline
+        ? new Date(job.applicationDeadline).toISOString().split('T')[0]
+        : '',
+      isFeatured: Boolean(job.isFeatured),
+      isActive: job.isActive !== false,
+      seo: {
+        metaTitle: job.seo?.metaTitle || '',
+        metaDescription: job.seo?.metaDescription || '',
+      },
+    });
+    setIsJobModalOpen(true);
+  };
+
+  const handleSaveJob = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!jobForm.title.trim()) {
       setJobTitleError('Job Designation / Title is required.');
@@ -174,7 +217,7 @@ export const AdminCareersPage: React.FC = () => {
     setJobTitleError('');
 
     const desc = jobForm.description.trim() ||
-      `Exciting career opening for ${jobForm.title} in our ${jobForm.department} team at ${jobForm.location}. Candidates must possess strong pharmaceutical ethics, technical competence, and dedication to WHO-GMP standards.`;
+      `Career opening for ${jobForm.title} in our ${jobForm.department} team at ${jobForm.location}. Candidates should bring strong pharmaceutical coordination, accuracy, and commitment to reliable healthcare distribution.`;
 
     const responsibilities = jobForm.responsibilitiesText
       .split('\n')
@@ -186,47 +229,60 @@ export const AdminCareersPage: React.FC = () => {
       .map((s) => s.replace(/^[\s•\-*]+/, '').trim())
       .filter(Boolean);
 
+    const payload = {
+      title: jobForm.title.trim(),
+      department: jobForm.department.trim(),
+      location: jobForm.location.trim(),
+      jobType: jobForm.jobType,
+      experienceRequired: jobForm.experienceRequired.trim(),
+      openingsCount: Number(jobForm.openingsCount) || 1,
+      salaryRange: jobForm.salaryRange.trim(),
+      qualificationRequired: jobForm.qualificationRequired.trim(),
+      description: desc,
+      responsibilities: responsibilities.length > 0 ? responsibilities : [
+        'Support daily pharmaceutical operations, documentation, and partner coordination.',
+        'Maintain accurate inventory, batch, and dispatch verification records.',
+        'Coordinate smoothly across internal teams at our Surat distribution hub.',
+      ],
+      requirements: requirements.length > 0 ? requirements : [
+        'Bachelor’s or Diploma qualification in Pharmacy, Science, or relevant discipline.',
+        'Demonstrated competence and strong communication skills.',
+      ],
+      applicationEmail: jobForm.applicationEmail.trim(),
+      applicationDeadline: jobForm.applicationDeadline ? new Date(jobForm.applicationDeadline) : undefined,
+      isActive: jobForm.isActive,
+      isFeatured: jobForm.isFeatured,
+      seo: {
+        metaTitle: jobForm.seo.metaTitle.trim(),
+        metaDescription: jobForm.seo.metaDescription.trim(),
+      },
+    };
+
     setCreatingJob(true);
     setErrorMsg('');
     try {
-      const newJob = await careerService.adminCreateJob({
-        title: jobForm.title.trim(),
-        department: jobForm.department.trim(),
-        location: jobForm.location.trim(),
-        jobType: jobForm.jobType,
-        experienceRequired: jobForm.experienceRequired.trim(),
-        openingsCount: Number(jobForm.openingsCount) || 1,
-        salaryRange: jobForm.salaryRange.trim(),
-        qualificationRequired: jobForm.qualificationRequired.trim(),
-        description: desc,
-        responsibilities: responsibilities.length > 0 ? responsibilities : [
-          'Meet monthly and quarterly target objectives.',
-          'Coordinate with doctors, chemists, and distribution stockists.',
-          'Ensure strict compliance with Schedule M and pharmaceutical good practices.',
-        ],
-        requirements: requirements.length > 0 ? requirements : [
-          'Bachelor’s or Master’s degree in Pharmacy, Science, or relevant discipline.',
-          'Demonstrated competence and excellent communication skills.',
-        ],
-        applicationEmail: jobForm.applicationEmail.trim(),
-        applicationDeadline: jobForm.applicationDeadline ? new Date(jobForm.applicationDeadline) : undefined,
-        status: 'OPEN',
-        isActive: jobForm.isActive,
-        isFeatured: jobForm.isFeatured,
-        seo: {
-          metaTitle: jobForm.seo.metaTitle.trim(),
-          metaDescription: jobForm.seo.metaDescription.trim(),
-        },
-      });
+      if (editingJobId) {
+        const updatedJob = await careerService.adminUpdateJob(editingJobId, payload);
+        setJobs((prev) => prev.map((j) => (j._id === updatedJob._id ? updatedJob : j)));
+        setViewJobModal((prev) => (prev && prev._id === updatedJob._id ? updatedJob : prev));
+        setFeedbackMsg(`Job vacancy "${updatedJob.title}" updated successfully!`);
+      } else {
+        const newJob = await careerService.adminCreateJob({
+          ...payload,
+          status: 'OPEN',
+        });
+        setJobs((prev) => [newJob, ...prev]);
+        setFeedbackMsg(`Job vacancy "${newJob.title}" posted successfully!`);
+      }
 
-      setJobs((prev) => [newJob, ...prev]);
+      invalidateCareers();
       setIsJobModalOpen(false);
+      setEditingJobId(null);
       setJobForm(initialJobForm);
       setSelectedPresetRole('');
-      setFeedbackMsg(`Job vacancy "${newJob.title}" posted successfully!`);
       setTimeout(() => setFeedbackMsg(''), 3500);
     } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to post new job opening.');
+      setErrorMsg(err.message || (editingJobId ? 'Failed to update job opening.' : 'Failed to post new job opening.'));
     } finally {
       setCreatingJob(false);
     }
@@ -238,6 +294,7 @@ export const AdminCareersPage: React.FC = () => {
       await careerService.adminDeleteJob(id);
       setJobs((prev) => prev.filter((j) => j._id !== id));
       if (viewJobModal?._id === id) setViewJobModal(null);
+      invalidateCareers();
       setFeedbackMsg(`Job opening "${title}" removed successfully.`);
       setTimeout(() => setFeedbackMsg(''), 3000);
     } catch (err: any) {
@@ -252,6 +309,7 @@ export const AdminCareersPage: React.FC = () => {
       await careerService.adminUpdateJob(job._id, { status: newStatus });
       setJobs((prev) => prev.map((j) => (j._id === job._id ? { ...j, status: newStatus } : j)));
       setViewJobModal((prev) => (prev ? { ...prev, status: newStatus } : null));
+      invalidateCareers();
       setFeedbackMsg(`Vacancy status updated to ${newStatus}.`);
       setTimeout(() => setFeedbackMsg(''), 3000);
     } catch (err: any) {
@@ -438,7 +496,7 @@ export const AdminCareersPage: React.FC = () => {
             Publish open job vacancies, review candidate resumes, and moderate doctor/user testimonials.
           </p>
         </div>
-        <button className="btn-primary-action" onClick={() => setIsJobModalOpen(true)}>
+        <button className="btn-primary-action" onClick={handleOpenCreateJob}>
           <Plus size={17} />
           <span>Post New Job Vacancy</span>
         </button>
@@ -999,8 +1057,8 @@ export const AdminCareersPage: React.FC = () => {
                           borderTop: '1px solid #F1F5F9',
                         }}
                       >
-                        {/* Left Action Button: View Details */}
-                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                        {/* Left Action Buttons: View Details & Edit */}
+                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                           <button
                             type="button"
                             onClick={() => setViewJobModal(job)}
@@ -1029,6 +1087,36 @@ export const AdminCareersPage: React.FC = () => {
                           >
                             <Eye size={13} />
                             <span>View Details</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEditJob(job)}
+                            style={{
+                              fontSize: '12px',
+                              padding: '6px 14px',
+                              borderRadius: '8px',
+                              background: '#F0FDF4',
+                              color: '#047857',
+                              border: '1px solid #A7F3D0',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '6px',
+                              transition: 'all 0.15s ease',
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.background = '#059669';
+                              e.currentTarget.style.color = '#FFFFFF';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.background = '#F0FDF4';
+                              e.currentTarget.style.color = '#047857';
+                            }}
+                          >
+                            <Edit3 size={13} />
+                            <span>Edit Opening</span>
                           </button>
                         </div>
 
@@ -1285,7 +1373,7 @@ export const AdminCareersPage: React.FC = () => {
                 </div>
                 <div>
                   <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#0F172A', margin: 0, letterSpacing: '-0.01em' }}>
-                    Post New Job Vacancy
+                    {editingJobId ? 'Edit Job Vacancy' : 'Post New Job Vacancy'}
                   </h3>
                   <div style={{ fontSize: '12px', color: '#6828DC', fontWeight: 600, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span>Talent Acquisition &amp; Wholesale Distribution Portal</span>
@@ -1300,6 +1388,7 @@ export const AdminCareersPage: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setIsJobModalOpen(false);
+                  setEditingJobId(null);
                   setSelectedPresetRole('');
                 }}
                 style={{
@@ -1332,7 +1421,7 @@ export const AdminCareersPage: React.FC = () => {
             </div>
 
             {/* Modal Body */}
-            <form onSubmit={handleCreateJob} noValidate style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
+            <form onSubmit={handleSaveJob} noValidate style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
               <div style={{ padding: '24px 28px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', flex: 1 }}>
                 
                 {/* 0. Preset Wholesale Stockist Role Selector (Auto Pre-fills all fields) */}
@@ -1990,7 +2079,15 @@ export const AdminCareersPage: React.FC = () => {
                   }}
                 >
                   <Check size={16} />
-                  <span>{creatingJob ? 'Publishing Vacancy...' : 'Publish Job Vacancy'}</span>
+                  <span>
+                    {creatingJob
+                      ? editingJobId
+                        ? 'Saving Changes...'
+                        : 'Publishing Vacancy...'
+                      : editingJobId
+                        ? 'Save Job Changes'
+                        : 'Publish Job Vacancy'}
+                  </span>
                 </button>
               </div>
             </form>
@@ -2372,6 +2469,30 @@ export const AdminCareersPage: React.FC = () => {
               </button>
 
               <div style={{ display: 'flex', gap: '10px' }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = viewJobModal;
+                    setViewJobModal(null);
+                    if (target) handleOpenEditJob(target);
+                  }}
+                  style={{
+                    padding: '9px 18px',
+                    borderRadius: '10px',
+                    border: 'none',
+                    background: '#6828DC',
+                    color: '#FFFFFF',
+                    fontWeight: 700,
+                    fontSize: '13px',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  <Edit3 size={14} />
+                  <span>Edit Opening</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => setViewJobModal(null)}

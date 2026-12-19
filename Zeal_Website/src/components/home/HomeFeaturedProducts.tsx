@@ -66,10 +66,10 @@ export const HomeFeaturedProducts: React.FC<HomeFeaturedProductsProps> = ({
                       color: '#0F172A',
                     }}
                   >
-                    WHO-GMP
+                    WHO-GMP Partners
                   </div>
                   <div style={{ fontSize: '11px', color: '#059669', fontWeight: 700 }}>
-                    100% DCGI Approved
+                    Regulatory-Compliant
                   </div>
                 </div>
               </div>

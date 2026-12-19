@@ -9,6 +9,13 @@ import { useEnquiryAuth } from '../context/EnquiryAuthContext';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
 import { Pagination, SectionHeader, ProductGrid, ProductSkeletonGrid } from '../components/common';
 import { SingleProductEnquiryModal, BulkProductEnquiryModal } from '../components/modals';
+import { getMediaUrl } from '../utils/mediaUtils';
+import {
+  loadBulkSelectionState,
+  resolvePopularFormulations,
+  saveBulkSelectionState,
+  toggleBulkSelectionItem,
+} from '../utils/pharmaUtils';
 import {
   ProductListItem,
   BulkEnquiryFloatingBar,
@@ -31,10 +38,21 @@ export const ProductsPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   // Modals & Single/Bulk Enquiry State
+  const initialBulk = useMemo(() => loadBulkSelectionState<IProduct>(), []);
   const [singleEnquiryProduct, setSingleEnquiryProduct] = useState<IProduct | null>(null);
-  const [bulkEnquiryList, setBulkEnquiryList] = useState<IProduct[]>([]);
+  const [bulkEnquiryList, setBulkEnquiryList] = useState<IProduct[]>(initialBulk.products);
+  const [bulkQuantities, setBulkQuantities] = useState<Record<string, number>>(initialBulk.quantities);
+  const [bulkUnits, setBulkUnits] = useState<Record<string, string>>(initialBulk.units);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+
+  useEffect(() => {
+    saveBulkSelectionState({
+      products: bulkEnquiryList,
+      quantities: bulkQuantities,
+      units: bulkUnits,
+    });
+  }, [bulkEnquiryList, bulkQuantities, bulkUnits]);
 
   const handleDownloadCatalogPdf = () => {
     requireAuth(async () => {
@@ -48,7 +66,7 @@ export const ProductsPage: React.FC = () => {
       }
     }, {
       title: 'Download Wholesale Product Catalog (PDF)',
-      subtitle: 'Please login or register to securely download the full WHO-GMP price list with compositions and packaging specifications.',
+      subtitle: 'Please login or register to securely download our complete wholesale product price list with compositions and packaging specifications.',
       source: 'catalog_pdf_download',
     });
   };
@@ -89,7 +107,7 @@ export const ProductsPage: React.FC = () => {
 
   // SEO Page Title
   useEffect(() => {
-    document.title = 'WHO-GMP Pharmaceutical Formulations & Products Catalog | Zeal Pharmacure';
+    document.title = 'Pharmaceutical Formulations & Products Catalog | Zeal Pharmacure';
   }, []);
 
   useEffect(() => {
@@ -129,7 +147,7 @@ export const ProductsPage: React.FC = () => {
     }
   }, [selectedCategory]);
 
-  const PRODUCT_CACHE_KEY = 'zeal_products_cache';
+  const PRODUCT_CACHE_KEY = 'zeal_products_cache_v2';
   const PRODUCT_CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 
   const fetchProducts = async () => {
@@ -215,10 +233,17 @@ export const ProductsPage: React.FC = () => {
 
   // Toggle Bulk Selection
   const handleToggleBulk = (p: IProduct) => {
-    setBulkEnquiryList(prev => {
-      const exists = prev.some(item => item._id === p._id);
-      return exists ? prev.filter(item => item._id !== p._id) : [...prev, p];
-    });
+    setBulkEnquiryList(prev => toggleBulkSelectionItem(prev, p));
+    setBulkQuantities(prev => (prev[p._id] ? prev : { ...prev, [p._id]: 100 }));
+  };
+
+  const handleAddToBulk = (p: IProduct) => {
+    setBulkEnquiryList(prev => (prev.some(item => item._id === p._id) ? prev : [...prev, p]));
+    setBulkQuantities(prev => (prev[p._id] ? prev : { ...prev, [p._id]: 100 }));
+  };
+
+  const handleBulkQuantityChange = (id: string, qty: number) => {
+    setBulkQuantities(prev => ({ ...prev, [id]: Math.max(1, qty) }));
   };
 
   const handleRemoveFromBulk = (id: string) => {
@@ -227,6 +252,8 @@ export const ProductsPage: React.FC = () => {
 
   const handleClearBulk = () => {
     setBulkEnquiryList([]);
+    setBulkQuantities({});
+    setBulkUnits({});
   };
 
   // Active filters count
@@ -443,8 +470,8 @@ export const ProductsPage: React.FC = () => {
     return result;
   }, [products, selectedLetter, searchQuery, selectedCategory, selectedDosage, selectedPrescription, startDate, endDate, sortBy, categories]);
 
-  // Best selling formulations (top 4)
-  const bestSellingProducts = useMemo(() => products.slice(0, 4), [products]);
+  // Popular flagship formulations
+  const bestSellingProducts = useMemo(() => resolvePopularFormulations(products), [products]);
 
   // Pagination calculation
   const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
@@ -539,8 +566,14 @@ export const ProductsPage: React.FC = () => {
   const startIndex = filteredProducts.length === 0 ? 0 : (currentPage - 1) * PRODUCTS_PER_PAGE + 1;
   const endIndex = Math.min(currentPage * PRODUCTS_PER_PAGE, filteredProducts.length);
 
-  const handleViewDossier = (p: IProduct) => {
+  const handleViewDetails = (p: IProduct) => {
     navigate(`/products/${p.slug || p._id}`);
+  };
+
+  const handleOpenDossier = (p: IProduct) => {
+    if (p.brochureUrl && p.brochureUrl.trim()) {
+      window.open(getMediaUrl(p.brochureUrl), '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
@@ -551,6 +584,7 @@ export const ProductsPage: React.FC = () => {
         onEnquireProduct={handleOpenSingleEnquiry}
         onOpenFranchise={openFranchiseModal}
         onScrollToCatalog={scrollToCatalog}
+        onViewProduct={handleViewDetails}
       />
 
       {/* Anchor for smooth scroll */}
@@ -558,15 +592,15 @@ export const ProductsPage: React.FC = () => {
 
       {/* 2. COMPLETE FORMULATIONS CATALOG & FILTER SUITE */}
       <section className="zp-container" style={{ marginTop: '48px', marginBottom: '64px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '26px' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '26px' }}>
           <SectionHeader
             title="Explore Our Pharmaceutical Product Portfolio"
-            subtitle="Discover our diverse range of pharmaceutical products across multiple therapeutic segments, developed to meet diverse healthcare needs."
+            subtitle="Explore Zeal Pharmacure's growing portfolio of pharmaceutical formulations across multiple therapeutic categories. Discover our branded products, product compositions and pack details, and connect with us for wholesale and distribution enquiries."
             align="left"
-            style={{ marginBottom: 0 }}
+            style={{ marginBottom: 0, flex: '1 1 540px', maxWidth: '720px' }}
           />
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             {bulkEnquiryList.length > 0 && (
               <button
                 type="button"
@@ -629,7 +663,7 @@ export const ProductsPage: React.FC = () => {
               }}
             >
               <Send size={14} color="#FFFFFF" />
-              <span>Franchise Enquiry</span>
+              <span>Become a Stockist / Distributor</span>
             </button>
           </div>
         </div>
@@ -719,7 +753,8 @@ export const ProductsPage: React.FC = () => {
               <ProductGrid
                 products={paginatedProducts}
                 onEnquire={handleOpenSingleEnquiry}
-                onViewDossier={handleViewDossier}
+                onViewDossier={handleOpenDossier}
+                onViewDetails={handleViewDetails}
                 bulkSelectedIds={bulkEnquiryList.map(item => item._id)}
                 onToggleBulk={handleToggleBulk}
               />
@@ -730,7 +765,8 @@ export const ProductsPage: React.FC = () => {
                     key={prod._id}
                     product={prod}
                     onEnquire={handleOpenSingleEnquiry}
-                    onViewDossier={handleViewDossier}
+                    onViewDossier={handleOpenDossier}
+                    onViewDetails={handleViewDetails}
                     isBulkSelected={bulkEnquiryList.some(item => item._id === prod._id)}
                     onToggleBulk={handleToggleBulk}
                   />
@@ -743,6 +779,7 @@ export const ProductsPage: React.FC = () => {
               currentPage={currentPage}
               totalPages={totalPages}
               onPageChange={handlePageChange}
+              scrollToId="product-catalog-anchor"
             />
           </>
         )}
@@ -762,11 +799,11 @@ export const ProductsPage: React.FC = () => {
         onOpenFranchise={openFranchiseModal}
       />
 
-      {/* 5. BEST SELLING FORMULATIONS */}
+      {/* 5. POPULAR PHARMACEUTICAL FORMULATIONS */}
       <section className="zp-container" style={{ marginTop: '56px', marginBottom: '72px' }}>
         <SectionHeader
-          title="Best Selling Formulations"
-          subtitle="Highest prescribers demand & ready stock wholesale packaging"
+          title="Popular Pharmaceutical Formulations"
+          subtitle="Explore Zeal Pharmacure's branded pharmaceutical formulations, manufactured through trusted third-party manufacturing partners and available for wholesale enquiries from stockists and distributors across India."
           align="left"
           style={{ marginBottom: '22px' }}
           action={
@@ -774,10 +811,12 @@ export const ProductsPage: React.FC = () => {
               type="button"
               onClick={handleOpenBulkModal}
               className="zp-btn-primary"
-              style={{ padding: '8px 18px', fontSize: '13px' }}
+              style={{ padding: '9px 18px', fontSize: '13px', whiteSpace: 'nowrap' }}
             >
               <ShoppingBag size={14} />
-              <span>Bulk Order Enquiry</span>
+              <span>
+                Bulk Order Enquiry{bulkEnquiryList.length > 0 ? ` (${bulkEnquiryList.length})` : ''}
+              </span>
             </button>
           }
         />
@@ -787,7 +826,8 @@ export const ProductsPage: React.FC = () => {
           loading={loading}
           skeletonCount={4}
           onEnquire={handleOpenSingleEnquiry}
-          onViewDossier={handleViewDossier}
+          onViewDossier={handleOpenDossier}
+          onViewDetails={handleViewDetails}
           bulkSelectedIds={bulkEnquiryList.map(item => item._id)}
           onToggleBulk={handleToggleBulk}
         />
@@ -795,13 +835,16 @@ export const ProductsPage: React.FC = () => {
 
       {/* Floating Bulk Enquiry Bar */}
       <BulkEnquiryFloatingBar
-        selectedCount={bulkEnquiryList.length}
+        selectedProducts={bulkEnquiryList}
+        quantities={bulkQuantities}
+        onQuantityChange={handleBulkQuantityChange}
+        onRemoveProduct={handleRemoveFromBulk}
         onOpenModal={handleOpenBulkModal}
         onClearAll={handleClearBulk}
       />
 
       {/* Pre-Footer Banner */}
-      <PreFooterBanner heading="Grow Your Business with Zeal Pharmacure" primaryCtaText="Become a Stockist" />
+      <PreFooterBanner heading="Grow Your Business with Zeal Pharmacure" primaryCtaText="Become a Stockist / Distributor" />
 
       {/* Single Product Enquiry Modal */}
       <SingleProductEnquiryModal
@@ -812,8 +855,13 @@ export const ProductsPage: React.FC = () => {
       {/* Bulk Multi-Product Enquiry Modal */}
       <BulkProductEnquiryModal
         products={bulkEnquiryList}
+        availableProducts={products}
+        initialQuantities={bulkQuantities}
+        initialUnits={bulkUnits}
+        onQuantityChange={handleBulkQuantityChange}
         isOpen={isBulkModalOpen}
         onClose={() => setIsBulkModalOpen(false)}
+        onAddProduct={handleAddToBulk}
         onRemoveProduct={handleRemoveFromBulk}
         onClearAll={handleClearBulk}
       />

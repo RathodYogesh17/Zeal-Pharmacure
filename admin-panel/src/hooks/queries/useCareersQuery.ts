@@ -15,7 +15,7 @@ export const useCareersDataQuery = () => {
     queryKey: CAREERS_QUERY_KEY,
     queryFn: async () => {
       const [jobsData, appsData, reviewsData] = await Promise.all([
-        careerService.getJobs(),
+        careerService.adminGetJobs(),
         careerService.adminGetApplications(),
         productService.adminGetReviews({ limit: 50 }).catch(() => ({ reviews: [] })),
       ]);

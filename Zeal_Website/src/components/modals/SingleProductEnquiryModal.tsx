@@ -16,7 +16,7 @@ import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
 import { getMediaUrl } from '../../utils/mediaUtils';
 import { B2BCustomerFields } from '../common/forms';
 import { buildProductWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
-import { validateB2BCustomerFields } from '../../utils/pharmaUtils';
+import { validateB2BCustomerFields, PACK_UNIT_OPTIONS } from '../../utils/pharmaUtils';
 
 interface SingleProductEnquiryModalProps {
   product: IProduct | null;
@@ -309,15 +309,7 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
                       setSelectedUnit(u);
                       setFormData((prev) => ({ ...prev, quantity: quantityCount ? `${quantityCount} ${u}` : u }));
                     }}
-                    options={[
-                      { value: 'Boxes', label: 'Boxes' },
-                      { value: 'Strips', label: 'Strips' },
-                      { value: 'Bottles / Syrup', label: 'Bottles / Syrup' },
-                      { value: 'Tablets / Capsules', label: 'Tablets / Capsules' },
-                      { value: 'Vials / Injections', label: 'Vials / Injections' },
-                      { value: 'Tubes', label: 'Tubes (Ointment/Gel)' },
-                      { value: 'Cartons', label: 'Cartons' },
-                    ]}
+                    options={PACK_UNIT_OPTIONS}
                     buttonStyle={{
                       padding: '10px 14px',
                       borderRadius: '10px',

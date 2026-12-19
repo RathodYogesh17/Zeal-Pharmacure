@@ -121,7 +121,7 @@ export const buildDirect1ClickWhatsAppMessage = (data: DirectProductWhatsAppOpti
   const lines = [
     `*Hello Zeal Pharmacure Team,*`,
     ``,
-    `I am interested in PCD Monopoly / Stockist Distribution rights for:`,
+    `I am interested in wholesale / stockist enquiry for:`,
     `📦 *Product:* ${data.productName}`,
     data.genericName ? `🔬 *Composition:* ${data.genericName}` : null,
     data.dosageForm ? `💊 *Dosage Form:* ${data.dosageForm}` : null,
@@ -132,7 +132,7 @@ export const buildDirect1ClickWhatsAppMessage = (data: DirectProductWhatsAppOpti
     ``,
     `📍 *My City / State:* [Please type your city/state here]`,
     ``,
-    `Please share the net wholesale distributor price list, promotional visual aids support, and exclusive monopoly availability for my area.`,
+    `Please share the wholesale distributor price list, product details, and supply availability for my area.`,
     data.productUrl ? `🔗 Product Link: ${data.productUrl}` : null,
   ].filter((line) => line !== null);
 

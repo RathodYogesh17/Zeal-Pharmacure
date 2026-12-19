@@ -231,7 +231,7 @@ export const UserProfilePage: React.FC = () => {
   };
 
   const handleLogout = () => {
-    if (window.confirm('Are you sure you want to sign out from Zeal Pharmaceuticals?')) {
+    if (window.confirm('Are you sure you want to sign out from Zeal Pharmacure?')) {
       logout();
       navigate('/login');
     }

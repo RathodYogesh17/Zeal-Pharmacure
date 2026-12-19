@@ -241,10 +241,10 @@ const getCategoryName = (p: IProduct): string => {
   if (name.includes('calcizeal-d3')) return 'Vitamins, Minerals & Supplements';
   if (name.includes('foot cure')) return 'Dermatology & Skin Care';
   if (name.includes('lulizeal')) return 'Dermatology & Skin Care';
-  if (name.includes('amloal') || name.includes('telmi')) return 'Cardiology & Blood Pressure';
-  if (name.includes('acloz-mr')) return 'Respiratory Line';
+  if (name.includes('amloal') || name.includes('telmi')) return 'Cardiovascular Care';
+  if (name.includes('acloz-mr')) return 'Orthopedics & Pain Management';
   if (name.includes('acloz-sp')) return 'Orthopedics & Pain Management';
-  if (name.includes('multivtaz')) return 'Derma Trichology';
+  if (name.includes('multivtaz')) return 'Dermatology & Trichology';
   if (name.includes('ferzeal')) return "Women's Health & Gynecology";
   if (name.includes('becozeal')) return 'Vitamins, Minerals & Supplements';
   return '';
@@ -416,18 +416,14 @@ export const resolveProductBanners = (
         : getMediaUrl((settings as any)?.promoBanners?.productBiotin, '/promos/promo_hair_biotin.jpg'));
   const trichoTheme = resolveProductTheme(trichoResult.product, 'cyan');
 
-  // 6. RESPIRATORY LINE (Middle Promo 3)
+  // 6. ACLOZ-MR TAB (Orthopedics & Pain Management / Muscle Relaxant)
   const respResult = findBestProduct([
     'acloz-mr tab',
     'acloz-mr',
-    'respiratory',
-    'ent',
-    'cough',
-    'cold',
-    'balm',
-    'bronchitis',
-    'sinus',
-    'allergy',
+    'chlorzoxazone',
+    'muscle relaxant',
+    'orthopedics & pain management',
+    'pain relief',
   ]);
   const isAclozMr = Boolean(respResult.product?.name?.toUpperCase().includes('ACLOZ-MR'));
   const respImg = isAclozMr
@@ -487,9 +483,9 @@ export const resolveProductBanners = (
       title: slot1Result.product
         ? slot1Result.product.name
         : 'ZEALCOVIT TAB',
-      subtitle: slot1Result.product
-        ? (slot1Result.product.composition || 'Multivitamine + Multiminerals + Grape Seed + Antioxidants Tablet')
-        : 'Multivitamine + Multiminerals + Grape Seed + Antioxidants Tablet',
+      subtitle: isZealcovit || !slot1Result.product
+        ? 'Multivitamin, Multimineral, Grape Seed Extract & Antioxidant Tablets.'
+        : (slot1Result.product.composition || 'Multivitamin, Multimineral, Grape Seed Extract & Antioxidant Tablets.'),
       theme: slot1Theme,
       isMatchedFromCategory: slot1Result.isCategoryMatch,
       isFallback: !slot1Result.isCategoryMatch && slot1Result.product !== null,
@@ -497,9 +493,7 @@ export const resolveProductBanners = (
     gynecology: {
       product: slot2Result.product,
       image: slot2Img,
-      badge: slot2Result.product
-        ? (getCategoryName(slot2Result.product).toUpperCase() || 'VITAMINS & SUPPLEMENTS')
-        : 'VITAMINS & SUPPLEMENTS',
+      badge: 'Vitamins, Minerals & Supplements',
       title: slot2Result.product
         ? slot2Result.product.name
         : 'CALCIZEAL-D3 60K SACHET',
@@ -513,9 +507,7 @@ export const resolveProductBanners = (
     nutraceuticals: {
       product: slot3Result.product,
       image: slot3Img,
-      badge: slot3Result.product
-        ? (getCategoryName(slot3Result.product).toUpperCase() || 'DERMATOLOGY & SKIN CARE')
-        : 'DERMATOLOGY & SKIN CARE',
+      badge: 'Dermatology & Skin Care',
       title: slot3Result.product
         ? slot3Result.product.name
         : "ZEAL'S FOOT CURE 75 GM CREAM",
@@ -529,12 +521,13 @@ export const resolveProductBanners = (
     chronicCare: {
       product: chronicResult.product,
       image: chronicImg,
-      badge: chronicResult.product && !chronicResult.isCategoryMatch
-        ? getCategoryName(chronicResult.product).toUpperCase() || 'CARDIAC & DIABETIC'
-        : 'CHRONIC CARE',
+      badge: 'CARDIOVASCULAR CARE',
       title: chronicResult.product
         ? chronicResult.product.name
-        : 'Cardiac & Diabetic Care Range',
+        : 'AMLOAL-AT TAB',
+      desc: chronicResult.product
+        ? (chronicResult.product.composition || 'Amlodipine 5 Mg + Atenolol 50 Mg Tablet')
+        : 'Amlodipine 5 Mg + Atenolol 50 Mg Tablet',
       theme: chronicTheme,
       isMatchedFromCategory: chronicResult.isCategoryMatch,
       isFallback: !chronicResult.isCategoryMatch && chronicResult.product !== null,
@@ -542,12 +535,13 @@ export const resolveProductBanners = (
     dermaTrichology: {
       product: trichoResult.product,
       image: trichoImg,
-      badge: trichoResult.product && !trichoResult.isCategoryMatch
-        ? getCategoryName(trichoResult.product).toUpperCase() || 'HAIR & TRICHOLOGY'
-        : 'DERMA TRICHOLOGY',
+      badge: 'DERMATOLOGY & TRICHOLOGY',
       title: trichoResult.product
         ? trichoResult.product.name
-        : 'Biotin & Hair Follicle Care',
+        : 'MULTIVTAZ HAIR GROW+ TAB',
+      desc: trichoResult.product
+        ? (trichoResult.product.composition || 'Biotin, Essential Amino Acids, Vitamins, Minerals & Grape Seed Extract Tablets')
+        : 'Biotin, Essential Amino Acids, Vitamins, Minerals & Grape Seed Extract Tablets',
       theme: trichoTheme,
       isMatchedFromCategory: trichoResult.isCategoryMatch,
       isFallback: !trichoResult.isCategoryMatch && trichoResult.product !== null,
@@ -555,12 +549,13 @@ export const resolveProductBanners = (
     respiratoryLine: {
       product: respResult.product,
       image: respImg,
-      badge: respResult.product && !respResult.isCategoryMatch
-        ? getCategoryName(respResult.product).toUpperCase() || 'RESPIRATORY CARE'
-        : 'RESPIRATORY LINE',
+      badge: 'ORTHOPEDICS & PAIN MANAGEMENT',
       title: respResult.product
         ? respResult.product.name
-        : 'Cold, Cough & Balm Formulations',
+        : 'ACLOZ-MR TAB',
+      desc: respResult.product
+        ? (respResult.product.composition || 'Aceclofenac 100 mg + Paracetamol 325 Mg + Chlorzoxazone 15 Mg Tablet')
+        : 'Aceclofenac 100 mg + Paracetamol 325 Mg + Chlorzoxazone 15 Mg Tablet',
       theme: respTheme,
       isMatchedFromCategory: respResult.isCategoryMatch,
       isFallback: !respResult.isCategoryMatch && respResult.product !== null,
@@ -568,9 +563,7 @@ export const resolveProductBanners = (
     pediatricDivision: {
       product: pedResult.product,
       image: pedImg,
-      badge: pedResult.product && !pedResult.isCategoryMatch
-        ? getCategoryName(pedResult.product).toUpperCase() || (isAclozSp ? 'ORTHOPEDICS & PAIN MANAGEMENT' : 'PEDIATRIC HEALTH')
-        : (isAclozSp ? 'ORTHOPEDICS & PAIN MANAGEMENT' : 'PEDIATRIC DIVISION'),
+      badge: 'ORTHOPEDICS & PAIN MANAGEMENT',
       title: pedResult.product
         ? pedResult.product.name
         : 'ACLOZ-SP TAB',
@@ -584,15 +577,13 @@ export const resolveProductBanners = (
     dermaCare: {
       product: dermaResult.product,
       image: dermaImg,
-      badge: dermaResult.product && !dermaResult.isCategoryMatch
-        ? getCategoryName(dermaResult.product).toUpperCase() || 'DERMATOLOGY'
-        : 'DERMA CARE',
+      badge: 'DERMA CARE',
       title: dermaResult.product
         ? dermaResult.product.name
-        : 'Dermatology & Barrier Formulations',
+        : 'LULIZEAL 30 GM CREAM',
       desc: dermaResult.product
-        ? (dermaResult.product.composition || 'Premium body butters, antifungal creams, and moisturizers.')
-        : 'Premium body butters, antifungal creams, and moisturizers.',
+        ? (dermaResult.product.composition || 'Luliconazole 1.0 % Cream')
+        : 'Luliconazole 1.0 % Cream',
       theme: dermaTheme,
       isMatchedFromCategory: dermaResult.isCategoryMatch,
       isFallback: !dermaResult.isCategoryMatch && dermaResult.product !== null,

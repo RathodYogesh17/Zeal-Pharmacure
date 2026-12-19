@@ -50,7 +50,7 @@ const BENCHMARK_MATRIX = [
   { feature: 'Active Assay Potency & Purity', desc: 'Tested through high-pressure liquid chromatography (HPLC)', standard: '99.8% assay purity consistency', rating: 5.0, stars: 5, verdict: '✓ Export Pharmacopoeia Grade', badgeBg: '#EDE9FE', badgeColor: '#7C3AED' },
   { feature: 'Gastric Tolerance & Safety Profile', desc: 'Buffered non-irritating composition with high therapeutic compliance', standard: 'Physician approved tolerance trials', rating: 4.8, stars: 5, verdict: '✓ High Prescription Compliance', badgeBg: '#E0F2FE', badgeColor: '#0369A1' },
   { feature: 'Batch-to-Batch Shelf Stability', desc: 'Passed real-time and accelerated thermal stability protocols', standard: '24-36 Months shelf-life certified', rating: 4.9, stars: 5, verdict: '✓ Stability Validated', badgeBg: '#F1F5F9', badgeColor: '#475569' },
-  { feature: 'Distributor Demand & Repeat Turnover', desc: 'Fast inventory velocity with attractive franchisee margins', standard: 'Exclusive territory monopoly supply', rating: 4.9, stars: 5, verdict: '⭐ High Demand Asset', badgeBg: '#FEF3C7', badgeColor: '#B45309' },
+  { feature: 'Distributor Demand & Supply Support', desc: 'Organized inventory and dispatch support for stockists and distributors', standard: 'Stockist & wholesale trade supply', rating: 4.9, stars: 5, verdict: '✓ Reliable Distribution', badgeBg: '#FEF3C7', badgeColor: '#B45309' },
 ];
 
 export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
@@ -135,7 +135,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
 
               <p style={{ fontSize: '14px', color: '#475569', lineHeight: 1.7, marginBottom: '18px' }}>
                 {product.description ||
-                  `${product.name} is a high-efficacy ${categoryName.toLowerCase()} pharmaceutical finished dosage formulation developed under cGMP and WHO-GMP manufacturing conditions for therapeutic optimization.`}
+                  `${product.name} is a ${categoryName.toLowerCase()} pharmaceutical formulation marketed by Zeal Pharmacure and manufactured through quality-focused third-party manufacturing partners.`}
               </p>
 
               <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1px solid #E9D5FF' }}>
@@ -172,10 +172,10 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 }}
               >
                 {[
-                  'WHO-GMP & cGMP batch tested',
-                  'High bio-equivalence stability',
-                  'Superior patient tolerance',
-                  'Stockists Distribution protected',
+                  'Quality-focused manufacturing partner sourcing',
+                  'Consistent packaging & batch documentation',
+                  'Organized distribution from Surat, Gujarat',
+                  'Available for wholesale & stockist enquiries',
                 ].map((adv, idx) => (
                   <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#334155' }}>
                     <Check size={15} color="#059669" />
@@ -381,7 +381,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 Commercial Distribution &amp; Packaging Specifications
               </h3>
               <p style={{ fontSize: '14.5px', color: '#64748B', lineHeight: 1.7 }}>
-                Manufactured in compliance with Schedule M &amp; WHO-GMP guidelines for authorized stockist distribution.
+                Manufactured through third-party pharmaceutical manufacturing partners and marketed under the Zeal Pharmacure brand.
               </p>
             </div>
 
@@ -416,10 +416,10 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                     Packaging: {product.packaging || 'Standard Packaging'}
                   </span>
                   <span style={{ background: '#ECFDF5', color: '#059669', padding: '5px 12px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 700, border: '1px solid #A7F3D0' }}>
-                    Quality: WHO-GMP Certified
+                    Third-Party Quality Sourcing
                   </span>
                   <span style={{ background: '#EFF6FF', color: '#1D4ED8', padding: '5px 12px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 700, border: '1px solid #BFDBFE' }}>
-                    Stockists Distribution Protected
+                    Stockist &amp; Wholesale Supply
                   </span>
                 </div>
               </div>
@@ -448,19 +448,19 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                     Zeal Pharmacure
                   </div>
                   <div style={{ fontSize: '12px', color: '#64748B', marginTop: '2px' }}>
-                    Brand Owner &amp; Exclusive Marketing
+                    Pharmaceutical Marketing &amp; Distribution • Surat, Gujarat
                   </div>
                 </div>
 
                 <div style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: '10px', padding: '12px 14px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 800, color: '#059669', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '4px' }}>
-                    Manufactured At
+                    Manufactured By
                   </span>
                   <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#0F172A' }}>
-                    {product.manufacturer || 'WHO-GMP Certified Partner Facility'}
+                    {product.manufacturer || 'Third-Party Quality Manufacturing Partner'}
                   </div>
                   <div style={{ fontSize: '12px', color: '#64748B', marginTop: '2px' }}>
-                    Schedule M &amp; cGMP Compliant Production
+                    Contract Pharmaceutical Manufacturing Partner
                   </div>
                 </div>
 
@@ -492,7 +492,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
             >
               <ShieldCheck size={26} color="var(--zp-primary)" style={{ flexShrink: 0 }} />
               <div style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.6 }}>
-                <strong style={{ color: '#0F172A' }}>Exclusive Territory Protection:</strong> Once appointed as the authorized stockist for your district, no other party will be supplied with this formulation in your assigned geography. All wholesale rates are protected by a written Stockist Agreement.
+                <strong style={{ color: '#0F172A' }}>Wholesale &amp; Stockist Enquiry:</strong> Wholesale trade pricing and stockist terms are shared directly through our Business Development team based in Surat, Gujarat. Final commercial terms are subject to formal agreement.
               </div>
             </div>
           </div>
@@ -654,7 +654,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                   {
                     name: 'Dr. Rajesh V. Sharma',
                     title: 'MD Medicine, Senior Consultant Physician',
-                    location: 'Apex Multispecialty Hospital, Ahmedabad',
+                    location: 'Shreeji Multispeciality Hospital, Surat',
                     rating: 5,
                     date: 'September 2026',
                     comment: `Prescribing ${product.name} continuously in our clinical OPD. Excellent bioavailability and rapid therapeutic response with zero gastric intolerance reported by patients.`,

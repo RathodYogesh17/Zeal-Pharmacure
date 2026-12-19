@@ -9,68 +9,88 @@ export interface AboutLeadershipProps {
   directorTitle?: string;
 }
 
-export const AboutLeadership: React.FC<AboutLeadershipProps> = ({ directorMessage, directorName, directorTitle }) => {
+const DEFAULT_LEADERSHIP_MESSAGE =
+  'At Zeal Pharmacure, we are committed to making quality-focused pharmaceutical products accessible through a reliable distribution network. We believe in building long-term partnerships with stockists and distributors through consistent product quality, dependable supply and ethical business practices. Together, we aim to grow while contributing to better healthcare accessibility.';
+
+export const AboutLeadership: React.FC<AboutLeadershipProps> = ({
+  directorMessage,
+  directorName,
+  directorTitle,
+}) => {
   const { about } = useSiteSettings();
-  const leadershipImg = getMediaUrl((about as any)?.leadershipImage, '/banners/banner_franchise_meeting.jpg');
+  const cmsImage = (about as any)?.leadershipImage;
+  const isLegacyFakeMeetingImg =
+    typeof cmsImage === 'string' && cmsImage.includes('banner_franchise_meeting');
+  const leadershipImg =
+    !cmsImage || isLegacyFakeMeetingImg
+      ? '/banners/zeal_leadership_meeting.jpg'
+      : getMediaUrl(cmsImage, '/banners/zeal_leadership_meeting.jpg');
+
+  const isLegacyMessage =
+    !directorMessage ||
+    /quality is never an accident|monopoly-backed|central surat hub/i.test(directorMessage);
+  const resolvedMessage = isLegacyMessage ? DEFAULT_LEADERSHIP_MESSAGE : directorMessage;
+
+  const isLegacyName =
+    !directorName ||
+    /board of (executive )?directors/i.test(directorName);
+  const resolvedHeading = isLegacyName ? 'Leadership Team' : directorName;
+
+  const isLegacyTitle =
+    !directorTitle ||
+    /managing directorate|executive leadership/i.test(directorTitle);
+  const resolvedCompany = isLegacyTitle ? 'Zeal Pharmacure' : directorTitle;
+
   return (
-    <section style={{ background: '#FAF5FF', padding: '80px 0' }}>
+    <section className="zp-about-leadership-section">
       <div className="container">
-        <div
-          style={{ background: '#FFFFFF', borderRadius: '24px', border: '1.5px solid #DDD6FE', padding: 'clamp(28px, 5vw, 44px)', boxShadow: '0 16px 40px rgba(124, 58, 237, 0.08)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', alignItems: 'center', }}>
-          <div>
-            <div style={{ marginBottom: '14px' }}>
-              <span
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: 'var(--zp-primary, #7C3AED)', background: 'var(--zp-primary-light, #F5F3FF)', padding: '4px 12px',  borderRadius: '999px', textTransform: 'uppercase', letterSpacing: '0.06em',  fontFamily: 'var(--font-heading, "Outfit", sans-serif)', }}>
-                <Quote size={13} />
-                <span>Leadership Perspective</span>
-              </span>
+        <div className="zp-about-leadership-card">
+          {/* Left Column: Leadership Message */}
+          <div className="zp-about-leadership-copy">
+            <div className="zp-about-leadership-badge">
+              <Quote size={13} />
+              <span>LEADERSHIP PERSPECTIVE</span>
             </div>
 
-            <h3
-              style={{ fontSize: 'clamp(22px, 3.5vw, 30px)', fontWeight: 900, color: '#0F172A', marginBottom: '16px', lineHeight: 1.25, fontFamily: 'var(--font-heading, "Outfit", sans-serif)', }}>
-              A Message from the Directorate
+            <h3 className="zp-about-leadership-title">
+              A Message from Our Leadership
             </h3>
 
-            <div style={{ position: 'relative', paddingLeft: '18px', borderLeft: '3px solid #8B5CF6', marginBottom: '22px' }}>
-              {directorMessage ? (
-                <div
-                  style={{ fontSize: '15.5px', color: '#334155', lineHeight: 1.75, fontStyle: 'italic' }}
-                  dangerouslySetInnerHTML={{ __html: directorMessage }}
-                />
+            <div className="zp-about-leadership-quote">
+              {isLegacyMessage ? (
+                <p>{resolvedMessage}</p>
               ) : (
-                <p style={{ fontSize: '15.5px', color: '#334155', lineHeight: 1.75, fontStyle: 'italic', margin: 0 }}>
-                  &ldquo;Our commitment is simple: empowering ambitious pharma distributors with monopoly-backed quality medicines and rapid delivery from our central Surat hub so that doctor trust and patient health always remain uncompromised.&rdquo;
-                </p>
+                <div dangerouslySetInnerHTML={{ __html: resolvedMessage }} />
               )}
             </div>
 
-            <div>
-              <div style={{ fontFamily: 'var(--font-heading, "Outfit", sans-serif)', fontSize: '17px', fontWeight: 800, color: '#0F172A' }}>
-                {directorName || 'Board of Executive Directors'}
-              </div>
-              <div style={{ fontSize: '13.5px', color: 'var(--zp-primary, #7C3AED)', fontWeight: 700, marginTop: '2px' }}>
-                {directorTitle || 'Managing Directorate, Zeal Pharmacure'}
-              </div>
-              <div style={{ fontSize: '12px', color: '#64748B', marginTop: '3px' }}>
-                WHO-GMP Sourced Formulations &bull; Surat Central Logistics Depot
+            <div className="zp-about-leadership-meta">
+              <div className="zp-about-leadership-role">{resolvedHeading}</div>
+              <div className="zp-about-leadership-company">{resolvedCompany}</div>
+              <div className="zp-about-leadership-support">
+                Quality-Focused Manufacturing Partnerships &bull; Surat-Based Operations
               </div>
             </div>
           </div>
 
-          {/* Right Image Card: Indian Pharma Directorate & Stockist Meeting */}
-          <div style={{ position: 'relative' }}>
-            <div style={{ borderRadius: '20px', overflow: 'hidden', boxShadow: '0 12px 30px rgba(0,0,0,0.08)', border: '3px solid #FFFFFF', background: '#FFFFFF' }}>
+          {/* Right Column: Corporate Leadership Meeting Image & Caption */}
+          <div className="zp-about-leadership-media">
+            <div className="zp-about-leadership-frame">
               <img
                 src={leadershipImg}
-                alt="Zeal Pharmacure Executive Directorate & Stockist Franchise Strategy Meeting"
-                style={{ width: '100%', height: '320px', objectFit: 'cover', display: 'block' }}
+                alt="Zeal Pharmacure corporate pharmaceutical leadership meeting"
+                loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/banners/zeal_leadership_meeting.jpg';
+                }}
               />
             </div>
-            <div
-              style={{ marginTop: '14px', background: '#FFFFFF', borderRadius: '12px', padding: '12px 16px', border: '1px solid #E9D5FF', display: 'flex', alignItems: 'center', gap: '10px', }}>
+
+            <div className="zp-about-leadership-caption">
               <Award size={18} style={{ color: 'var(--zp-primary, #7C3AED)', flexShrink: 0 }} />
-              <span style={{ fontSize: '12px', color: '#4C1D95', fontWeight: 700 }}>
-                Empowering exclusive stockist partners across all Indian territories with zero-defect formulations.
+              <span>
+                Building trusted stockist partnerships through quality-focused pharmaceutical products and reliable supply.
               </span>
             </div>
           </div>

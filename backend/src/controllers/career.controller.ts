@@ -51,7 +51,7 @@ const getAdminJobs = async (req: ICareerRequest, res: Response): Promise<void> =
 };
 
 const getJob = async (req: Request, res: Response): Promise<void> => {
-  const result = await careerService.getJobOpeningBySlugOrId(String(req.params.slugOrId));
+  const result = await careerService.getJobOpeningBySlugOrId(String(req.params.slugOrId), true);
   sendSuccess(res, HTTP_STATUS.OK, MESSAGES.JOB_FETCHED, result);
 };
 

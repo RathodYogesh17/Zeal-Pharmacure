@@ -1411,9 +1411,10 @@ export const AdminAddProductPage: React.FC = () => {
                 value={formData.availabilityStatus}
                 onChange={(e) => setFormData((prev) => ({ ...prev, availabilityStatus: e.target.value }))}
                 options={[
-                  { value: 'AVAILABLE', label: 'In Stock / Available' },
-                  { value: 'OUT_OF_STOCK', label: 'Temporarily Out of Stock' },
-                  { value: 'COMING_SOON', label: 'Under R&D / Coming Soon' },
+                  { value: 'AVAILABLE', label: 'In Stock' },
+                  { value: 'LIMITED_STOCK', label: 'Limited Stock' },
+                  { value: 'OUT_OF_STOCK', label: 'Out of Stock' },
+                  { value: 'ON_REQUEST', label: 'On Request' },
                   { value: 'DISCONTINUED', label: 'Discontinued' },
                 ]}
               />

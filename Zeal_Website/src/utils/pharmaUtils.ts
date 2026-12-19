@@ -1,5 +1,124 @@
 import React from 'react';
 import { Pill, Sparkles, Droplets, Syringe } from 'lucide-react';
+import type { IJobOpening, IProduct } from '../types';
+
+export const PACK_UNIT_OPTIONS = [
+  { value: 'Boxes', label: 'Boxes' },
+  { value: 'Strips', label: 'Strips' },
+  { value: 'Bottles / Syrup', label: 'Bottles / Syrup' },
+  { value: 'Tablets / Capsules', label: 'Tablets / Capsules' },
+  { value: 'Vials / Injections', label: 'Vials / Injections' },
+  { value: 'Tubes', label: 'Tubes (Ointment/Gel)' },
+  { value: 'Cartons', label: 'Cartons' },
+];
+
+export interface StockDisplayConfig {
+  label: 'In Stock' | 'Limited Stock' | 'Out of Stock' | 'On Request';
+  dotColor: string;
+  badgeBg: string;
+  badgeBorder: string;
+  textColor: string;
+}
+
+export const getProductStockDisplay = (availabilityStatus?: string | null): StockDisplayConfig => {
+  switch ((availabilityStatus || '').toUpperCase()) {
+    case 'AVAILABLE':
+    case 'IN_STOCK':
+      return {
+        label: 'In Stock',
+        dotColor: '#10B981',
+        badgeBg: '#ECFDF5',
+        badgeBorder: '#A7F3D0',
+        textColor: '#047857',
+      };
+    case 'LIMITED_STOCK':
+      return {
+        label: 'Limited Stock',
+        dotColor: '#F59E0B',
+        badgeBg: '#FFFBEB',
+        badgeBorder: '#FDE68A',
+        textColor: '#B45309',
+      };
+    case 'OUT_OF_STOCK':
+      return {
+        label: 'Out of Stock',
+        dotColor: '#EF4444',
+        badgeBg: '#FEF2F2',
+        badgeBorder: '#FECACA',
+        textColor: '#DC2626',
+      };
+    case 'ON_REQUEST':
+    case 'COMING_SOON':
+    case 'DISCONTINUED':
+    default:
+      return {
+        label: 'On Request',
+        dotColor: '#6366F1',
+        badgeBg: '#EEF2FF',
+        badgeBorder: '#C7D2FE',
+        textColor: '#4338CA',
+      };
+  }
+};
+
+export const getProductPackDisplay = (
+  packaging?: string | null,
+  packSize?: { value?: number; unit?: string } | null
+): string => {
+  if (packaging && packaging.trim()) return packaging.trim();
+  if (packSize?.value && packSize?.unit) return `${packSize.value} ${packSize.unit}`;
+  if (packSize?.unit) return packSize.unit;
+  return 'Pack details on request';
+};
+
+const BULK_STORAGE_KEY = 'zp_bulk_enquiry_state_v1';
+
+export interface StoredBulkSelection<TProduct = any> {
+  products: TProduct[];
+  quantities: Record<string, number>;
+  units: Record<string, string>;
+}
+
+export const loadBulkSelectionState = <TProduct = any>(): StoredBulkSelection<TProduct> => {
+  try {
+    const raw = sessionStorage.getItem(BULK_STORAGE_KEY);
+    if (!raw) return { products: [], quantities: {}, units: {} };
+    const parsed = JSON.parse(raw);
+    return {
+      products: Array.isArray(parsed.products) ? parsed.products : [],
+      quantities: parsed.quantities && typeof parsed.quantities === 'object' ? parsed.quantities : {},
+      units: parsed.units && typeof parsed.units === 'object' ? parsed.units : {},
+    };
+  } catch {
+    return { products: [], quantities: {}, units: {} };
+  }
+};
+
+export const saveBulkSelectionState = <TProduct = any>(state: StoredBulkSelection<TProduct>): void => {
+  try {
+    sessionStorage.setItem(BULK_STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota errors
+  }
+};
+
+export const toggleBulkSelectionItem = <TProduct extends { _id: string }>(
+  prev: TProduct[],
+  product: TProduct
+): TProduct[] => {
+  const exists = prev.some((item) => item._id === product._id);
+  return exists ? prev.filter((item) => item._id !== product._id) : [...prev, product];
+};
+
+export const buildProductShareLines = (productUrl: string, phone: string): string[] => [
+  `*ZEAL PHARMACURE*`,
+  `Product Details & Wholesale Distribution Information:`,
+  ``,
+  `🔗 ${productUrl}`,
+  ``,
+  `📍 Surat, Gujarat Operations`,
+  `📞 Stockist & Distribution Desk: ${phone}`,
+];
 
 export interface DosageFormConfig {
   name: string;
@@ -109,5 +228,162 @@ export const validateB2BCustomerFields = (
       cleanPhone,
       effectiveEmail,
     },
+  };
+};
+
+export const hasProductDossier = (product?: Partial<IProduct> | null): boolean =>
+  Boolean(product?.brochureUrl && product.brochureUrl.trim());
+
+export const getProductTherapeuticCategoryLabel = (product: Partial<IProduct>): string => {
+  const name = (product.name || '').toUpperCase();
+  const comp = (product.composition || '').toLowerCase();
+
+  if (name.includes('ACEBROZ-AC') || (comp.includes('acebrophylline') && comp.includes('acetylcysteine'))) {
+    return 'Respiratory Care';
+  }
+  if (name.includes('ACLOZ-MR') || (comp.includes('aceclofenac') && comp.includes('chlorzoxazone'))) {
+    return 'Pain Management & Muscle Relaxant';
+  }
+  if (name.includes('ACLOZ-SP') || (comp.includes('aceclofenac') && comp.includes('serratiopeptidase'))) {
+    return 'Pain & Inflammation';
+  }
+  if (name.includes('AMLOAL-AT') || (comp.includes('amlodipine') && comp.includes('atenolol'))) {
+    return 'Cardiovascular Care';
+  }
+  if (name.includes('MULTIVTAZ')) {
+    return 'Dermatology & Trichology';
+  }
+
+  if (typeof product.category === 'object' && product.category?.name) {
+    return product.category.name;
+  }
+  if (product.therapeuticClass) return product.therapeuticClass;
+  if (product.subCategoryName) return product.subCategoryName;
+  if (typeof product.category === 'string' && !/^[0-9a-fA-F]{24}$/.test(product.category)) {
+    return product.category;
+  }
+  return '';
+};
+
+const POPULAR_PRODUCT_KEYS = ['ACEBROZ-AC', 'ACLOZ-MR', 'ACLOZ-SP', 'AMLOAL-AT'];
+
+export const resolvePopularFormulations = (products: IProduct[]): IProduct[] => {
+  if (!products || products.length === 0) return [];
+  const picked: IProduct[] = [];
+  const usedIds = new Set<string>();
+
+  for (const key of POPULAR_PRODUCT_KEYS) {
+    const match = products.find(
+      (p) => !usedIds.has(p._id) && (p.name || '').toUpperCase().includes(key)
+    );
+    if (match) {
+      picked.push(match);
+      usedIds.add(match._id);
+    }
+  }
+
+  for (const p of products) {
+    if (picked.length >= 4) break;
+    if (!usedIds.has(p._id)) {
+      picked.push(p);
+      usedIds.add(p._id);
+    }
+  }
+
+  return picked;
+};
+
+export const CAREER_DEPARTMENTS = [
+  'Sales & Marketing',
+  'Business Development',
+  'Accounts & Administration',
+  'Warehouse & Logistics',
+  'Pharmacy & Quality Check',
+] as const;
+
+export const PHARMACIST_VERIFIED_RESPONSIBILITIES = [
+  'Pharmaceutical Product Documentation.',
+  'Purchase & Inventory Coordination.',
+  'Batch Number & Expiry Monitoring.',
+  'Product Storage & Stock Management.',
+  'Third-Party Manufacturing Partner Coordination.',
+  'Regulatory Documentation & Quality Compliance.',
+];
+
+export const PHARMACIST_VERIFIED_ELIGIBILITY = [
+  'B.Pharm / D.Pharm with applicable registration.',
+  'Good communication and coordination skills.',
+  'Knowledge of MS Excel, MS Word and email communication.',
+  'Understanding of pharmaceutical inventory and stock management.',
+  'Strong organisational and multitasking abilities.',
+  'Basic understanding of pharmaceutical procurement and distribution operations.',
+  'Good follow-up and problem-solving skills.',
+];
+
+export const stripHtmlTags = (val?: string): string => {
+  if (!val) return '';
+  return val
+    .replace(/<li\b[^>]*>/gi, '\n• ')
+    .replace(/<(?:br|\/p|\/div|\/li|\/h[1-6])\b[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+};
+
+const cleanJobListItems = (items?: string[]): string[] =>
+  (items || [])
+    .map((item) => stripHtmlTags(item).replace(/^[\s•\-*]+/, '').trim())
+    .filter(Boolean);
+
+export const normalizeJobOpeningDisplay = (job: IJobOpening): IJobOpening => {
+  const isPharmacist = (job.title || '').trim().toLowerCase() === 'pharmacist';
+  const cleanedLocation =
+    job.location && job.location.trim() && !job.location.includes('7015')
+      ? job.location.trim()
+      : 'Surat, Gujarat, India';
+  const cleanedDescription = stripHtmlTags(job.description);
+  const cleanedResponsibilities = cleanJobListItems(job.responsibilities);
+  const cleanedRequirements = cleanJobListItems(job.requirements);
+
+  if (!isPharmacist) {
+    return {
+      ...job,
+      location: cleanedLocation,
+      description: cleanedDescription,
+      responsibilities: cleanedResponsibilities,
+      requirements: cleanedRequirements,
+    };
+  }
+
+  return {
+    ...job,
+    title: job.title?.trim() || 'Pharmacist',
+    department: job.department?.trim() || 'Pharmacy & Quality Check',
+    openingsCount: job.openingsCount && job.openingsCount > 0 ? job.openingsCount : 1,
+    jobType: job.jobType || 'FULL_TIME',
+    experienceRequired: job.experienceRequired?.trim() || '1–2 Years',
+    location: cleanedLocation,
+    qualificationRequired:
+      job.qualificationRequired?.trim() ||
+      'B.Pharm / D.Pharm with applicable State Pharmacy Council Registration',
+    responsibilities:
+      cleanedResponsibilities.length > 0
+        ? cleanedResponsibilities
+        : PHARMACIST_VERIFIED_RESPONSIBILITIES,
+    requirements:
+      cleanedRequirements.length > 0
+        ? cleanedRequirements
+        : PHARMACIST_VERIFIED_ELIGIBILITY,
+    description:
+      cleanedDescription ||
+      'We are looking for a qualified and responsible Pharmacist to support pharmaceutical documentation, inventory management, procurement coordination and quality-related operations at Zeal Pharmacure. The role involves coordinating with approved third-party manufacturing partners and supporting product quality documentation and distribution activities.',
   };
 };

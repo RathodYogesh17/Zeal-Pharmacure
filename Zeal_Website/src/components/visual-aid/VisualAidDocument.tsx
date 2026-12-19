@@ -27,10 +27,10 @@ export const VisualAidDocument: React.FC<VisualAidDocumentProps> = ({
   // Check if product has valid extra packaging angle images
   const galleryItems = Array.isArray(product.mediaGallery)
     ? product.mediaGallery.filter((item) => {
-        if (!item) return false;
-        const url = typeof item === 'string' ? item : item?.url;
-        return typeof url === 'string' && url.trim().length > 0;
-      })
+      if (!item) return false;
+      const url = typeof item === 'string' ? item : item?.url;
+      return typeof url === 'string' && url.trim().length > 0;
+    })
     : [];
 
   const hasGallery = config.showAngleGallery && galleryItems.length > 0;
@@ -49,10 +49,10 @@ export const VisualAidDocument: React.FC<VisualAidDocumentProps> = ({
   const totalPages = config.pageLayout === 'single'
     ? 1
     : config.pageLayout === 'multi'
-    ? 2
-    : (hasGallery || hasExtendedClinical)
-    ? 2
-    : 1;
+      ? 2
+      : (hasGallery || hasExtendedClinical)
+        ? 2
+        : 1;
 
   return (
     <div className="zp-va-document-wrapper">

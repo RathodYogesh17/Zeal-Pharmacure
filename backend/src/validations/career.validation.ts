@@ -131,7 +131,7 @@ const createApplicationSchema = Joi.object({
     "string.empty": "Mobile / WhatsApp number is required",
   }),
   whatsappNumber: Joi.string().trim().max(20).allow(null, "").optional(),
-  currentCity: Joi.string().trim().min(2).max(100).default("Ahmedabad").optional(),
+  currentCity: Joi.string().trim().min(2).max(100).default("Surat").optional(),
   currentState: Joi.string().trim().min(2).max(100).default("Gujarat").optional(),
   preferredLocation: Joi.string().trim().max(150).allow(null, "").optional(),
   dateOfBirth: Joi.date().iso().allow(null).optional(),
