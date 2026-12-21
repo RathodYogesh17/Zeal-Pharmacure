@@ -36,9 +36,9 @@ export const CareerHiringProcess: React.FC = () => {
   ];
 
   return (
-    <section style={{ background: '#FFFFFF', padding: '52px 0 64px', borderTop: '1px solid #F1F5F9' }}>
+    <section className="zp-career-hiring-section" style={{ background: '#FFFFFF', padding: '52px 0 64px', borderTop: '1px solid #F1F5F9' }}>
       <div className="container">
-        <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 48px' }}>
+        <div className="zp-career-hiring-hdr" style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 48px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#7C3AED', background: '#EDE9FE', padding: '4px 14px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '10px', }}>
             <CheckCircle2 size={13} />
             <span>Transparent Recruitment</span>
@@ -54,6 +54,7 @@ export const CareerHiringProcess: React.FC = () => {
           {hiringSteps.map((s, idx) => (
             <div
               key={idx}
+              className="zp-career-hiring-card"
               style={{ background: '#F8FAFC', borderRadius: '20px',  padding: '28px 22px', border: '1.5px solid #E2E8F0', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', transition: 'all 0.2s ease', }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between',  marginBottom: '16px', }}>

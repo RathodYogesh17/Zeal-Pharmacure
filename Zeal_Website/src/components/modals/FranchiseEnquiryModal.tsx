@@ -122,14 +122,17 @@ const SectionWrapper: React.FC<{
     }}
   >
     <div
+      className="zp-franchise-section-hdr"
       style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         marginBottom: '14px',
+        gap: '8px',
       }}
     >
       <div
+        className="zp-franchise-section-hdr-title"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -934,15 +937,16 @@ export const FranchiseEnquiryModal: React.FC<{
               <SectionWrapper
                 icon={<Package size={16} />}
                 title="4. Product Divisions of Interest"
-                rightBadge={<span style={{ fontSize: '11.5px', color: '#64748B', fontWeight: 600 }}>Select all that apply</span>}
+                rightBadge={<span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, whiteSpace: 'nowrap' }}>Select all that apply</span>}
               >
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <div className="zp-division-pills-grid" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   {PRODUCT_DIVISIONS.map(div => {
                     const isSelected = formData.interestedDivisions.includes(div);
                     return (
                       <button
                         key={div}
                         type="button"
+                        className="zp-division-pill-btn"
                         onClick={() => toggleDivision(div)}
                         style={{
                           display: 'inline-flex',
@@ -966,7 +970,7 @@ export const FranchiseEnquiryModal: React.FC<{
                     );
                   })}
                 </div>
-                <p style={{ margin: '12px 0 0', fontSize: '12px', color: '#64748B', lineHeight: 1.5 }}>
+                <p className="zp-division-helper-note" style={{ margin: '12px 0 0', fontSize: '12px', color: '#64748B', lineHeight: 1.5 }}>
                   Select “All Product Divisions” to express interest in the complete range. Joint &amp; Bone Health and Orthopedic &amp; Mobility Care are available as separate interests.
                 </p>
               </SectionWrapper>

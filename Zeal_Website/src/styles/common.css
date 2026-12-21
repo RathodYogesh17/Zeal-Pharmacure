@@ -2456,6 +2456,48 @@
     border-radius: 12px !important;
   }
 
+  .zp-franchise-section-hdr {
+    flex-wrap: wrap !important;
+    gap: 4px 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .zp-franchise-section-hdr-title {
+    font-size: 11px !important;
+    gap: 5px !important;
+  }
+
+  .zp-division-pills-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .zp-division-pill-btn {
+    width: 100% !important;
+    border-radius: 10px !important;
+    padding: 7px 8px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    min-height: 36px;
+    box-sizing: border-box !important;
+  }
+
+  .zp-division-pill-btn svg {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+  }
+
+  .zp-division-helper-note {
+    font-size: 10.5px !important;
+    line-height: 1.38 !important;
+    margin-top: 8px !important;
+  }
+
   .zp-franchise-form {
     gap: 12px !important;
   }

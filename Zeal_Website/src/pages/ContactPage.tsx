@@ -64,14 +64,14 @@ export const ContactPage: React.FC = () => {
       <section
         ref={formSectionRef}
         id="contact-form-section"
-        className="container"
-        style={{ padding: '48px 20px 64px' }}
+        className="container zp-contact-form-section"
+        style={{ padding: 'clamp(18px, 4vw, 48px) clamp(10px, 3vw, 20px) clamp(24px, 5vw, 64px)' }}
       >
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-            gap: '36px',
+            gap: 'clamp(16px, 3.5vw, 36px)',
             alignItems: 'start',
           }}
         >
@@ -86,7 +86,7 @@ export const ContactPage: React.FC = () => {
         badge="Stockist & Business Queries"
         title="Frequently Asked Questions"
         subtitle="Have questions about stockist partnerships, documentation, dispatch or bulk product orders? Find quick answers below."
-        style={{ padding: '64px 0', borderTop: '1px solid #F1F5F9' }}
+        style={{ borderTop: '1px solid #F1F5F9' }}
       />
 
       {/* 6. Pre-Footer Action Banner */}

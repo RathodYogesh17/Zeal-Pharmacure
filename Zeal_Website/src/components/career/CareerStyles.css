@@ -401,24 +401,266 @@
 
 @media (max-width: 450px) {
   .zp-career-hero-wrapper {
-    padding: 20px 0 24px !important;
+    padding: 16px 0 20px !important;
   }
   .zp-career-hero-glow-1,
   .zp-career-hero-glow-2 {
     display: none !important;
   }
+  .zp-career-breadcrumb {
+    margin-bottom: 10px !important;
+    font-size: 11px !important;
+    gap: 5px !important;
+  }
   .zp-career-hero-grid {
-    gap: 14px !important;
+    gap: 12px !important;
   }
   .zp-career-badge {
     font-size: 9.5px !important;
-    padding: 4px 10px !important;
+    padding: 3px 9px !important;
     margin-bottom: 8px !important;
   }
   .zp-career-hero-title {
     font-size: 20px !important;
+    line-height: 1.18 !important;
     margin-bottom: 8px !important;
   }
+  .zp-career-hero-desc {
+    font-size: 12px !important;
+    line-height: 1.48 !important;
+    margin-bottom: 12px !important;
+  }
+  .zp-career-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+  }
+  .zp-career-stat-card {
+    padding: 9px 10px !important;
+    gap: 8px !important;
+    border-radius: 12px !important;
+  }
+  .zp-career-stat-icon-wrap {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 8px !important;
+  }
+  .zp-career-stat-icon-wrap svg {
+    width: 14px;
+    height: 14px;
+  }
+  .zp-career-stat-label {
+    font-size: 8.5px !important;
+    letter-spacing: 0.4px !important;
+  }
+  .zp-career-stat-val {
+    font-size: 12px !important;
+    margin-top: 1px !important;
+  }
+  .zp-career-stat-sub {
+    display: none !important;
+  }
+  .zp-career-spotlight-card {
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+  .zp-career-spotlight-icon {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    margin-bottom: 10px !important;
+  }
+  .zp-career-spotlight-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .zp-career-spotlight-title {
+    font-size: 18px !important;
+    margin-bottom: 6px !important;
+  }
+  .zp-career-spotlight-sub {
+    font-size: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  .zp-career-spotlight-cta {
+    padding: 10px 18px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* Career Pathways horizontal swipe row */
+  .zp-career-pathways-section {
+    padding: 22px 0 18px !important;
+  }
+  .zp-career-pathways-section .zp-section-header {
+    margin-bottom: 16px !important;
+  }
+  .zp-career-pathway-card {
+    padding: 14px !important;
+    border-radius: 16px !important;
+    gap: 10px !important;
+  }
+  .zp-career-pathway-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+  }
+  .zp-career-pathway-title {
+    font-size: 14.5px !important;
+  }
+  .zp-career-pathway-desc {
+    font-size: 11.5px !important;
+    line-height: 1.42 !important;
+  }
+
+  /* Search & Filter Controls */
+  .zp-career-controls-section {
+    padding: 12px 0 !important;
+  }
+  .zp-career-controls-top {
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+  .zp-career-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .zp-career-location-pill {
+    display: none !important;
+  }
+
+  /* Job Openings Section & Compact Cards */
+  .zp-career-openings-wrap {
+    padding: 22px 12px 26px !important;
+  }
+  .zp-career-openings-hdr {
+    margin-bottom: 16px !important;
+  }
+  .zp-career-job-card {
+    padding: 13px 12px !important;
+    border-radius: 14px !important;
+  }
+  .zp-career-job-top {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-bottom: 6px !important;
+  }
+  .zp-career-job-badges {
+    gap: 5px !important;
+    min-width: 0;
+  }
+  .zp-career-job-dept {
+    padding: 2px 8px !important;
+    font-size: 10px !important;
+  }
+  .zp-career-job-date {
+    display: none !important;
+  }
+  .zp-career-job-type {
+    padding: 2px 6px !important;
+    font-size: 10px !important;
+  }
+  .zp-career-job-status {
+    padding: 2px 8px !important;
+    font-size: 10px !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .zp-career-job-title {
+    font-size: 15.5px !important;
+    margin-bottom: 5px !important;
+  }
+  .zp-career-job-meta {
+    gap: 4px 12px !important;
+    font-size: 11px !important;
+    margin-bottom: 7px !important;
+  }
+  .zp-career-job-desc {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 8px !important;
+  }
+  .zp-career-job-tags {
+    gap: 5px !important;
+    margin-bottom: 10px !important;
+  }
+  .zp-career-job-tag {
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+  .zp-career-job-footer {
+    padding-top: 9px !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+  .zp-career-job-org {
+    font-size: 10.5px !important;
+    min-width: 0;
+  }
+  .zp-career-job-org span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .zp-career-job-apply-btn {
+    padding: 7px 12px !important;
+    font-size: 11.5px !important;
+    border-radius: 8px !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Resume Form, Perks, Workflow & Hiring Sections */
+  .zp-career-resume-section {
+    margin-top: 26px !important;
+  }
+  .zp-career-form-card {
+    padding: 16px 12px !important;
+    border-radius: 16px !important;
+  }
+  .zp-career-perks-wrap {
+    margin-top: 26px !important;
+  }
+  .zp-career-perks-banner {
+    padding: 20px 12px !important;
+    border-radius: 16px !important;
+  }
+  .zp-career-perks-hdr {
+    margin-bottom: 16px !important;
+  }
+  .zp-career-perk-card {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+    gap: 8px !important;
+  }
+  .zp-career-workflow-section {
+    padding: 28px 0 !important;
+  }
+  .zp-career-workflow-hdr {
+    margin-bottom: 18px !important;
+  }
+  .zp-career-workflow-card {
+    padding: 14px 12px !important;
+    border-radius: 16px !important;
+  }
+  .zp-career-support-box {
+    margin-top: 20px !important;
+    padding: 18px 12px !important;
+    border-radius: 16px !important;
+  }
+  .zp-career-hiring-section {
+    padding: 28px 0 32px !important;
+  }
+  .zp-career-hiring-hdr {
+    margin-bottom: 18px !important;
+  }
+  .zp-career-hiring-card {
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+
   .zp-job-detail-section {
     padding: 18px 10px !important;
   }

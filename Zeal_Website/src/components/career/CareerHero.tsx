@@ -56,6 +56,7 @@ export const CareerHero: React.FC<CareerHeroProps> = ({ totalJobs }) => {
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         {/* Breadcrumb Navigation */}
         <nav
+          className="zp-career-breadcrumb"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -134,6 +135,7 @@ export const CareerHero: React.FC<CareerHeroProps> = ({ totalJobs }) => {
               </div>
 
               <h2
+                className="zp-career-spotlight-title"
                 style={{
                   fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
                   fontSize: 'clamp(22px, 2.4vw, 27px)',
@@ -153,6 +155,7 @@ export const CareerHero: React.FC<CareerHeroProps> = ({ totalJobs }) => {
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
                 <a
                   href="#openings"
+                  className="zp-career-spotlight-cta"
                   onClick={(e) => {
                     const el = document.getElementById('openings');
                     if (el) {

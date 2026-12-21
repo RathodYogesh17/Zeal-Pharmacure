@@ -36,11 +36,12 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
     normalizeAddrForCompare(depotAddress) !== normalizeAddrForCompare(officeAddress);
 
   return (
-    <div id="central-depot-location" className="zp-flex-col" style={{ gap: '24px' }}>
+    <div id="central-depot-location" className="zp-flex-col zp-contact-map-stack" style={{ gap: '24px', minWidth: 0, width: '100%' }}>
       {/* Interactive Google Map Frame with Verified Surat Coordinates */}
-      <div className="zp-card-box" style={{ padding: 0, overflow: 'hidden', borderRadius: '22px', border: '1.5px solid #E2E8F0', boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)' }}>
+      <div className="zp-card-box zp-contact-map-card" style={{ padding: 0, overflow: 'hidden', borderRadius: '22px', border: '1.5px solid #E2E8F0', boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)', width: '100%' }}>
         {/* Map Header */}
         <div
+          className="zp-contact-map-hdr"
           style={{
             padding: '14px 20px',
             background: '#F8FAFC',
@@ -49,11 +50,12 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            gap: '12px',
+            gap: '10px 12px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: '1 1 180px' }}>
             <div
+              className="zp-contact-map-hdr-icon"
               style={{
                 width: '34px',
                 height: '34px',
@@ -68,11 +70,11 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
             >
               <MapPin size={18} />
             </div>
-            <div>
-              <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', fontFamily: 'var(--font-heading, "Outfit", sans-serif)' }}>
+            <div style={{ minWidth: 0 }}>
+              <div className="zp-contact-map-hdr-title" style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', fontFamily: 'var(--font-heading, "Outfit", sans-serif)' }}>
                 Registered Corporate Office &amp; Depot (Surat)
               </div>
-              <div style={{ fontSize: '12px', color: '#64748B' }}>
+              <div className="zp-hide-mobile-app" style={{ fontSize: '12px', color: '#64748B' }}>
                 7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam
               </div>
             </div>
@@ -82,6 +84,7 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
             href={googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
+            className="zp-contact-map-open-btn"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -95,6 +98,7 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
               textDecoration: 'none',
               fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
               transition: 'opacity 0.2s',
+              whiteSpace: 'nowrap',
             }}
           >
             <Navigation size={13} />
@@ -104,12 +108,13 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
         </div>
 
         {/* Embedded Google Maps Frame */}
-        <div style={{ height: '300px', width: '100%', position: 'relative', background: '#F1F5F9' }}>
+        <div className="zp-contact-map-frame" style={{ height: 'clamp(200px, 54vw, 300px)', width: '100%', position: 'relative', background: '#F1F5F9', overflow: 'hidden' }}>
           <iframe
             title="Zeal Pharmacure - 7015-A BTM, Punagam, Surat"
             src={VERIFIED_GOOGLE_MAPS_EMBED_URL}
-            style={{ border: 0, width: '100%', height: '100%', display: 'block' }}
-            loading="lazy"
+            width="100%"
+            height="100%"
+            style={{ border: 0, position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }}
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
           />
@@ -118,18 +123,19 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
 
       {/* Official Corporate Office & Depot Card */}
       <div
-        className="zp-card-box"
+        className="zp-card-box zp-contact-office-card"
         style={{
-          padding: '28px',
+          padding: 'clamp(14px, 3.5vw, 28px)',
           borderRadius: '22px',
           border: '1.5px solid #E2E8F0',
           boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)',
           background: '#FFFFFF',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '18px' }}>
+        <div className="zp-contact-office-top" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '18px' }}>
           <div>
             <span
+              className="zp-contact-office-badge"
               style={{
                 display: 'inline-block',
                 background: '#ECFDF5',
@@ -149,7 +155,7 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
             </span>
             <h4
               style={{
-                fontSize: '20px',
+                fontSize: 'clamp(16px, 3.2vw, 20px)',
                 fontWeight: 800,
                 color: '#0F172A',
                 fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
@@ -161,6 +167,7 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
           </div>
 
           <div
+            className="zp-hide-mobile-app"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -180,19 +187,19 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
         </div>
 
         {/* Address and Info Grid */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '22px' }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#F1F5F9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
-              <Building2 size={16} />
+        <div className="zp-contact-office-info" style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '22px' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+            <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: '#F1F5F9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
+              <Building2 size={15} />
             </div>
-            <div>
-              <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 {hasSeparateDepot ? 'Registered Corporate Office Address' : 'Registered Corporate Office & Depot Address'}
               </div>
-              <div style={{ fontSize: '13.5px', color: '#1E293B', fontWeight: 600, lineHeight: 1.5, marginTop: '2px' }}>
+              <div style={{ fontSize: 'clamp(12px, 3vw, 13.5px)', color: '#1E293B', fontWeight: 600, lineHeight: 1.45, marginTop: '2px' }}>
                 {officeAddress}
               </div>
-              <div style={{ fontSize: '12px', color: '#059669', fontWeight: 600, marginTop: '3px' }}>
+              <div style={{ fontSize: '11px', color: '#059669', fontWeight: 600, marginTop: '2px' }}>
                 Landmark: Beside RajMahal Mall, Near Sitanagar Chowk
               </div>
             </div>
@@ -253,7 +260,7 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
               </div>
             ) : null}
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="zp-hide-mobile-app" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{ width: '30px', height: '30px', borderRadius: '8px', background: '#F5F3FF', color: 'var(--zp-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Truck size={14} />
               </div>
@@ -276,14 +283,16 @@ export const ContactBranchesMap: React.FC<ContactBranchesMapProps> = ({ settings
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '8px',
+            gap: '7px',
             width: '100%',
-            padding: '12px 18px',
+            padding: 'clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 18px)',
             borderRadius: '999px',
             background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
             color: '#FFFFFF',
             fontWeight: 800,
-            fontSize: '13px',
+            fontSize: 'clamp(11.5px, 3vw, 13px)',
+            whiteSpace: 'nowrap',
+            boxSizing: 'border-box',
             textDecoration: 'none',
             fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
             boxShadow: '0 4px 12px rgba(16, 185, 129, 0.25)',

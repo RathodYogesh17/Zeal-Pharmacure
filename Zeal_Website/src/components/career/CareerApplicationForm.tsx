@@ -309,6 +309,7 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
   return (
     <div id="application-form-card" style={{ width: '100%' }}>
       <div
+        className="zp-career-form-card"
         style={{ background: '#FFFFFF', borderRadius: '24px', border: '1.5px solid #E2E8F0', padding: 'clamp(22px, 3vw, 30px) clamp(18px, 3vw, 28px)', boxShadow: '0 8px 30px rgba(15, 23, 42, 0.06)', }}>
         {/* Form Header */}
         <div style={{ marginBottom: '20px' }}>

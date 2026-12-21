@@ -279,17 +279,19 @@ export const CareerPage: React.FC = () => {
       <CareerHero totalJobs={jobs.length} />
 
       {/* 2. Career Categories Section */}
-      <section style={{ padding: '56px 0 44px', background: '#FAFAFC' }}>
+      <section className="zp-career-pathways-section" style={{ padding: '56px 0 44px', background: '#FAFAFC' }}>
         <div className="container">
           <SectionHeader
             badge="Career Pathways"
             badgeIcon={<Briefcase size={13} />}
             title="Explore Career Opportunities"
             subtitle="Choose a function to view verified openings at Zeal Pharmacure or submit your resume for upcoming roles."
+            className="zp-section-header"
             style={{ marginBottom: '28px' }}
           />
 
           <div
+            className="zp-mobile-hscroll"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
@@ -304,6 +306,7 @@ export const CareerPage: React.FC = () => {
                 <button
                   key={cat.key}
                   type="button"
+                  className="zp-career-pathway-card"
                   onClick={() => handleSelectCategory(cat.key)}
                   style={{
                     textAlign: 'left',
@@ -326,6 +329,7 @@ export const CareerPage: React.FC = () => {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
                       <div
+                        className="zp-career-pathway-icon"
                         style={{
                           width: '44px',
                           height: '44px',
@@ -370,6 +374,7 @@ export const CareerPage: React.FC = () => {
                       )}
                     </div>
                     <h3
+                      className="zp-career-pathway-title"
                       style={{
                         fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
                         fontSize: '16.5px',
@@ -380,7 +385,7 @@ export const CareerPage: React.FC = () => {
                     >
                       {cat.title}
                     </h3>
-                    <p style={{ fontSize: '13px', color: '#64748B', lineHeight: 1.5, margin: 0 }}>
+                    <p className="zp-career-pathway-desc" style={{ fontSize: '13px', color: '#64748B', lineHeight: 1.5, margin: 0 }}>
                       {cat.desc}
                     </p>
                   </div>
@@ -413,6 +418,7 @@ export const CareerPage: React.FC = () => {
 
       {/* 3. Catalog Controls Bar */}
       <section
+        className="zp-career-controls-section"
         style={{
           background: '#FFFFFF',
           borderBottom: '1.5px solid #E2E8F0',
@@ -423,6 +429,7 @@ export const CareerPage: React.FC = () => {
         <div className="container">
           {/* Top Search & Filter Bar */}
           <div
+            className="zp-career-controls-top"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -495,7 +502,7 @@ export const CareerPage: React.FC = () => {
             </div>
 
             {/* Responsive Multi-Filter Row */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 175px), 1fr))', gap: '10px', flex: '1 1 min(100%, 520px)', minWidth: 0, alignItems: 'center' }}>
+            <div className="zp-career-filter-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 175px), 1fr))', gap: '10px', flex: '1 1 min(100%, 520px)', minWidth: 0, alignItems: 'center' }}>
               <ThemedSelect
                 value={selectedDept}
                 onChange={(val) => setSelectedDept(val)}
@@ -563,6 +570,7 @@ export const CareerPage: React.FC = () => {
             }}
           >
             <div
+              className="zp-career-location-pill"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -603,6 +611,7 @@ export const CareerPage: React.FC = () => {
             </div>
 
             <div
+              className="zp-career-location-pill"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -625,7 +634,7 @@ export const CareerPage: React.FC = () => {
       </section>
 
       {/* 4. Main Job Vacancies List Section */}
-      <div id="openings" className="container" style={{ padding: '52px 24px 56px' }}>
+      <div id="openings" className="container zp-career-openings-wrap" style={{ padding: '52px 24px 56px' }}>
         {/* Section Header */}
         <SectionHeader
           badge="Current Openings Catalog"
@@ -633,6 +642,7 @@ export const CareerPage: React.FC = () => {
           title={`Available Job Positions (${filteredJobs.length})`}
           titleStyle={{ fontWeight: 900 }}
           subtitle="Click any position to review full responsibilities & submit your application."
+          className="zp-career-openings-hdr"
           style={{ marginBottom: '36px' }}
         />
 
@@ -662,6 +672,7 @@ export const CareerPage: React.FC = () => {
           >
             {/* Subtle Top-Center Ambient Purple Glow */}
             <div
+              className="zp-career-location-pill"
               style={{
                 position: 'absolute',
                 top: '-40px',
@@ -699,6 +710,7 @@ export const CareerPage: React.FC = () => {
 
             {/* Glowing Icon Aura Tile */}
             <div
+              className="zp-career-location-pill"
               style={{
                 width: '96px',
                 height: '96px',
@@ -775,6 +787,7 @@ export const CareerPage: React.FC = () => {
 
             {/* Bottom Highlights Row */}
             <div
+              className="zp-career-location-pill"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -859,13 +872,14 @@ export const CareerPage: React.FC = () => {
         )}
 
         {/* Resume Submission Section (For General / Future Opportunities) */}
-        <section id="apply-resume" style={{ marginTop: '56px' }}>
+        <section id="apply-resume" className="zp-career-resume-section" style={{ marginTop: '56px' }}>
           <div style={{ maxWidth: '760px', margin: '0 auto' }}>
             <SectionHeader
               badge="Talent Pool"
               badgeIcon={<Sparkles size={13} />}
               title="Submit Your Resume"
               subtitle="Apply for an open role or share your CV with our HR team in Surat for upcoming opportunities."
+              className="zp-career-openings-hdr"
               style={{ marginBottom: '24px' }}
             />
             <CareerApplicationForm
@@ -877,7 +891,7 @@ export const CareerPage: React.FC = () => {
         </section>
 
         {/* 5. Full Width Perks & Culture Banner with Balanced Top & Bottom Spacing */}
-        <div style={{ marginTop: '56px', marginBottom: '0' }}>
+        <div className="zp-career-perks-wrap" style={{ marginTop: '56px', marginBottom: '0' }}>
           <CareerPerksBanner />
         </div>
       </div>

@@ -33,8 +33,9 @@ export const CareerPerksBanner: React.FC = () => {
 
   return (
     <section
+      className="zp-career-perks-banner"
       style={{ background: 'linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #ECFDF5 100%)', borderRadius: '24px', border: '1.5px solid #DDD6FE', padding: '40px 32px', margin: '0 auto', boxShadow: '0 8px 30px rgba(124, 58, 237, 0.05)', }}>
-      <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 32px' }}>
+      <div className="zp-career-perks-hdr" style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 32px' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#7C3AED', background: '#FFFFFF',  border: '1px solid #DDD6FE', padding: '4px 14px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.04em',  marginBottom: '8px',  }}>
           <Sparkles size={13} color="#7C3AED" />
           <span>Workplace Culture &amp; Benefits</span>
@@ -53,6 +54,7 @@ export const CareerPerksBanner: React.FC = () => {
         {perks.map((p, idx) => (
           <div
             key={idx}
+            className="zp-career-perk-card"
             style={{ background: '#FFFFFF', borderRadius: '18px', padding: '24px 20px', border: '1.2px solid #E2E8F0', boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)', display: 'flex', flexDirection: 'column', gap: '12px', }}>
             <div style={{ width: '46px', height: '46px',  borderRadius: '12px', background: '#FAF5FF', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #EDE9FE', }}>
               {p.icon}

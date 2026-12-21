@@ -40,6 +40,7 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
 
   return (
     <div
+      className="zp-career-job-card"
       onClick={handleOpenDetail}
       style={{ background: '#FFFFFF', borderRadius: '16px', border: '1.5px solid #E2E8F0',padding: '20px 24px',boxShadow: '0 2px 6px rgba(15, 23, 42, 0.03)',transition: 'all 0.2s ease',cursor: 'pointer',}}
       onMouseEnter={(e) => {
@@ -54,24 +55,24 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
       }}
     >
       {/* Top Row: Department Badge + Date on Left, Status Badge on Right */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '8px', }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+      <div className="zp-career-job-top" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '8px', }}>
+        <div className="zp-career-job-badges" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           {/* Department Pill */}
-          <span style={{ background: '#EDE9FE', color: '#7C3AED', padding: '4px 12px', borderRadius: '999px', fontSize: '12px', fontWeight: 700,display: 'inline-flex', alignItems: 'center', gap: '5px',}}>
+          <span className="zp-career-job-dept" style={{ background: '#EDE9FE', color: '#7C3AED', padding: '4px 12px', borderRadius: '999px', fontSize: '12px', fontWeight: 700,display: 'inline-flex', alignItems: 'center', gap: '5px',}}>
             {job.department}
           </span>
 
           {/* Date */}
-          <span style={{ fontSize: '12px', color: '#94A3B8' }}> Posted: {formattedDate} </span>
+          <span className="zp-career-job-date" style={{ fontSize: '12px', color: '#94A3B8' }}> Posted: {formattedDate} </span>
 
           {/* Job Type Pill */}
-          <span style={{ background: '#F1F5F9', color: '#475569', padding: '3px 8px', borderRadius: '6px', fontSize: '11.5px', fontWeight: 700,}} >
+          <span className="zp-career-job-type" style={{ background: '#F1F5F9', color: '#475569', padding: '3px 8px', borderRadius: '6px', fontSize: '11.5px', fontWeight: 700,}} >
             {getJobTypeLabel(job.jobType)}
           </span>
 
           {/* Priority Hiring Badge */}
           {job.isFeatured && (
-            <span style={{background: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A', padding: '2px 8px', borderRadius: '6px',fontSize: '11px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px',}}>
+            <span className="zp-career-job-type" style={{background: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A', padding: '2px 8px', borderRadius: '6px',fontSize: '11px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px',}}>
               <Sparkles size={12} />
               <span>Priority Hiring</span>
             </span>
@@ -79,14 +80,14 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
         </div>
 
         {/* Status Pill on Right */}
-        <span style={{ background: '#ECFDF5', color: '#059669', border: '1px solid #A7F3D0', padding: '3px 10px', borderRadius: '999px', fontSize: '11.5px', fontWeight: 800,display: 'inline-flex', alignItems: 'center', gap: '6px', }}>
+        <span className="zp-career-job-status" style={{ background: '#ECFDF5', color: '#059669', border: '1px solid #A7F3D0', padding: '3px 10px', borderRadius: '999px', fontSize: '11.5px', fontWeight: 800,display: 'inline-flex', alignItems: 'center', gap: '6px', }}>
           <span style={{  width: '6px', height: '6px', borderRadius: '50%', background: '#10B981',}}/>
           <span>Open Opening</span>
         </span>
       </div>
 
       {/* Second Row: Big Bold Title */}
-      <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: '0 0 10px 0', transition: 'color 0.15s ease',}}
+      <h3 className="zp-career-job-title" style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: '0 0 10px 0', transition: 'color 0.15s ease',}}
         onMouseEnter={(e) => (e.currentTarget.style.color = '#7C3AED')}
         onMouseLeave={(e) => (e.currentTarget.style.color = '#0F172A')}
       >
@@ -94,7 +95,7 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
       </h3>
 
       {/* Third Row: Inline Details */}
-      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '18px', fontSize: '13px', color: '#475569', marginBottom: '12px' }}>
+      <div className="zp-career-job-meta" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '18px', fontSize: '13px', color: '#475569', marginBottom: '12px' }}>
         {job.salaryRange && (
           <div>
             <strong style={{ color: '#0F172A' }}>Salary:</strong>{' '}
@@ -120,6 +121,7 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
       {/* Job Description & Qualification Preview */}
       {job.description && (
         <p
+          className="zp-career-job-desc"
           style={{
             fontSize: '13px',
             color: '#475569',
@@ -136,9 +138,9 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
       )}
 
       {(job.qualificationRequired || (job.responsibilities && job.responsibilities.length > 0)) && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px', fontSize: '12px', color: '#475569' }}>
+        <div className="zp-career-job-tags" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px', fontSize: '12px', color: '#475569' }}>
           {job.qualificationRequired && (
-            <span style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '4px 10px', borderRadius: '8px' }}>
+            <span className="zp-career-job-tag" style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '4px 10px', borderRadius: '8px' }}>
               <strong style={{ color: '#0F172A' }}>Qualification:</strong> {job.qualificationRequired}
             </span>
           )}
@@ -146,6 +148,7 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
             job.responsibilities.slice(0, 3).map((resp, idx) => (
               <span
                 key={idx}
+                className="zp-career-job-tag"
                 style={{ background: '#F5F3FF', border: '1px solid #DDD6FE', color: '#5B21B6', padding: '4px 10px', borderRadius: '8px', fontWeight: 600 }}
               >
                 {idx === 0 && <strong style={{ color: '#4C1D95' }}>Key Responsibility: </strong>}
@@ -153,7 +156,7 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
               </span>
             ))}
           {job.responsibilities && job.responsibilities.length > 3 && (
-            <span style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', color: '#047857', padding: '4px 10px', borderRadius: '8px', fontWeight: 700 }}>
+            <span className="zp-career-job-tag" style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', color: '#047857', padding: '4px 10px', borderRadius: '8px', fontWeight: 700 }}>
               +{job.responsibilities.length - 3} more responsibilities
             </span>
           )}
@@ -161,14 +164,15 @@ export const CareerJobListItem: React.FC<CareerJobListItemProps> = ({ job }) => 
       )}
 
       {/* Bottom Row / Actions */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', paddingTop: '12px', borderTop: '1px solid #F1F5F9' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#64748B' }}>
-          <Building size={14} color="#7C3AED" />
+      <div className="zp-career-job-footer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', paddingTop: '12px', borderTop: '1px solid #F1F5F9' }}>
+        <div className="zp-career-job-org" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#64748B' }}>
+          <Building size={14} color="#7C3AED" style={{ flexShrink: 0 }} />
           <span>Zeal Pharmacure • {job.department || 'Surat Operations'}</span>
         </div>
 
         <button
           type="button"
+          className="zp-career-job-apply-btn"
           onClick={(e) => { e.stopPropagation(); handleOpenDetail(); }}
           style={{ fontSize: '12.5px', padding: '8px 18px', borderRadius: '8px', background: 'linear-gradient(135deg, #7C3AED 0%, #7C3AED 100%)', color: '#FFFFFF', border: 'none', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', boxShadow: '0 3px 10px rgba(124, 58, 237, 0.24)', transition: 'all 0.15s ease' }}
           onMouseEnter={(e) => {

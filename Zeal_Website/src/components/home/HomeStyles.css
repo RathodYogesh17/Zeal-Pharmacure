@@ -943,8 +943,7 @@
   .zp-home-chips-row,
   .zp-home-visual-badge-top,
   .zp-home-visual-bottom-sub,
-  .zp-home-testimonials-scorecard,
-  .zp-home-wide-img-wrap {
+  .zp-home-testimonials-scorecard {
     display: none !important;
   }
   .zp-home-hero-grid {
@@ -1082,12 +1081,26 @@
     gap: 10px;
   }
   .zp-home-wide-card {
-    padding: 14px 12px;
-    min-height: 175px;
+    padding: 0 !important;
+    min-height: 280px;
     border-radius: 16px;
     display: flex !important;
-    flex-direction: column !important;
+    flex-direction: column-reverse !important;
     align-items: stretch !important;
+    justify-content: flex-end !important;
+  }
+  .zp-home-wide-img-wrap {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: 115px !important;
+    flex-shrink: 0;
+  }
+  .zp-home-wide-img {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
   }
   .zp-home-wide-badge {
     font-size: 8.5px;
@@ -1109,9 +1122,11 @@
     flex-direction: column;
     align-items: stretch;
     flex: 1 1 auto;
-    height: 100%;
+    height: auto;
     max-width: 100%;
     width: 100%;
+    padding: 12px !important;
+    box-sizing: border-box;
   }
   .zp-home-wide-title {
     font-size: 15.5px;
@@ -1126,14 +1141,11 @@
   }
   .zp-home-wide-desc {
     font-size: 11.5px;
-    line-height: 1.42;
-    min-height: 33px;
+    line-height: 1.45;
     margin-bottom: 12px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: block !important;
+    overflow: visible !important;
+    min-height: 0 !important;
   }
   .zp-home-wide-btn {
     margin-top: auto;

@@ -135,20 +135,23 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
       }}>
 
         {/* LEFT LARGE HERO BANNER (Matched to Product Palette) */}
-        <div style={{
-          background: currentSlide.theme?.bg || 'linear-gradient(135deg, #F8FAFC 0%, #EDE9FE 100%)',
-          borderRadius: '24px',
-          border: `1.5px solid ${currentSlide.theme?.border || 'var(--zp-primary-border)'}`,
-          padding: 'clamp(20px, 4.5vw, 40px) clamp(16px, 4vw, 36px) clamp(20px, 4vw, 32px)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          position: 'relative',
-          overflow: 'hidden',
-          minHeight: 'clamp(300px, 45vw, 380px)',
-          boxShadow: currentSlide.theme?.shadow || '0 8px 30px rgba(124, 58, 237, 0.06)',
-          transition: 'background 0.4s ease, border-color 0.4s ease',
-        }}>
+        <div
+          className="zp-product-hero-slide-card"
+          style={{
+            background: currentSlide.theme?.bg || 'linear-gradient(135deg, #F8FAFC 0%, #EDE9FE 100%)',
+            borderRadius: '24px',
+            border: `1.5px solid ${currentSlide.theme?.border || 'var(--zp-primary-border)'}`,
+            padding: 'clamp(20px, 4.5vw, 40px) clamp(16px, 4vw, 36px) clamp(20px, 4vw, 32px)',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            position: 'relative',
+            overflow: 'hidden',
+            minHeight: 'clamp(300px, 45vw, 380px)',
+            boxShadow: currentSlide.theme?.shadow || '0 8px 30px rgba(124, 58, 237, 0.06)',
+            transition: 'background 0.4s ease, border-color 0.4s ease',
+          }}
+        >
           <div style={{ zIndex: 2, maxWidth: '380px', width: '100%', position: 'relative' }}>
             <span style={{
               fontSize: '11px',
@@ -192,7 +195,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
               {currentSlide.subtitle}
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <div className="zp-product-hero-cta-row" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={handleEnquireSlide}

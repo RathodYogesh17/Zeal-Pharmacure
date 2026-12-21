@@ -73,8 +73,8 @@ export const ContactFeatureBanners: React.FC<ContactFeatureBannersProps> = ({
       : getMediaUrl((settings as any)?.promoBanners?.cardInstitutional, feat.image),
   }));
   return (
-    <section className="container" style={{ marginTop: '48px', marginBottom: '16px' }}>
-      <div className="zp-contact-features-grid">
+    <section className="container zp-contact-features-section" style={{ marginTop: '48px', marginBottom: '16px' }}>
+      <div className="zp-contact-features-grid zp-mobile-hscroll">
         {SEAMLESS_FEATURES.map((feat, idx) => (
           <div
             key={idx}

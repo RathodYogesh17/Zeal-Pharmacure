@@ -79,10 +79,10 @@ export const CareerWorkflowSection: React.FC = () => {
   ];
 
   return (
-    <section style={{ padding: '72px 0 68px', background: '#FFFFFF', borderTop: '1.5px solid #E2E8F0', borderBottom: '1.5px solid #E2E8F0' }}>
+    <section className="zp-career-workflow-section" style={{ padding: '72px 0 68px', background: '#FFFFFF', borderTop: '1.5px solid #E2E8F0', borderBottom: '1.5px solid #E2E8F0' }}>
       <div className="container">
         {/* Section Header */}
-        <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 48px' }}>
+        <div className="zp-career-workflow-hdr" style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 48px' }}>
           <div
             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#FAF5FF', border: '1.5px solid #DDD6FE',  borderRadius: '999px', padding: '6px 18px', fontSize: '12.5px', fontWeight: 800, color:'var(--zp-primary, #7C3AED)',marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '0.04em', fontFamily: 'var(--font-heading, "Outfit", sans-serif)',}}>
             <span>Pharmaceutical Marketing &amp; Distribution Operations</span>
@@ -99,11 +99,11 @@ export const CareerWorkflowSection: React.FC = () => {
         </div>
 
         {/* 5-Phase Workflow Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '18px', position: 'relative' }}>
+        <div className="zp-mobile-hscroll" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '18px', position: 'relative' }}>
           {workflowPhases.map((phase, idx) => (
             <div
               key={idx}
-              className="zp-card-subtle"
+              className="zp-card-subtle zp-career-workflow-card"
               style={{ background: '#FFFFFF', borderRadius: '20px', border: `1.5px solid ${phase.border}`, padding: '24px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',  boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)', position: 'relative', }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
@@ -142,7 +142,7 @@ export const CareerWorkflowSection: React.FC = () => {
         </div>
 
         {/* Supporting Operations Grid */}
-        <div style={{ marginTop: '48px', background: '#F8FAFC', borderRadius: '24px', padding: '36px 32px', border: '1.5px solid #E2E8F0' }}>
+        <div className="zp-career-support-box" style={{ marginTop: '48px', background: '#F8FAFC', borderRadius: '24px', padding: '36px 32px', border: '1.5px solid #E2E8F0' }}>
           <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 28px' }}>
             <span
               style={{ background: '#EDE9FE', color: 'var(--zp-primary, #7C3AED)',  padding: '4px 14px', borderRadius: '999px',  fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', fontFamily: 'var(--font-heading, "Outfit", sans-serif)', }}>
