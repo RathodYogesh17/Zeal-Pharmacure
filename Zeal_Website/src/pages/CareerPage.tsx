@@ -292,7 +292,7 @@ export const CareerPage: React.FC = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
               gap: '18px',
             }}
           >
@@ -495,7 +495,7 @@ export const CareerPage: React.FC = () => {
             </div>
 
             {/* Responsive Multi-Filter Row */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '10px', flex: '1 1 520px', alignItems: 'center' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 175px), 1fr))', gap: '10px', flex: '1 1 min(100%, 520px)', minWidth: 0, alignItems: 'center' }}>
               <ThemedSelect
                 value={selectedDept}
                 onChange={(val) => setSelectedDept(val)}

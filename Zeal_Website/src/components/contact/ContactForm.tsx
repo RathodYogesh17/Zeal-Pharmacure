@@ -299,7 +299,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedSubject }) => 
   const isInstitutional = formData.subject === 'Institutional / Hospital Supply';
 
   return (
-    <div className="zp-card-box" style={{ padding: 'clamp(22px, 4vw, 36px)', borderRadius: '20px' }}>
+    <div className="zp-card-box" style={{ padding: 'clamp(14px, 4vw, 36px)', borderRadius: '20px' }}>
       <div style={{ marginBottom: '24px' }}>
         <span className="zp-badge-purple" style={{ fontSize: '12px', padding: '4px 12px', marginBottom: '8px' }}>
           <Send size={13} />
@@ -340,7 +340,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedSubject }) => 
           leftIcon={<User size={16} />}
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '14px' }}>
           <FormInput
             label="Email Address"
             type="email"
@@ -377,7 +377,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedSubject }) => 
           />
         )}
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '14px' }}>
           <FormInput
             label="City / District"
             name="city"
@@ -412,7 +412,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedSubject }) => 
         </div>
 
         {isStockist && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '14px' }}>
             <FormInput
               label="Target Territory / District"
               name="territoryDistrict"
@@ -432,7 +432,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedSubject }) => 
         )}
 
         {isSingleProduct && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '14px' }}>
             <FormInput
               label="Product Name"
               name="productName"
@@ -456,7 +456,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedSubject }) => 
         )}
 
         {isBulkPurchase && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '14px' }}>
             <FormInput
               label="Product Requirements"
               name="productRequirements"
@@ -480,7 +480,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedSubject }) => 
         )}
 
         {isInstitutional && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '14px' }}>
             <FormInput
               label="Institution / Hospital / Company Name"
               name="companyName"

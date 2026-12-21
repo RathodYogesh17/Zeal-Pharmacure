@@ -389,7 +389,7 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
               position: 'relative',
               maxWidth: '92vw',
               maxHeight: '88vh',
-              width: 'clamp(320px, 86vw, 980px)',
+              width: 'clamp(260px, 92vw, 980px)',
               background: '#FFFFFF',
               borderRadius: '24px',
               padding: 'clamp(18px, 3vw, 32px)',

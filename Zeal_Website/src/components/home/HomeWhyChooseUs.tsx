@@ -49,7 +49,7 @@ export const HomeWhyChooseUs: React.FC = () => {
   ];
 
   return (
-    <section style={{ padding: '76px 0', background: '#FFFFFF', borderTop: '1px solid #F1F5F9' }}>
+    <section className="zp-section-compact" style={{ padding: '76px 0', background: '#FFFFFF', borderTop: '1px solid #F1F5F9' }}>
       <div className="container">
         {/* Executive Section Header with Right-Side Trust Scorecard */}
         <div className="zp-home-testimonials-header-row">
@@ -110,7 +110,7 @@ export const HomeWhyChooseUs: React.FC = () => {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '22px' }}>
+        <div className="zp-mobile-hscroll" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '22px' }}>
           {cards.map((c, idx) => (
             <div
               key={idx}

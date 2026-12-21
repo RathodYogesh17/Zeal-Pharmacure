@@ -597,7 +597,7 @@ export const ProductsPage: React.FC = () => {
             title="Explore Our Pharmaceutical Product Portfolio"
             subtitle="Explore Zeal Pharmacure's growing portfolio of pharmaceutical formulations across multiple therapeutic categories. Discover our branded products, product compositions and pack details, and connect with us for wholesale and distribution enquiries."
             align="left"
-            style={{ marginBottom: 0, flex: '1 1 540px', maxWidth: '720px' }}
+            style={{ marginBottom: 0, flex: '1 1 min(100%, 540px)', minWidth: 0, maxWidth: '720px' }}
           />
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>

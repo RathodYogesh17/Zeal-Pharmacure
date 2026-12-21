@@ -165,7 +165,7 @@ export const ThemedSelect: React.FC<ThemedSelectProps> = ({label,name, id,icon, 
 
       {/* Floating Theme Dropdown Popover */}
       {isOpen && !disabled && (
-        <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, width: '100%', minWidth: '220px',  background: '#FFFFFF', borderRadius: '14px',  border: '1.5px solid #E2E8F0', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(124, 58, 237, 0.08)', zIndex: 9999, overflow: 'hidden',  boxSizing: 'border-box', ...menuStyle, }}>
+        <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, width: '100%', minWidth: 'min(100%, 220px)', maxWidth: 'calc(100vw - 24px)', background: '#FFFFFF', borderRadius: '14px',  border: '1.5px solid #E2E8F0', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(124, 58, 237, 0.08)', zIndex: 9999, overflow: 'hidden',  boxSizing: 'border-box', ...menuStyle, }}>
           {/* Search Bar inside Dropdown */}
           {searchable && (
             <div style={{ padding: '8px 12px', borderBottom: '1px solid #F1F5F9', background: '#FAF5FF', display: 'flex', alignItems: 'center', gap: '8px',}}

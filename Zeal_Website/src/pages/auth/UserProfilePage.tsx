@@ -270,7 +270,7 @@ export const UserProfilePage: React.FC = () => {
         />
 
         {/* === REUSABLE PHARMA METRIC STAT CARDS === */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '28px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '16px', marginBottom: '28px' }}>
           <StatCard
             icon={<ShieldCheck size={22} />}
             label="Account Health"

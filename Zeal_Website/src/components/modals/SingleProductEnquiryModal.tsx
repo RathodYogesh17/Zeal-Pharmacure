@@ -177,6 +177,7 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
       >
         {/* Header with Product Preview */}
         <div
+          className="zp-modal-header"
           style={{
             display: 'flex',
             alignItems: 'flex-start',
@@ -187,9 +188,10 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
             marginBottom: '16px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
             {/* Product Thumbnail Stage */}
             <div
+              className="zp-modal-thumb"
               style={{
                 width: '64px',
                 height: '64px',
@@ -214,16 +216,17 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
               )}
             </div>
 
-            <div>
+            <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px', flexWrap: 'wrap' }}>
                 <span className="zp-badge-purple" style={{ fontSize: '11px', padding: '3px 8px' }}>
                   {product.dosageForm || 'Formulation'}
                 </span>
-                <span className="zp-badge-green" style={{ fontSize: '11px', padding: '3px 8px' }}>
+                <span className="zp-badge-green zp-hide-mobile-app" style={{ fontSize: '11px', padding: '3px 8px' }}>
                   {enquiryTypeLabel || 'Wholesale & Stockist Supply'}
                 </span>
                 {product.prescriptionType && (
                   <span
+                    className="zp-hide-mobile-app"
                     style={{
                       background: '#F1F5F9',
                       color: '#475569',
@@ -241,7 +244,7 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
               <h3 style={{ fontSize: '20px', fontWeight: 900, color: '#0F172A', margin: 0, lineHeight: 1.25 }}>
                 Enquire for {product.name}
               </h3>
-              <p style={{ fontSize: '12.5px', color: '#7C3AED', fontWeight: 600, margin: '2px 0 0 0' }}>
+              <p style={{ fontSize: '12px', color: '#7C3AED', fontWeight: 600, margin: '2px 0 0 0' }}>
                 {product.genericName} • {product.packaging || 'Commercial Packaging'}
               </p>
             </div>

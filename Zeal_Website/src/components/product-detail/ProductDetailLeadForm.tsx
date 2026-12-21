@@ -380,7 +380,8 @@ export const ProductDetailLeadForm: React.FC<ProductDetailLeadFormProps> = ({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
-              minWidth: '220px',
+              minWidth: 'min(100%, 220px)',
+              maxWidth: '100%',
             }}
           >
             <Send size={16} />

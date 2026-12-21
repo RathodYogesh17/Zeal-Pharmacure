@@ -101,7 +101,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
 
   return (
     <div className="container" style={{ marginTop: '-48px', position: 'relative', zIndex: 10 }}>
-      <div className="zp-contact-channels-grid">
+      <div className="zp-contact-channels-grid zp-mobile-hscroll">
         {channels.map((ch, idx) => (
           <div
             key={idx}

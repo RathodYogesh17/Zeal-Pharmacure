@@ -55,7 +55,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </span>
 
             {product.prescriptionType && (
-              <span className="zp-badge-green">
+              <span className="zp-badge-green zp-hide-mobile-app">
                 {product.prescriptionType}
               </span>
             )}

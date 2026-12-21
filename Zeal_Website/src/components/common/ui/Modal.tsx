@@ -31,15 +31,15 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, subtitle, 
       >
         {/* Header */}
         {(title || subtitle) && (
-          <div style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex',alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', }}>
+          <div style={{ padding: 'clamp(12px, 3vw, 20px) clamp(14px, 3.5vw, 24px)', borderBottom: '1px solid #E2E8F0', display: 'flex',alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', }}>
             <div>
               {title && (
-                <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                <h3 style={{ fontSize: 'clamp(15.5px, 2.5vw, 18px)', fontWeight: 800, color: '#0F172A', margin: 0 }}>
                   {title}
                 </h3>
               )}
               {subtitle && (
-                <p style={{ fontSize: '13px', color: '#64748B', margin: '4px 0 0' }}>
+                <p style={{ fontSize: '12.5px', color: '#64748B', margin: '4px 0 0' }}>
                   {subtitle}
                 </p>
               )}
@@ -54,13 +54,11 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, subtitle, 
         )}
 
         {/* Body */}
-        <div style={{ padding: '24px', overflowY: 'auto', flex: 1 }}>{children}</div>
+        <div style={{ padding: 'clamp(12px, 3.5vw, 24px)', overflowY: 'auto', flex: 1 }}>{children}</div>
 
         {/* Footer */}
         {footer && (
-          <div style={{ padding: '16px 24px', borderTop: '1px solid #E2E8F0', backgroundColor: '#F8FAFC',  display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px',}}>
-            {footer}
-          </div>
+          <div style={{ padding: 'clamp(10px, 3vw, 16px) clamp(14px, 3.5vw, 24px)', borderTop: '1px solid #E2E8F0', backgroundColor: '#F8FAFC',  display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px',}}>{footer}</div>
         )}
       </div>
     </div>

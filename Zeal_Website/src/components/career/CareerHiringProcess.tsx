@@ -50,7 +50,7 @@ export const CareerHiringProcess: React.FC = () => {
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px', }}>
+        <div className="zp-mobile-hscroll" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '20px', }}>
           {hiringSteps.map((s, idx) => (
             <div
               key={idx}

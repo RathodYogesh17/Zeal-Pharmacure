@@ -52,7 +52,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
 
   return (
     <section
-      className={`faq-section-wrap ${className}`}
+      className={`faq-section-wrap zp-section-compact ${className}`}
       style={{
         padding: isExecutive ? '72px 0 80px' : '72px 0',
         background: '#FFFFFF',

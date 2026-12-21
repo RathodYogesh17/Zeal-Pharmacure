@@ -398,3 +398,32 @@
     grid-template-columns: 1fr !important;
   }
 }
+
+@media (max-width: 450px) {
+  .zp-career-hero-wrapper {
+    padding: 20px 0 24px !important;
+  }
+  .zp-career-hero-glow-1,
+  .zp-career-hero-glow-2 {
+    display: none !important;
+  }
+  .zp-career-hero-grid {
+    gap: 14px !important;
+  }
+  .zp-career-badge {
+    font-size: 9.5px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 8px !important;
+  }
+  .zp-career-hero-title {
+    font-size: 20px !important;
+    margin-bottom: 8px !important;
+  }
+  .zp-job-detail-section {
+    padding: 18px 10px !important;
+  }
+  .zp-job-detail-card {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+  }
+}

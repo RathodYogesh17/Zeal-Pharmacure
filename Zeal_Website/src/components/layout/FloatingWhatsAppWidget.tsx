@@ -4,6 +4,7 @@ import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { useAuth } from '../../context/AuthContext';
 import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
 import { buildQuickWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
+import { VERIFIED_CORPORATE_ADDRESS } from '../../utils/pharmaUtils';
 
 /** Official WhatsApp SVG Icon */
 const WhatsAppIcon: React.FC<{ size?: number; color?: string; style?: React.CSSProperties; className?: string }> = ({
@@ -72,7 +73,7 @@ const QUICK_TOPICS: QuickTopic[] = [
 ];
 
 export const FloatingWhatsAppWidget: React.FC = () => {
-  const { settings } = useSiteSettings();
+  const { settings, productCount } = useSiteSettings();
   const { user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string>('stockist');
@@ -128,31 +129,34 @@ export const FloatingWhatsAppWidget: React.FC = () => {
 
   return (
     <div
+      className={`zp-whatsapp-fab ${isOpen ? 'is-open' : ''}`}
       style={{
         position: 'fixed',
         bottom: '24px',
         right: '24px',
-        zIndex: 99999,
+        zIndex: 997,
         fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
       }}
     >
       {/* Tooltip Prompt (before opening) */}
       {!isOpen && showTooltip && !hasInteracted && (
         <div
+          className="zp-wa-tooltip"
           onClick={handleToggleOpen}
           style={{
             position: 'absolute',
             bottom: '72px',
-            right: '4px',
+            right: '0',
             background: '#FFFFFF',
             color: '#0F172A',
-            padding: '10px 14px',
+            padding: '9px 12px',
             borderRadius: '14px',
             boxShadow: '0 10px 28px rgba(0, 0, 0, 0.16)',
             border: '1px solid #E2E8F0',
-            fontSize: '12.5px',
+            fontSize: '12px',
             fontWeight: 600,
-            whiteSpace: 'nowrap',
+            maxWidth: 'min(300px, calc(100vw - 24px))',
+            width: 'max-content',
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
@@ -188,12 +192,14 @@ export const FloatingWhatsAppWidget: React.FC = () => {
       {/* Expanded Quick Chat Modal */}
       {isOpen && (
         <div
+          className="zp-wa-chat-modal"
           style={{
             position: 'absolute',
             bottom: '74px',
             right: '0',
             width: '360px',
             maxWidth: 'calc(100vw - 32px)',
+            maxHeight: 'calc(100vh - 110px)',
             background: '#FFFFFF',
             borderRadius: '22px',
             boxShadow: '0 24px 60px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0,0,0,0.06)',
@@ -206,6 +212,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
         >
           {/* Header (Authentic WhatsApp Business Teal / Green) */}
           <div
+            className="zp-wa-chat-header"
             style={{
               background: 'linear-gradient(135deg, #075E54 0%, #128C7E 100%)',
               color: '#FFFFFF',
@@ -214,6 +221,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
               alignItems: 'center',
               justifyContent: 'space-between',
               boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              flexShrink: 0,
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -328,6 +336,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
 
           {/* Chat Canvas (WhatsApp authentic wallpaper background) */}
           <div
+            className="zp-wa-chat-canvas"
             style={{
               padding: '16px',
               background: '#ECE5DD',
@@ -338,7 +347,9 @@ export const FloatingWhatsAppWidget: React.FC = () => {
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
-              maxHeight: '340px',
+              maxHeight: '320px',
+              flex: '1 1 auto',
+              minHeight: 0,
               overflowY: 'auto',
             }}
           >
@@ -410,18 +421,18 @@ export const FloatingWhatsAppWidget: React.FC = () => {
                     borderRadius: '4px',
                   }}
                 >
-                  WHO-GMP
+                  Partner GMP
                 </span>
               </div>
 
               <div style={{ fontSize: '12.5px', color: '#1E293B', lineHeight: 1.55 }}>
                 Namaste! 🙏 Welcome to <strong>Zeal Pharmacure</strong>.
                 <div style={{ marginTop: '4px', fontSize: '12px', color: '#475569' }}>
-                  Premier pharmaceutical brand offering 250+ WHO-GMP certified Tablets, Capsules, Syrups & Injections.
+                  Pharmaceutical marketing &amp; distribution company offering {productCount || 130}+ Tablets, Capsules, Syrups &amp; Injections.
                 </div>
-                <div style={{ marginTop: '5px', fontSize: '11px', color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <MapPin size={11} color="#7C3AED" />
-                  <span>7015 - A, 7TH FLOOR, BTM, Near Sitanagar Chowk, Punagam, Surat</span>
+                <div style={{ marginTop: '5px', fontSize: '11px', color: '#64748B', display: 'flex', alignItems: 'flex-start', gap: '4px' }}>
+                  <MapPin size={11} color="#7C3AED" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <span>{settings.headOfficeAddress || VERIFIED_CORPORATE_ADDRESS}</span>
                 </div>
               </div>
 
@@ -498,6 +509,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
 
           {/* Form Composer & WhatsApp CTA */}
           <form
+            className="zp-wa-chat-composer"
             onSubmit={handleStartChat}
             noValidate
             style={{
@@ -507,6 +519,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
               display: 'flex',
               flexDirection: 'column',
               gap: '10px',
+              flexShrink: 0,
             }}
           >
             <div>
@@ -595,7 +608,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
             >
               <ShieldCheck size={12} color="#10B981" />
               <span>
-                Official Helpline: <strong>+91 99091 60190</strong>
+                Official Helpline: <strong>{settings.phone || '+91 99091 60190'}</strong>
               </span>
             </div>
           </form>
@@ -605,6 +618,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
       {/* Floating Action Trigger Button */}
       <button
         type="button"
+        className="zp-whatsapp-trigger-btn"
         onClick={handleToggleOpen}
         aria-label={isOpen ? 'Close WhatsApp Widget' : 'Open WhatsApp Support'}
         style={{
@@ -661,8 +675,49 @@ export const FloatingWhatsAppWidget: React.FC = () => {
         )}
       </button>
 
-      {/* CSS Keyframes */}
+      {/* CSS Keyframes & Mobile App Responsive Chat Window */}
       <style>{`
+        @media (max-width: 450px) {
+          .zp-wa-tooltip {
+            bottom: 58px !important;
+            right: 0 !important;
+            font-size: 11px !important;
+            padding: 7px 10px !important;
+          }
+          .zp-wa-chat-modal {
+            position: fixed !important;
+            left: 8px !important;
+            right: 8px !important;
+            bottom: 126px !important;
+            top: auto !important;
+            width: auto !important;
+            max-width: none !important;
+            max-height: calc(100dvh - 140px) !important;
+            border-radius: 16px !important;
+            z-index: 1050 !important;
+          }
+          .zp-wa-chat-header {
+            padding: 10px 12px !important;
+          }
+          .zp-wa-chat-canvas {
+            padding: 10px 12px !important;
+            gap: 8px !important;
+            max-height: none !important;
+          }
+          .zp-wa-chat-composer {
+            padding: 10px 12px !important;
+            gap: 8px !important;
+          }
+          .zp-wa-chat-composer textarea {
+            height: 54px !important;
+            padding: 7px 10px !important;
+            font-size: 12px !important;
+          }
+          .zp-wa-chat-composer button[type="submit"] {
+            padding: 9px 12px !important;
+            font-size: 12.5px !important;
+          }
+        }
         @keyframes slideUpFade {
           from {
             opacity: 0;

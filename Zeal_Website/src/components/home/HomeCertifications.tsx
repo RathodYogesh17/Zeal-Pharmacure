@@ -11,7 +11,7 @@ export const HomeCertifications: React.FC<HomeCertificationsProps> = ({ certific
   if (!certifications || certifications.length === 0) return null;
 
   return (
-    <section style={{ padding: '64px 0 72px', background: '#FAF8FF', borderTop: '1px solid #EDE9FE' }}>
+    <section className="zp-section-compact" style={{ padding: '64px 0 72px', background: '#FAF8FF', borderTop: '1px solid #EDE9FE' }}>
       <div className="container">
         {/* Executive Section Header with Right-Side Quality Scorecard */}
         <div className="zp-home-testimonials-header-row">
@@ -72,7 +72,7 @@ export const HomeCertifications: React.FC<HomeCertificationsProps> = ({ certific
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
+        <div className="zp-mobile-hscroll" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
           {certifications.map((c, idx) => {
             const hasVerified = isGenuineCertificationRecord(c);
             return (

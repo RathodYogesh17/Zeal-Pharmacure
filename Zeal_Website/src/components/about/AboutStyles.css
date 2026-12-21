@@ -1481,3 +1481,83 @@
     padding: 22px 18px;
   }
 }
+
+@media (max-width: 450px) {
+  .zp-about-profile-section,
+  .zp-about-mission-section,
+  .zp-about-pillars-section {
+    padding: 22px 0 !important;
+  }
+  .zp-about-pillars-heading {
+    margin-bottom: 14px !important;
+  }
+  .zp-about-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .zp-about-pillar-card {
+    padding: 12px 10px !important;
+    border-radius: 12px !important;
+  }
+  .zp-about-pillar-icon {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    margin-bottom: 8px !important;
+    border-radius: 10px !important;
+  }
+  .zp-about-pillar-icon svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+  .zp-about-pillar-card h3 {
+    font-size: 12.5px !important;
+    line-height: 1.25 !important;
+    min-height: 0 !important;
+    margin-bottom: 4px !important;
+  }
+  .zp-about-pillar-card p {
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Horizontal swipe carousel for 5 certifications */
+  .zp-about-certs-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 10px !important;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .zp-about-certs-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .zp-about-cert-card {
+    flex: 0 0 clamp(210px, 78%, 260px) !important;
+    min-width: 0 !important;
+    scroll-snap-align: start;
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+  }
+  .zp-about-cert-icon {
+    width: 34px !important;
+    height: 34px !important;
+    margin-bottom: 8px !important;
+  }
+  .zp-about-cert-title {
+    font-size: 13px !important;
+    margin-bottom: 4px !important;
+  }
+  .zp-about-cert-desc {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+}

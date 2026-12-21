@@ -42,6 +42,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer
+      className="zp-footer-root"
       style={{
         background: 'linear-gradient(180deg, #130826 0%, #080312 100%)',
         color: '#CBD5E1',
@@ -66,6 +67,7 @@ export const Footer: React.FC = () => {
 
       {/* Subtle ambient purple glow */}
       <div
+        className="zp-hide-mobile-app"
         style={{
           position: 'absolute',
           top: '-120px',
@@ -78,6 +80,7 @@ export const Footer: React.FC = () => {
         }}
       />
       <div
+        className="zp-hide-mobile-app"
         style={{
           position: 'absolute',
           bottom: '0',
@@ -93,6 +96,7 @@ export const Footer: React.FC = () => {
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         {/* 4-Column Balanced Pharma Executive Grid */}
         <div
+          className="zp-footer-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
@@ -184,6 +188,7 @@ export const Footer: React.FC = () => {
             </Link>
 
             <p
+              className="zp-hide-mobile-app"
               style={{
                 color: '#94A3B8',
                 lineHeight: 1.6,
@@ -197,6 +202,7 @@ export const Footer: React.FC = () => {
 
             {/* Quality Accreditations Badges */}
             <div
+              className="zp-hide-mobile-app"
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
@@ -343,7 +349,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 3: Therapeutic Ranges */}
-          <div>
+          <div className="zp-hide-mobile-app">
             <h4
               style={{
                 color: '#FFFFFF',
@@ -540,6 +546,7 @@ export const Footer: React.FC = () => {
 
         {/* Clean Copyright & Regulatory Sub-Bar */}
         <div
+          className="zp-footer-bottom-bar"
           style={{
             padding: '22px 0',
             display: 'flex',

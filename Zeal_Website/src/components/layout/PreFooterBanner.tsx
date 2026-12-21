@@ -16,6 +16,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
 
   return (
     <section
+      className="zp-section-compact"
       style={{
         position: 'relative',
         background: 'linear-gradient(135deg, #0F172A 0%, #1E1B4B 38%, #2E1065 72%, #1A0D33 100%)',
@@ -28,6 +29,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
     >
       {/* Background Ambient Glow Orbs */}
       <div
+        className="zp-hide-mobile-app"
         style={{
           position: 'absolute',
           top: '-100px',
@@ -41,6 +43,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
         }}
       />
       <div
+        className="zp-hide-mobile-app"
         style={{
           position: 'absolute',
           bottom: '-80px',
@@ -67,7 +70,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
         }}
       >
         {/* Left Column: Heading, Subtitle & Trust Points */}
-        <div style={{ maxWidth: '640px', flex: '1 1 500px' }}>
+        <div style={{ maxWidth: '640px', flex: '1 1 min(100%, 500px)', minWidth: 0 }}>
           {/* Badge */}
           <div
             style={{
@@ -135,6 +138,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
 
           {/* 3 Mini Trust Feature Badges */}
           <div
+            className="zp-hide-mobile-app"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -203,6 +207,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
 
         {/* Right Column: Glassmorphic Action Showcase Card */}
         <div
+          className="zp-prefooter-card"
           style={{
             flex: '0 1 400px',
             width: '100%',
@@ -211,7 +216,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
             backdropFilter: 'blur(14px)',
             border: '1px solid rgba(255, 255, 255, 0.16)',
             borderRadius: '24px',
-            padding: '26px 26px 22px',
+            padding: 'clamp(14px, 3vw, 26px) clamp(14px, 3vw, 26px) clamp(14px, 3vw, 22px)',
             boxShadow: '0 20px 45px -10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15)',
           }}
         >

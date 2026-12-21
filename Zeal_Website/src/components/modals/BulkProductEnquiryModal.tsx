@@ -242,6 +242,7 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
       >
         {/* Header */}
         <div
+          className="zp-modal-header"
           style={{
             display: 'flex',
             alignItems: 'flex-start',
@@ -285,7 +286,7 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
             >
               Bulk Stockist Distribution Enquiry
             </h3>
-            <p style={{ fontSize: '13px', color: '#64748B', margin: '4px 0 0 0' }}>
+            <p className="zp-hide-mobile-app" style={{ fontSize: '13px', color: '#64748B', margin: '4px 0 0 0' }}>
               Request direct brand wholesale pricing, batch lot availability &amp; authorized stockists rights for multiple formulations.
             </p>
           </div>
@@ -318,6 +319,7 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
 
         {/* 4 Trust Pillars Strip */}
         <div
+          className="zp-hide-mobile-app"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
@@ -539,8 +541,8 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
                           display: 'flex',
                           alignItems: 'center',
                           gap: '10px',
-                          minWidth: '200px',
-                          flex: '1 1 200px',
+                          minWidth: 'min(100%, 200px)',
+                          flex: '1 1 min(100%, 200px)',
                         }}
                       >
                         <div

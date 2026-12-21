@@ -108,7 +108,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: compact ? '12px' : '14px' }}>
       {/* Row 1: Name & Phone */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
         <div>
           <label style={labelStyle}>
             <Building2 size={13} color="#7C3AED" />
@@ -149,7 +149,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
       </div>
 
       {/* Row 2: Email & Optional Company Name */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
         <div>
           <label style={labelStyle}>
             <Mail size={13} color="#7C3AED" />
@@ -191,7 +191,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
       </div>
 
       {/* Row 3: City & State */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
         <div>
           <label style={labelStyle}>
             <MapPin size={13} color="#7C3AED" />
@@ -233,7 +233,7 @@ export const B2BCustomerFields: React.FC<B2BCustomerFieldsProps> = ({
 
       {/* Row 4: Drug License & GST */}
       {(showDrugLicense || showGst) && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
           {showDrugLicense && (
             <div>
               <label style={labelStyle}>

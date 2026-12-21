@@ -1,5 +1,5 @@
-import React from "react";
-import { Search, X, SlidersHorizontal, Layers, Pill, ShieldCheck, RotateCcw, LayoutGrid, List } from "lucide-react";
+import React, { useState } from "react";
+import { Search, X, SlidersHorizontal, Layers, Pill, ShieldCheck, RotateCcw, LayoutGrid, List, ChevronDown } from "lucide-react";
 import { ThemedSelect, type OptionItem, DateRangePicker } from "../common";
 import type { ICategory } from "../../types";
 
@@ -79,15 +79,17 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
   onViewModeChange,
   categories,
 }) => {
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
   return (
     <div className="zp-pfb-wrapper">
-      {/* Row 1: Search Input */}
+      {/* Row 1: Search Input + Compact Mobile Filters Trigger */}
       <div className="zp-pfb-search-wrap">
         <div className="zp-pfb-search-inner">
           <Search size={18} className="zp-pfb-search-icon" />
           <input
             type="text"
-            placeholder="Search brand name, generic salt, active composition (e.g. Paracetamol, Pantoprazole, Amoxicillin)..."
+            placeholder="Search brand, generic salt, or composition..."
             value={searchQuery}
             onChange={e => onSearchChange(e.target.value)}
             className="zp-input"
@@ -101,29 +103,58 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
         </div>
       </div>
 
-      {/* Row 2: Filter Selectors */}
-      <div className="zp-pfb-filters-grid">
-        <ThemedSelect icon={<SlidersHorizontal size={15} />} value={sortBy} onChange={onSortChange} options={sortOptions} />
-        <DateRangePicker startDate={startDate} endDate={endDate} onApply={onDateApply} onClear={onDateClear} />
-        <ThemedSelect icon={<Layers size={15} />} value={selectedCategory} onChange={onCategoryChange} options={categoryOptions} />
-        <ThemedSelect icon={<Pill size={15} />} value={selectedDosage} onChange={onDosageChange} options={dosageOptions} />
-        <ThemedSelect icon={<ShieldCheck size={15} />} value={selectedPrescription} onChange={onPrescriptionChange} options={prescriptionOptions} />
+      {/* Mobile Compact Filter Toggle Bar (<= 450px only) */}
+      <div className="zp-pfb-mobile-bar">
+        <button
+          type="button"
+          onClick={() => setMobileFiltersOpen(prev => !prev)}
+          className={`zp-pfb-mobile-filter-btn ${mobileFiltersOpen ? "is-open" : ""}`}
+        >
+          <SlidersHorizontal size={13} />
+          <span>{mobileFiltersOpen ? "Hide Filters" : "Filters & A–Z"}</span>
+          {activeFiltersCount > 0 && (
+            <span className="zp-pfb-mobile-badge">{activeFiltersCount}</span>
+          )}
+          <ChevronDown
+            size={13}
+            style={{
+              transform: mobileFiltersOpen ? "rotate(180deg)" : "rotate(0deg)",
+              transition: "transform 0.2s ease",
+            }}
+          />
+        </button>
+
+        <span className="zp-pfb-mobile-count">
+          {totalResults} items
+        </span>
       </div>
 
-      {/* Row 3: A–Z Letter Index */}
-      <div className="zp-pfb-alpha-row">
-        <span className="zp-pfb-alpha-label">A–Z FILTER:</span>
-        <div className="zp-pfb-alpha-list">
-          {alphabet.map(letter => (
-            <button
-              key={letter}
-              type="button"
-              onClick={() => onLetterChange(letter)}
-              className={`zp-pfb-alpha-btn${selectedLetter === letter ? " active" : ""}`}
-            >
-              {letter}
-            </button>
-          ))}
+      {/* Collapsible Filter Selectors & A–Z Index on <= 450px */}
+      <div className={`zp-pfb-collapsible ${mobileFiltersOpen ? "is-open" : ""}`}>
+        {/* Row 2: Filter Selectors */}
+        <div className="zp-pfb-filters-grid">
+          <ThemedSelect icon={<SlidersHorizontal size={15} />} value={sortBy} onChange={onSortChange} options={sortOptions} />
+          <DateRangePicker startDate={startDate} endDate={endDate} onApply={onDateApply} onClear={onDateClear} />
+          <ThemedSelect icon={<Layers size={15} />} value={selectedCategory} onChange={onCategoryChange} options={categoryOptions} />
+          <ThemedSelect icon={<Pill size={15} />} value={selectedDosage} onChange={onDosageChange} options={dosageOptions} />
+          <ThemedSelect icon={<ShieldCheck size={15} />} value={selectedPrescription} onChange={onPrescriptionChange} options={prescriptionOptions} />
+        </div>
+
+        {/* Row 3: A–Z Letter Index */}
+        <div className="zp-pfb-alpha-row">
+          <span className="zp-pfb-alpha-label">A–Z FILTER:</span>
+          <div className="zp-pfb-alpha-list">
+            {alphabet.map(letter => (
+              <button
+                key={letter}
+                type="button"
+                onClick={() => onLetterChange(letter)}
+                className={`zp-pfb-alpha-btn${selectedLetter === letter ? " active" : ""}`}
+              >
+                {letter}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

@@ -21,7 +21,7 @@ export const HomeFeaturedProducts: React.FC<HomeFeaturedProductsProps> = ({
   const displayProducts = products.slice(0, 4);
 
   return (
-    <section style={{ padding: '72px 0', background: '#FAFAFC', borderTop: '1px solid #F1F5F9' }}>
+    <section className="zp-section-compact" style={{ padding: '72px 0', background: '#FAFAFC', borderTop: '1px solid #F1F5F9' }}>
       <div className="container">
         {/* Executive Section Header with Right-Side Quality Scorecard */}
         <div className="zp-home-testimonials-header-row">

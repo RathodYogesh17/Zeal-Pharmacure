@@ -113,6 +113,7 @@ const SectionWrapper: React.FC<{
   rightBadge?: React.ReactNode;
 }> = ({ icon, title, children, rightBadge }) => (
   <div
+    className="zp-franchise-modal-section"
     style={{
       background: '#F8FAFC',
       borderRadius: '16px',
@@ -472,11 +473,11 @@ export const FranchiseEnquiryModal: React.FC<{
         display: 'flex',
         alignItems: standalone ? 'flex-start' : 'center',
         justifyContent: 'center',
-        padding: standalone ? '32px 16px' : '16px',
+        padding: standalone ? 'clamp(10px, 3vw, 32px) clamp(8px, 2.5vw, 16px)' : '16px',
       }}
     >
       <div
-        className="modal-content"
+        className="modal-content zp-franchise-dialog"
         onClick={e => e.stopPropagation()}
         style={{
           width: '100%',
@@ -496,6 +497,7 @@ export const FranchiseEnquiryModal: React.FC<{
             TOP BANNER: Styled exactly according to image with warehouse rack image
         ========================================================================= */}
         <div
+          className="zp-franchise-modal-banner"
           style={{
             position: 'relative',
             backgroundImage: `linear-gradient(90deg, rgba(245, 243, 255, 0.98) 0%, rgba(245, 243, 255, 0.94) 52%, rgba(245, 243, 255, 0.70) 78%, rgba(245, 243, 255, 0.22) 100%), url('/banners/stockist_warehouse_rack.jpg')`,
@@ -509,9 +511,10 @@ export const FranchiseEnquiryModal: React.FC<{
             flexShrink: 0,
           }}
         >
-          <div style={{ maxWidth: '520px', zIndex: 2 }}>
+          <div style={{ maxWidth: '520px', zIndex: 2, minWidth: 0 }}>
             {/* Badge */}
             <div
+              className="zp-franchise-modal-badge"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -534,6 +537,7 @@ export const FranchiseEnquiryModal: React.FC<{
 
             {/* Title */}
             <h2
+              className="zp-franchise-modal-title"
               style={{
                 fontSize: '22px',
                 fontWeight: 900,
@@ -548,6 +552,7 @@ export const FranchiseEnquiryModal: React.FC<{
 
             {/* Subtitle */}
             <p
+              className="zp-hide-mobile-app"
               style={{
                 fontSize: '13px',
                 color: '#475569',
@@ -560,7 +565,7 @@ export const FranchiseEnquiryModal: React.FC<{
             </p>
 
             {/* Highlights Bar */}
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <div className="zp-hide-mobile-app" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <span
                 style={{
                   display: 'inline-flex',
@@ -658,6 +663,7 @@ export const FranchiseEnquiryModal: React.FC<{
 
         {/* Modal Scrollable Body */}
         <div
+          className="zp-franchise-modal-body"
           style={{
             flex: 1,
             overflowY: 'auto',
@@ -735,12 +741,12 @@ export const FranchiseEnquiryModal: React.FC<{
           )}
 
           {!successMsg && (
-            <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <form className="zp-franchise-form" onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {/* =========================================================================
                   SECTION 1: APPLICANT & FIRM IDENTITY
               ========================================================================= */}
               <SectionWrapper icon={<Building2 size={16} />} title="1. Business & Contact Details">
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '14px' }}>
                   <FormFieldInput
                     label="Full Name"
                     name="fullName"
@@ -837,7 +843,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   SECTION 2: PREFERRED BUSINESS TERRITORY
               ========================================================================= */}
               <SectionWrapper icon={<MapPin size={16} />} title="2. Preferred Business Territory & Location">
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '14px' }}>
                   <div>
                     <ThemedSelect
                       label="State"
@@ -888,7 +894,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   SECTION 3: COMMERCIAL INVESTMENT & EXPERIENCE PROFILE
               ========================================================================= */}
               <SectionWrapper icon={<IndianRupee size={16} />} title="3. Commercial Capacity & Domain Background">
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '14px' }}>
                   <div>
                     <ThemedSelect
                       label="Investment Capacity"
@@ -1053,7 +1059,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   </div>
 
                   {/* Logistics Facility Checkboxes */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '10px' }}>
                     <label
                       style={{
                         display: 'flex',
@@ -1140,7 +1146,7 @@ export const FranchiseEnquiryModal: React.FC<{
                   disabled={loading}
                   style={{
                     flex: 1,
-                    minWidth: '220px',
+                    minWidth: 'min(100%, 220px)',
                     padding: '14px 24px',
                     fontSize: '15px',
                     fontWeight: 800,

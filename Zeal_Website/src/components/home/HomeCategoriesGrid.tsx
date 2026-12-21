@@ -131,7 +131,7 @@ export const HomeCategoriesGrid: React.FC<HomeCategoriesGridProps> = ({ categori
   });
 
   return (
-    <section style={{ padding: '72px 0 60px', background: '#FFFFFF' }}>
+    <section className="zp-section-compact" style={{ padding: '72px 0 60px', background: '#FFFFFF' }}>
       <div className="container">
         {/* Executive Section Header with Right-Side Segments Scorecard */}
         <div className="zp-home-testimonials-header-row">

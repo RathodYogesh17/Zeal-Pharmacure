@@ -8,6 +8,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { FranchiseEnquiryModal } from './components/modals/FranchiseEnquiryModal';
 import { FloatingWhatsAppWidget } from './components/layout/FloatingWhatsAppWidget';
+import { MobileAppBottomNav } from './components/layout/MobileAppBottomNav';
 
 // Public Pages
 import { HomePage } from './pages/HomePage';
@@ -48,6 +49,7 @@ const PublicLayout: React.FC = () => {
         <Outlet />
       </div>
       <Footer />
+      <MobileAppBottomNav />
       <FranchiseEnquiryModal />
       <FloatingWhatsAppWidget />
     </div>

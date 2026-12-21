@@ -45,7 +45,7 @@ export const HomeShowcaseCards: React.FC<HomeShowcaseCardsProps> = ({ onOpenFran
         </div>
 
         {/* 2 Wide Cards Grid */}
-        <div className="zp-home-showcase-grid-2col">
+        <div className="zp-home-showcase-grid-2col zp-mobile-hscroll">
           {/* Card 1: Authorized District Stockist & Distribution (Emerald/Mint Theme) */}
           <div
             className="zp-home-wide-card"

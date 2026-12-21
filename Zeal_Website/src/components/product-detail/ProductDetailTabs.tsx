@@ -163,7 +163,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
                   gap: '10px',
                   marginTop: '16px',
                 }}
@@ -452,7 +452,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 <Building2 size={18} style={{ color: 'var(--zp-primary)' }} />
                 <span>Regulatory &amp; Manufacturing Compliance</span>
               </h4>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '14px' }}>
                 <div style={{ background: '#FAF5FF', border: '1px solid #DDD6FE', borderRadius: '10px', padding: '12px 14px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 800, color: '#7C3AED', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '4px' }}>
                     Marketed By
@@ -522,7 +522,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 borderRadius: '20px',
                 padding: '24px 26px',
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
                 gap: '22px',
                 alignItems: 'center',
               }}
@@ -672,7 +672,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', marginBottom: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px', marginBottom: '14px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
                     Full Name *

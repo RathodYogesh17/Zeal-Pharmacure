@@ -881,3 +881,216 @@
   border-color: #E2E8F0;
   color: #94A3B8;
 }
+
+@media (max-width: 480px) {
+  .zp-home-hero-actions {
+    gap: 10px;
+  }
+  .zp-home-hero-btn-primary,
+  .zp-home-hero-btn-outline,
+  .zp-home-hero-btn-wa {
+    padding: 11px 16px;
+    font-size: 13px;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+  .zp-home-visual-media {
+    height: clamp(220px, 58vw, 280px);
+  }
+  .zp-home-visual-bottom-bar {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .zp-home-visual-badge-top {
+    top: 8px;
+    left: 8px;
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+  .zp-home-wide-card {
+    padding: 24px 16px;
+    min-height: 240px;
+  }
+  .zp-home-wide-btn {
+    padding: 10px 16px;
+    font-size: 12.5px;
+    max-width: 100%;
+  }
+  .zp-home-testimonials-section {
+    padding: 52px 0;
+  }
+  .zp-home-testimonial-card {
+    padding: 20px 16px 18px;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 450px) {
+  .zp-home-hero-wrapper {
+    padding: 16px 0 32px !important;
+  }
+  .zp-home-hero-glow-layer,
+  .zp-home-chips-row,
+  .zp-home-visual-badge-top,
+  .zp-home-visual-bottom-sub,
+  .zp-home-testimonials-scorecard,
+  .zp-home-wide-img-wrap {
+    display: none !important;
+  }
+  .zp-home-hero-grid {
+    gap: 14px !important;
+  }
+  .zp-home-badge {
+    font-size: 9.5px;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+    max-width: 100%;
+  }
+  .zp-home-hero-title {
+    font-size: 20px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .zp-home-hero-sub {
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .zp-home-hero-btn-primary,
+  .zp-home-hero-btn-outline,
+  .zp-home-hero-btn-wa {
+    padding: 9px 13px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .zp-home-visual-card {
+    padding: 6px;
+    border-radius: 16px;
+  }
+  .zp-home-visual-media {
+    height: 140px;
+    border-radius: 12px;
+  }
+  .zp-home-visual-bottom-title {
+    font-size: 11.5px;
+  }
+  .zp-home-visual-play-btn {
+    padding: 4px 9px;
+    font-size: 10px;
+  }
+
+  /* Compact 2-Col Horizontal App Category Pills */
+  .zp-home-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+  }
+  .zp-home-cat-card {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    min-height: 0 !important;
+    padding: 8px 9px !important;
+    gap: 8px !important;
+    border-radius: 12px !important;
+  }
+  .zp-home-cat-icon-wrap {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 9px !important;
+    margin-bottom: 0 !important;
+  }
+  .zp-home-cat-icon-wrap svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  .zp-home-cat-title {
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding: 0 !important;
+  }
+  .zp-home-cat-count {
+    display: none !important;
+  }
+
+  .zp-home-testimonials-header-row {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .zp-home-testimonials-badge {
+    font-size: 9.5px;
+    padding: 3px 10px;
+    margin-bottom: 6px;
+  }
+  .zp-home-testimonials-title {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .zp-home-testimonials-sub {
+    font-size: 11.5px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .zp-home-showcase-section {
+    padding: 24px 0 !important;
+  }
+  .zp-home-showcase-grid-2col {
+    gap: 10px;
+  }
+  .zp-home-wide-card {
+    padding: 14px 12px;
+    min-height: 0;
+    border-radius: 14px;
+  }
+  .zp-home-wide-badge {
+    font-size: 9.5px;
+    padding: 3px 9px;
+    margin-bottom: 6px;
+  }
+  .zp-home-wide-title {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .zp-home-wide-desc {
+    font-size: 11.5px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .zp-home-testimonials-section {
+    padding: 24px 0 !important;
+  }
+  .zp-home-testimonial-card {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+  .zp-home-testimonial-quote {
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+}

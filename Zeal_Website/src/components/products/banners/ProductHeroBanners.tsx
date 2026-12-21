@@ -129,7 +129,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
     <section className="zp-container" style={{ paddingTop: '24px' }}>
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
         gap: '20px',
         alignItems: 'stretch',
       }}>
@@ -139,17 +139,17 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
           background: currentSlide.theme?.bg || 'linear-gradient(135deg, #F8FAFC 0%, #EDE9FE 100%)',
           borderRadius: '24px',
           border: `1.5px solid ${currentSlide.theme?.border || 'var(--zp-primary-border)'}`,
-          padding: '40px 36px 32px',
+          padding: 'clamp(20px, 4.5vw, 40px) clamp(16px, 4vw, 36px) clamp(20px, 4vw, 32px)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           position: 'relative',
           overflow: 'hidden',
-          minHeight: '380px',
+          minHeight: 'clamp(300px, 45vw, 380px)',
           boxShadow: currentSlide.theme?.shadow || '0 8px 30px rgba(124, 58, 237, 0.06)',
           transition: 'background 0.4s ease, border-color 0.4s ease',
         }}>
-          <div style={{ zIndex: 2, maxWidth: '380px', position: 'relative' }}>
+          <div style={{ zIndex: 2, maxWidth: '380px', width: '100%', position: 'relative' }}>
             <span style={{
               fontSize: '11px',
               fontWeight: 900,
@@ -296,7 +296,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
         </div>
 
         {/* RIGHT SIDE: TOP BANNER + BOTTOM 2 CARDS */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
           
           {/* Top Card: Stockists / Distribution Supply Chain */}
           <div style={{
@@ -305,7 +305,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
             backgroundPosition: 'right center',
             borderRadius: '20px',
             border: '1.5px solid var(--zp-primary-border)',
-            padding: '26px 28px',
+            padding: 'clamp(18px, 4vw, 26px) clamp(16px, 4vw, 28px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -314,7 +314,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
             minHeight: '190px',
             boxShadow: '0 4px 16px rgba(124, 58, 237, 0.05)',
           }}>
-            <div style={{ zIndex: 2, maxWidth: '340px' }}>
+            <div style={{ zIndex: 2, maxWidth: '340px', width: '100%' }}>
               <span style={{
                 fontSize: '11px',
                 fontWeight: 900,
@@ -415,8 +415,8 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                   </button>
                 </div>
                 <div style={{
-                  width: '94px',
-                  height: '94px',
+                  width: 'clamp(74px, 22vw, 94px)',
+                  height: 'clamp(74px, 22vw, 94px)',
                   flexShrink: 0,
                   display: 'flex',
                   alignItems: 'center',
