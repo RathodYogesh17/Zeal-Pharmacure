@@ -26,7 +26,7 @@ export const VerifiedUserBadge: React.FC<VerifiedUserBadgeProps> = ({
 
   return (
     <div
-      className={className}
+      className={`zp-verified-badge-card ${className || ''}`}
       style={{
         background: 'linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 100%)',
         border: '1.5px solid #DDD6FE',
@@ -177,6 +177,7 @@ export const VerifiedUserBadge: React.FC<VerifiedUserBadgeProps> = ({
 
       {/* Auto Link Note with Emerald check icon */}
       <div
+        className="zp-hide-mobile-app"
         style={{
           fontSize: '11.5px',
           color: '#7C3AED',

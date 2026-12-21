@@ -110,20 +110,23 @@ export const ProfileDetailsTab: React.FC<ProfileDetailsTabProps> = ({
           style={{
             background: 'linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 100%)',
             borderRadius: '16px',
-            padding: '16px 20px',
+            padding: 'clamp(12px, 3vw, 16px) clamp(12px, 3.5vw, 20px)',
             border: '1.5px solid #E9D5FF',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            gap: '16px',
+            gap: '14px',
+            maxWidth: '100%',
+            boxSizing: 'border-box',
+            overflow: 'hidden',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: '1 1 200px', maxWidth: '100%' }}>
             <div
               style={{
-                width: '64px',
-                height: '64px',
+                width: '56px',
+                height: '56px',
                 borderRadius: '50%',
                 border: '2.5px solid #FFFFFF',
                 boxShadow: '0 4px 14px rgba(124, 58, 237, 0.2)',
@@ -134,15 +137,15 @@ export const ProfileDetailsTab: React.FC<ProfileDetailsTabProps> = ({
               <UserAvatar
                 src={profileImagePreview || currentSavedImage}
                 name={name}
-                size={64}
-                fontSize={26}
+                size={56}
+                fontSize={22}
               />
             </div>
-            <div>
-              <div style={{ fontSize: '16px', fontWeight: 800, color: '#1E1B4B' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ fontSize: '15px', fontWeight: 800, color: '#1E1B4B', wordBreak: 'break-word' }}>
                 {name || 'Your Name'}
               </div>
-              <div style={{ fontSize: '13px', color: '#64748B', marginTop: '2px', fontWeight: 500 }}>
+              <div style={{ fontSize: '12.5px', color: '#64748B', marginTop: '2px', fontWeight: 500, overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
                 {email}
               </div>
             </div>

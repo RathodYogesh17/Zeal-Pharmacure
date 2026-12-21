@@ -122,6 +122,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               {ctaLink && ctaText && (
                 <Link
                   to={ctaLink}
+                  className="zp-faq-helpdesk-btn"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -161,6 +162,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
         )}
 
         <div
+          className="zp-faq-list"
           style={{
             maxWidth: isExecutive ? '920px' : undefined,
             margin: isExecutive ? '0 auto' : undefined,
@@ -174,6 +176,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
             return (
               <div
                 key={(faq as any).id || (faq as any)._id || idx}
+                className={`zp-faq-item ${isOpen ? 'is-open' : ''}`}
                 style={{
                   background: isOpen ? '#FAF5FF' : '#F8FAFC',
                   borderRadius: '14px',
@@ -186,6 +189,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveFaq(isOpen ? null : idx)}
+                  className="zp-faq-question-btn"
                   style={{
                     width: '100%',
                     padding: '18px 22px',
@@ -200,6 +204,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   }}
                 >
                   <span
+                    className="zp-faq-question-text"
                     style={{
                       fontSize: '15px',
                       fontWeight: 700,
@@ -211,6 +216,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   </span>
                   <ChevronDown
                     size={18}
+                    className="zp-faq-chevron"
                     style={{
                       transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                       transition: 'transform 0.2s ease',
@@ -222,6 +228,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
 
                 {isOpen && (
                   <div
+                    className="zp-faq-answer"
                     style={{
                       padding: '0 22px 18px',
                       fontSize: '14px',

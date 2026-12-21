@@ -89,7 +89,7 @@ export const ProductDetailRelated: React.FC<ProductDetailRelatedProps> = ({
   }
 
   return (
-    <div style={{ marginTop: '56px', marginBottom: '40px' }}>
+    <div style={{ marginTop: 'clamp(24px, 5vw, 56px)', marginBottom: 'clamp(16px, 4vw, 40px)' }}>
       <SectionHeader
         badge={`Therapeutic Category: ${categoryName}`}
         badgeIcon={<Layers size={13} />}

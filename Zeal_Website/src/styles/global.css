@@ -471,6 +471,7 @@ img {
   .zp-mobile-hscroll {
     display: flex !important;
     flex-wrap: nowrap !important;
+    align-items: stretch !important;
     overflow-x: auto !important;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -486,6 +487,8 @@ img {
   .zp-mobile-hscroll > * {
     flex: 0 0 clamp(210px, 78%, 270px) !important;
     min-width: 0 !important;
+    height: auto !important;
+    align-self: stretch !important;
     scroll-snap-align: start;
   }
 
@@ -526,8 +529,38 @@ img {
     gap: 8px !important;
   }
 
-  .faq-section-wrap button {
-    padding: 12px 14px !important;
+  .zp-faq-helpdesk-btn {
+    padding: 7px 14px !important;
+    font-size: 11.5px !important;
+    border-radius: 10px !important;
+  }
+
+  .zp-faq-list {
+    gap: 8px !important;
+  }
+
+  .zp-faq-item {
+    border-radius: 11px !important;
+  }
+
+  .zp-faq-question-btn {
+    padding: 11px 12px !important;
+    gap: 8px !important;
+  }
+
+  .zp-faq-question-text {
     font-size: 12.5px !important;
+    line-height: 1.32 !important;
+  }
+
+  .zp-faq-chevron {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  .zp-faq-answer {
+    padding: 8px 12px 11px !important;
+    font-size: 11.5px !important;
+    line-height: 1.48 !important;
   }
 }

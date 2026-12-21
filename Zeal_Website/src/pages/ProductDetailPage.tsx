@@ -466,11 +466,11 @@ export const ProductDetailPage: React.FC = () => {
   const nextProduct = currentIndex >= 0 && currentIndex < siblingList.length - 1 ? siblingList[currentIndex + 1] : siblingList[0];
 
   return (
-    <div style={{ background: '#F8FAFC', minHeight: '100vh', paddingBottom: '90px' }}>
+    <div style={{ background: '#F8FAFC', minHeight: '100vh', paddingBottom: 'clamp(36px, 7vw, 90px)' }}>
       {/* 1. Top Breadcrumbs Bar */}
-      <div style={{ background: '#FFFFFF', borderBottom: '1.5px solid #E2E8F0', padding: '14px 24px' }}>
-        <div style={{ maxWidth: '1360px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#64748B' }}>
+      <div className="zp-product-topbar" style={{ background: '#FFFFFF', borderBottom: '1.5px solid #E2E8F0', padding: 'clamp(8px, 2vw, 14px) clamp(10px, 3vw, 24px)' }}>
+        <div style={{ maxWidth: '1360px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px 12px' }}>
+          <div className="zp-product-topbar-crumbs" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'clamp(11px, 2.8vw, 13px)', color: '#64748B', flexWrap: 'wrap', minWidth: 0 }}>
             <Link to="/" style={{ color: '#64748B', textDecoration: 'none' }}>Home</Link>
             <span>/</span>
             <Link to="/products" style={{ color: '#64748B', textDecoration: 'none' }}>Formulations</Link>
@@ -485,7 +485,7 @@ export const ProductDetailPage: React.FC = () => {
             <strong style={{ color: '#0F172A' }}>{product.name}</strong>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div className="zp-product-topbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <button
               type="button"
               onClick={() => {
@@ -603,7 +603,7 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         {/* 4. FULL WIDTH SECTION 1: Stockist Partnership Promo Banner */}
-        <div style={{ width: '100%', marginBottom: '40px' }}>
+        <div style={{ width: '100%', marginBottom: 'clamp(20px, 4vw, 40px)' }}>
           <ProductDetailPromoBanner
             onClaimMonopoly={openFranchiseModal}
             categoryName={categoryName}
@@ -611,7 +611,7 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         {/* 5. FULL WIDTH SECTION 2: Dynamic Related Formulations */}
-        <div style={{ width: '100%', marginBottom: '40px' }}>
+        <div style={{ width: '100%', marginBottom: 'clamp(20px, 4vw, 40px)' }}>
           <ProductDetailRelated
             currentProduct={product}
             categoryName={categoryName}

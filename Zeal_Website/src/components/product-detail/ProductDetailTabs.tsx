@@ -101,7 +101,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
       <div className="zp-tabs-content-body">
         {/* TAB 1: PHARMACOLOGY, INDICATIONS & SAFETY (3 MERGED SUB-SECTIONS) */}
         {activeTab === 'clinical' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div className="zp-tabs-sections-stack" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             {/* SUB-SECTION 1: PHARMACOLOGY PROFILE */}
             <div
               className="zp-tabs-subcard"
@@ -110,8 +110,9 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 border: '1.5px solid #DDD6FE',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+              <div className="zp-tabs-section-header" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '14px' }}>
                 <span
+                  className="zp-tabs-section-badge"
                   style={{
                     background: 'var(--zp-primary)',
                     color: '#FFFFFF',
@@ -121,6 +122,8 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                     borderRadius: '20px',
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
                   }}
                 >
                   Section 1
@@ -135,7 +138,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                   `${product.name} is a ${categoryName.toLowerCase()} pharmaceutical formulation marketed by Zeal Pharmacure and manufactured through quality-focused third-party manufacturing partners.`}
               </p>
 
-              <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1px solid #E9D5FF' }}>
+              <div className="zp-tabs-inner-box" style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1px solid #E9D5FF' }}>
                 <div
                   className="zp-flex-center"
                   style={{
@@ -190,8 +193,9 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 border: '1.5px solid #A7F3D0',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+              <div className="zp-tabs-section-header" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '14px' }}>
                 <span
+                  className="zp-tabs-section-badge"
                   style={{
                     background: '#059669',
                     color: '#FFFFFF',
@@ -201,6 +205,8 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                     borderRadius: '20px',
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
                   }}
                 >
                   Section 2
@@ -211,7 +217,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
               </div>
 
               {/* How should you use this medication? */}
-              <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1px solid #A7F3D0', marginBottom: '16px' }}>
+              <div className="zp-tabs-inner-box" style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1px solid #A7F3D0', marginBottom: '16px' }}>
                 <div
                   style={{
                     width: '38px',
@@ -286,8 +292,9 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 border: '1.5px solid #FDE68A',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+              <div className="zp-tabs-section-header" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '14px' }}>
                 <span
+                  className="zp-tabs-section-badge"
                   style={{
                     background: '#D97706',
                     color: '#FFFFFF',
@@ -297,6 +304,8 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                     borderRadius: '20px',
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
                   }}
                 >
                   Section 3
@@ -306,7 +315,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
                 </h3>
               </div>
 
-              <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1px solid #FDE68A', marginBottom: '14px' }}>
+              <div className="zp-tabs-inner-box" style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1px solid #FDE68A', marginBottom: '14px' }}>
                 <div
                   style={{
                     width: '38px',

@@ -276,8 +276,8 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
               href={`tel:${helplineClean}`}
               style={{
                 width: '100%',
-                padding: '12px 24px',
-                fontSize: '14px',
+                padding: 'clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 24px)',
+                fontSize: 'clamp(12px, 3.2vw, 14px)',
                 fontWeight: 700,
                 borderRadius: '999px',
                 border: '1.5px solid rgba(255, 255, 255, 0.22)',
@@ -289,8 +289,10 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '9px',
+                textAlign: 'center',
+                gap: '7px',
                 boxSizing: 'border-box',
+                whiteSpace: 'nowrap',
                 transition: 'all 0.2s ease',
               }}
               onMouseEnter={(e) => {

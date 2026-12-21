@@ -543,3 +543,39 @@
     border-radius: 16px !important;
   }
 }
+
+@media (max-width: 560px) {
+  .zp-contact-hero-img-card {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    background: #0F172A;
+    border-radius: 16px;
+  }
+  .zp-contact-hero-img {
+    height: clamp(160px, 48vw, 210px) !important;
+    flex-shrink: 0;
+  }
+  .zp-contact-hero-overlay {
+    display: none;
+  }
+  .zp-contact-hero-depot-badge {
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    font-size: 10px;
+    max-width: calc(100% - 20px);
+  }
+  .zp-contact-hero-depot-info {
+    position: static !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: #0F172A !important;
+    backdrop-filter: none !important;
+    padding: 12px !important;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

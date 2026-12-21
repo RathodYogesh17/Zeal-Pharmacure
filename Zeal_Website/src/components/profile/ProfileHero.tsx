@@ -51,8 +51,8 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
       style={{
         position: 'relative',
         background: 'linear-gradient(135deg, #13092D 0%, #240E54 35%, #3B1278 70%, #5B21B6 100%)',
-        borderRadius: '24px',
-        padding: '38px 34px',
+        borderRadius: 'clamp(16px, 3vw, 24px)',
+        padding: 'clamp(18px, 4vw, 38px) clamp(14px, 3.5vw, 34px)',
         color: '#FFFFFF',
         boxShadow: '0 20px 45px -10px rgba(30, 10, 70, 0.45), 0 0 0 1px rgba(168, 85, 247, 0.2)',
         marginBottom: '26px',
@@ -278,20 +278,22 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
               background: '#FFFFFF',
               color: '#4C1D95',
               border: 'none',
-              padding: '11px 20px',
+              padding: '10px 16px',
               borderRadius: '12px',
-              fontSize: '13px',
+              fontSize: 'clamp(11.5px, 3vw, 13px)',
               fontWeight: 800,
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
+              justifyContent: 'center',
+              gap: '7px',
+              whiteSpace: 'nowrap',
               boxShadow: '0 6px 18px rgba(0, 0, 0, 0.22)',
               transition: 'all 0.2s ease',
             }}
           >
-            <Sparkles size={15} color="#7C3AED" />
-            <span>Apply for Stockists / Distribution</span>
+            <Sparkles size={14} color="#7C3AED" />
+            <span>Apply for Stockist / Distributor</span>
           </button>
 
           <button

@@ -106,7 +106,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', minWidth: 0, width: '100%' }}>
+    <div className="zp-product-info-col" style={{ display: 'flex', flexDirection: 'column', gap: '18px', minWidth: 0, width: '100%' }}>
       {/* 1. Header Badges & Product Title */}
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
@@ -135,6 +135,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           )}
 
           <span
+            className="zp-hide-mobile-app"
             style={{
               background: '#EFF6FF',
               color: '#1D4ED8',
@@ -260,6 +261,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
 
       {/* 3. Key Bullet Highlights (as seen in photo) */}
       <div
+        className="zp-pd-highlights-box"
         style={{
           background: '#F8FAFC',
           borderRadius: '12px',
@@ -346,7 +348,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             Selected: {selectedVolume}
           </span>
         </div>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div className="zp-pd-volume-grid" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           {VOLUME_OPTIONS.map((vol) => {
             const isSelected = selectedVolume === vol;
             return (
@@ -439,7 +441,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         </div>
 
         {/* Distinction Row: Stockist / Distributor vs Individual Product Enquiry + Dossier + Bulk Basket */}
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+        <div className="zp-pd-secondary-actions" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <button
             type="button"
             onClick={onStockistEnquiry}
@@ -511,6 +513,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             <FileText size={14} />
             <span>Product Visual Aid</span>
             <span
+              className="zp-hide-mobile-app"
               style={{
                 background: '#EDE9FE',
                 color: '#6D28D9',

@@ -370,9 +370,10 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                   border: `1.5px solid ${card.border}`,
                 }}
               >
-                <div style={{ zIndex: 2, flex: 1, minWidth: 0, paddingRight: '4px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'space-between', height: '100%' }}>
-                  <div>
+                <div className="zp-hero-promo-info" style={{ zIndex: 2, flex: 1, minWidth: 0, paddingRight: '4px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'space-between', height: '100%' }}>
+                  <div style={{ width: '100%', minWidth: 0 }}>
                     <span
+                      className="zp-hero-promo-tag"
                       style={{
                         display: 'inline-block',
                         marginBottom: '6px',
@@ -395,6 +396,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                   </div>
                   <button
                     type="button"
+                    className="zp-hero-promo-btn"
                     onClick={() => handleEnquireCard(card.product)}
                     style={{
                       background: 'none',
@@ -414,7 +416,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
                     <ArrowRight size={12} />
                   </button>
                 </div>
-                <div style={{
+                <div className="zp-hero-promo-img-box" style={{
                   width: 'clamp(74px, 22vw, 94px)',
                   height: 'clamp(74px, 22vw, 94px)',
                   flexShrink: 0,

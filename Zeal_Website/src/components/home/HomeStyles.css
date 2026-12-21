@@ -597,13 +597,17 @@
 .zp-home-wide-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 12px 24px;
   border-radius: 999px;
   color: #FFFFFF;
-  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-family: var(--font-heading, 'Outfit', sans-serif) !important;
   font-size: 13.5px;
   font-weight: 800;
+  line-height: 1.2;
+  min-height: 42px;
+  box-sizing: border-box;
   border: none;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -979,11 +983,31 @@
     border-radius: 16px;
   }
   .zp-home-visual-media {
-    height: 140px;
+    height: auto !important;
+    padding-top: clamp(145px, 44vw, 190px);
     border-radius: 12px;
+    background: #0F172A;
+  }
+  .zp-home-card-img {
+    height: clamp(145px, 44vw, 190px) !important;
+    bottom: auto !important;
+  }
+  .zp-home-visual-overlay {
+    display: none;
+  }
+  .zp-home-visual-bottom-bar {
+    position: relative !important;
+    inset: auto !important;
+    border-radius: 0 0 12px 12px !important;
+    border: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: #0F172A !important;
+    backdrop-filter: none !important;
+    padding: 10px 12px !important;
+    box-shadow: none !important;
   }
   .zp-home-visual-bottom-title {
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .zp-home-visual-play-btn {
     padding: 4px 9px;
@@ -1059,27 +1083,65 @@
   }
   .zp-home-wide-card {
     padding: 14px 12px;
-    min-height: 0;
-    border-radius: 14px;
+    min-height: 175px;
+    border-radius: 16px;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
   }
   .zp-home-wide-badge {
-    font-size: 9.5px;
-    padding: 3px 9px;
-    margin-bottom: 6px;
+    font-size: 8.5px;
+    letter-spacing: 0.4px;
+    height: 22px;
+    padding: 0 9px;
+    margin-bottom: 8px;
+    width: fit-content;
+    max-width: 100%;
+    align-self: flex-start;
+    border-radius: 999px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zp-home-wide-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1 1 auto;
+    height: 100%;
+    max-width: 100%;
+    width: 100%;
   }
   .zp-home-wide-title {
-    font-size: 15px;
-    margin-bottom: 4px;
-  }
-  .zp-home-wide-desc {
-    font-size: 11.5px;
-    line-height: 1.4;
-    margin-bottom: 10px;
+    font-size: 15.5px;
+    line-height: 1.25;
+    min-height: 39px;
+    margin-bottom: 5px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+  .zp-home-wide-desc {
+    font-size: 11.5px;
+    line-height: 1.42;
+    min-height: 33px;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .zp-home-wide-btn {
+    margin-top: auto;
+    width: 100% !important;
+    min-height: 38px !important;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
   }
   .zp-home-testimonials-section {
     padding: 24px 0 !important;

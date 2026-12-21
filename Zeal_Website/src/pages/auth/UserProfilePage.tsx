@@ -297,7 +297,7 @@ export const UserProfilePage: React.FC = () => {
         </div>
 
         {/* === MAIN CONTENT WITH MODULAR TABS === */}
-        <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'start' }}>
+        <div className="zp-profile-layout" style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'start' }}>
           {/* Sidebar Navigation */}
           <ProfileSidebar
             activeTab={activeTab}
@@ -307,7 +307,7 @@ export const UserProfilePage: React.FC = () => {
           />
 
           {/* Tab Content Panels */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             {activeTab === 'profile' && (
               <ProfileDetailsTab
                 userRole={user.role}

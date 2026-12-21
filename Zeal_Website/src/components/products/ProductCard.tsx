@@ -161,7 +161,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {product.composition || product.genericName || 'Active Pharmaceutical Formulation'}
         </p>
 
-        <div style={{ marginBottom: '10px' }}>
+        <div className="zp-product-details-wrap zp-hide-mobile-app" style={{ marginBottom: '10px' }}>
           <button
             type="button"
             onClick={() => openDetails(product)}
@@ -180,11 +180,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               ? `₹${product.mrp.toLocaleString('en-IN')}`
               : 'On Request'}
           </span>
+          <span className="zp-product-inline-pack" title={packDisplay}>
+            {packDisplay}
+          </span>
         </div>
 
         {/* Packaging Specification & Real Stock Status row */}
         <div className="zp-product-pack-row">
           <span
+            className="zp-product-pack-text"
             title={packDisplay}
             style={{
               color: '#334155',
@@ -198,6 +202,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {packDisplay}
           </span>
           <span
+            className="zp-product-stock-pill"
             style={{
               color: stockInfo.textColor,
               background: stockInfo.badgeBg,
