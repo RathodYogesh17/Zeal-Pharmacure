@@ -112,11 +112,18 @@ export const CustomRoleDropdown: React.FC = () => {
             padding: 5px !important;
           }
         }
+        @media (max-width: 450px) {
+          .role-sim-menu {
+            right: -54px !important;
+            width: min(250px, calc(100vw - 20px)) !important;
+          }
+        }
       `}</style>
 
       {/* Floating Dropdown Menu */}
       {isOpen && (
         <div
+          className="role-sim-menu"
           style={{
             position: 'absolute',
             top: 'calc(100% + 8px)',

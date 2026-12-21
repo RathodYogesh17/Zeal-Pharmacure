@@ -202,6 +202,7 @@ export const StatusChangeConfirmModal: React.FC<StatusChangeConfirmModalProps> =
 
   return (
     <div
+      className="admin-modal-overlay"
       style={{
         position: 'fixed',
         top: 0,
@@ -222,6 +223,7 @@ export const StatusChangeConfirmModal: React.FC<StatusChangeConfirmModalProps> =
       }}
     >
       <div
+        className="admin-modal-dialog"
         style={{
           background: '#FFFFFF',
           borderRadius: '20px',
@@ -237,6 +239,7 @@ export const StatusChangeConfirmModal: React.FC<StatusChangeConfirmModalProps> =
       >
         {/* Header */}
         <div
+          className="admin-modal-hdr"
           style={{
             padding: '20px 24px',
             borderBottom: '1.5px solid #F1F5F9',
@@ -295,6 +298,7 @@ export const StatusChangeConfirmModal: React.FC<StatusChangeConfirmModalProps> =
 
         {/* Scrollable Body */}
         <div
+          className="admin-modal-body"
           style={{
             padding: '20px 24px',
             overflowY: 'auto',
@@ -512,6 +516,7 @@ export const StatusChangeConfirmModal: React.FC<StatusChangeConfirmModalProps> =
 
         {/* Footer Actions */}
         <div
+          className="admin-modal-ftr"
           style={{
             padding: '16px 24px',
             borderTop: '1.5px solid #F1F5F9',

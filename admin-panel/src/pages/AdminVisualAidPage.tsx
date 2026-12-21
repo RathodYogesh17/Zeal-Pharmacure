@@ -51,9 +51,41 @@ export const AdminVisualAidPage: React.FC = () => {
     targetAudience: 'HCP',
   });
 
-  // Preview & Zoom controls
-  const [zoomScale, setZoomScale] = useState<number>(0.85);
+  // Responsive viewport & auto-fit A4 zoom
+  const [isMobileStudio, setIsMobileStudio] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 960 : false
+  );
+  const [mobileStudioTab, setMobileStudioTab] = useState<'preview' | 'controls'>('preview');
+  const [zoomScale, setZoomScale] = useState<number>(() => {
+    if (typeof window === 'undefined') return 0.85;
+    if (window.innerWidth <= 960) {
+      const availW = Math.max(240, window.innerWidth - 36);
+      return Number(Math.min(0.9, Math.max(0.32, availW / 794)).toFixed(3));
+    }
+    return 0.85;
+  });
   const [activePreviewPage, setActivePreviewPage] = useState<number>(0); // 0 = all pages
+
+  const computeAutoFitScale = () => {
+    if (typeof window === 'undefined') return 0.85;
+    if (window.innerWidth <= 960) {
+      const availW = Math.max(240, window.innerWidth - 36);
+      return Number(Math.min(0.9, Math.max(0.32, availW / 794)).toFixed(3));
+    }
+    return 0.85;
+  };
+
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 960;
+      setIsMobileStudio(mobile);
+      if (mobile) {
+        setZoomScale(computeAutoFitScale());
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // 1. Fetch available products from MongoDB
   useEffect(() => {
@@ -159,93 +191,80 @@ export const AdminVisualAidPage: React.FC = () => {
   const isSinglePageForced = config.pageLayout === 'single';
   const totalPages = isSinglePageForced ? 1 : 2;
 
+  const hasGalleryAngles = Boolean(
+    config.showAngleGallery &&
+    Array.isArray(selectedProduct?.mediaGallery) &&
+    selectedProduct.mediaGallery.filter((m) => Boolean(typeof m === 'string' ? m.trim() : m?.url)).length > 0
+  );
+  const docTotalPages = config.pageLayout === 'single'
+    ? 1
+    : config.pageLayout === 'multi'
+    ? 2
+    : (hasGalleryAngles || hasClinicalEssays)
+    ? 2
+    : 1;
+  const renderedPageCount =
+    activePreviewPage === 0 ? docTotalPages : 1;
+
+  // Exact pixel footprint of A4 (210mm x 297mm = 793.7px x 1122.5px) at current zoomScale
+  const A4_PX_W = 794;
+  const A4_PX_H = 1123;
+  const scaledW = Math.round(A4_PX_W * zoomScale);
+  const scaledH = Math.round((A4_PX_H * renderedPageCount + (renderedPageCount > 1 ? 32 : 0)) * zoomScale);
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 64px)', background: '#F8FAFC' }}>
+    <div className="zp-va-studio-shell">
       {/* =========================================================================
           TOP TOOLBAR: CONTROLS & ACTIONS
           ========================================================================= */}
-      <div
-        className="no-print zp-va-toolbar"
-        style={{
-          background: '#FFFFFF',
-          borderBottom: '1px solid #E2E8F0',
-          padding: '10px 20px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '12px',
-          zIndex: 10,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <Link
-            to="/admin/products"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '6px 10px',
-              borderRadius: '6px',
-              background: '#F1F5F9',
-              color: '#475569',
-              fontSize: '12.5px',
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
+      <div className="no-print zp-va-toolbar">
+        <div className="zp-va-toolbar-left">
+          <Link to="/admin/products" className="zp-va-back-btn">
             <ArrowLeft size={14} />
             <span>Products</span>
           </Link>
 
-          <div style={{ height: '20px', width: '1px', background: '#E2E8F0' }} />
+          <div className="zp-va-toolbar-divider" />
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="zp-va-brand-title">
             <span
               style={{
-                width: '10px',
-                height: '10px',
+                width: '9px',
+                height: '9px',
                 borderRadius: '50%',
                 background: currentTheme.primary,
+                flexShrink: 0,
               }}
             />
-            <h2 style={{ fontSize: '15px', fontWeight: 900, color: '#0F172A', margin: 0 }}>
-              Pharmaceutical Visual Aid Studio
-            </h2>
-            <span
-              style={{
-                background: '#EEF2FF',
-                color: '#4F46E5',
-                fontSize: '10px',
-                fontWeight: 800,
-                padding: '2px 8px',
-                borderRadius: '999px',
-              }}
-            >
-              MNC Detailing Engine
-            </span>
+            <h2>Visual Aid Studio</h2>
+            <span className="zp-va-mnc-pill">MNC Detailing Engine</span>
           </div>
         </div>
 
-        {/* Action Buttons: Print, Download, Zoom */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {/* Action Buttons: Print, Page Switcher, Zoom */}
+        <div className="zp-va-toolbar-actions">
           {/* Zoom Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', background: '#F1F5F9', borderRadius: '8px', padding: '2px' }}>
+          <div className="zp-va-pill-group">
             <button
               type="button"
-              onClick={() => setZoomScale((prev) => Math.max(0.5, prev - 0.1))}
-              style={{ border: 'none', background: 'transparent', padding: '5px 8px', cursor: 'pointer', color: '#475569' }}
+              onClick={() => setZoomScale((prev) => Number(Math.max(0.28, prev - 0.08).toFixed(3)))}
+              className="zp-va-icon-btn"
               title="Zoom Out"
             >
               <ZoomOut size={14} />
             </button>
-            <span style={{ fontSize: '11px', fontWeight: 800, color: '#334155', minWidth: '40px', textAlign: 'center' }}>
-              {Math.round(zoomScale * 100)}%
-            </span>
             <button
               type="button"
-              onClick={() => setZoomScale((prev) => Math.min(1.3, prev + 0.1))}
-              style={{ border: 'none', background: 'transparent', padding: '5px 8px', cursor: 'pointer', color: '#475569' }}
+              onClick={() => setZoomScale(computeAutoFitScale())}
+              className="zp-va-zoom-readout"
+              title="Fit to Screen"
+            >
+              {Math.round(zoomScale * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoomScale((prev) => Number(Math.min(1.3, prev + 0.08).toFixed(3)))}
+              className="zp-va-icon-btn"
               title="Zoom In"
             >
               <ZoomIn size={14} />
@@ -253,24 +272,25 @@ export const AdminVisualAidPage: React.FC = () => {
           </div>
 
           {/* Page Switcher */}
-          <div style={{ display: 'flex', gap: '4px', background: '#F1F5F9', padding: '2px', borderRadius: '8px' }}>
+          <div className="zp-va-pill-group zp-va-page-tabs">
             {totalPages === 1 ? (
               <span
                 style={{
                   fontSize: '11px',
                   fontWeight: 800,
-                  padding: '4px 12px',
+                  padding: '4px 10px',
                   color: currentTheme.primary,
                   background: '#FFFFFF',
                   borderRadius: '6px',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+                  whiteSpace: 'nowrap',
                 }}
               >
-                1-Page Master Dossier (Auto-Fit)
+                1-Page Master
               </span>
             ) : (
               [
-                { id: 0, label: 'All Pages' },
+                { id: 0, label: 'All' },
                 { id: 1, label: 'Page 1' },
                 { id: 2, label: 'Page 2' },
               ].map((p) => (
@@ -278,17 +298,7 @@ export const AdminVisualAidPage: React.FC = () => {
                   key={p.id}
                   type="button"
                   onClick={() => setActivePreviewPage(p.id)}
-                  style={{
-                    border: 'none',
-                    background: activePreviewPage === p.id ? '#FFFFFF' : 'transparent',
-                    color: activePreviewPage === p.id ? '#0F172A' : '#64748B',
-                    boxShadow: activePreviewPage === p.id ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    padding: '4px 10px',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                  }}
+                  className={`zp-va-page-btn ${activePreviewPage === p.id ? 'active' : ''}`}
                 >
                   {p.label}
                 </button>
@@ -296,28 +306,45 @@ export const AdminVisualAidPage: React.FC = () => {
             )}
           </div>
 
-          {/* Direct Print A4 / Save as PDF (Native Vector Quality - 100% Match) */}
+          {/* Direct Print A4 / Save as PDF */}
           <button
             type="button"
             onClick={handlePrint}
-            title="Saves as high-resolution vector PDF using Chrome's native engine (100% exact design match)"
+            className="zp-va-print-btn"
+            title="Saves as high-resolution vector PDF using Chrome's native engine"
             style={{
               background: currentTheme.primary,
-              color: '#FFFFFF',
-              border: 'none',
-              borderRadius: '8px',
-              padding: '7px 18px',
-              fontSize: '12.5px',
-              fontWeight: 800,
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
               boxShadow: `0 2px 8px ${currentTheme.primary}40`,
             }}
           >
             <Printer size={15} />
-            <span>Save as PDF / Print</span>
+            <span>Save PDF / Print</span>
+          </button>
+        </div>
+
+        {/* Mobile Mode Switcher (Live A4 Preview vs Customize Studio) */}
+        <div className="zp-va-mobile-switcher" role="tablist" aria-label="Visual Aid View Mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileStudioTab === 'preview'}
+            onClick={() => setMobileStudioTab('preview')}
+            className={`zp-va-mobile-tab ${mobileStudioTab === 'preview' ? 'active' : ''}`}
+            style={mobileStudioTab === 'preview' ? { background: currentTheme.primary, color: '#FFFFFF' } : undefined}
+          >
+            <Eye size={14} />
+            <span>Live A4 Preview</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileStudioTab === 'controls'}
+            onClick={() => setMobileStudioTab('controls')}
+            className={`zp-va-mobile-tab ${mobileStudioTab === 'controls' ? 'active' : ''}`}
+            style={mobileStudioTab === 'controls' ? { background: currentTheme.primary, color: '#FFFFFF' } : undefined}
+          >
+            <Sliders size={14} />
+            <span>Customize ({selectedProduct?.name ? selectedProduct.name.slice(0, 12) : 'Setup'})</span>
           </button>
         </div>
       </div>
@@ -325,21 +352,10 @@ export const AdminVisualAidPage: React.FC = () => {
       {/* =========================================================================
           MAIN 2-COLUMN WORKSPACE: LEFT CONTROLS + RIGHT A4 LIVE CANVAS
           ========================================================================= */}
-      <div style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
-        {/* LEFT COLUMN: STUDIO CUSTOMIZER CONTROLS (360px) */}
+      <div className="zp-va-workspace">
+        {/* LEFT COLUMN: STUDIO CUSTOMIZER CONTROLS */}
         <div
-          className="no-print zp-va-sidebar-controls"
-          style={{
-            width: '360px',
-            flexShrink: 0,
-            background: '#FFFFFF',
-            borderRight: '1px solid #E2E8F0',
-            overflowY: 'auto',
-            padding: '20px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '18px',
-          }}
+          className={`no-print zp-va-sidebar-controls ${isMobileStudio && mobileStudioTab !== 'controls' ? 'zp-va-mobile-hidden' : ''}`}
         >
           {/* 1. PRODUCT SELECTOR (from MongoDB) */}
           <div>
@@ -579,46 +595,80 @@ export const AdminVisualAidPage: React.FC = () => {
             </div>
             Visual aid adjustments are generated in real-time. Original MongoDB product records remain 100% protected and unmodified.
           </div>
+
+          {isMobileStudio && (
+            <button
+              type="button"
+              onClick={() => setMobileStudioTab('preview')}
+              style={{
+                width: '100%',
+                padding: '11px 16px',
+                borderRadius: '10px',
+                border: 'none',
+                background: currentTheme.primary,
+                color: '#FFFFFF',
+                fontWeight: 800,
+                fontSize: '13px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                cursor: 'pointer',
+                boxShadow: `0 4px 12px ${currentTheme.primary}35`,
+              }}
+            >
+              <Eye size={15} />
+              <span>Apply &amp; View A4 Preview</span>
+            </button>
+          )}
         </div>
 
         {/* RIGHT COLUMN: INTERACTIVE A4 LIVE PREVIEW CANVAS */}
         <div
-          className="zp-va-preview-viewport"
-          style={{
-            flex: 1,
-            overflowY: 'auto',
-          }}
+          className={`zp-va-preview-viewport ${isMobileStudio && mobileStudioTab !== 'preview' ? 'zp-va-mobile-hidden' : ''}`}
         >
           {loadingProduct ? (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '400px', color: '#FFFFFF' }}>
-              <Loader2 size={36} className="animate-spin" style={{ color: '#A78BFA', marginBottom: '12px' }} />
-              <div style={{ fontSize: '16px', fontWeight: 800 }}>Generating A4 Clinical Dossier...</div>
-              <div style={{ fontSize: '12px', color: '#94A3B8' }}>Compiling high-resolution packshot and monograph</div>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '300px', color: '#FFFFFF', textAlign: 'center' }}>
+              <Loader2 size={32} className="animate-spin" style={{ color: '#A78BFA', marginBottom: '12px' }} />
+              <div style={{ fontSize: '14.5px', fontWeight: 800 }}>Generating A4 Clinical Dossier...</div>
+              <div style={{ fontSize: '11.5px', color: '#94A3B8', marginTop: '4px' }}>Compiling high-resolution packshot and monograph</div>
             </div>
           ) : !selectedProduct ? (
-            <div style={{ padding: '60px 20px', textAlign: 'center', color: '#94A3B8' }}>
-              <Package size={48} style={{ margin: '0 auto 12px auto', opacity: 0.5 }} />
-              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#FFFFFF', marginBottom: '4px' }}>
+            <div style={{ padding: '40px 16px', textAlign: 'center', color: '#94A3B8' }}>
+              <Package size={42} style={{ margin: '0 auto 12px auto', opacity: 0.5 }} />
+              <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#FFFFFF', marginBottom: '4px' }}>
                 Select a formulation to view its Visual Aid
               </h3>
-              <p style={{ fontSize: '13px' }}>
-                Choose any active product from the left selector panel.
+              <p style={{ fontSize: '12.5px' }}>
+                Choose any active product from the Customize panel.
               </p>
             </div>
           ) : (
-            <div
-              style={{
-                transform: `scale(${zoomScale})`,
-                transformOrigin: 'top center',
-                transition: 'transform 0.15s ease',
-              }}
-            >
-              <VisualAidDocument
-                product={selectedProduct}
-                config={config}
-                categoryName={categoryName}
-                previewPage={activePreviewPage}
-              />
+            <div className="zp-va-canvas-scroll">
+              <div
+                className="zp-va-scaled-frame"
+                style={{
+                  width: `${scaledW}px`,
+                  height: `${scaledH}px`,
+                }}
+              >
+                <div
+                  className="zp-va-scaled-inner"
+                  style={{
+                    width: `${A4_PX_W}px`,
+                    transform: `scale(${zoomScale})`,
+                    transformOrigin: 'top left',
+                    transition: 'transform 0.15s ease',
+                  }}
+                >
+                  <VisualAidDocument
+                    product={selectedProduct}
+                    config={config}
+                    categoryName={categoryName}
+                    previewPage={activePreviewPage}
+                  />
+                </div>
+              </div>
             </div>
           )}
         </div>

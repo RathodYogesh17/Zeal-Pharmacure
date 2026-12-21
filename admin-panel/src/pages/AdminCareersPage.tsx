@@ -489,12 +489,12 @@ export const AdminCareersPage: React.FC = () => {
   const paginatedReviews = dateFilteredReviews.slice((reviewPage - 1) * reviewPageSize, reviewPage * reviewPageSize);
 
   return (
-    <div>
+    <div style={{ maxWidth: '100%', overflowX: 'hidden' }}>
       {/* Top Header */}
       <div className="page-header">
         <div>
           <h1 className="admin-page-title">Careers, Recruitment &amp; Review Management</h1>
-          <p className="admin-page-subtitle">
+          <p className="admin-hide-mobile admin-page-subtitle">
             Publish open job vacancies, review candidate resumes, and moderate doctor/user testimonials.
           </p>
         </div>
@@ -549,11 +549,12 @@ export const AdminCareersPage: React.FC = () => {
                 className="admin-search-input"
               />
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <div style={{ width: '180px' }}>
+            <div className="admin-mobile-2col" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', width: '100%', minWidth: 0 }}>
+              <div style={{ flex: '1 1 140px', minWidth: 0 }}>
                 <ThemeSelect
                   value={appStatusFilter}
                   onChange={(e) => { setAppStatusFilter(e.target.value); setAppPage(1); }}
+                  style={{ width: '100%' }}
                   options={[
                     { value: 'ALL', label: 'All Statuses' },
                     { value: 'NEW', label: 'New Candidate' },
@@ -564,7 +565,9 @@ export const AdminCareersPage: React.FC = () => {
                   ]}
                 />
               </div>
-              <DateFilterSelect value={appDateFilter} onChange={(df) => { setAppDateFilter(df); setAppPage(1); }} />
+              <div style={{ minWidth: 0, flex: '0 0 auto' }}>
+                <DateFilterSelect value={appDateFilter} onChange={(df) => { setAppDateFilter(df); setAppPage(1); }} style={{ width: '100%' }} />
+              </div>
             </div>
           </div>
 
@@ -590,6 +593,7 @@ export const AdminCareersPage: React.FC = () => {
               {paginatedApps.map((app) => (
                 <div
                   key={app._id}
+                  className="admin-card"
                   style={{
                     background: '#FFFFFF',
                     borderRadius: '16px',
@@ -598,27 +602,28 @@ export const AdminCareersPage: React.FC = () => {
                     boxShadow: '0 2px 6px rgba(15, 23, 42, 0.03)',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', marginBottom: '14px' }}>
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                  <div className="admin-career-top" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', marginBottom: '14px' }}>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
                         <span className="badge badge-purple">{app.positionAppliedFor || 'General Application'}</span>
-                        <span style={{ fontSize: '12px', color: '#94A3B8' }}>
+                        <span style={{ fontSize: '11.5px', color: '#94A3B8' }}>
                           Applied: {app.createdAt ? new Date(app.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent'}
                           {app.updatedAt && app.updatedAt !== app.createdAt ? ` · Updated: ${new Date(app.updatedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}
                         </span>
                       </div>
-                      <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A' }}>
+                      <h3 className="admin-career-title" style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A' }}>
                         {app.fullName}
                       </h3>
                     </div>
 
                     {/* Status Dropdown */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>Status:</span>
-                      <div style={{ width: '170px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', maxWidth: '100%', flexShrink: 0 }}>
+                      <span className="admin-hide-mobile" style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>Status:</span>
+                      <div className="admin-career-status-box" style={{ width: '170px', maxWidth: '100%', minWidth: 0 }}>
                         <ThemeSelect
                           value={app.status || 'NEW'}
                           onChange={(e) => handleStatusChange(app._id, e.target.value)}
+                          style={{ width: '100%' }}
                           options={[
                             { value: 'NEW', label: 'New Candidate' },
                             { value: 'REVIEWING', label: 'Reviewing Profile' },
@@ -631,20 +636,20 @@ export const AdminCareersPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', fontSize: '13px', color: '#475569', marginBottom: '16px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Phone size={14} style={{ color: '#6828DC' }} />
-                      <span>{app.phone}</span>
+                  <div className="admin-career-meta-grid" style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', fontSize: '13px', color: '#475569', marginBottom: '16px' }}>
+                    <div className="admin-career-meta-cell" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <Phone size={13} style={{ color: '#6828DC', flexShrink: 0 }} />
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{app.phone}</span>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Mail size={14} style={{ color: '#6828DC' }} />
-                      <span>{app.email}</span>
+                    <div className="admin-career-meta-cell" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <Mail size={13} style={{ color: '#6828DC', flexShrink: 0 }} />
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', wordBreak: 'break-all' }}>{app.email}</span>
                     </div>
-                    <div>
-                      <strong>Experience:</strong> {app.totalExperienceYears || 'Fresher'}
+                    <div className="admin-career-meta-cell">
+                      <strong>Exp:</strong> {app.totalExperienceYears || 'Fresher'}
                     </div>
-                    <div>
-                      <strong>Qualification:</strong> {app.qualification || 'Pharmacy Graduate'}
+                    <div className="admin-career-meta-cell">
+                      <strong>Qual:</strong> {app.qualification || 'Pharmacy Graduate'}
                     </div>
                   </div>
 
@@ -702,8 +707,8 @@ export const AdminCareersPage: React.FC = () => {
                   )}
 
                   {/* Actions Row */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', paddingTop: '12px', borderTop: '1px solid #F1F5F9' }}>
-                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <div className="admin-career-actions" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', paddingTop: '12px', borderTop: '1px solid #F1F5F9' }}>
+                    <div className="admin-career-actions-btns" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                       <button
                         type="button"
                         onClick={() => setViewCandidateModal(app)}
@@ -816,6 +821,7 @@ export const AdminCareersPage: React.FC = () => {
 
                     <button
                       type="button"
+                      className="admin-career-delete-btn"
                       onClick={() => handleDeleteApplication(app._id, app.fullName)}
                       style={{
                         fontSize: '12px',
@@ -868,20 +874,23 @@ export const AdminCareersPage: React.FC = () => {
                 className="admin-search-input"
               />
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <div style={{ width: '290px' }}>
+            <div className="admin-mobile-2col" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', width: '100%', minWidth: 0 }}>
+              <div style={{ flex: '1 1 200px', minWidth: 0 }}>
                 <ThemeSelect
                   searchable
                   placeholder="Filter by Position..."
                   value={jobRoleFilter}
                   onChange={(e) => { setJobRoleFilter(e.target.value); setJobPage(1); }}
+                  style={{ width: '100%' }}
                   options={[
                     { value: 'ALL', label: 'All 16 Positions / Roles' },
                     ...CAREER_ROLE_PRESETS.map((p) => ({ value: p.title, label: p.title })),
                   ]}
                 />
               </div>
-              <DateFilterSelect value={jobDateFilter} onChange={(df) => { setJobDateFilter(df); setJobPage(1); }} />
+              <div style={{ minWidth: 0, flex: '0 0 auto' }}>
+                <DateFilterSelect value={jobDateFilter} onChange={(df) => { setJobDateFilter(df); setJobPage(1); }} style={{ width: '100%' }} />
+              </div>
             </div>
           </div>
 
@@ -918,6 +927,7 @@ export const AdminCareersPage: React.FC = () => {
                   return (
                     <div
                       key={job._id}
+                      className="admin-card"
                       style={{
                         background: '#FFFFFF',
                         borderRadius: '16px',
@@ -937,6 +947,7 @@ export const AdminCareersPage: React.FC = () => {
                     >
                       {/* Top Row: Department Badge + Date on Left, Status Dropdown on Right */}
                       <div
+                        className="admin-career-top"
                         style={{
                           display: 'flex',
                           alignItems: 'center',
@@ -946,34 +957,36 @@ export const AdminCareersPage: React.FC = () => {
                           marginBottom: '8px',
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', flex: 1, minWidth: 0 }}>
                           <span
                             style={{
                               background: '#EDE9FE',
                               color: '#6828DC',
-                              padding: '4px 12px',
+                              padding: '3px 10px',
                               borderRadius: '999px',
-                              fontSize: '12px',
+                              fontSize: '11.5px',
                               fontWeight: 700,
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '5px',
+                              maxWidth: '100%',
                             }}
                           >
                             {job.department}
                           </span>
-                          <span style={{ fontSize: '12px', color: '#94A3B8' }}>
+                          <span style={{ fontSize: '11.5px', color: '#94A3B8' }}>
                             Created: {job.createdAt ? new Date(job.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '29 Sept 2026'}
                           </span>
                         </div>
 
                         {/* Status Dropdown */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>Status:</span>
-                          <div style={{ width: '150px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                          <span className="admin-hide-mobile" style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>Status:</span>
+                          <div className="admin-career-status-box-sm" style={{ width: '150px', minWidth: 0 }}>
                             <ThemeSelect
                               value={job.status || 'OPEN'}
                               onChange={() => handleToggleJobStatus(job)}
+                              style={{ width: '100%' }}
                               options={[
                                 { value: 'OPEN', label: 'OPEN' },
                                 { value: 'CLOSED', label: 'CLOSED' },
@@ -985,6 +998,7 @@ export const AdminCareersPage: React.FC = () => {
 
                       {/* Second Row: Big Bold Title */}
                       <h3
+                        className="admin-career-title"
                         style={{
                           fontSize: '18px',
                           fontWeight: 800,
@@ -999,8 +1013,9 @@ export const AdminCareersPage: React.FC = () => {
                         {job.title}
                       </h3>
 
-                      {/* Third Row: Inline Details (Exact same layout as screenshot) */}
+                      {/* Third Row: Structured Details Grid */}
                       <div
+                        className="admin-career-meta-grid"
                         style={{
                           display: 'flex',
                           alignItems: 'center',
@@ -1012,21 +1027,22 @@ export const AdminCareersPage: React.FC = () => {
                         }}
                       >
                         {job.salaryRange && (
-                          <div>
+                          <div className="admin-career-meta-cell">
                             <strong style={{ color: '#0F172A' }}>Salary:</strong>{' '}
                             <span style={{ color: '#059669', fontWeight: 700 }}>{job.salaryRange}</span>
                           </div>
                         )}
 
-                        <div>
-                          <strong style={{ color: '#0F172A' }}>Openings:</strong> {job.openingsCount || 1} Vaca
+                        <div className="admin-career-meta-cell">
+                          <strong style={{ color: '#0F172A' }}>Openings:</strong>{' '}
+                          {(job.openingsCount || 1) === 1 ? '1 Vacancy' : `${job.openingsCount} Vacancies`}
                         </div>
 
-                        <div>
+                        <div className="admin-career-meta-cell">
                           <strong style={{ color: '#0F172A' }}>Job Type:</strong> {jobTypeLabel}
                         </div>
 
-                        <div>
+                        <div className="admin-career-meta-cell">
                           <strong style={{ color: '#0F172A' }}>Experience:</strong> {job.experienceRequired || '1 - 3 Years'}
                         </div>
 
@@ -1040,6 +1056,7 @@ export const AdminCareersPage: React.FC = () => {
                               borderRadius: '6px',
                               fontSize: '11px',
                               fontWeight: 800,
+                              justifySelf: 'start',
                             }}
                           >
                             ★ Featured
@@ -1047,8 +1064,9 @@ export const AdminCareersPage: React.FC = () => {
                         )}
                       </div>
 
-                      {/* Bottom Row / Actions (Schedule/Note style on left, Delete on right) */}
+                      {/* Bottom Row / Actions */}
                       <div
+                        className="admin-career-actions"
                         style={{
                           display: 'flex',
                           alignItems: 'center',
@@ -1060,7 +1078,7 @@ export const AdminCareersPage: React.FC = () => {
                         }}
                       >
                         {/* Left Action Buttons: View Details & Edit */}
-                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                        <div className="admin-career-actions-btns" style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                           <button
                             type="button"
                             onClick={() => setViewJobModal(job)}
@@ -1125,6 +1143,7 @@ export const AdminCareersPage: React.FC = () => {
                         {/* Right side Delete button */}
                         <button
                           type="button"
+                          className="admin-career-delete-btn"
                           onClick={() => handleDeleteJob(job._id, job.title)}
                           style={{
                             fontSize: '12px',
@@ -1188,11 +1207,12 @@ export const AdminCareersPage: React.FC = () => {
                 className="admin-search-input"
               />
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <div style={{ width: '180px' }}>
+            <div className="admin-mobile-2col" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', width: '100%', minWidth: 0 }}>
+              <div style={{ flex: '1 1 140px', minWidth: 0 }}>
                 <ThemeSelect
                   value={reviewStatusFilter}
                   onChange={(e) => { setReviewStatusFilter(e.target.value); setReviewPage(1); }}
+                  style={{ width: '100%' }}
                   options={[
                     { value: 'ALL', label: 'All Reviews' },
                     { value: 'APPROVED', label: 'Approved Only' },
@@ -1200,7 +1220,9 @@ export const AdminCareersPage: React.FC = () => {
                   ]}
                 />
               </div>
-              <DateFilterSelect value={reviewDateFilter} onChange={(df) => { setReviewDateFilter(df); setReviewPage(1); }} />
+              <div style={{ minWidth: 0, flex: '0 0 auto' }}>
+                <DateFilterSelect value={reviewDateFilter} onChange={(df) => { setReviewDateFilter(df); setReviewPage(1); }} style={{ width: '100%' }} />
+              </div>
             </div>
           </div>
 
@@ -1220,6 +1242,7 @@ export const AdminCareersPage: React.FC = () => {
                 {paginatedReviews.map((rev) => (
                   <div
                     key={rev._id}
+                    className="admin-card"
                     style={{
                       background: '#FFFFFF',
                       borderRadius: '16px',
@@ -1264,12 +1287,12 @@ export const AdminCareersPage: React.FC = () => {
                       "{rev.comment}"
                     </p>
 
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #F1F5F9', flexWrap: 'wrap', gap: '10px' }}>
+                    <div className="admin-career-actions" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #F1F5F9', flexWrap: 'wrap', gap: '10px' }}>
                       <span style={{ fontSize: '12px', color: '#94A3B8' }}>
                         Submitted: {rev.createdAt ? new Date(rev.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}
                       </span>
 
-                      <div style={{ display: 'flex', gap: '8px' }}>
+                      <div className="admin-career-actions-btns" style={{ display: 'flex', gap: '8px' }}>
                         <button
                           type="button"
                           onClick={() => handleToggleApproveReview(rev._id, rev.isApproved)}
@@ -1316,6 +1339,7 @@ export const AdminCareersPage: React.FC = () => {
          ======================================================= */}
       {isJobModalOpen && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -1331,6 +1355,7 @@ export const AdminCareersPage: React.FC = () => {
           onClick={() => setIsJobModalOpen(false)}
         >
           <div
+            className="admin-modal-dialog"
             onClick={(e) => e.stopPropagation()}
             style={{
               background: '#FFFFFF',
@@ -1347,6 +1372,7 @@ export const AdminCareersPage: React.FC = () => {
           >
             {/* Modal Header */}
             <div
+              className="admin-modal-hdr"
               style={{
                 padding: '20px 26px',
                 borderBottom: '1.5px solid #E9D5FF',
@@ -1356,8 +1382,9 @@ export const AdminCareersPage: React.FC = () => {
                 background: 'linear-gradient(135deg, #FAF5FF 0%, #EDE9FE 60%, #DDD6FE 100%)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: 0 }}>
                 <div
+                  className="admin-modal-hdr-icon"
                   style={{
                     width: '42px',
                     height: '42px',
@@ -1371,15 +1398,15 @@ export const AdminCareersPage: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  <Briefcase size={22} />
+                  <Briefcase size={20} />
                 </div>
-                <div>
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#0F172A', margin: 0, letterSpacing: '-0.01em' }}>
                     {editingJobId ? 'Edit Job Vacancy' : 'Post New Job Vacancy'}
                   </h3>
-                  <div style={{ fontSize: '12px', color: '#6828DC', fontWeight: 600, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span>Talent Acquisition &amp; Wholesale Distribution Portal</span>
-                    <span style={{ background: '#EDE9FE', color: '#6828DC', padding: '2px 8px', borderRadius: '4px', fontSize: '10.5px', fontWeight: 800 }}>
+                  <div style={{ fontSize: '11.5px', color: '#6828DC', fontWeight: 600, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                    <span>Talent Acquisition Portal</span>
+                    <span className="admin-hide-mobile" style={{ background: '#EDE9FE', color: '#6828DC', padding: '2px 8px', borderRadius: '4px', fontSize: '10.5px', fontWeight: 800 }}>
                       Wholesale Stockist &amp; Distribution
                     </span>
                   </div>
@@ -1406,6 +1433,7 @@ export const AdminCareersPage: React.FC = () => {
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+                  flexShrink: 0,
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = '#FEE2E2';
@@ -1423,14 +1451,14 @@ export const AdminCareersPage: React.FC = () => {
             </div>
 
             {/* Modal Body */}
-            <form onSubmit={handleSaveJob} noValidate style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-              <div style={{ padding: '24px 28px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', flex: 1 }}>
+            <form onSubmit={handleSaveJob} noValidate style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', width: '100%', minWidth: 0 }}>
+              <div className="admin-modal-body" style={{ padding: '24px 28px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', flex: 1 }}>
                 
                 {/* 0. Preset Wholesale Stockist Role Selector (Auto Pre-fills all fields) */}
-                <div style={{ background: '#FAF5FF', border: '1.5px solid #DDD6FE', borderRadius: '14px', padding: '16px 18px', boxShadow: '0 2px 10px rgba(104, 40, 220, 0.05)' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 800, color: '#6828DC', marginBottom: '10px' }}>
-                    <Sparkles size={16} />
-                    <span>Quick Pre-Fill From 16 Wholesale Stockist Roles (Auto-fills duties, requirements & Surat Godown):</span>
+                <div className="admin-card" style={{ background: '#FAF5FF', border: '1.5px solid #DDD6FE', borderRadius: '14px', padding: '16px 18px', boxShadow: '0 2px 10px rgba(104, 40, 220, 0.05)' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', fontWeight: 800, color: '#6828DC', marginBottom: '10px', flexWrap: 'wrap' }}>
+                    <Sparkles size={15} style={{ flexShrink: 0 }} />
+                    <span>Quick Pre-Fill From 16 Wholesale Roles<span className="admin-hide-mobile"> (Auto-fills duties, requirements &amp; Surat Godown)</span></span>
                   </label>
                   <CustomThemeSelect
                     value={selectedPresetRole}
@@ -1498,7 +1526,7 @@ export const AdminCareersPage: React.FC = () => {
                 </div>
 
                 {/* 2. Half-Width Dropdowns (Department & Employment Type) */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
                   {/* Department Dropdown (Half Width) */}
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: '#1E293B', marginBottom: '7px' }}>
@@ -1556,7 +1584,7 @@ export const AdminCareersPage: React.FC = () => {
                 </div>
 
                 {/* 3. Location & Experience (Half Width 50/50 Grid) */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '7px' }}>
                       <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: '#1E293B', margin: 0 }}>
@@ -1630,7 +1658,7 @@ export const AdminCareersPage: React.FC = () => {
                 </div>
 
                 {/* 4. Compensation / Package & Openings Count (Half Width 50/50 Grid) */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
                   <div>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: '#1E293B', marginBottom: '7px' }}>
                       <DollarSign size={15} style={{ color: '#6828DC' }} />
@@ -1702,7 +1730,7 @@ export const AdminCareersPage: React.FC = () => {
                 </div>
 
                 {/* 5. Application Deadline & Official HR Email (Half Width 50/50 Grid) */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
                   <div>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: '#1E293B', marginBottom: '7px' }}>
                       <Calendar size={15} style={{ color: '#6828DC' }} />
@@ -1791,8 +1819,8 @@ export const AdminCareersPage: React.FC = () => {
                 </div>
 
                 {/* 7. Key Responsibilities (Full Width Textarea) */}
-                <div style={{ background: '#FAF5FF', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #EDE9FE' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                <div className="admin-card" style={{ background: '#FAF5FF', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #EDE9FE' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '6px' }}>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 800, color: '#6828DC' }}>
                       <Layers size={16} />
                       <span>Key Responsibilities</span>
@@ -1832,8 +1860,8 @@ export const AdminCareersPage: React.FC = () => {
                 </div>
 
                 {/* 8. Qualifications & Skills (Full Width Textarea) */}
-                <div style={{ background: '#FAF5FF', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #EDE9FE' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                <div className="admin-card" style={{ background: '#FAF5FF', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #EDE9FE' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '6px' }}>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 800, color: '#6828DC' }}>
                       <Sparkles size={16} />
                       <span>Qualifications & Essential Skills</span>
@@ -1879,7 +1907,7 @@ export const AdminCareersPage: React.FC = () => {
                     <span>Publishing Status & Promotional Flags</span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px' }}>
                     <label style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -2018,6 +2046,7 @@ export const AdminCareersPage: React.FC = () => {
 
               {/* Modal Footer */}
               <div
+                className="admin-modal-ftr"
                 style={{
                   padding: '16px 28px',
                   borderTop: '1.5px solid #E2E8F0',
@@ -2100,6 +2129,7 @@ export const AdminCareersPage: React.FC = () => {
       {/* 2. VIEW JOB DETAILS MODAL */}
       {viewJobModal && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -2116,6 +2146,7 @@ export const AdminCareersPage: React.FC = () => {
           }}
         >
           <div
+            className="admin-modal-dialog"
             style={{
               background: '#FFFFFF',
               borderRadius: '20px',
@@ -2131,6 +2162,7 @@ export const AdminCareersPage: React.FC = () => {
           >
             {/* Modal Header */}
             <div
+              className="admin-modal-hdr"
               style={{
                 padding: '20px 26px',
                 borderBottom: '1.5px solid #E9D5FF',
@@ -2142,6 +2174,7 @@ export const AdminCareersPage: React.FC = () => {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: 1, minWidth: 0 }}>
                 <div
+                  className="admin-modal-hdr-icon"
                   style={{
                     width: '46px',
                     height: '46px',
@@ -2155,7 +2188,7 @@ export const AdminCareersPage: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  <Briefcase size={22} />
+                  <Briefcase size={20} />
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '3px' }}>
@@ -2220,9 +2253,7 @@ export const AdminCareersPage: React.FC = () => {
                       color: '#0F172A',
                       margin: 0,
                       letterSpacing: '-0.01em',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
+                      wordBreak: 'break-word',
                     }}
                   >
                     {viewJobModal.title}
@@ -2265,63 +2296,63 @@ export const AdminCareersPage: React.FC = () => {
             </div>
 
             {/* Modal Body */}
-            <div style={{ padding: '24px 28px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', flex: 1 }}>
+            <div className="admin-modal-body" style={{ padding: '24px 28px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', flex: 1 }}>
               
               {/* 1. Key Metrics 6-Tile Grid */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+              <div className="admin-mobile-2col admin-job-metrics-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px' }}>
                 
                 {/* Location */}
-                <div style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
+                <div className="admin-job-metric-tile" style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                  <div className="admin-job-metric-icon" style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
                     <MapPin size={18} />
                   </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Location / Territory</div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>{viewJobModal.location}</div>
+                  <div style={{ minWidth: 0, width: '100%' }}>
+                    <div className="admin-job-metric-label" style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Location / Territory</div>
+                    <div className="admin-job-metric-val" style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>{viewJobModal.location}</div>
                   </div>
                 </div>
 
                 {/* Experience */}
-                <div style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
+                <div className="admin-job-metric-tile" style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                  <div className="admin-job-metric-icon" style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
                     <Clock size={18} />
                   </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Experience Required</div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>{viewJobModal.experienceRequired}</div>
+                  <div style={{ minWidth: 0, width: '100%' }}>
+                    <div className="admin-job-metric-label" style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Experience Required</div>
+                    <div className="admin-job-metric-val" style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>{viewJobModal.experienceRequired}</div>
                   </div>
                 </div>
 
                 {/* Compensation */}
-                <div style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
+                <div className="admin-job-metric-tile" style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                  <div className="admin-job-metric-icon" style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
                     <DollarSign size={18} />
                   </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Compensation Package</div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>{viewJobModal.salaryRange || 'Competitive / Confidential'}</div>
+                  <div style={{ minWidth: 0, width: '100%' }}>
+                    <div className="admin-job-metric-label" style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Compensation Package</div>
+                    <div className="admin-job-metric-val" style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>{viewJobModal.salaryRange || 'Competitive / Confidential'}</div>
                   </div>
                 </div>
 
                 {/* Vacancies Count */}
-                <div style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
+                <div className="admin-job-metric-tile" style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                  <div className="admin-job-metric-icon" style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
                     <Users size={18} />
                   </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Available Positions</div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>{viewJobModal.openingsCount || 1} Openings</div>
+                  <div style={{ minWidth: 0, width: '100%' }}>
+                    <div className="admin-job-metric-label" style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Available Positions</div>
+                    <div className="admin-job-metric-val" style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>{viewJobModal.openingsCount || 1} Openings</div>
                   </div>
                 </div>
 
                 {/* Application Deadline */}
-                <div style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
+                <div className="admin-job-metric-tile" style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                  <div className="admin-job-metric-icon" style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
                     <Calendar size={18} />
                   </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Application Deadline</div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>
+                  <div style={{ minWidth: 0, width: '100%' }}>
+                    <div className="admin-job-metric-label" style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Application Deadline</div>
+                    <div className="admin-job-metric-val" style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>
                       {viewJobModal.applicationDeadline
                         ? new Date(viewJobModal.applicationDeadline).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
                         : 'Open Until Filled'}
@@ -2330,13 +2361,13 @@ export const AdminCareersPage: React.FC = () => {
                 </div>
 
                 {/* HR Email */}
-                <div style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
+                <div className="admin-job-metric-tile" style={{ background: '#FAF5FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                  <div className="admin-job-metric-icon" style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC', flexShrink: 0 }}>
                     <Mail size={18} />
                   </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Official HR Email</div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px' }}>{viewJobModal.applicationEmail || 'careers@zealpharma.com'}</div>
+                  <div style={{ minWidth: 0, width: '100%' }}>
+                    <div className="admin-job-metric-label" style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }}>Official HR Email</div>
+                    <div className="admin-job-metric-val" style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginTop: '1px', overflowWrap: 'anywhere' }}>{viewJobModal.applicationEmail || 'careers@zealpharma.com'}</div>
                   </div>
                 </div>
               </div>
@@ -2401,8 +2432,8 @@ export const AdminCareersPage: React.FC = () => {
                   <Globe size={15} style={{ color: '#6828DC' }} />
                   <span>Google Search (SEO) Snippet Preview</span>
                 </div>
-                <div style={{ background: '#F8FAFC', padding: '12px 16px', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '11px', color: '#059669', marginBottom: '2px' }}>
+                <div style={{ background: '#F8FAFC', padding: '12px 16px', borderRadius: '10px', border: '1px solid #E2E8F0', overflowWrap: 'anywhere' }}>
+                  <div style={{ fontSize: '11px', color: '#059669', marginBottom: '2px', wordBreak: 'break-all' }}>
                     https://zealpharma.com › careers › {viewJobModal.slug || 'job-opening'}
                   </div>
                   <div style={{ fontSize: '14.5px', fontWeight: 700, color: '#1A0DAB', marginBottom: '3px' }}>
@@ -2426,6 +2457,7 @@ export const AdminCareersPage: React.FC = () => {
 
             {/* Modal Footer */}
             <div
+              className="admin-modal-ftr"
               style={{
                 padding: '16px 28px',
                 borderTop: '1.5px solid #E2E8F0',
@@ -2440,6 +2472,7 @@ export const AdminCareersPage: React.FC = () => {
               {/* Quick Status Toggle Button */}
               <button
                 type="button"
+                className="admin-modal-ftr-span"
                 disabled={updatingJobStatus}
                 onClick={() => handleToggleJobStatus(viewJobModal)}
                 style={{
@@ -2470,7 +2503,7 @@ export const AdminCareersPage: React.FC = () => {
                 )}
               </button>
 
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div className="admin-modal-ftr-group" style={{ display: 'flex', gap: '10px' }}>
                 <button
                   type="button"
                   onClick={() => {
@@ -2527,6 +2560,7 @@ export const AdminCareersPage: React.FC = () => {
       {/* ATS Modal 1: Schedule Interview Round */}
       {interviewModalApp && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -2540,6 +2574,7 @@ export const AdminCareersPage: React.FC = () => {
           }}
         >
           <div
+            className="admin-modal-dialog admin-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -2591,7 +2626,7 @@ export const AdminCareersPage: React.FC = () => {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                     Date & Time
@@ -2718,6 +2753,7 @@ export const AdminCareersPage: React.FC = () => {
       {/* ATS Modal 2: Add Candidate Recruiter Note */}
       {noteModalApp && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -2731,6 +2767,7 @@ export const AdminCareersPage: React.FC = () => {
           }}
         >
           <div
+            className="admin-modal-dialog admin-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',

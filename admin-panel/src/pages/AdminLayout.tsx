@@ -663,7 +663,7 @@ export const AdminLayout: React.FC = () => {
               />
               <input
                 type="text"
-                placeholder="Search...   Ctrl K"
+                placeholder="Search..."
                 className="header-search-input"
               />
             </div>
@@ -821,6 +821,54 @@ export const AdminLayout: React.FC = () => {
         <main className="header-main-content">
           <Outlet />
         </main>
+
+        {/* Mobile App Bottom Navigation Dock (<= 450px) */}
+        <nav className="admin-mobile-bottom-nav" aria-label="Mobile Admin Navigation">
+          {hasPerm('dashboard:view') && (
+            <Link
+              to="/admin"
+              className={`admin-bottom-nav-item ${isCurrent('/admin', true) ? 'active' : ''}`}
+            >
+              <LayoutDashboard size={17} />
+              <span>Home</span>
+            </Link>
+          )}
+          {hasPerm(['product:view', 'product:create']) && (
+            <Link
+              to="/admin/products"
+              className={`admin-bottom-nav-item ${isCurrent('/admin/products') ? 'active' : ''}`}
+            >
+              <Package size={17} />
+              <span>Products</span>
+            </Link>
+          )}
+          {hasPerm(['product_enquiry:view', 'stockist_enquiry:view', 'sales_enquiry:view']) && (
+            <Link
+              to="/admin/enquiries"
+              className={`admin-bottom-nav-item ${isCurrent('/admin/enquiries') || isCurrent('/admin/product-enquiries') || isCurrent('/admin/stockist-enquiries') ? 'active' : ''}`}
+            >
+              <Inbox size={17} />
+              <span>Leads</span>
+            </Link>
+          )}
+          {hasPerm(['job:view', 'application:view', 'career:view', 'hr:view']) && (
+            <Link
+              to="/admin/careers"
+              className={`admin-bottom-nav-item ${isCurrent('/admin/careers') || isCurrent('/admin/career-enquiries') ? 'active' : ''}`}
+            >
+              <Briefcase size={17} />
+              <span>Careers</span>
+            </Link>
+          )}
+          <button
+            type="button"
+            onClick={() => dispatch(toggleMobileSidebar())}
+            className={`admin-bottom-nav-item ${isMobileSidebarOpen ? 'active' : ''}`}
+          >
+            <Menu size={17} />
+            <span>Menu</span>
+          </button>
+        </nav>
       </div>
 
 

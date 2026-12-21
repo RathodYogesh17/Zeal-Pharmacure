@@ -83,7 +83,24 @@ export const AdminProductsPage: React.FC = () => {
   const [selectedStatus, setSelectedStatus] = useState('ALL');
   const [dateFilter, setDateFilter] = useState<DateFilterType>('ALL');
   const [sortBy, setSortBy] = useState('name');
-  const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
+  const [viewMode, setViewMode] = useState<'table' | 'cards'>(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 450 ? 'cards' : 'table'
+  );
+  const wasMobileViewportRef = React.useRef<boolean>(
+    typeof window !== 'undefined' ? window.innerWidth <= 450 : false
+  );
+
+  useEffect(() => {
+    const handleViewportResize = () => {
+      const isSmallScreen = window.innerWidth <= 450;
+      if (wasMobileViewportRef.current !== isSmallScreen) {
+        wasMobileViewportRef.current = isSmallScreen;
+        setViewMode(isSmallScreen ? 'cards' : 'table');
+      }
+    };
+    window.addEventListener('resize', handleViewportResize);
+    return () => window.removeEventListener('resize', handleViewportResize);
+  }, []);
 
   // Pagination State
   const [currentPage, setCurrentPage] = useState(1);
@@ -240,20 +257,20 @@ export const AdminProductsPage: React.FC = () => {
   return (
     <div>
       {/* Top Header matching Image 2 */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '16px' }}>
+      <div className="page-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>
             Products &gt; <strong style={{ color: '#0F172A' }}>All Products</strong>
           </div>
-          <h1 style={{ fontSize: '28px', fontWeight: 800, color: '#0F172A' }}>
+          <h1 className="admin-page-title" style={{ fontSize: '28px', fontWeight: 800, color: '#0F172A' }}>
             Product Catalog
           </h1>
-          <p style={{ fontSize: '13.5px', color: '#64748B', marginTop: '2px' }}>
+          <p className="admin-hide-mobile admin-page-subtitle" style={{ fontSize: '13.5px', color: '#64748B', marginTop: '2px' }}>
             Manage formulations, clinical visual aids, dosage forms, and batch specifications.
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div className="header-actions-wrap" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           {/* View Switcher matching Image 2 top right */}
           <div style={{
             display: 'flex',
@@ -369,7 +386,7 @@ export const AdminProductsPage: React.FC = () => {
         </div>
 
         {/* Dropdowns */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+        <div className="admin-mobile-2col" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', width: '100%' }}>
           {/* Date Filter */}
           <DateFilterSelect
             value={dateFilter}
@@ -383,7 +400,7 @@ export const AdminProductsPage: React.FC = () => {
           <ThemeSelect
             value={selectedCategory}
             onChange={(e) => { setSelectedCategory(e.target.value); setCurrentPage(1); }}
-            style={{ minWidth: '170px' }}
+            style={{ minWidth: 0, width: '100%' }}
           >
             <option value="ALL">All Categories ({products.length})</option>
             {categories.map((c) => (
@@ -397,7 +414,7 @@ export const AdminProductsPage: React.FC = () => {
           <ThemeSelect
             value={selectedDosage}
             onChange={(e) => { setSelectedDosage(e.target.value); setCurrentPage(1); }}
-            style={{ minWidth: '160px' }}
+            style={{ minWidth: 0, width: '100%' }}
           >
             <option value="ALL">All Dosage Forms</option>
             {dosageOptions.map((d) => (
@@ -411,7 +428,7 @@ export const AdminProductsPage: React.FC = () => {
           <ThemeSelect
             value={selectedStatus}
             onChange={(e) => { setSelectedStatus(e.target.value); setCurrentPage(1); }}
-            style={{ minWidth: '140px' }}
+            style={{ minWidth: 0, width: '100%' }}
           >
             <option value="ALL">All Status</option>
             <option value="active">Active Products</option>
@@ -422,7 +439,7 @@ export const AdminProductsPage: React.FC = () => {
           <ThemeSelect
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            style={{ minWidth: '180px' }}
+            style={{ minWidth: 0, width: '100%' }}
           >
             <option value="name">Sort: Product Name (A-Z)</option>
             <option value="genericName">Sort: Generic Name</option>
@@ -671,9 +688,10 @@ export const AdminProductsPage: React.FC = () => {
           ) : (
             <>
               <div
+                className="product-cards-grid"
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 270px), 1fr))',
                   gap: '18px',
                   marginBottom: '28px',
                 }}
@@ -699,6 +717,7 @@ export const AdminProductsPage: React.FC = () => {
                       <div>
                         {/* Product Image Stage */}
                         <div
+                          className="product-card-stage"
                           style={{
                             position: 'relative',
                             width: '100%',
@@ -714,6 +733,7 @@ export const AdminProductsPage: React.FC = () => {
                         >
                           {/* Category Pill Tag */}
                           <span
+                            className="product-card-cat-pill"
                             style={{
                               position: 'absolute',
                               top: '10px',
@@ -738,6 +758,7 @@ export const AdminProductsPage: React.FC = () => {
                           {/* Active Status Badge */}
                           <button
                             type="button"
+                            className="product-card-status-pill"
                             onClick={() => handleToggleStatus(p._id, p.isActive)}
                             style={{
                               position: 'absolute',
@@ -772,7 +793,7 @@ export const AdminProductsPage: React.FC = () => {
                         </div>
 
                         {/* Card Content Details */}
-                        <div style={{ padding: '14px 16px' }}>
+                        <div className="product-card-body" style={{ padding: '14px 16px' }}>
                           <Link
                             to={`/admin/products/${p.slug || p._id}`}
                             style={{ fontSize: '14.5px', fontWeight: 800, color: '#0F172A', textDecoration: 'none', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
@@ -801,7 +822,7 @@ export const AdminProductsPage: React.FC = () => {
                       </div>
 
                       {/* Pure Icon-Only Actions Footer Bar - STRICT HORIZONTAL FLEX ROW */}
-                      <div style={{ padding: '10px 14px', background: '#F8FAFC', borderTop: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                      <div className="product-card-footer" style={{ padding: '10px 14px', background: '#F8FAFC', borderTop: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                         {/* Left Side: View, Edit & Duplicate Icon Buttons in Row */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <Link

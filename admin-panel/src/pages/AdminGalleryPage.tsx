@@ -249,7 +249,7 @@ export const AdminGalleryPage: React.FC = () => {
   const bannerCount = galleryData?.categoryCounts?.banner ?? allItems.filter(i => (i.tag || i.folder) === 'BANNER' || (i.tag || i.folder) === 'CMS' || (i.tag || i.folder) === 'HERO').length;
 
   return (
-    <div>
+    <div style={{ maxWidth: '100%', overflowX: 'hidden' }}>
       {/* Toast Feedback Notification Banner */}
       {toastMessage && (
         <div style={{
@@ -325,14 +325,14 @@ export const AdminGalleryPage: React.FC = () => {
       </div>
 
       {/* KPI Stats Cards - 5 Categories Breakdown */}
-      <div style={{
+      <div className="admin-mobile-2col admin-stats-grid" style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
         gap: '14px',
         marginBottom: '24px',
       }}>
         {/* Card 1: Total */}
-        <div style={{
+        <div className="admin-stat-card" style={{
           background: '#FFFFFF',
           borderRadius: '14px',
           padding: '16px 18px',
@@ -341,7 +341,7 @@ export const AdminGalleryPage: React.FC = () => {
           alignItems: 'center',
           gap: '14px',
         }}>
-          <div style={{
+          <div className="admin-stat-icon" style={{
             width: '42px',
             height: '42px',
             borderRadius: '10px',
@@ -350,19 +350,20 @@ export const AdminGalleryPage: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            flexShrink: 0,
           }}>
-            <ImageIcon size={22} />
+            <ImageIcon size={20} />
           </div>
-          <div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: '#0F172A' }}>
+          <div style={{ minWidth: 0 }}>
+            <div className="admin-stat-val" style={{ fontSize: '20px', fontWeight: 800, color: '#0F172A' }}>
               {totalAssetsCount}
             </div>
-            <div style={{ fontSize: '12px', color: '#64748B' }}>Total Assets</div>
+            <div className="admin-stat-label" style={{ fontSize: '12px', color: '#64748B' }}>Total Assets</div>
           </div>
         </div>
 
         {/* Card 2: Products */}
-        <div style={{
+        <div className="admin-stat-card" style={{
           background: '#FFFFFF',
           borderRadius: '14px',
           padding: '16px 18px',
@@ -371,7 +372,7 @@ export const AdminGalleryPage: React.FC = () => {
           alignItems: 'center',
           gap: '14px',
         }}>
-          <div style={{
+          <div className="admin-stat-icon" style={{
             width: '42px',
             height: '42px',
             borderRadius: '10px',
@@ -380,19 +381,20 @@ export const AdminGalleryPage: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            flexShrink: 0,
           }}>
-            <Layers size={22} />
+            <Layers size={20} />
           </div>
-          <div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: '#6828DC' }}>
+          <div style={{ minWidth: 0 }}>
+            <div className="admin-stat-val" style={{ fontSize: '20px', fontWeight: 800, color: '#6828DC' }}>
               {productCount}
             </div>
-            <div style={{ fontSize: '12px', color: '#64748B' }}>Product Images</div>
+            <div className="admin-stat-label" style={{ fontSize: '12px', color: '#64748B' }}>Product Images</div>
           </div>
         </div>
 
         {/* Card 3: Staff & Profiles */}
-        <div style={{
+        <div className="admin-stat-card" style={{
           background: '#FFFFFF',
           borderRadius: '14px',
           padding: '16px 18px',
@@ -401,7 +403,7 @@ export const AdminGalleryPage: React.FC = () => {
           alignItems: 'center',
           gap: '14px',
         }}>
-          <div style={{
+          <div className="admin-stat-icon" style={{
             width: '42px',
             height: '42px',
             borderRadius: '10px',
@@ -410,19 +412,20 @@ export const AdminGalleryPage: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            flexShrink: 0,
           }}>
-            <Users size={22} />
+            <Users size={20} />
           </div>
-          <div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: '#2563EB' }}>
+          <div style={{ minWidth: 0 }}>
+            <div className="admin-stat-val" style={{ fontSize: '20px', fontWeight: 800, color: '#2563EB' }}>
               {profileCount}
             </div>
-            <div style={{ fontSize: '12px', color: '#64748B' }}>Staff Profiles</div>
+            <div className="admin-stat-label" style={{ fontSize: '12px', color: '#64748B' }}>Staff Profiles</div>
           </div>
         </div>
 
         {/* Card 4: Logos & Branding */}
-        <div style={{
+        <div className="admin-stat-card" style={{
           background: '#FFFFFF',
           borderRadius: '14px',
           padding: '16px 18px',
@@ -431,7 +434,7 @@ export const AdminGalleryPage: React.FC = () => {
           alignItems: 'center',
           gap: '14px',
         }}>
-          <div style={{
+          <div className="admin-stat-icon" style={{
             width: '42px',
             height: '42px',
             borderRadius: '10px',
@@ -440,19 +443,20 @@ export const AdminGalleryPage: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            flexShrink: 0,
           }}>
-            <Sparkles size={22} />
+            <Sparkles size={20} />
           </div>
-          <div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: '#059669' }}>
+          <div style={{ minWidth: 0 }}>
+            <div className="admin-stat-val" style={{ fontSize: '20px', fontWeight: 800, color: '#059669' }}>
               {logoCount}
             </div>
-            <div style={{ fontSize: '12px', color: '#64748B' }}>Company Logos</div>
+            <div className="admin-stat-label" style={{ fontSize: '12px', color: '#64748B' }}>Company Logos</div>
           </div>
         </div>
 
         {/* Card 5: Banners & CMS */}
-        <div style={{
+        <div className="admin-stat-card" style={{
           background: '#FFFFFF',
           borderRadius: '14px',
           padding: '16px 18px',
@@ -461,7 +465,7 @@ export const AdminGalleryPage: React.FC = () => {
           alignItems: 'center',
           gap: '14px',
         }}>
-          <div style={{
+          <div className="admin-stat-icon" style={{
             width: '42px',
             height: '42px',
             borderRadius: '10px',
@@ -470,69 +474,75 @@ export const AdminGalleryPage: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            flexShrink: 0,
           }}>
-            <Folder size={22} />
+            <Folder size={20} />
           </div>
-          <div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: '#D97706' }}>
+          <div style={{ minWidth: 0 }}>
+            <div className="admin-stat-val" style={{ fontSize: '20px', fontWeight: 800, color: '#D97706' }}>
               {bannerCount}
             </div>
-            <div style={{ fontSize: '12px', color: '#64748B' }}>Website Banners</div>
+            <div className="admin-stat-label" style={{ fontSize: '12px', color: '#64748B' }}>Website Banners</div>
           </div>
         </div>
       </div>
 
-      {/* Upload Box Card matching Image 2 Top-Right */}
-      <div style={{
+      {/* Upload Box Card */}
+      <div className="admin-card" style={{
         background: '#FFFFFF',
         borderRadius: '16px',
         border: '1.5px solid #E2E8F0',
         padding: '24px',
-        marginBottom: '28px',
+        marginBottom: '20px',
+        minWidth: 0,
+        boxSizing: 'border-box',
       }}>
         <div style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          marginBottom: '16px',
+          marginBottom: '14px',
           flexWrap: 'wrap',
-          gap: '12px',
+          gap: '10px',
+          minWidth: 0,
         }}>
-          <div>
-            <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A' }}>
+          <div style={{ minWidth: 0 }}>
+            <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
               Upload New Pharmaceutical Assets
             </h3>
-            <p style={{ fontSize: '13px', color: '#64748B' }}>
+            <p className="admin-hide-mobile" style={{ fontSize: '13px', color: '#64748B', marginTop: '2px' }}>
               Upload medicine packaging, logos, banners, or staff photos to the CDN gallery
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#475569', cursor: 'pointer' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', width: '100%', minWidth: 0 }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#475569', cursor: 'pointer' }}>
               <input
                 type="checkbox"
                 checked={autoUpload}
                 onChange={(e) => setAutoUpload(e.target.checked)}
                 style={{ accentColor: '#6828DC', cursor: 'pointer' }}
               />
-              <span style={{ fontWeight: 600 }}>⚡ Auto-upload immediately upon file selection</span>
+              <span style={{ fontWeight: 600 }}>⚡ Auto-upload on file selection</span>
             </label>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <label style={{ fontSize: '13px', fontWeight: 700, color: '#475569' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', flex: '1 1 220px', width: '100%', maxWidth: '100%', minWidth: 0 }}>
+              <label style={{ fontSize: '12.5px', fontWeight: 700, color: '#475569', flexShrink: 0 }}>
                 Target Category:
               </label>
-              <ThemeSelect
-                value={selectedTagForUpload}
-                onChange={(e) => setSelectedTagForUpload(e.target.value)}
-                style={{ minWidth: '280px' }}
-              >
-                <option value="PRODUCT">Pharmaceutical Products (Packaging, 3D Box, Strips)</option>
-                <option value="LOGO">Company Logo & Certifications</option>
-                <option value="PROFILE">Staff / User Profile Photos</option>
-                <option value="BANNER">Website Banners & CMS Assets</option>
-                <option value="OTHER">Other Promotional Inputs</option>
-              </ThemeSelect>
+              <div style={{ flex: '1 1 180px', width: '100%', maxWidth: '100%', minWidth: 0 }}>
+                <ThemeSelect
+                  value={selectedTagForUpload}
+                  onChange={(e) => setSelectedTagForUpload(e.target.value)}
+                  style={{ width: '100%' }}
+                >
+                  <option value="PRODUCT">Pharmaceutical Products (Packaging, 3D Box, Strips)</option>
+                  <option value="LOGO">Company Logo & Certifications</option>
+                  <option value="PROFILE">Staff / User Profile Photos</option>
+                  <option value="BANNER">Website Banners & CMS Assets</option>
+                  <option value="OTHER">Other Promotional Inputs</option>
+                </ThemeSelect>
+              </div>
             </div>
           </div>
         </div>
@@ -562,6 +572,7 @@ export const AdminGalleryPage: React.FC = () => {
 
         {/* Drag & Drop Upload Zone */}
         <div
+          className="admin-gallery-dropzone"
           onClick={() => fileInputRef.current?.click()}
           onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
           onDragLeave={() => setIsDragging(false)}
@@ -576,7 +587,7 @@ export const AdminGalleryPage: React.FC = () => {
             transition: 'all 0.2s',
           }}
         >
-          <div style={{
+          <div className="admin-gallery-dropzone-icon" style={{
             width: '56px',
             height: '56px',
             borderRadius: '50%',
@@ -587,30 +598,30 @@ export const AdminGalleryPage: React.FC = () => {
             justifyContent: 'center',
             margin: '0 auto 12px',
           }}>
-            <UploadCloud size={30} />
+            <UploadCloud size={26} />
           </div>
-          <div style={{ fontSize: '16px', fontWeight: 800, color: '#0F172A' }}>
-            Click to upload or drag & drop multiple images (1 to 50+ at once)
+          <div className="admin-gallery-dropzone-title" style={{ fontSize: '16px', fontWeight: 800, color: '#0F172A' }}>
+            Click to upload or drag &amp; drop multiple images (1 to 50+ at once)
           </div>
-          <div style={{ fontSize: '13px', color: '#64748B', marginTop: '6px' }}>
+          <div className="admin-gallery-dropzone-sub" style={{ fontSize: '13px', color: '#64748B', marginTop: '6px' }}>
             PNG, JPG, WEBP, SVG (Up to 30 MB per file) • Selected Category: <strong style={{ color: '#6828DC' }}>{selectedTagForUpload}</strong>
           </div>
 
-          <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+          <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
             <span style={{
               background: '#FFFFFF',
               border: '1.5px solid #6828DC',
               color: '#6828DC',
-              padding: '8px 18px',
+              padding: '7px 16px',
               borderRadius: '8px',
-              fontSize: '13px',
+              fontSize: '12.5px',
               fontWeight: 700,
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
               boxShadow: '0 2px 4px rgba(104, 40, 220, 0.08)',
             }}>
-              <UploadCloud size={16} />
+              <UploadCloud size={15} />
               <span>Browse 30+ Images</span>
             </span>
           </div>
@@ -674,13 +685,15 @@ export const AdminGalleryPage: React.FC = () => {
       </div>
 
       {/* FILTER TABS & SEARCH BAR */}
-      <div style={{
+      <div className="admin-card" style={{
         background: '#FFFFFF',
         borderRadius: '16px',
         border: '1px solid #E2E8F0',
         padding: '20px',
+        minWidth: 0,
+        boxSizing: 'border-box',
       }}>
-        <div style={{
+        <div className="admin-gallery-filter-hdr" style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -689,9 +702,10 @@ export const AdminGalleryPage: React.FC = () => {
           marginBottom: '20px',
           borderBottom: '1px solid #F1F5F9',
           paddingBottom: '16px',
+          minWidth: 0,
         }}>
           {/* Tabs */}
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <div className="admin-gallery-filter-tabs" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {filterTabs.map((tab) => {
               const isActive = activeFilter === tab.id;
               return (
@@ -723,7 +737,7 @@ export const AdminGalleryPage: React.FC = () => {
           </div>
 
           {/* Actions & Search */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', width: '100%', minWidth: 0 }}>
             {allItems.length > 0 && (
               <button
                 type="button"
@@ -830,9 +844,9 @@ export const AdminGalleryPage: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div style={{
+          <div className="admin-mobile-2col" style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))',
             gap: '18px',
           }}>
             {allItems.map((item) => {
@@ -856,6 +870,7 @@ export const AdminGalleryPage: React.FC = () => {
                 >
                   {/* Thumbnail */}
                   <div
+                    className="admin-gallery-thumb"
                     onClick={() => setPreviewMedia(item)}
                     style={{
                       height: '160px',
@@ -971,9 +986,10 @@ export const AdminGalleryPage: React.FC = () => {
                   </div>
 
                   {/* Card Info */}
-                  <div style={{ padding: '12px 14px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div>
+                  <div className="admin-gallery-card-body" style={{ padding: '12px 14px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minWidth: 0 }}>
+                    <div style={{ minWidth: 0 }}>
                       <div
+                        className="admin-gallery-card-title"
                         style={{
                           fontSize: '13px',
                           fontWeight: 700,
@@ -992,7 +1008,7 @@ export const AdminGalleryPage: React.FC = () => {
                     </div>
 
                     {/* Action Buttons Row */}
-                    <div style={{
+                    <div className="admin-gallery-card-actions" style={{
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
@@ -1002,9 +1018,11 @@ export const AdminGalleryPage: React.FC = () => {
                     }}>
                       <button
                         type="button"
+                        className="admin-gallery-copy-btn"
                         onClick={() => handleCopyLink(item)}
                         style={{
                           flex: 1,
+                          minWidth: 0,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1017,15 +1035,17 @@ export const AdminGalleryPage: React.FC = () => {
                           color: isCopied ? '#065F46' : '#475569',
                           border: 'none',
                           cursor: 'pointer',
+                          whiteSpace: 'nowrap',
                         }}
                         title="Copy Public Asset Link"
                       >
-                        {isCopied ? <Check size={13} style={{ color: '#10B981' }} /> : <Copy size={13} />}
+                        {isCopied ? <Check size={13} style={{ color: '#10B981', flexShrink: 0 }} /> : <Copy size={13} style={{ flexShrink: 0 }} />}
                         <span>{isCopied ? 'Copied' : 'Copy Link'}</span>
                       </button>
 
                       <button
                         type="button"
+                        className="admin-gallery-del-btn"
                         onClick={() => setDeletingId(item._id)}
                         style={{
                           width: '30px',
@@ -1038,6 +1058,7 @@ export const AdminGalleryPage: React.FC = () => {
                           color: '#EF4444',
                           border: 'none',
                           cursor: 'pointer',
+                          flexShrink: 0,
                         }}
                         title="Delete Image"
                       >
@@ -1081,11 +1102,14 @@ export const AdminGalleryPage: React.FC = () => {
           title={previewMedia.originalName}
           size="lg"
           footer={
-            <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-              <div style={{ fontSize: '13px', color: '#64748B' }}>
+            <>
+              <div
+                className="admin-modal-ftr-span admin-gallery-preview-meta"
+                style={{ fontSize: '13px', color: '#64748B', marginRight: 'auto' }}
+              >
                 Tag: <strong>{previewMedia.tag || 'PRODUCT'}</strong> • Size: {(previewMedia.size / 1024).toFixed(0)} KB
               </div>
-              <div style={{ display: 'flex', gap: '8px' }}>
+              <div className="admin-modal-ftr-group" style={{ display: 'flex', gap: '8px' }}>
                 <a
                   href={galleryService.formatUrl(previewMedia.url)}
                   target="_blank"
@@ -1093,6 +1117,7 @@ export const AdminGalleryPage: React.FC = () => {
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
+                    justifyContent: 'center',
                     gap: '6px',
                     padding: '8px 14px',
                     borderRadius: '6px',
@@ -1101,19 +1126,21 @@ export const AdminGalleryPage: React.FC = () => {
                     background: '#F1F5F9',
                     color: '#0F172A',
                     textDecoration: 'none',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   <ExternalLink size={14} />
-                  Open in New Tab
+                  <span>Open in New Tab</span>
                 </a>
                 <Button variant="primary" size="sm" onClick={() => setPreviewMedia(null)}>
                   Close
                 </Button>
               </div>
-            </div>
+            </>
           }
         >
           <div
+            className="admin-gallery-preview-stage"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -1153,14 +1180,14 @@ export const AdminGalleryPage: React.FC = () => {
           title="Delete Media File"
           size="sm"
           footer={
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+            <>
               <Button variant="outline" size="sm" onClick={() => setDeletingId(null)}>
                 Cancel
               </Button>
               <Button variant="danger" size="sm" onClick={handleDeleteConfirm}>
                 Yes, Delete File
               </Button>
-            </div>
+            </>
           }
         >
           <div style={{ fontSize: '14px', color: '#475569', lineHeight: 1.5 }}>
@@ -1172,6 +1199,7 @@ export const AdminGalleryPage: React.FC = () => {
       {/* STICKY FLOATING BULK ACTIONS BAR */}
       {selectedIds.length > 0 && (
         <div
+          className="admin-gallery-bulk-bar"
           style={{
             position: 'fixed',
             bottom: '24px',
@@ -1239,7 +1267,7 @@ export const AdminGalleryPage: React.FC = () => {
           title={`Delete ${selectedIds.length} Media Files`}
           size="sm"
           footer={
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+            <>
               <Button variant="outline" size="sm" onClick={() => setIsBulkDeleteModalOpen(false)}>
                 Cancel
               </Button>
@@ -1252,7 +1280,7 @@ export const AdminGalleryPage: React.FC = () => {
               >
                 Yes, Delete {selectedIds.length} Files
               </Button>
-            </div>
+            </>
           }
         >
           <div style={{ fontSize: '14px', color: '#475569', lineHeight: 1.5 }}>

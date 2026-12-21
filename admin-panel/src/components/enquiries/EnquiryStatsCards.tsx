@@ -37,6 +37,7 @@ const StatCard: React.FC<StatCardProps> = ({
   onClick,
 }) => (
   <div
+    className="admin-stat-card"
     onClick={onClick}
     style={{
       background: '#FFFFFF',
@@ -48,8 +49,9 @@ const StatCard: React.FC<StatCardProps> = ({
       transition: 'all 0.15s ease',
     }}
   >
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', gap: '6px' }}>
       <span
+        className="admin-stat-label"
         style={{
           fontSize: '12px',
           fontWeight: 700,
@@ -60,6 +62,7 @@ const StatCard: React.FC<StatCardProps> = ({
         {label} {active && '●'}
       </span>
       <div
+        className="admin-stat-icon"
         style={{
           width: '36px',
           height: '36px',
@@ -69,15 +72,16 @@ const StatCard: React.FC<StatCardProps> = ({
           alignItems: 'center',
           justifyContent: 'center',
           color: iconColor,
+          flexShrink: 0,
         }}
       >
         {icon}
       </div>
     </div>
-    <div style={{ fontSize: '26px', fontWeight: 800, color: active ? activeBorderColor : '#0F172A' }}>
+    <div className="admin-stat-val" style={{ fontSize: '26px', fontWeight: 800, color: active ? activeBorderColor : '#0F172A' }}>
       {value}
     </div>
-    <span style={{ fontSize: '11.5px', color: '#64748B' }}>{subtext}</span>
+    <span className="admin-hide-mobile" style={{ fontSize: '11.5px', color: '#64748B' }}>{subtext}</span>
   </div>
 );
 
@@ -96,9 +100,10 @@ export const EnquiryStatsCards: React.FC<EnquiryStatsCardsProps> = ({
 }) => {
   return (
     <div
+      className="admin-mobile-2col admin-stats-grid"
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))',
         gap: '16px',
         marginBottom: '24px',
       }}

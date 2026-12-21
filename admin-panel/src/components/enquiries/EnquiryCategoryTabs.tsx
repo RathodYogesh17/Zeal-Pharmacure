@@ -57,6 +57,7 @@ export const EnquiryCategoryTabs: React.FC<EnquiryCategoryTabsProps> = ({
 
   return (
     <div
+      className="admin-tabs"
       style={{
         display: 'flex',
         gap: '8px',
@@ -72,6 +73,7 @@ export const EnquiryCategoryTabs: React.FC<EnquiryCategoryTabsProps> = ({
           <button
             key={tab.id}
             type="button"
+            className="admin-tab-btn"
             onClick={() => onSelectTab(tab.id)}
             style={{
               padding: '10px 16px',

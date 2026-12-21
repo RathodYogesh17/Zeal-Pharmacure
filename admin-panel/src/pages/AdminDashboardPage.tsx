@@ -256,6 +256,7 @@ export const AdminDashboardPage: React.FC = () => {
     >
       {/* 1. ENTERPRISE OPERATIONS COMMAND CONSOLE */}
       <div
+        className="admin-card"
         style={{
           background: '#FFFFFF',
           borderRadius: '16px',
@@ -270,7 +271,7 @@ export const AdminDashboardPage: React.FC = () => {
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
             <span
               style={{
                 display: 'inline-flex',
@@ -298,23 +299,24 @@ export const AdminDashboardPage: React.FC = () => {
               />
               <span>Operational ERP Console</span>
             </span>
-            <span style={{ fontSize: '11px', color: '#94A3B8' }}>•</span>
-            <span style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>
+            <span className="admin-hide-mobile" style={{ fontSize: '11px', color: '#94A3B8' }}>•</span>
+            <span className="admin-hide-mobile" style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>
               WHO-GMP & CDSCO Monograph Standards
             </span>
           </div>
 
-          <h1 style={{ fontSize: '24px', fontWeight: 900, color: '#0F172A', margin: 0, letterSpacing: '-0.02em' }}>
+          <h1 className="admin-page-title" style={{ fontSize: '24px', fontWeight: 900, color: '#0F172A', margin: 0, letterSpacing: '-0.02em' }}>
             Enterprise Operations & Command Console
           </h1>
-          <p style={{ fontSize: '13.5px', color: '#64748B', margin: '4px 0 0 0' }}>
+          <p className="admin-hide-mobile" style={{ fontSize: '13.5px', color: '#64748B', margin: '4px 0 0 0' }}>
             Real-time control center for formulations catalog, stockists distribution pipeline, and recruitment.
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+        <div className="admin-console-actions" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           {/* Active Profile Pill */}
           <div
+            className="admin-console-role-pill"
             style={{
               background: '#F8FAFC',
               border: '1px solid #E2E8F0',
@@ -325,8 +327,8 @@ export const AdminDashboardPage: React.FC = () => {
               gap: '8px',
             }}
           >
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#6828DC' }} />
-            <div>
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#6828DC', flexShrink: 0 }} />
+            <div className="admin-console-role-text">
               <div
                 style={{
                   fontSize: '10px',
@@ -347,6 +349,7 @@ export const AdminDashboardPage: React.FC = () => {
           {/* Sync Refresh Button */}
           <button
             type="button"
+            className="admin-console-action-btn"
             onClick={() => loadDashboardData()}
             title="Sync Realtime ERP Data"
             style={{
@@ -358,6 +361,7 @@ export const AdminDashboardPage: React.FC = () => {
               color: '#334155',
               display: 'inline-flex',
               alignItems: 'center',
+              justifyContent: 'center',
               gap: '8px',
               fontSize: '12.5px',
               fontWeight: 700,
@@ -380,6 +384,7 @@ export const AdminDashboardPage: React.FC = () => {
           {hasPerm('product:create') ? (
             <Link
               to="/admin/products/new"
+              className="admin-console-action-btn"
               style={{
                 background: '#6828DC',
                 color: '#FFFFFF',
@@ -390,6 +395,7 @@ export const AdminDashboardPage: React.FC = () => {
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 gap: '6px',
                 boxShadow: '0 2px 8px rgba(104, 40, 220, 0.25)',
               }}
@@ -400,6 +406,7 @@ export const AdminDashboardPage: React.FC = () => {
           ) : hasPerm('stockist_enquiry:view') ? (
             <Link
               to="/admin/stockist-enquiries"
+              className="admin-console-action-btn"
               style={{
                 background: '#6828DC',
                 color: '#FFFFFF',
@@ -410,6 +417,7 @@ export const AdminDashboardPage: React.FC = () => {
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 gap: '6px',
                 boxShadow: '0 2px 8px rgba(104, 40, 220, 0.25)',
               }}

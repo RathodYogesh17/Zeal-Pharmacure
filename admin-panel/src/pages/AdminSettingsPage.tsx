@@ -414,7 +414,7 @@ export const AdminSettingsPage: React.FC = () => {
   }, [activeTab, auditPage, auditModuleFilter, auditStatusFilter]);
 
   return (
-    <div>
+    <div style={{ maxWidth: '100%', overflowX: 'hidden' }}>
       {/* Top Header */}
       <div className="page-header">
         <div>
@@ -422,12 +422,12 @@ export const AdminSettingsPage: React.FC = () => {
             System Settings &gt; <strong style={{ color: '#0F172A' }}>My Account Profile</strong>
           </div>
           <h1 className="admin-page-title">Account Settings &amp; Staff Profile</h1>
-          <p className="admin-page-subtitle">Manage your personal profile, staff credentials, and account password</p>
+          <p className="admin-hide-mobile admin-page-subtitle">Manage your personal profile, staff credentials, and account password</p>
         </div>
       </div>
 
       {/* Profile Overview Card */}
-      <div style={{
+      <div className="admin-settings-hero" style={{
         background: 'linear-gradient(135deg, #6828DC 0%, #8B5CF6 100%)',
         borderRadius: '16px',
         padding: '24px 28px',
@@ -440,7 +440,7 @@ export const AdminSettingsPage: React.FC = () => {
         marginBottom: '28px',
         boxShadow: '0 10px 25px -5px rgba(104, 40, 220, 0.3)',
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', minWidth: 0, flex: '1 1 240px' }}>
           {/* Hidden File Input for Device Photo Upload */}
           <input
             type="file"
@@ -451,8 +451,8 @@ export const AdminSettingsPage: React.FC = () => {
           />
 
           {/* Avatar with Camera Overlay */}
-          <div style={{ position: 'relative' }}>
-            <div style={{
+          <div style={{ position: 'relative', flexShrink: 0 }}>
+            <div className="admin-settings-avatar" style={{
               width: '74px',
               height: '74px',
               borderRadius: '50%',
@@ -502,30 +502,32 @@ export const AdminSettingsPage: React.FC = () => {
             </button>
           </div>
 
-          <div>
-            <div style={{ fontSize: '22px', fontWeight: 800 }}>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div className="admin-settings-hero-name" style={{ fontSize: '22px', fontWeight: 800 }}>
               {user?.name || 'Dr. Amit Shah'}
             </div>
-            <div style={{ fontSize: '13px', opacity: 0.9, marginTop: '2px' }}>
+            <div className="admin-settings-hero-email" style={{ fontSize: '13px', opacity: 0.9, marginTop: '2px' }}>
               {user?.email || 'admin@zealpharma.com'}
             </div>
-            <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
+            <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
               <span style={{
                 background: 'rgba(255, 255, 255, 0.2)',
-                padding: '3px 10px',
+                padding: '3px 9px',
                 borderRadius: '999px',
-                fontSize: '11.5px',
+                fontSize: '10.5px',
                 fontWeight: 700,
-                letterSpacing: '0.5px',
+                letterSpacing: '0.4px',
+                whiteSpace: 'nowrap',
               }}>
                 {effectiveRole || 'SUPER_ADMIN'}
               </span>
               <span style={{
                 background: '#10B981',
-                padding: '3px 10px',
+                padding: '3px 9px',
                 borderRadius: '999px',
-                fontSize: '11.5px',
+                fontSize: '10.5px',
                 fontWeight: 700,
+                whiteSpace: 'nowrap',
               }}>
                 Active Account
               </span>
@@ -533,7 +535,7 @@ export const AdminSettingsPage: React.FC = () => {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="admin-career-actions-btns" style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
           <Button
             variant="outline"
             size="sm"
@@ -616,17 +618,18 @@ export const AdminSettingsPage: React.FC = () => {
 
       {/* TAB 1: PROFILE DETAILS */}
       {activeTab === 'profile' && (
-        <div style={{
+        <div className="admin-card" style={{
           background: '#FFFFFF',
           borderRadius: '16px',
           border: '1.5px solid #E2E8F0',
           padding: '28px',
           maxWidth: '850px',
+          boxSizing: 'border-box',
         }}>
           <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', marginBottom: '4px' }}>
             Personal Profile Information
           </h3>
-          <p style={{ fontSize: '13px', color: '#64748B', marginBottom: '24px' }}>
+          <p className="admin-hide-mobile" style={{ fontSize: '13px', color: '#64748B', marginBottom: '24px' }}>
             Update your public staff display name, phone number, and avatar photo
           </p>
 
@@ -765,7 +768,7 @@ export const AdminSettingsPage: React.FC = () => {
           </div>
 
           <form onSubmit={handleSaveProfile} noValidate>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
+            <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
               {/* Full Name */}
               <FormInput
                 label="Full Name"
@@ -791,7 +794,7 @@ export const AdminSettingsPage: React.FC = () => {
             </div>
 
             {/* Read-Only Notice */}
-            <div style={{
+            <div className="admin-card" style={{
               background: '#F8FAFC',
               border: '1px solid #E2E8F0',
               borderRadius: '12px',
@@ -799,11 +802,11 @@ export const AdminSettingsPage: React.FC = () => {
               marginBottom: '24px',
             }}>
               <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Shield size={16} style={{ color: '#6828DC' }} />
+                <Shield size={16} style={{ color: '#6828DC', flexShrink: 0 }} />
                 Organization Managed Fields (Protected)
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+              <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                 {/* Email (Read Only) */}
                 <div>
                   <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#64748B', marginBottom: '6px' }}>
@@ -817,6 +820,7 @@ export const AdminSettingsPage: React.FC = () => {
                       value={user?.email || 'admin@zealpharma.com'}
                       style={{
                         width: '100%',
+                        boxSizing: 'border-box',
                         padding: '10px 36px 10px 38px',
                         background: '#F1F5F9',
                         color: '#64748B',
@@ -836,7 +840,7 @@ export const AdminSettingsPage: React.FC = () => {
                 {/* Assigned Role (Read Only) */}
                 <div>
                   <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#64748B', marginBottom: '6px' }}>
-                    Assigned Role & System Scope (Disabled)
+                    Assigned Role &amp; System Scope (Disabled)
                   </label>
                   <div style={{ position: 'relative' }}>
                     <Shield size={16} style={{ position: 'absolute', left: '12px', top: '12px', color: '#94A3B8' }} />
@@ -851,6 +855,7 @@ export const AdminSettingsPage: React.FC = () => {
                       })()}
                       style={{
                         width: '100%',
+                        boxSizing: 'border-box',
                         padding: '10px 36px 10px 38px',
                         background: '#F1F5F9',
                         color: '#6828DC',
@@ -870,7 +875,7 @@ export const AdminSettingsPage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
+            <div className="admin-settings-submit-row" style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
               <Button
                 type="submit"
                 variant="primary"
@@ -886,12 +891,13 @@ export const AdminSettingsPage: React.FC = () => {
 
       {/* TAB 2: CHANGE PASSWORD */}
       {activeTab === 'security' && (
-        <div style={{
+        <div className="admin-card" style={{
           background: '#FFFFFF',
           borderRadius: '16px',
           border: '1.5px solid #E2E8F0',
           padding: '28px',
           maxWidth: '650px',
+          boxSizing: 'border-box',
         }}>
           <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', marginBottom: '4px' }}>
             Change Account Password
@@ -953,6 +959,7 @@ export const AdminSettingsPage: React.FC = () => {
                   }}
                   style={{
                     width: '100%',
+                    boxSizing: 'border-box',
                     padding: '10px 40px 10px 14px',
                     borderRadius: '8px',
                     border: passErrors.current ? '1.5px solid #EF4444' : '1.5px solid #CBD5E1',
@@ -1000,6 +1007,7 @@ export const AdminSettingsPage: React.FC = () => {
                   }}
                   style={{
                     width: '100%',
+                    boxSizing: 'border-box',
                     padding: '10px 40px 10px 14px',
                     borderRadius: '8px',
                     border: passErrors.new ? '1.5px solid #EF4444' : '1.5px solid #CBD5E1',
@@ -1047,6 +1055,7 @@ export const AdminSettingsPage: React.FC = () => {
                   }}
                   style={{
                     width: '100%',
+                    boxSizing: 'border-box',
                     padding: '10px 40px 10px 14px',
                     borderRadius: '8px',
                     border: passErrors.confirm ? '1.5px solid #EF4444' : '1.5px solid #CBD5E1',
@@ -1078,7 +1087,7 @@ export const AdminSettingsPage: React.FC = () => {
               )}
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
+            <div className="admin-settings-submit-row" style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
               <Button
                 type="submit"
                 variant="primary"
@@ -1142,10 +1151,10 @@ export const AdminSettingsPage: React.FC = () => {
           </div>
 
           <div style={{ background: '#FFFFFF', border: '1.5px solid #A7F3D0', borderRadius: '16px', padding: '22px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
-            <div style={{ minWidth: 240, flex: 1 }}>
+            <div style={{ minWidth: 0, flex: '1 1 auto', width: '100%' }}>
               <h4 style={{ margin: '0 0 6px', fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>Stockist Meta Ad Enquiry Link</h4>
               <p style={{ margin: 0, fontSize: '13px', color: '#475569', lineHeight: 1.5 }}>Copy this public landing page link and paste it as your Meta ad website destination. Visitors will land directly on the stockist enquiry form.</p>
-              <code style={{ display: 'inline-block', marginTop: '9px', color: '#047857', background: '#ECFDF5', padding: '5px 8px', borderRadius: '6px', fontSize: '12px' }}>
+              <code style={{ display: 'inline-block', marginTop: '9px', color: '#047857', background: '#ECFDF5', padding: '5px 8px', borderRadius: '6px', fontSize: '12px', wordBreak: 'break-all', maxWidth: '100%', boxSizing: 'border-box' }}>
                 {(import.meta.env.VITE_WEBSITE_URL || 'https://zealpharmacure.com').replace(/\/$/, '')}/stockist-enquiry
               </code>
             </div>
@@ -1159,8 +1168,8 @@ export const AdminSettingsPage: React.FC = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-              gap: '24px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: '16px',
             }}
           >
             {/* Card 1: Official Corporate Number Card */}
@@ -1347,6 +1356,7 @@ export const AdminSettingsPage: React.FC = () => {
       {activeTab === 'audit' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div
+            className="admin-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -1415,6 +1425,7 @@ export const AdminSettingsPage: React.FC = () => {
 
             {/* Filter controls */}
             <div
+              className="responsive-filter-bar"
               style={{
                 display: 'flex',
                 gap: '12px',
@@ -1423,16 +1434,18 @@ export const AdminSettingsPage: React.FC = () => {
                 alignItems: 'center',
               }}
             >
-              <div style={{ position: 'relative', flex: '1 1 200px' }}>
-                <Search size={15} style={{ position: 'absolute', left: '12px', top: '11px', color: '#94A3B8' }} />
+              <div className="admin-search-wrap" style={{ position: 'relative', flex: '1 1 200px', minWidth: 0 }}>
+                <Search className="admin-search-icon" size={15} style={{ position: 'absolute', left: '12px', top: '11px', color: '#94A3B8' }} />
                 <input
                   type="text"
                   placeholder="Search user, action, IP..."
                   value={auditSearch}
                   onChange={(e) => setAuditSearch(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && loadAuditLogs()}
+                  className="admin-search-input"
                   style={{
                     width: '100%',
+                    boxSizing: 'border-box',
                     padding: '8px 12px 8px 34px',
                     borderRadius: '8px',
                     border: '1px solid #CBD5E1',
@@ -1441,42 +1454,44 @@ export const AdminSettingsPage: React.FC = () => {
                 />
               </div>
 
-              <div style={{ minWidth: '190px' }}>
-                <ThemeSelect
-                  icon={<Layers size={14} />}
-                  value={auditModuleFilter}
-                  onChange={(e) => {
-                    setAuditModuleFilter(e.target.value);
-                    setAuditPage(1);
-                  }}
-                  containerStyle={{ width: '100%' }}
-                  options={[
-                    { value: '', label: 'All Modules' },
-                    { value: 'AUTH', label: 'Authentication' },
-                    { value: 'CONTENT', label: 'CMS Content' },
-                    { value: 'PRODUCT', label: 'Products' },
-                    { value: 'ORDER', label: 'Orders' },
-                    { value: 'CAREER', label: 'Careers & ATS' },
-                    { value: 'SETTINGS', label: 'Settings' },
-                  ]}
-                />
-              </div>
+              <div className="admin-mobile-2col" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', minWidth: 0 }}>
+                <div style={{ minWidth: 0 }}>
+                  <ThemeSelect
+                    icon={<Layers size={14} />}
+                    value={auditModuleFilter}
+                    onChange={(e) => {
+                      setAuditModuleFilter(e.target.value);
+                      setAuditPage(1);
+                    }}
+                    containerStyle={{ width: '100%' }}
+                    options={[
+                      { value: '', label: 'All Modules' },
+                      { value: 'AUTH', label: 'Authentication' },
+                      { value: 'CONTENT', label: 'CMS Content' },
+                      { value: 'PRODUCT', label: 'Products' },
+                      { value: 'ORDER', label: 'Orders' },
+                      { value: 'CAREER', label: 'Careers & ATS' },
+                      { value: 'SETTINGS', label: 'Settings' },
+                    ]}
+                  />
+                </div>
 
-              <div style={{ minWidth: '170px' }}>
-                <ThemeSelect
-                  icon={<CheckCircle2 size={14} />}
-                  value={auditStatusFilter}
-                  onChange={(e) => {
-                    setAuditStatusFilter(e.target.value);
-                    setAuditPage(1);
-                  }}
-                  containerStyle={{ width: '100%' }}
-                  options={[
-                    { value: '', label: 'All Statuses' },
-                    { value: 'SUCCESS', label: 'Success' },
-                    { value: 'FAILED', label: 'Failed' },
-                  ]}
-                />
+                <div style={{ minWidth: 0 }}>
+                  <ThemeSelect
+                    icon={<CheckCircle2 size={14} />}
+                    value={auditStatusFilter}
+                    onChange={(e) => {
+                      setAuditStatusFilter(e.target.value);
+                      setAuditPage(1);
+                    }}
+                    containerStyle={{ width: '100%' }}
+                    options={[
+                      { value: '', label: 'All Statuses' },
+                      { value: 'SUCCESS', label: 'Success' },
+                      { value: 'FAILED', label: 'Failed' },
+                    ]}
+                  />
+                </div>
               </div>
 
               {(Boolean(auditSearch) || Boolean(auditModuleFilter) || Boolean(auditStatusFilter)) && (
@@ -1505,8 +1520,46 @@ export const AdminSettingsPage: React.FC = () => {
               )}
             </div>
 
+            {/* Mobile Compact Audit Cards (<= 768px) */}
+            <div className="admin-mobile-entity-list" style={{ borderRadius: '12px' }}>
+              {auditLoading ? (
+                <div style={{ padding: '20px 10px', textAlign: 'center' }}>
+                  <ZealLoader variant="inline" title="Loading Audit Logs..." size="sm" />
+                </div>
+              ) : auditLogs.length === 0 ? (
+                <div style={{ padding: '24px 12px', textAlign: 'center', color: '#64748B', fontSize: '12.5px' }}>
+                  No audit log entries matching your criteria.
+                </div>
+              ) : (
+                auditLogs.map((log, idx) => (
+                  <div key={log._id || idx} className="admin-entity-mcard">
+                    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div className="admin-entity-mcard-title">{log.action}</div>
+                        <div style={{ fontSize: '11px', color: '#64748B', marginTop: '2px', overflowWrap: 'anywhere' }}>
+                          {log.userId?.name || (log as any).user?.name || log.metadata?.userName || 'System'} · {log.ipAddress || '127.0.0.1'}
+                        </div>
+                      </div>
+                      <span
+                        className={`admin-mstatus ${log.status === 'SUCCESS' ? 'active' : 'inactive'}`}
+                        style={{ flexShrink: 0 }}
+                      >
+                        {log.status}
+                      </span>
+                    </div>
+                    <div className="admin-entity-mcard-ftr">
+                      <span className="admin-mchip-purple">{log.module}</span>
+                      <span style={{ fontSize: '10.5px', color: '#64748B' }}>
+                        {log.createdAt ? new Date(log.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Just now'}
+                      </span>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
             {/* Audit Logs Table */}
-            <div style={{ overflowX: 'auto', border: '1px solid #E2E8F0', borderRadius: '12px' }}>
+            <div className="admin-desktop-table-wrap" style={{ overflowX: 'auto', border: '1px solid #E2E8F0', borderRadius: '12px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
                 <thead>
                   <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>

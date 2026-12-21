@@ -28,13 +28,14 @@ export const DashboardTerritoryCatalog: React.FC<DashboardTerritoryCatalogProps>
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-        gap: '22px',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+        gap: '16px',
         width: '100%',
       }}
     >
       {/* Left: State-wise Geographic Lead Demand */}
       <div
+        className="admin-card"
         style={{
           background: '#FFFFFF',
           borderRadius: '16px',
@@ -44,6 +45,7 @@ export const DashboardTerritoryCatalog: React.FC<DashboardTerritoryCatalogProps>
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
+          minWidth: 0,
         }}
       >
         <div>

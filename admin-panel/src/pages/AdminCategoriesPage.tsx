@@ -34,6 +34,83 @@ import {
 import type { ICategory, ISubCategory } from '../types';
 import { useAdminCategoriesQuery, useCategoryMutations } from '../hooks/queries/useCategoriesQuery';
 
+interface MobileCategoryCardProps {
+  indexNum: number;
+  name: string;
+  image?: string | null;
+  primaryChip: string;
+  code?: string | null;
+  slug: string;
+  isActive: boolean;
+  isFeatured?: boolean;
+  showOnHome?: boolean;
+  dateLabel: string;
+  fallbackIcon: React.ReactNode;
+  onView: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+}
+
+const MobileCategoryCard: React.FC<MobileCategoryCardProps> = ({
+  indexNum,
+  name,
+  image,
+  primaryChip,
+  code,
+  slug,
+  isActive,
+  isFeatured,
+  showOnHome,
+  dateLabel,
+  fallbackIcon,
+  onView,
+  onEdit,
+  onDelete,
+}) => (
+  <div className="admin-entity-mcard">
+    <div className="admin-entity-mcard-top">
+      <div className="admin-entity-mcard-thumb">
+        {image ? <img src={galleryService.formatUrl(image)} alt={name} /> : fallbackIcon}
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div className="admin-entity-mcard-title">{name}</div>
+        <div className="admin-entity-mcard-chips">
+          <span className="admin-mchip-purple">{primaryChip}</span>
+          {code && <span className="admin-mchip-indigo">{code}</span>}
+        </div>
+      </div>
+      <span className={`admin-mstatus ${isActive ? 'active' : 'inactive'}`}>
+        {isActive ? 'Active' : 'Inactive'}
+      </span>
+    </div>
+
+    <div className="admin-entity-mcard-slug">
+      <span>#{indexNum}</span>
+      <span>•</span>
+      <code>/{slug}</code>
+    </div>
+
+    <div className="admin-entity-mcard-ftr">
+      <div className="admin-entity-mcard-meta">
+        <span>{dateLabel}</span>
+        {isFeatured && <span className="admin-mflag-purple">Featured</span>}
+        {showOnHome && <span className="admin-mflag-blue">Home</span>}
+      </div>
+      <div className="admin-entity-mcard-actions">
+        <button type="button" onClick={onView} title="View Details" className="admin-maction-btn">
+          <Eye size={14} />
+        </button>
+        <button type="button" onClick={onEdit} title="Edit" className="admin-maction-btn">
+          <Edit2 size={13} />
+        </button>
+        <button type="button" onClick={onDelete} title="Delete" className="admin-maction-btn danger">
+          <Trash2 size={13} />
+        </button>
+      </div>
+    </div>
+  </div>
+);
+
 interface GalleryImagePickerProps {
   label: string;
   helperText?: string;
@@ -607,24 +684,24 @@ export const AdminCategoriesPage: React.FC = () => {
   const paginatedSubCategories = dateFilteredSubCategories.slice((subPage - 1) * subPageSize, subPage * subPageSize);
 
   return (
-    <div style={{ width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
+    <div style={{ width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
       {/* Header with Top Action Button */}
       <div className="page-header">
-        <div>
+        <div style={{ minWidth: 0, maxWidth: '100%' }}>
           <h1 className="admin-page-title">Categories &amp; Divisions</h1>
-          <p className="admin-page-subtitle">
+          <p className="admin-hide-mobile admin-page-subtitle">
             Manage therapeutic categories, division codes, banners, homepage visibility, and SEO tags.
           </p>
         </div>
-        <div>
+        <div className="header-actions-wrap" style={{ display: 'flex', alignItems: 'center' }}>
           {activeTab === 'categories' ? (
             <button className="btn-primary-action" onClick={handleOpenAddCategory}>
-              <Plus size={18} />
+              <Plus size={17} />
               <span>Add Category</span>
             </button>
           ) : (
             <button className="btn-primary-action" onClick={handleOpenAddSubCategory}>
-              <Plus size={18} />
+              <Plus size={17} />
               <span>Add SubCategory</span>
             </button>
           )}
@@ -693,7 +770,7 @@ export const AdminCategoriesPage: React.FC = () => {
               })),
             ]}
             icon={<Layers size={14} style={{ color: '#6828DC' }} />}
-            style={{ minWidth: '240px' }}
+            style={{ minWidth: 0, width: '100%' }}
             searchable={categories.length > 5}
           />
         )}
@@ -717,7 +794,7 @@ export const AdminCategoriesPage: React.FC = () => {
       </div>
 
       {/* =======================================================
-          TAB 1: FULL WIDTH CATEGORIES TABLE
+          TAB 1: FULL WIDTH CATEGORIES TABLE (+ MOBILE CARDS)
          ======================================================= */}
       {activeTab === 'categories' && (
         <div style={{
@@ -728,7 +805,41 @@ export const AdminCategoriesPage: React.FC = () => {
           boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
           width: '100%',
         }}>
-          <div style={{ overflowX: 'auto', width: '100%' }}>
+          {/* Mobile Friendly Card List (<= 768px) */}
+          <div className="admin-mobile-entity-list">
+            {loading ? (
+              <div style={{ padding: '24px 12px', textAlign: 'center', color: '#64748B', fontSize: '12.5px' }}>
+                Loading Categories &amp; Classifications...
+              </div>
+            ) : dateFilteredCategories.length === 0 ? (
+              <div style={{ padding: '32px 16px', textAlign: 'center', color: '#64748B', fontSize: '13px' }}>
+                <Layers size={32} style={{ color: '#CBD5E1', margin: '0 auto 8px', display: 'block' }} />
+                No categories found matching your search.
+              </div>
+            ) : (
+              paginatedCategories.map((c, idx) => (
+                <MobileCategoryCard
+                  key={c._id}
+                  indexNum={(catPage - 1) * catPageSize + idx + 1}
+                  name={c.name}
+                  image={c.image}
+                  primaryChip={`${c.productCount ?? 0} Formulations`}
+                  code={c.code}
+                  slug={c.slug}
+                  isActive={c.isActive !== false}
+                  isFeatured={c.isFeatured}
+                  showOnHome={c.showOnHome}
+                  dateLabel={formatDate(c.updatedAt || c.createdAt)}
+                  fallbackIcon={<Layers size={17} style={{ color: '#6828DC' }} />}
+                  onView={() => setViewingCategory(c)}
+                  onEdit={() => handleOpenEditCategory(c)}
+                  onDelete={() => handleDeleteCategory(c._id, c.name)}
+                />
+              ))
+            )}
+          </div>
+
+          <div className="table-responsive admin-desktop-table-wrap" style={{ overflowX: 'auto', width: '100%' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
               <thead>
                 <tr style={{ background: '#F8FAFC', borderBottom: '1.5px solid #E2E8F0', color: '#475569', fontWeight: 700 }}>
@@ -1008,7 +1119,7 @@ export const AdminCategoriesPage: React.FC = () => {
       )}
 
       {/* =======================================================
-          TAB 2: FULL WIDTH SUBCATEGORIES TABLE
+          TAB 2: FULL WIDTH SUBCATEGORIES TABLE (+ MOBILE CARDS)
          ======================================================= */}
       {activeTab === 'subcategories' && (
         <div style={{
@@ -1019,7 +1130,47 @@ export const AdminCategoriesPage: React.FC = () => {
           boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
           width: '100%',
         }}>
-          <div style={{ overflowX: 'auto', width: '100%' }}>
+          {/* Mobile Friendly SubCategory Card List (<= 768px) */}
+          <div className="admin-mobile-entity-list">
+            {loading ? (
+              <div style={{ padding: '24px 12px', textAlign: 'center', color: '#64748B', fontSize: '12.5px' }}>
+                Loading Sub-Categories &amp; Divisions...
+              </div>
+            ) : dateFilteredSubCategories.length === 0 ? (
+              <div style={{ padding: '32px 16px', textAlign: 'center', color: '#64748B', fontSize: '13px' }}>
+                <Tag size={32} style={{ color: '#CBD5E1', margin: '0 auto 8px', display: 'block' }} />
+                No subcategories found matching your criteria.
+              </div>
+            ) : (
+              paginatedSubCategories.map((s, idx) => {
+                const parentName =
+                  typeof s.category === 'object' && s.category !== null
+                    ? s.category.name
+                    : categories.find((c) => c._id === s.category)?.name || 'General';
+                return (
+                  <MobileCategoryCard
+                    key={s._id}
+                    indexNum={(subPage - 1) * subPageSize + idx + 1}
+                    name={s.name}
+                    image={s.image}
+                    primaryChip={parentName}
+                    code={s.code}
+                    slug={s.slug}
+                    isActive={s.isActive !== false}
+                    isFeatured={s.isFeatured}
+                    showOnHome={s.showOnHome}
+                    dateLabel={formatDate(s.updatedAt || s.createdAt)}
+                    fallbackIcon={<Tag size={17} style={{ color: '#6828DC' }} />}
+                    onView={() => setViewingSubCategory(s)}
+                    onEdit={() => handleOpenEditSubCategory(s)}
+                    onDelete={() => handleDeleteSubCategory(s._id, s.name)}
+                  />
+                );
+              })
+            )}
+          </div>
+
+          <div className="table-responsive admin-desktop-table-wrap" style={{ overflowX: 'auto', width: '100%' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
               <thead>
                 <tr style={{ background: '#F8FAFC', borderBottom: '1.5px solid #E2E8F0', color: '#475569', fontWeight: 700 }}>
@@ -1314,6 +1465,7 @@ export const AdminCategoriesPage: React.FC = () => {
          ======================================================= */}
       {isCategoryModalOpen && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -1329,6 +1481,7 @@ export const AdminCategoriesPage: React.FC = () => {
           onClick={() => { setIsCategoryModalOpen(false); setEditingCategory(null); }}
         >
           <div
+            className="admin-modal-dialog"
             onClick={(e) => e.stopPropagation()}
             style={{
               background: '#FFFFFF',
@@ -1345,6 +1498,7 @@ export const AdminCategoriesPage: React.FC = () => {
           >
             {/* Modal Header */}
             <div
+              className="admin-modal-hdr"
               style={{
                 padding: '20px 26px',
                 borderBottom: '1.5px solid #E9D5FF',
@@ -1420,9 +1574,9 @@ export const AdminCategoriesPage: React.FC = () => {
 
             {/* Modal Body */}
             <form onSubmit={handleSaveCategory} noValidate style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-              <div style={{ padding: '24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '18px', flex: 1 }}>
+              <div className="admin-modal-body" style={{ padding: '24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '18px', flex: 1 }}>
                 {/* 1. Category Name & Code */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '14px' }}>
+                <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '14px' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                       Category Name <span style={{ color: '#EF4444' }}>*</span>
@@ -1500,7 +1654,7 @@ export const AdminCategoriesPage: React.FC = () => {
                 </div>
 
                 {/* 2. Sort Order & Short Summary */}
-                <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '14px' }}>
+                <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '14px' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                       Sort Order
@@ -1563,7 +1717,7 @@ export const AdminCategoriesPage: React.FC = () => {
                     <span>Visual Media & Packshot Branding</span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+                  <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                     <GalleryImagePicker
                       label="Category Thumbnail (Square)"
                       value={categoryForm.image}
@@ -1588,7 +1742,7 @@ export const AdminCategoriesPage: React.FC = () => {
                     <span>Portal Visibility & Status Flags</span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                  <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                     {/* Active Switch Card */}
                     <label style={{
                       display: 'flex',
@@ -1732,6 +1886,7 @@ export const AdminCategoriesPage: React.FC = () => {
 
               {/* Modal Footer */}
               <div
+                className="admin-modal-ftr"
                 style={{
                   padding: '16px 26px',
                   borderTop: '1.5px solid #E2E8F0',
@@ -1788,6 +1943,7 @@ export const AdminCategoriesPage: React.FC = () => {
          ======================================================= */}
       {isSubCategoryModalOpen && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -1803,6 +1959,7 @@ export const AdminCategoriesPage: React.FC = () => {
           onClick={() => { setIsSubCategoryModalOpen(false); setEditingSubCategory(null); }}
         >
           <div
+            className="admin-modal-dialog"
             onClick={(e) => e.stopPropagation()}
             style={{
               background: '#FFFFFF',
@@ -1819,6 +1976,7 @@ export const AdminCategoriesPage: React.FC = () => {
           >
             {/* Modal Header */}
             <div
+              className="admin-modal-hdr"
               style={{
                 padding: '20px 26px',
                 borderBottom: '1.5px solid #E9D5FF',
@@ -1828,8 +1986,9 @@ export const AdminCategoriesPage: React.FC = () => {
                 background: 'linear-gradient(135deg, #FAF5FF 0%, #EDE9FE 60%, #DDD6FE 100%)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
                 <div
+                  className="admin-modal-hdr-icon"
                   style={{
                     width: '42px',
                     height: '42px',
@@ -1843,13 +2002,13 @@ export const AdminCategoriesPage: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  <Tag size={22} />
+                  <Tag size={20} />
                 </div>
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#0F172A', margin: 0, letterSpacing: '-0.01em' }}>
                     {editingSubCategory ? 'Edit SubCategory / Division' : 'Create SubCategory / Division'}
                   </h3>
-                  <div style={{ fontSize: '12px', color: '#6828DC', fontWeight: 600, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ fontSize: '12px', color: '#6828DC', fontWeight: 600, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                     <span>{editingSubCategory ? `Division: ${editingSubCategory.name}` : 'Specialized division under parent category'}</span>
                     {editingSubCategory?.code && (
                       <span style={{ background: '#EDE9FE', color: '#6828DC', padding: '1px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 800 }}>
@@ -1876,6 +2035,7 @@ export const AdminCategoriesPage: React.FC = () => {
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+                  flexShrink: 0,
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = '#FEE2E2';
@@ -1894,9 +2054,9 @@ export const AdminCategoriesPage: React.FC = () => {
 
             {/* Modal Body */}
             <form onSubmit={handleSaveSubCategory} noValidate style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-              <div style={{ padding: '24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '18px', flex: 1 }}>
+              <div className="admin-modal-body" style={{ padding: '24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '18px', flex: 1 }}>
                 {/* Parent Category Selector */}
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                     Parent Therapeutic Category <span style={{ color: '#EF4444' }}>*</span>
                   </label>
@@ -1910,12 +2070,13 @@ export const AdminCategoriesPage: React.FC = () => {
                     }))}
                     icon={<Layers size={15} style={{ color: '#6828DC' }} />}
                     style={{ width: '100%' }}
+                    containerStyle={{ width: '100%' }}
                     searchable={categories.length > 5}
                   />
                 </div>
 
                 {/* SubCategory Name & Division Code */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '14px' }}>
+                <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '14px' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                       SubCategory / Division Name <span style={{ color: '#EF4444' }}>*</span>
@@ -1993,7 +2154,7 @@ export const AdminCategoriesPage: React.FC = () => {
                 </div>
 
                 {/* Sort Order & Short Summary */}
-                <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '14px' }}>
+                <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '14px' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                       Sort Order
@@ -2056,7 +2217,7 @@ export const AdminCategoriesPage: React.FC = () => {
                     <span>Visual Media & Division Assets</span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+                  <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                     <GalleryImagePicker
                       label="Thumbnail Image"
                       value={subCategoryForm.image}
@@ -2081,7 +2242,7 @@ export const AdminCategoriesPage: React.FC = () => {
                     <span>Visibility & Portal Status</span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                  <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                     <label style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -2217,6 +2378,7 @@ export const AdminCategoriesPage: React.FC = () => {
 
               {/* Modal Footer */}
               <div
+                className="admin-modal-ftr"
                 style={{
                   padding: '16px 26px',
                   borderTop: '1.5px solid #E2E8F0',
@@ -2273,6 +2435,7 @@ export const AdminCategoriesPage: React.FC = () => {
          ======================================================= */}
       {viewingCategory && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -2288,6 +2451,7 @@ export const AdminCategoriesPage: React.FC = () => {
           onClick={() => setViewingCategory(null)}
         >
           <div
+            className="admin-modal-dialog"
             onClick={(e) => e.stopPropagation()}
             style={{
               background: '#FFFFFF',
@@ -2304,6 +2468,7 @@ export const AdminCategoriesPage: React.FC = () => {
           >
             {/* Top Stage: Banner Image with Overlapping Avatar */}
             <div
+              className="admin-view-modal-banner"
               style={{
                 position: 'relative',
                 height: '160px',
@@ -2342,6 +2507,7 @@ export const AdminCategoriesPage: React.FC = () => {
 
               {/* Floating Thumbnail Overlapping Banner */}
               <div
+                className="admin-view-modal-avatar"
                 style={{
                   width: '74px',
                   height: '74px',
@@ -2366,14 +2532,14 @@ export const AdminCategoriesPage: React.FC = () => {
                   />
                 ) : (
                   <div style={{ width: '100%', height: '100%', background: '#F5F3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC' }}>
-                    <Layers size={32} />
+                    <Layers size={28} />
                   </div>
                 )}
               </div>
             </div>
 
             {/* Header Content Below Banner */}
-            <div style={{ padding: '34px 26px 14px', borderBottom: '1px solid #F1F5F9', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '14px', flexWrap: 'wrap' }}>
+            <div className="admin-view-modal-hdr" style={{ padding: '34px 26px 14px', borderBottom: '1px solid #F1F5F9', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '14px', flexWrap: 'wrap' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                   <h3 style={{ margin: 0, fontSize: '22px', fontWeight: 900, color: '#0F172A', letterSpacing: '-0.01em' }}>
@@ -2426,9 +2592,9 @@ export const AdminCategoriesPage: React.FC = () => {
             </div>
 
             {/* Scrollable Details Body */}
-            <div style={{ padding: '20px 26px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '18px', flex: 1 }}>
+            <div className="admin-modal-body" style={{ padding: '20px 26px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '18px', flex: 1 }}>
               {/* 3 Metric Cards */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+              <div className="admin-mobile-2col" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
                 <div style={{ padding: '14px', background: '#F8FAFC', borderRadius: '12px', border: '1.5px solid #E2E8F0' }}>
                   <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Subcategories</div>
                   <div style={{ fontSize: '18px', fontWeight: 900, color: '#6828DC', marginTop: '3px' }}>
@@ -2514,7 +2680,7 @@ export const AdminCategoriesPage: React.FC = () => {
               })()}
 
               {/* Audit Details */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '14px', background: '#F8FAFC', borderRadius: '12px', border: '1.5px solid #E2E8F0' }}>
+              <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '14px', background: '#F8FAFC', borderRadius: '12px', border: '1.5px solid #E2E8F0' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Calendar size={13} style={{ color: '#6828DC' }} />
@@ -2567,6 +2733,7 @@ export const AdminCategoriesPage: React.FC = () => {
 
             {/* Footer */}
             <div
+              className="admin-modal-ftr"
               style={{
                 padding: '16px 26px',
                 borderTop: '1.5px solid #E2E8F0',
@@ -2627,6 +2794,7 @@ export const AdminCategoriesPage: React.FC = () => {
          ======================================================= */}
       {viewingSubCategory && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -2642,6 +2810,7 @@ export const AdminCategoriesPage: React.FC = () => {
           onClick={() => setViewingSubCategory(null)}
         >
           <div
+            className="admin-modal-dialog"
             onClick={(e) => e.stopPropagation()}
             style={{
               background: '#FFFFFF',
@@ -2658,6 +2827,7 @@ export const AdminCategoriesPage: React.FC = () => {
           >
             {/* Top Stage: Banner Image with Overlapping Avatar */}
             <div
+              className="admin-view-modal-banner"
               style={{
                 position: 'relative',
                 height: '160px',
@@ -2694,6 +2864,7 @@ export const AdminCategoriesPage: React.FC = () => {
               </button>
 
               <div
+                className="admin-view-modal-avatar"
                 style={{
                   width: '74px',
                   height: '74px',
@@ -2718,14 +2889,14 @@ export const AdminCategoriesPage: React.FC = () => {
                   />
                 ) : (
                   <div style={{ width: '100%', height: '100%', background: '#F5F3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6828DC' }}>
-                    <Tag size={32} />
+                    <Tag size={28} />
                   </div>
                 )}
               </div>
             </div>
 
             {/* Header Content Below Banner */}
-            <div style={{ padding: '34px 26px 14px', borderBottom: '1px solid #F1F5F9', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '14px', flexWrap: 'wrap' }}>
+            <div className="admin-view-modal-hdr" style={{ padding: '34px 26px 14px', borderBottom: '1px solid #F1F5F9', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '14px', flexWrap: 'wrap' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                   <h3 style={{ margin: 0, fontSize: '22px', fontWeight: 900, color: '#0F172A', letterSpacing: '-0.01em' }}>
@@ -2737,7 +2908,7 @@ export const AdminCategoriesPage: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: '13px', color: '#64748B', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div className="admin-view-modal-sub" style={{ fontSize: '13px', color: '#64748B', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                   <span>Division under Parent:</span>
                   <span style={{ color: '#6828DC', fontWeight: 700 }}>
                     {getCategoryName(viewingSubCategory.category)}
@@ -2781,9 +2952,9 @@ export const AdminCategoriesPage: React.FC = () => {
             </div>
 
             {/* Scrollable Details Body */}
-            <div style={{ padding: '20px 26px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '18px', flex: 1 }}>
+            <div className="admin-modal-body" style={{ padding: '20px 26px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '18px', flex: 1 }}>
               {/* 3 Metric Cards */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+              <div className="admin-mobile-2col" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
                 <div style={{ padding: '14px', background: '#F8FAFC', borderRadius: '12px', border: '1.5px solid #E2E8F0' }}>
                   <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Parent Category</div>
                   <div style={{ fontSize: '15px', fontWeight: 800, color: '#6828DC', marginTop: '4px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -2831,7 +3002,7 @@ export const AdminCategoriesPage: React.FC = () => {
               )}
 
               {/* Audit Details */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '14px', background: '#F8FAFC', borderRadius: '12px', border: '1.5px solid #E2E8F0' }}>
+              <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '14px', background: '#F8FAFC', borderRadius: '12px', border: '1.5px solid #E2E8F0' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Calendar size={13} style={{ color: '#6828DC' }} />
@@ -2884,6 +3055,7 @@ export const AdminCategoriesPage: React.FC = () => {
 
             {/* Footer */}
             <div
+              className="admin-modal-ftr"
               style={{
                 padding: '16px 26px',
                 borderTop: '1.5px solid #E2E8F0',

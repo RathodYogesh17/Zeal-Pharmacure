@@ -229,6 +229,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
 
   return (
     <div
+      className="admin-modal-overlay"
       style={{
         position: 'fixed',
         top: 0,
@@ -246,6 +247,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
       onClick={onClose}
     >
       <div
+        className="admin-modal-dialog"
         style={{
           background: '#FFFFFF',
           borderRadius: '20px',
@@ -263,6 +265,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
       >
         {/* Top Header Bar */}
         <div
+          className="admin-modal-hdr"
           style={{
             padding: '24px 28px 18px',
             borderBottom: '1.5px solid #F1F5F9',
@@ -271,11 +274,10 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
             display: 'flex',
             alignItems: 'flex-start',
             justifyContent: 'space-between',
-            gap: '16px',
-            flexWrap: 'wrap',
+            gap: '12px',
           }}
         >
-          <div>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
               <span
                 style={{
@@ -316,6 +318,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div
+                className="admin-lead-modal-avatar"
                 style={{
                   width: '46px',
                   height: '46px',
@@ -334,8 +337,8 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
                 {leadName.charAt(0).toUpperCase()}
               </div>
 
-              <div>
-                <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h2 className="admin-lead-modal-title" style={{ fontSize: '22px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
                   {leadName}
                 </h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#64748B', marginTop: '2px', flexWrap: 'wrap' }}>
@@ -380,12 +383,12 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
         </div>
 
         {/* Modal Scrollable Body */}
-        <div style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div className="admin-modal-body" style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Quick Contact & Location Bar */}
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
               gap: '12px',
             }}
           >
@@ -426,6 +429,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
           {/* DYNAMIC BLOCK 1: SINGLE PRODUCT FORMULATION DOSSIER */}
           {isSingle && (
             <div
+              className="admin-lead-dossier-block"
               style={{
                 background: '#F0FDF4',
                 border: '1.5px solid #BBF7D0',
@@ -433,7 +437,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
                 padding: '20px 22px',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Pill size={18} style={{ color: '#059669' }} />
                   <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#065F46', margin: 0 }}>
@@ -446,6 +450,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
               </div>
 
               <div
+                className="admin-lead-card-inner"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -483,7 +488,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
                   )}
                 </div>
 
-                <div style={{ flex: 1, minWidth: '220px' }}>
+                <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
                   <h4 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: '0 0 4px 0' }}>
                     {singleProdName}
                   </h4>
@@ -539,6 +544,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
           {/* DYNAMIC BLOCK 2: BULK FORMULATION BATCH BREAKDOWN */}
           {isBulk && (
             <div
+              className="admin-lead-dossier-block"
               style={{
                 background: '#EFF6FF',
                 border: '1.5px solid #BFDBFE',
@@ -626,6 +632,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
           {/* DYNAMIC BLOCK 3: STOCKIST DISTRIBUTION COMMERCIAL DOSSIER */}
           {isStockist && (
             <div
+              className="admin-lead-dossier-block"
               style={{
                 background: '#FAF5FF',
                 border: '1.5px solid #DDD6FE',
@@ -641,9 +648,10 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
               </div>
 
               <div
+                className="admin-mobile-2col"
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
                   gap: '12px',
                 }}
               >
@@ -767,6 +775,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
           {/* DYNAMIC BLOCK 4: CAREER CANDIDATE ATS DOSSIER */}
           {isCareer && (
             <div
+              className="admin-lead-dossier-block"
               style={{
                 background: '#EEF2FF',
                 border: '1.5px solid #C7D2FE',
@@ -782,7 +791,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
                   </h3>
                 </div>
 
-                <div style={{ display: 'flex', gap: '8px' }}>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   <span style={{ background: '#EDE9FE', color: '#6828DC', padding: '4px 10px', borderRadius: '8px', fontSize: '12px', fontWeight: 800 }}>
                     {enquiry.positionAppliedFor || 'Pharmaceutical Role'}
                   </span>
@@ -795,9 +804,10 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
               </div>
 
               <div
+                className="admin-mobile-2col"
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))',
                   gap: '12px',
                   marginBottom: '14px',
                 }}
@@ -910,6 +920,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
 
           {/* Lead Pipeline Status Changer */}
           <div
+            className="admin-lead-status-row"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -929,11 +940,12 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
               </p>
             </div>
 
-            <div style={{ width: '220px' }}>
+            <div className="admin-lead-status-select-wrap" style={{ width: '220px', maxWidth: '100%' }}>
               <ThemeSelect
                 value={enquiry.status || 'NEW'}
                 disabled={updatingStatus}
                 onChange={handleStatusSubmit}
+                style={{ width: '100%' }}
                 options={[
                   { value: 'NEW', label: 'New Lead / Candidate' },
                   { value: 'CONTACTED', label: 'In Contact / Reviewing' },
@@ -992,7 +1004,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
             </div>
 
             {/* Add Note Input */}
-            <form onSubmit={handleNoteSubmit} noValidate style={{ display: 'flex', gap: '8px' }}>
+            <form className="admin-lead-note-form" onSubmit={handleNoteSubmit} noValidate style={{ display: 'flex', gap: '8px' }}>
               <input
                 type="text"
                 placeholder="Log internal note (e.g. 'Customer confirmed order of 500 boxes. Sent net price list')..."
@@ -1022,6 +1034,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
 
         {/* Modal Footer Action Bar */}
         <div
+          className="admin-lead-modal-ftr"
           style={{
             padding: '16px 28px',
             borderTop: '1.5px solid #F1F5F9',
@@ -1034,7 +1047,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
             gap: '12px',
           }}
         >
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <div className="admin-lead-modal-ftr-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {/* WhatsApp Deep-Link 1-Click Button */}
             <a
               href={getWhatsAppUrl()}
@@ -1123,11 +1136,11 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
             </a>
           </div>
 
-          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+          <div className="admin-lead-modal-ftr-close-wrap" style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <button
               type="button"
               onClick={onClose}
-              className="btn btn-secondary"
+              className="btn btn-secondary admin-lead-modal-ftr-close"
               style={{ borderRadius: '10px', padding: '9px 20px', fontSize: '13.5px' }}
             >
               Close
@@ -1138,6 +1151,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
         {/* IN-PORTAL EMAIL COMPOSER MODAL */}
         {showEmailModal && (
           <div
+            className="admin-modal-overlay"
             style={{
               position: 'fixed',
               top: 0,
@@ -1155,18 +1169,21 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
             onClick={() => setShowEmailModal(false)}
           >
             <div
+              className="admin-modal-dialog"
               style={{
                 background: '#FFFFFF',
                 borderRadius: '16px',
                 maxWidth: '620px',
                 width: '100%',
+                maxHeight: '92vh',
+                overflowY: 'auto',
                 boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-                overflow: 'hidden',
               }}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
               <div
+                className="admin-modal-hdr"
                 style={{
                   padding: '16px 20px',
                   borderBottom: '1.5px solid #F1F5F9',
@@ -1218,7 +1235,7 @@ export const AdminEnquiryDetailModal: React.FC<AdminEnquiryDetailModalProps> = (
               </div>
 
               {/* Form */}
-              <form onSubmit={handleSendEmailReply} noValidate style={{ padding: '20px' }}>
+              <form className="admin-modal-body" onSubmit={handleSendEmailReply} noValidate style={{ padding: '20px' }}>
                 {emailStatusMsg && (
                   <div
                     style={{

@@ -526,7 +526,7 @@ export const AdminAddProductPage: React.FC = () => {
           gap: '16px',
         }}
       >
-        <div>
+        <div style={{ minWidth: 0, maxWidth: '100%' }}>
           <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '5px' }}>
             <Link to="/admin/products" style={{ color: '#6828DC', fontWeight: 700, textDecoration: 'none' }}>
               Products Catalog
@@ -560,9 +560,9 @@ export const AdminAddProductPage: React.FC = () => {
             >
               <Pill size={20} />
             </div>
-            <span>{isEditMode ? `Edit: ${formData.name || 'Formulation'}` : 'Add Pharmaceutical Formulation'}</span>
+            <span style={{ minWidth: 0 }}>{isEditMode ? `Edit: ${formData.name || 'Formulation'}` : 'Add Pharmaceutical Formulation'}</span>
           </h1>
-          <p style={{ fontSize: '13px', color: '#64748B', margin: '4px 0 0 0' }}>
+          <p className="admin-hide-mobile" style={{ fontSize: '13px', color: '#64748B', margin: '4px 0 0 0' }}>
             {isEditMode
               ? 'Update technical product parameters, composition, and commercial visibility.'
               : 'Add a new formulation with real database categories, composition, and packshot assets.'}

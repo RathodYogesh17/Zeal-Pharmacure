@@ -45,7 +45,7 @@ export const EnquiryFilterToolbar: React.FC<EnquiryFilterToolbarProps> = ({
       }}
     >
       {/* Search Input */}
-      <div style={{ position: 'relative', flex: 1, minWidth: '240px' }}>
+      <div className="admin-search-wrap" style={{ position: 'relative', flex: '1 1 240px', minWidth: 0 }}>
         <Search
           size={16}
           style={{
@@ -61,6 +61,7 @@ export const EnquiryFilterToolbar: React.FC<EnquiryFilterToolbarProps> = ({
           placeholder="Search by Name, Company, City, District, Phone, DL..."
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
+          className="admin-search-input"
           style={{
             width: '100%',
             padding: '9px 12px 9px 36px',
@@ -71,55 +72,75 @@ export const EnquiryFilterToolbar: React.FC<EnquiryFilterToolbarProps> = ({
         />
       </div>
 
-      {/* Date Filter Dropdown */}
-      <DateFilterSelect value={dateFilter} onChange={onDateFilterChange} />
+      {/* Dropdown Filters Row (wraps neatly, 2-col on mobile) */}
+      <div
+        className="admin-mobile-2col"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          flexWrap: 'wrap',
+          minWidth: 0,
+        }}
+      >
+        {/* Date Filter Dropdown */}
+        <div style={{ minWidth: 0, flex: '0 0 auto' }}>
+          <DateFilterSelect
+            value={dateFilter}
+            onChange={onDateFilterChange}
+            style={{ width: '100%' }}
+          />
+        </div>
 
-      {/* Pipeline Status Filter */}
-      <div style={{ minWidth: '170px' }}>
-        <ThemeSelect
-          value={statusFilter}
-          onChange={(e) => onStatusFilterChange(e.target.value)}
-        >
-          <option value="ALL">All Pipeline Status</option>
-          <option value="NEW">New Lead</option>
-          <option value="CONTACTED">In Contact</option>
-          <option value="QUALIFIED">Qualified</option>
-          <option value="DOCUMENTS_PENDING">Documents Pending</option>
-          <option value="QUOTED">Quotation Sent</option>
-          <option value="APPROVED">Approved / Closed</option>
-          <option value="REJECTED">Rejected</option>
-          <option value="ON_HOLD">On Hold</option>
-        </ThemeSelect>
-      </div>
-
-      {/* State Filter */}
-      {uniqueStates.length > 0 && (
-        <div style={{ minWidth: '150px' }}>
+        {/* Pipeline Status Filter */}
+        <div style={{ minWidth: 0, flex: '0 1 170px' }}>
           <ThemeSelect
-            value={stateFilter}
-            onChange={(e) => onStateFilterChange(e.target.value)}
+            value={statusFilter}
+            onChange={(e) => onStatusFilterChange(e.target.value)}
+            style={{ width: '100%' }}
           >
-            <option value="ALL">All States ({uniqueStates.length})</option>
-            {uniqueStates.map((st) => (
-              <option key={st} value={st}>
-                {st}
-              </option>
-            ))}
+            <option value="ALL">All Pipeline Status</option>
+            <option value="NEW">New Lead</option>
+            <option value="CONTACTED">In Contact</option>
+            <option value="QUALIFIED">Qualified</option>
+            <option value="DOCUMENTS_PENDING">Documents Pending</option>
+            <option value="QUOTED">Quotation Sent</option>
+            <option value="APPROVED">Approved / Closed</option>
+            <option value="REJECTED">Rejected</option>
+            <option value="ON_HOLD">On Hold</option>
           </ThemeSelect>
         </div>
-      )}
 
-      {/* Reset Filters */}
-      {hasActiveFilters && (
-        <button
-          type="button"
-          onClick={onResetFilters}
-          className="btn btn-secondary"
-          style={{ borderRadius: '8px', padding: '9px 14px', fontSize: '13px' }}
-        >
-          Reset Filters
-        </button>
-      )}
+        {/* State Filter */}
+        {uniqueStates.length > 0 && (
+          <div style={{ minWidth: 0, flex: '0 1 150px' }}>
+            <ThemeSelect
+              value={stateFilter}
+              onChange={(e) => onStateFilterChange(e.target.value)}
+              style={{ width: '100%' }}
+            >
+              <option value="ALL">{`All States (${uniqueStates.length})`}</option>
+              {uniqueStates.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+            </ThemeSelect>
+          </div>
+        )}
+
+        {/* Reset Filters */}
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="btn btn-secondary admin-filter-reset-btn"
+            style={{ borderRadius: '8px', padding: '9px 14px', fontSize: '13px', justifyContent: 'center' }}
+          >
+            Reset Filters
+          </button>
+        )}
+      </div>
     </div>
   );
 };

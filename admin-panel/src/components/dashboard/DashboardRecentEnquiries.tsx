@@ -18,6 +18,7 @@ export const DashboardRecentEnquiries: React.FC<DashboardRecentEnquiriesProps> =
 
   return (
     <div
+      className="admin-card"
       style={{
         background: '#FFFFFF',
         borderRadius: '16px',
@@ -56,7 +57,7 @@ export const DashboardRecentEnquiries: React.FC<DashboardRecentEnquiriesProps> =
             <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
               Recent Customer & Stockist Inquiries
             </h3>
-            <p style={{ fontSize: '12.5px', color: '#64748B', margin: '3px 0 0 0' }}>
+            <p className="admin-hide-mobile" style={{ fontSize: '12.5px', color: '#64748B', margin: '3px 0 0 0' }}>
               Direct one-click WhatsApp communication & rapid lead follow-up console
             </p>
           </div>
@@ -121,7 +122,7 @@ export const DashboardRecentEnquiries: React.FC<DashboardRecentEnquiriesProps> =
         </div>
       </div>
 
-      <div style={{ overflowX: 'auto' }}>
+      <div className="table-responsive" style={{ overflowX: 'auto' }}>
         <table
           style={{
             width: '100%',

@@ -27,6 +27,7 @@ export const DashboardKpiGrid: React.FC<DashboardKpiGridProps> = ({ kpis }) => {
             <div className="dashboard-kpi-label">{k.label}</div>
             {k.sublabel && (
               <div
+                className="dashboard-kpi-sub"
                 style={{
                   fontSize: '11px',
                   color: '#94A3B8',

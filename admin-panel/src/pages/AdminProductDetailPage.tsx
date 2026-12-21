@@ -262,11 +262,13 @@ export const AdminProductDetailPage: React.FC = () => {
 
           {/* Dedicated MRP Commercial Badge */}
           <div className="dossier-mrp-box">
-            <span className="dossier-mrp-label">Maximum Retail Price</span>
+            <div>
+              <span className="dossier-mrp-label">Maximum Retail Price</span>
+              <span className="dossier-mrp-sub">Incl. of all taxes & margins</span>
+            </div>
             <div className="dossier-mrp-value">
               {p.mrp !== undefined && p.mrp !== null ? `₹${p.mrp}` : 'Price on Request'}
             </div>
-            <span className="dossier-mrp-sub">Incl. of all taxes & margins</span>
           </div>
         </div>
 
@@ -295,8 +297,7 @@ export const AdminProductDetailPage: React.FC = () => {
 
             <Link
               to={`/admin/products/visual-aid?productId=${p._id || p.slug}`}
-              className="dossier-action-btn dossier-action-btn-brand"
-              style={{ background: '#059669', borderColor: '#059669', color: '#FFFFFF' }}
+              className="dossier-action-btn dossier-action-btn-emerald"
             >
               <Sparkles size={13} />
               <span>Visual Aid Studio</span>

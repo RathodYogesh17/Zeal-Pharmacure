@@ -301,6 +301,7 @@ export const AdminLoginPage: React.FC = () => {
 
   return (
     <div
+      className="admin-login-wrap"
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -312,6 +313,7 @@ export const AdminLoginPage: React.FC = () => {
       }}
     >
       <div
+        className="admin-login-card"
         style={{
           background: '#FFFFFF',
           borderRadius: '24px',

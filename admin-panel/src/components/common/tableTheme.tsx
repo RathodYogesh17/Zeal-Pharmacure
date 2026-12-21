@@ -151,6 +151,9 @@ export const ThemeSelect: React.FC<ThemeSelectProps> = ({
       style={{
         position: 'relative',
         display: 'inline-block',
+        maxWidth: '100%',
+        minWidth: 0,
+        width: style?.width === '100%' ? '100%' : undefined,
         ...containerStyle,
       }}
     >
@@ -211,7 +214,7 @@ export const ThemeSelect: React.FC<ThemeSelectProps> = ({
           }
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflow: 'hidden', minWidth: 0, flex: 1 }}>
           {icon && (
             <span style={{ display: 'flex', alignItems: 'center', color: '#6828DC', flexShrink: 0 }}>
               {icon}
@@ -258,7 +261,7 @@ export const ThemeSelect: React.FC<ThemeSelectProps> = ({
             borderRadius: '12px',
             boxShadow: '0 12px 30px -4px rgba(15, 23, 42, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06)',
             width: '100%',
-            minWidth: '220px',
+            minWidth: 'min(220px, calc(100vw - 24px))',
             maxWidth: 'min(340px, calc(100vw - 24px))',
             padding: '6px',
             boxSizing: 'border-box',
@@ -472,6 +475,9 @@ export const CustomThemeSelect: React.FC<CustomThemeSelectProps> = ({
       style={{
         position: 'relative',
         display: 'inline-block',
+        maxWidth: '100%',
+        minWidth: 0,
+        width: style?.width === '100%' ? '100%' : undefined,
         ...containerStyle,
       }}
     >
@@ -513,7 +519,7 @@ export const CustomThemeSelect: React.FC<CustomThemeSelectProps> = ({
           }
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflow: 'hidden', minWidth: 0, flex: 1 }}>
           {icon && (
             <span style={{ display: 'flex', alignItems: 'center', color: '#6828DC', flexShrink: 0 }}>
               {icon}
@@ -559,7 +565,7 @@ export const CustomThemeSelect: React.FC<CustomThemeSelectProps> = ({
             borderRadius: '12px',
             boxShadow: '0 12px 30px -4px rgba(15, 23, 42, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06)',
             width: '100%',
-            minWidth: '230px',
+            minWidth: 'min(230px, calc(100vw - 24px))',
             maxWidth: 'min(340px, calc(100vw - 24px))',
             padding: '6px',
             boxSizing: 'border-box',
@@ -666,7 +672,7 @@ export const CustomThemeSelect: React.FC<CustomThemeSelectProps> = ({
                       }
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflow: 'hidden' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflow: 'hidden', minWidth: 0, flex: 1 }}>
                       {opt.icon && <span>{opt.icon}</span>}
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {opt.label}
@@ -829,14 +835,17 @@ export const DateFilterSelect: React.FC<DateFilterSelectProps> = ({
   };
 
   return (
-    <div ref={containerRef} style={{ position: 'relative', display: 'inline-block', ...style }}>
+    <div ref={containerRef} style={{ position: 'relative', display: 'inline-block', maxWidth: '100%', minWidth: 0, ...style }}>
       {/* Trigger Button */}
       <div
         onClick={() => setIsOpen(!isOpen)}
         style={{
           display: 'flex',
           alignItems: 'center',
+          justifyContent: 'space-between',
           gap: '8px',
+          width: style?.width === '100%' ? '100%' : undefined,
+          boxSizing: 'border-box',
           padding: '8px 12px',
           borderRadius: '8px',
           border: isFiltered ? '1.5px solid #6828DC' : '1.5px solid #CBD5E1',
@@ -852,8 +861,10 @@ export const DateFilterSelect: React.FC<DateFilterSelectProps> = ({
         }}
         title="Filter by creation date"
       >
-        <Calendar size={14} style={{ color: isFiltered ? '#6828DC' : '#64748B', flexShrink: 0 }} />
-        <span>{triggerLabel}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flex: 1, overflow: 'hidden' }}>
+          <Calendar size={14} style={{ color: isFiltered ? '#6828DC' : '#64748B', flexShrink: 0 }} />
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{triggerLabel}</span>
+        </div>
 
         {isFiltered ? (
           <span
@@ -884,6 +895,7 @@ export const DateFilterSelect: React.FC<DateFilterSelectProps> = ({
       {/* Interactive Calendar Popover */}
       {isOpen && (
         <div
+          className="zp-date-popover"
           style={{
             position: 'absolute',
             top: 'calc(100% + 8px)',
@@ -1344,6 +1356,7 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
 
   return (
     <div
+      className="zp-table-pagination"
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -1356,7 +1369,7 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
       }}
     >
       {/* Left: Entries Counter & Rows Per Page */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+      <div className="zp-pagination-info" style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
         <div style={{ fontSize: '13px', color: '#64748B' }}>
           Showing <span style={{ fontWeight: 700, color: '#0F172A' }}>{startEntry}</span> to{' '}
           <span style={{ fontWeight: 700, color: '#0F172A' }}>{endEntry}</span> of{' '}
@@ -1385,10 +1398,11 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
       </div>
 
       {/* Right: Page Navigation Controls */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+      <div className="zp-pagination-controls" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
         {/* First Page */}
         <button
           type="button"
+          className="zp-pagination-edge-btn"
           onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
           style={{
@@ -1509,6 +1523,7 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
         {/* Last Page */}
         <button
           type="button"
+          className="zp-pagination-edge-btn"
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages || totalPages === 0}
           style={{

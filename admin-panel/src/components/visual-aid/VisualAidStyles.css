@@ -3,8 +3,178 @@
    Clean, Professional Clinical Dossier Design System
    ========================================================================== */
 
-/* 1. Preview Container in Studio */
+/* 1. Studio Shell, Toolbar, Sidebar & Preview Container */
+.zp-va-studio-shell {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 68px);
+  background: #F8FAFC;
+  width: 100%;
+  max-width: 100%;
+}
+
+.zp-va-toolbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  z-index: 10;
+}
+
+.zp-va-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.zp-va-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.zp-va-toolbar-divider {
+  height: 20px;
+  width: 1px;
+  background: #E2E8F0;
+  flex-shrink: 0;
+}
+
+.zp-va-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.zp-va-brand-title h2 {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0F172A;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.zp-va-mnc-pill {
+  background: #EEF2FF;
+  color: #4F46E5;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.zp-va-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zp-va-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #F1F5F9;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.zp-va-icon-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 8px;
+  cursor: pointer;
+  color: #475569;
+  display: flex;
+  align-items: center;
+}
+
+.zp-va-zoom-readout {
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 800;
+  color: #334155;
+  min-width: 38px;
+  text-align: center;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.zp-va-page-btn {
+  border: none;
+  background: transparent;
+  color: #64748B;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.zp-va-page-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.zp-va-print-btn {
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.zp-va-mobile-switcher {
+  display: none;
+}
+
+.zp-va-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.zp-va-sidebar-controls {
+  width: 360px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border-right: 1px solid #E2E8F0;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+}
+
 .zp-va-preview-viewport {
+  flex: 1;
   background: #0B0F17;
   background-image: 
     radial-gradient(circle at 50% 0%, rgba(104, 40, 220, 0.12) 0%, transparent 60%),
@@ -15,9 +185,140 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 32px 20px 80px;
+  padding: 28px 20px 64px;
   overflow-y: auto;
   box-sizing: border-box;
+}
+
+.zp-va-canvas-scroll {
+  width: 100%;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.zp-va-scaled-frame {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.zp-va-scaled-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+@media (max-width: 960px) {
+  .zp-va-studio-shell {
+    height: auto !important;
+    min-height: calc(100vh - 120px);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+  }
+
+  .zp-va-toolbar {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+
+  .zp-va-mnc-pill,
+  .zp-va-toolbar-divider {
+    display: none !important;
+  }
+
+  .zp-va-brand-title h2 {
+    font-size: 14px !important;
+  }
+
+  .zp-va-toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px !important;
+  }
+
+  .zp-va-mobile-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+    background: #F1F5F9;
+    padding: 4px;
+    border-radius: 10px;
+  }
+
+  .zp-va-mobile-tab {
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 8px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .zp-va-workspace {
+    flex-direction: column !important;
+    overflow: visible !important;
+  }
+
+  .zp-va-sidebar-controls {
+    width: 100% !important;
+    border-right: none !important;
+    padding: 14px 12px !important;
+    gap: 14px !important;
+  }
+
+  .zp-va-preview-viewport {
+    padding: 14px 8px 28px !important;
+    min-height: 440px !important;
+  }
+
+  .zp-va-canvas-scroll {
+    justify-content: flex-start;
+  }
+
+  .zp-va-scaled-frame {
+    margin: 0 auto;
+  }
+
+  .zp-va-mobile-hidden {
+    display: none !important;
+  }
+}
+
+@media (max-width: 450px) {
+  .zp-va-back-btn span {
+    display: none;
+  }
+
+  .zp-va-print-btn {
+    padding: 7px 10px !important;
+    font-size: 11px !important;
+    flex: 1 1 auto;
+  }
+
+  .zp-va-page-btn {
+    padding: 4px 7px !important;
+    font-size: 10.5px !important;
+  }
+
+  .zp-va-icon-btn {
+    padding: 4px 6px !important;
+  }
+
+  .zp-va-zoom-readout {
+    min-width: 30px !important;
+    font-size: 10.5px !important;
+  }
 }
 
 /* 2. Standard A4 Page Dimensions (210mm x 297mm) */
@@ -198,6 +499,14 @@
     display: block !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+
+  .zp-va-scaled-frame,
+  .zp-va-scaled-inner {
+    width: auto !important;
+    height: auto !important;
+    position: static !important;
+    transform: none !important;
   }
 
   .zp-a4-page {

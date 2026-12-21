@@ -187,7 +187,7 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
               </div>
 
               {/* Search */}
-              <div style={{ position: 'relative', minWidth: '220px' }}>
+              <div style={{ position: 'relative', minWidth: 0, flex: '1 1 200px', width: '100%' }}>
                 <Search size={14} style={{ position: 'absolute', left: '10px', top: '10px', color: '#94A3B8' }} />
                 <input
                   type="text"

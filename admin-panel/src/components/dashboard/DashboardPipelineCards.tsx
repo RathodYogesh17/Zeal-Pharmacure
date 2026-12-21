@@ -53,6 +53,7 @@ export const DashboardPipelineCards: React.FC<DashboardPipelineCardsProps> = ({
 
   return (
     <div
+      className="admin-card"
       style={{
         background: '#FFFFFF',
         borderRadius: '16px',
@@ -86,7 +87,7 @@ export const DashboardPipelineCards: React.FC<DashboardPipelineCardsProps> = ({
             <TrendingUp size={18} style={{ color: '#6828DC' }} />
             <span>Customer Inquiries & Franchise Conversion Funnel</span>
           </h3>
-          <p style={{ fontSize: '12px', color: '#64748B', margin: '3px 0 0 0' }}>
+          <p className="admin-hide-mobile" style={{ fontSize: '12px', color: '#64748B', margin: '3px 0 0 0' }}>
             Real-time lead stages from initial submission to contract execution
           </p>
         </div>
@@ -111,9 +112,10 @@ export const DashboardPipelineCards: React.FC<DashboardPipelineCardsProps> = ({
       </div>
 
       <div
+        className="admin-mobile-hscroll"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))',
           gap: '12px',
         }}
       >
@@ -122,6 +124,7 @@ export const DashboardPipelineCards: React.FC<DashboardPipelineCardsProps> = ({
           return (
             <div
               key={i}
+              className="admin-pipeline-card"
               style={{
                 background: '#FFFFFF',
                 border: `1.5px solid ${hasItems ? '#DDD6FE' : '#E2E8F0'}`,

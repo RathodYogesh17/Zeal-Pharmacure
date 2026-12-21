@@ -300,18 +300,18 @@ export const AdminCmsPage: React.FC = () => {
   };
 
   return (
-    <div style={{ paddingBottom: '32px' }}>
+    <div style={{ paddingBottom: '24px', maxWidth: '100%', overflowX: 'hidden' }}>
       {/* Top Header */}
       <div className="page-header" style={{ marginBottom: '22px' }}>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
             <span className="badge badge-purple" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Real-Time CMS</span>
             <span style={{ fontSize: '11.5px', color: '#94A3B8', fontWeight: 600 }}>WHO-GMP Compliant</span>
           </div>
           <h1 className="admin-page-title">Site Customizer &amp; CMS Content Editor</h1>
-          <p className="admin-page-subtitle">Modify website branding, logos, button labels, phone numbers, and pharma copy without editing any code.</p>
+          <p className="admin-hide-mobile admin-page-subtitle">Modify website branding, logos, button labels, phone numbers, and pharma copy without editing any code.</p>
         </div>
-        <button className="btn-primary-action" onClick={handleSaveAll} disabled={saving} style={{ opacity: saving ? 0.75 : 1, cursor: saving ? 'not-allowed' : 'pointer' }}>
+        <button className="btn-primary-action" onClick={handleSaveAll} disabled={saving} style={{ opacity: saving ? 0.75 : 1, cursor: saving ? 'not-allowed' : 'pointer', width: undefined }}>
           {saving ? <RefreshCw size={16} className="animate-spin" /> : <Save size={16} />}
           <span>{saving ? 'Publishing to Database...' : 'Save & Publish Changes'}</span>
         </button>
@@ -333,6 +333,7 @@ export const AdminCmsPage: React.FC = () => {
 
       {/* Navigation Tabs (Smooth Horizontal Scroll on 320px) */}
       <div
+        className="admin-cms-tabs"
         style={{
           display: 'flex',
           gap: '8px',
@@ -392,6 +393,7 @@ export const AdminCmsPage: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Main Form Container */}
           <div
+            className="admin-cms-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -404,8 +406,9 @@ export const AdminCmsPage: React.FC = () => {
             }}
           >
             {/* Section Title */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="admin-cms-sec-hdr" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div
+                className="admin-cms-sec-icon"
                 style={{
                   width: '36px',
                   height: '36px',
@@ -420,9 +423,9 @@ export const AdminCmsPage: React.FC = () => {
               >
                 <Palette size={19} />
               </div>
-              <div>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
-                  Logo, Brand Name & Buttons Configuration
+                  Logo, Brand Name &amp; Buttons Configuration
                 </h3>
                 <p style={{ fontSize: '12.5px', color: '#64748B', margin: '2px 0 0' }}>
                   Update your global corporate identity, vector logo, and primary navbar action button.
@@ -431,7 +434,7 @@ export const AdminCmsPage: React.FC = () => {
             </div>
 
             {/* Row 1: Brand Name & Tagline */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
               <div>
                 <label className="cms-label">
                   <Building size={14} style={{ color: '#6828DC' }} />
@@ -589,7 +592,7 @@ export const AdminCmsPage: React.FC = () => {
                 <span>Navbar & Pre-Footer Button Settings</span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
                 <div>
                   <label className="cms-label">
                     <MousePointerClick size={14} style={{ color: '#6828DC' }} />
@@ -625,6 +628,7 @@ export const AdminCmsPage: React.FC = () => {
 
           {/* Live Website Navbar Preview Card */}
           <div
+            className="admin-cms-preview-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -633,7 +637,7 @@ export const AdminCmsPage: React.FC = () => {
               boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '6px' }}>
               <div style={{ fontSize: '13px', fontWeight: 800, color: '#475569', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Eye size={15} style={{ color: '#6828DC' }} />
                 <span>Live Website Navbar & Header Preview</span>
@@ -724,6 +728,7 @@ export const AdminCmsPage: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Main Card */}
           <div
+            className="admin-cms-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -736,8 +741,9 @@ export const AdminCmsPage: React.FC = () => {
             }}
           >
             {/* Section Header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div className="admin-cms-sec-hdr" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div
+                className="admin-cms-sec-icon"
                 style={{
                   width: '40px',
                   height: '40px',
@@ -751,9 +757,9 @@ export const AdminCmsPage: React.FC = () => {
                   flexShrink: 0,
                 }}
               >
-                <Phone size={20} />
+                <Phone size={18} />
               </div>
-              <div>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
                   Helpline Phone Numbers, WhatsApp &amp; Physical Addresses
                 </h3>
@@ -769,7 +775,7 @@ export const AdminCmsPage: React.FC = () => {
                 <Phone size={15} style={{ color: '#64748B' }} />
                 <span>Customer Helplines &amp; Lead Dispatch Numbers</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '22px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '22px' }}>
                 <div>
                   <label className="cms-label">
                     <Phone size={14} style={{ color: '#64748B' }} />
@@ -838,7 +844,7 @@ export const AdminCmsPage: React.FC = () => {
                 <Mail size={15} style={{ color: '#64748B' }} />
                 <span>Official Inboxes &amp; Operational Hours</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '22px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '22px' }}>
                 <div>
                   <label className="cms-label">
                     <Mail size={14} style={{ color: '#64748B' }} />
@@ -892,7 +898,7 @@ export const AdminCmsPage: React.FC = () => {
                 <MapPin size={15} style={{ color: '#64748B' }} />
                 <span>Corporate Headquarters &amp; Formulation Facility</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '22px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '22px' }}>
                 <div>
                   <label className="cms-label">
                     <Building size={14} style={{ color: '#64748B' }} />
@@ -939,7 +945,7 @@ export const AdminCmsPage: React.FC = () => {
                 <span>Statutory Pharma Credentials &amp; Wholesale Licensing</span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '22px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '22px' }}>
                 <div>
                   <label className="cms-label">
                     <ShieldCheck size={14} style={{ color: '#64748B' }} />
@@ -975,6 +981,7 @@ export const AdminCmsPage: React.FC = () => {
 
           {/* Live Topbar Preview */}
           <div
+            className="admin-cms-preview-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -983,7 +990,7 @@ export const AdminCmsPage: React.FC = () => {
               boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '6px' }}>
               <div style={{ fontSize: '13px', fontWeight: 800, color: '#475569', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Eye size={15} style={{ color: '#6828DC' }} />
                 <span>Live Topbar Contact Strip Preview</span>
@@ -1012,8 +1019,8 @@ export const AdminCmsPage: React.FC = () => {
                   <Phone size={13} style={{ color: '#A78BFA' }} />
                   <strong>Hotline:</strong> {formSettings.phone || '+91 9909160190'}
                 </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <Mail size={13} style={{ color: '#A78BFA' }} />
+                <span style={{ display: 'flex', alignItems: 'center', gap: '5px', overflowWrap: 'anywhere' }}>
+                  <Mail size={13} style={{ color: '#A78BFA', flexShrink: 0 }} />
                   {formSettings.email || 'zealpharmacure@gmail.com'}
                 </span>
               </div>
@@ -1041,6 +1048,7 @@ export const AdminCmsPage: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Main Card */}
           <div
+            className="admin-cms-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -1053,8 +1061,9 @@ export const AdminCmsPage: React.FC = () => {
             }}
           >
             {/* Section Header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="admin-cms-sec-hdr" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div
+                className="admin-cms-sec-icon"
                 style={{
                   width: '36px',
                   height: '36px',
@@ -1067,11 +1076,11 @@ export const AdminCmsPage: React.FC = () => {
                   flexShrink: 0,
                 }}
               >
-                <Image size={19} />
+                <Image size={18} />
               </div>
-              <div>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
-                  Homepage Hero Headline, Subtitles & Background Media
+                  Homepage Hero Headline, Subtitles &amp; Background Media
                 </h3>
                 <p style={{ fontSize: '12.5px', color: '#64748B', margin: '2px 0 0' }}>
                   Craft the first visual impression doctors, chemists, and stockist partners see on the homepage. Supports multi-slide rotation.
@@ -1209,7 +1218,7 @@ export const AdminCmsPage: React.FC = () => {
             </div>
 
             {/* CTA Button Inputs */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
               <div>
                 <label className="cms-label">
                   <MousePointerClick size={14} style={{ color: '#64748B' }} />
@@ -1241,7 +1250,7 @@ export const AdminCmsPage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
               <div>
                 <label className="cms-label"><MousePointerClick size={14} style={{ color: '#64748B' }} /><span>Secondary CTA Button Text</span></label>
                 <input type="text" name="secondaryCtaText" placeholder="e.g. Explore Products" value={bannerItem.secondaryCtaText || ''} onChange={handleBannerChange} className="cms-input" />
@@ -1354,6 +1363,7 @@ export const AdminCmsPage: React.FC = () => {
 
           {/* Live Hero Banner Mockup Preview */}
           <div
+            className="admin-cms-preview-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -1362,7 +1372,7 @@ export const AdminCmsPage: React.FC = () => {
               boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '6px' }}>
               <div style={{ fontSize: '13px', fontWeight: 800, color: '#475569', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Eye size={15} style={{ color: '#6828DC' }} />
                 <span>Live Hero Banner Visual Simulation</span>
@@ -1373,6 +1383,7 @@ export const AdminCmsPage: React.FC = () => {
             </div>
 
             <div
+              className="admin-cms-hero-sim"
               style={{
                 position: 'relative',
                 borderRadius: '14px',
@@ -1484,6 +1495,7 @@ export const AdminCmsPage: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Main Card */}
           <div
+            className="admin-cms-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -1496,8 +1508,9 @@ export const AdminCmsPage: React.FC = () => {
             }}
           >
             {/* Section Header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="admin-cms-sec-hdr" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div
+                className="admin-cms-sec-icon"
                 style={{
                   width: '36px',
                   height: '36px',
@@ -1510,14 +1523,14 @@ export const AdminCmsPage: React.FC = () => {
                   flexShrink: 0,
                 }}
               >
-                <Building size={19} />
+                <Building size={18} />
               </div>
-              <div>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
-                  Company Legacy Story, Mission & Executive Leadership
+                  Company Legacy Story, Mission &amp; Executive Leadership
                 </h3>
                 <p style={{ fontSize: '12.5px', color: '#64748B', margin: '2px 0 0' }}>
-                  Articulate the pharmaceutical vision, R&D formulation dedication, and inspiring message from executive leadership.
+                  Articulate the pharmaceutical vision, R&amp;D formulation dedication, and inspiring message from executive leadership.
                 </p>
               </div>
             </div>
@@ -1540,7 +1553,7 @@ export const AdminCmsPage: React.FC = () => {
             </div>
 
             {/* Mission & Vision Side by Side */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '22px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '22px' }}>
               <div>
                 <label className="cms-label">
                   <Sparkles size={14} style={{ color: '#64748B' }} />
@@ -1590,7 +1603,7 @@ export const AdminCmsPage: React.FC = () => {
                 <span>Executive Directorâ€™s Quote &amp; Attributions</span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
                 <div>
                   <label className="cms-label">
                     <Users size={14} style={{ color: '#64748B' }} />
@@ -1659,7 +1672,7 @@ export const AdminCmsPage: React.FC = () => {
                 Upload or select real photos of your Surat Central Depot, promotional kits, executive team, and formulation racks.
               </p>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
                 {/* 1. Depot Image */}
                 <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#EDE9FE', color: '#6828DC', padding: '2px 8px', borderRadius: '5px', fontSize: '10.5px', fontWeight: 800, marginBottom: '6px' }}>
@@ -1878,6 +1891,7 @@ export const AdminCmsPage: React.FC = () => {
       {activeTab === 'promos' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
           <div
+            className="admin-cms-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -1890,8 +1904,9 @@ export const AdminCmsPage: React.FC = () => {
             }}
           >
             {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="admin-cms-sec-hdr" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div
+                className="admin-cms-sec-icon"
                 style={{
                   width: '38px',
                   height: '38px',
@@ -1904,11 +1919,11 @@ export const AdminCmsPage: React.FC = () => {
                   flexShrink: 0,
                 }}
               >
-                <Layers size={19} />
+                <Layers size={18} />
               </div>
-              <div>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
-                  Showcase, Catalog & Promotional Banners
+                  Showcase, Catalog &amp; Promotional Banners
                 </h3>
                 <p style={{ fontSize: '12.5px', color: '#64748B', margin: '2px 0 0' }}>
                   Manage promotional graphic cards featured on Homepage, Products catalog, and Contact pages. High-resolution fallback images remain active if unassigned.
@@ -1922,7 +1937,7 @@ export const AdminCmsPage: React.FC = () => {
                 <Sparkles size={15} style={{ color: '#6828DC' }} />
                 <span>Homepage & Contact Feature Cards</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
                 {/* Monopoly Card */}
                 <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#EDE9FE', color: '#6828DC', padding: '2px 8px', borderRadius: '5px', fontSize: '10.5px', fontWeight: 800, marginBottom: '6px' }}>
@@ -2036,7 +2051,7 @@ export const AdminCmsPage: React.FC = () => {
                 <Layers size={15} style={{ color: '#6828DC' }} />
                 <span>Product Catalog Therapeutic Division Banners</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
                 {/* Diabetic Banner */}
                 <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#EDE9FE', color: '#6828DC', padding: '2px 8px', borderRadius: '5px', fontSize: '10.5px', fontWeight: 800, marginBottom: '6px' }}>
@@ -2220,7 +2235,7 @@ export const AdminCmsPage: React.FC = () => {
                 <Eye size={15} style={{ color: '#6828DC' }} />
                 <span>Product Detail Sidebar Banners</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
                 {/* Multivitamin Banner */}
                 <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#EDE9FE', color: '#6828DC', padding: '2px 8px', borderRadius: '5px', fontSize: '10.5px', fontWeight: 800, marginBottom: '6px' }}>
@@ -2300,6 +2315,7 @@ export const AdminCmsPage: React.FC = () => {
       {activeTab === 'faqs' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div
+            className="admin-cms-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -2318,8 +2334,9 @@ export const AdminCmsPage: React.FC = () => {
                 marginBottom: '20px',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div className="admin-cms-sec-hdr" style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: '1 1 220px' }}>
                 <div
+                  className="admin-cms-sec-icon"
                   style={{
                     width: '38px',
                     height: '38px',
@@ -2329,11 +2346,12 @@ export const AdminCmsPage: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
+                    flexShrink: 0,
                   }}
                 >
-                  <HelpCircle size={20} />
+                  <HelpCircle size={18} />
                 </div>
-                <div>
+                <div style={{ minWidth: 0, flex: 1 }}>
                   <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
                     Frequently Asked Questions ({faqList.length})
                   </h3>
@@ -2368,7 +2386,7 @@ export const AdminCmsPage: React.FC = () => {
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px', marginBottom: '18px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '14px', marginBottom: '18px' }}>
               <div>
                 <label className="cms-label"><span>Homepage FAQ Heading</span></label>
                 <input className="cms-input" value={faqHeading} onChange={(e) => setFaqHeading(e.target.value)} placeholder="Common Questions About Zeal Pharma" />
@@ -2433,8 +2451,8 @@ export const AdminCmsPage: React.FC = () => {
                       gap: '8px',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <div className="admin-cms-faq-hdr" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', minWidth: 0 }}>
                         <span
                           style={{
                             background: '#EDE9FE',
@@ -2447,11 +2465,11 @@ export const AdminCmsPage: React.FC = () => {
                         >
                           {faq.category || 'General'}
                         </span>
-                        <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 800, color: '#0F172A' }}>
+                        <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 800, color: '#0F172A', wordBreak: 'break-word' }}>
                           {faq.question}
                         </h4>
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                      <div className="admin-cms-faq-actions" style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
                         <button
                           type="button"
                           onClick={() => {
@@ -2510,6 +2528,7 @@ export const AdminCmsPage: React.FC = () => {
       {activeTab === 'certifications' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div
+            className="admin-cms-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -2528,8 +2547,9 @@ export const AdminCmsPage: React.FC = () => {
                 marginBottom: '20px',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div className="admin-cms-sec-hdr" style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: '1 1 220px' }}>
                 <div
+                  className="admin-cms-sec-icon"
                   style={{
                     width: '38px',
                     height: '38px',
@@ -2539,13 +2559,14 @@ export const AdminCmsPage: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
+                    flexShrink: 0,
                   }}
                 >
-                  <Award size={20} />
+                  <Award size={18} />
                 </div>
-                <div>
+                <div style={{ minWidth: 0, flex: 1 }}>
                   <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
-                    Quality Accreditations & Certifications ({certList.length})
+                    Quality Accreditations &amp; Certifications ({certList.length})
                   </h3>
                   <p style={{ fontSize: '12.5px', color: '#64748B', margin: '2px 0 0' }}>
                     Showcase WHO-GMP, ISO 9001:2015, GLP, and DCGI compliance badges displayed across the website footer and trust sections.
@@ -2593,7 +2614,7 @@ export const AdminCmsPage: React.FC = () => {
                 <div style={{ fontSize: '12.5px', color: '#64748B' }}>Add official regulatory certifications to build trust with distributors.</div>
               </div>
             ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
                 {certList.map((cert, idx) => (
                   <div
                     key={cert._id || cert.id || idx}
@@ -2676,6 +2697,8 @@ export const AdminCmsPage: React.FC = () => {
                         color: '#64748B',
                         display: 'flex',
                         justifyContent: 'space-between',
+                        flexWrap: 'wrap',
+                        gap: '6px',
                       }}
                     >
                       <span>No: <b>{cert.certificateNumber || 'N/A'}</b></span>
@@ -2692,6 +2715,7 @@ export const AdminCmsPage: React.FC = () => {
       {/* Modal: Add/Edit FAQ */}
       {isFaqModalOpen && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -2705,11 +2729,14 @@ export const AdminCmsPage: React.FC = () => {
           }}
         >
           <div
+            className="admin-modal-dialog admin-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
               maxWidth: '520px',
               width: '100%',
+              maxHeight: '92vh',
+              overflowY: 'auto',
               padding: '24px',
               boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
               display: 'flex',
@@ -2772,7 +2799,7 @@ export const AdminCmsPage: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px' }}>
+            <div className="admin-modal-ftr" style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px', background: 'transparent', padding: 0, borderTop: 'none' }}>
               <button
                 type="button"
                 onClick={() => setIsFaqModalOpen(false)}
@@ -2814,6 +2841,7 @@ export const AdminCmsPage: React.FC = () => {
       {/* Modal: Add/Edit Certification */}
       {isCertModalOpen && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -2827,11 +2855,14 @@ export const AdminCmsPage: React.FC = () => {
           }}
         >
           <div
+            className="admin-modal-dialog admin-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
               maxWidth: '520px',
               width: '100%',
+              maxHeight: '92vh',
+              overflowY: 'auto',
               padding: '24px',
               boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
               display: 'flex',
@@ -2878,7 +2909,7 @@ export const AdminCmsPage: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="admin-mobile-1col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div>
                 <label className="cms-label">
                   <span>Certificate No.</span>
@@ -2918,7 +2949,7 @@ export const AdminCmsPage: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px' }}>
+            <div className="admin-modal-ftr" style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px', background: 'transparent', padding: 0, borderTop: 'none' }}>
               <button
                 type="button"
                 onClick={() => setIsCertModalOpen(false)}

@@ -437,7 +437,7 @@ export const AdminUsersPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: '1440px', margin: '0 auto', paddingBottom: '60px' }}>
+    <div style={{ maxWidth: '1440px', margin: '0 auto', paddingBottom: '24px', overflowX: 'hidden' }}>
       {/* Toast Messages */}
       {feedbackMsg && (
         <div
@@ -483,32 +483,33 @@ export const AdminUsersPage: React.FC = () => {
 
       {/* Header */}
       <div
+        className="page-header"
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
-          gap: '16px',
-          marginBottom: '24px',
+          gap: '14px',
+          marginBottom: '20px',
         }}
       >
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <h1 style={{ fontSize: '26px', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.5px' }}>
-              Users, Staff Roles & Permissions
+        <div style={{ minWidth: 0, flex: '1 1 auto' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <h1 className="admin-page-title" style={{ fontSize: '26px', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.5px', margin: 0 }}>
+              Users, Staff Roles &amp; Permissions
             </h1>
-            <Badge variant="purple">{displayUsers.length} Staff Members</Badge>
+            <Badge variant="purple">{displayUsers.length} Staff</Badge>
           </div>
-          <p style={{ fontSize: '13.5px', color: '#64748B', marginTop: '4px' }}>
+          <p className="admin-hide-mobile admin-page-subtitle" style={{ fontSize: '13.5px', color: '#64748B', marginTop: '4px' }}>
             Manage staff profiles, assign granular module permissions, and configure access controls.
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', maxWidth: '100%' }}>
           {activeTab === 'users' && (
             <button
               onClick={() => setIsAddUserModalOpen(true)}
-              className="btn btn-primary"
+              className="btn btn-primary btn-primary-action"
               style={{
                 borderRadius: '8px',
                 fontSize: '13.5px',
@@ -525,54 +526,60 @@ export const AdminUsersPage: React.FC = () => {
 
           {/* View Switcher Tabs */}
           <div
+            className="admin-mobile-2col"
             style={{
               display: 'flex',
               background: '#F1F5F9',
               padding: '4px',
               borderRadius: '10px',
               gap: '4px',
+              maxWidth: '100%',
             }}
           >
             <button
               onClick={() => setActiveTab('users')}
               style={{
-                padding: '8px 18px',
+                padding: '8px 14px',
                 borderRadius: '8px',
                 border: 'none',
                 background: activeTab === 'users' ? '#FFFFFF' : 'transparent',
                 color: activeTab === 'users' ? '#6828DC' : '#64748B',
                 fontWeight: 700,
-                fontSize: '13px',
+                fontSize: '12px',
                 cursor: 'pointer',
                 boxShadow: activeTab === 'users' ? '0 2px 4px rgba(0,0,0,0.06)' : 'none',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
+                justifyContent: 'center',
+                gap: '5px',
+                whiteSpace: 'nowrap',
               }}
             >
-              <Users size={15} />
+              <Users size={14} />
               <span>Staff Directory</span>
             </button>
 
             <button
               onClick={() => setActiveTab('matrix')}
               style={{
-                padding: '8px 18px',
+                padding: '8px 14px',
                 borderRadius: '8px',
                 border: 'none',
                 background: activeTab === 'matrix' ? '#6828DC' : 'transparent',
                 color: activeTab === 'matrix' ? '#FFFFFF' : '#64748B',
                 fontWeight: 700,
-                fontSize: '13px',
+                fontSize: '12px',
                 cursor: 'pointer',
                 boxShadow: activeTab === 'matrix' ? '0 2px 8px rgba(104,40,220,0.25)' : 'none',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
+                justifyContent: 'center',
+                gap: '5px',
+                whiteSpace: 'nowrap',
               }}
             >
-              <ShieldCheck size={15} />
-              <span>Role Permissions Matrix</span>
+              <ShieldCheck size={14} />
+              <span>Permissions</span>
             </button>
           </div>
         </div>
@@ -585,6 +592,7 @@ export const AdminUsersPage: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Filter Toolbar */}
           <div
+            className="responsive-filter-bar"
             style={{
               background: '#FFFFFF',
               borderRadius: '12px',
@@ -597,9 +605,10 @@ export const AdminUsersPage: React.FC = () => {
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: '340px' }}>
+            <div className="admin-search-wrap" style={{ position: 'relative', flex: '1 1 240px', maxWidth: '340px', minWidth: 0 }}>
               <Search
                 size={15}
+                className="admin-search-icon"
                 style={{
                   position: 'absolute',
                   left: '12px',
@@ -616,6 +625,7 @@ export const AdminUsersPage: React.FC = () => {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
+                className="admin-search-input"
                 style={{
                   width: '100%',
                   padding: '8px 12px 8px 36px',
@@ -628,14 +638,15 @@ export const AdminUsersPage: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <div style={{ width: '180px' }}>
+            <div className="admin-mobile-2col" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', minWidth: 0 }}>
+              <div style={{ flex: '0 1 180px', minWidth: 0 }}>
                 <ThemeSelect
                   value={roleFilter}
                   onChange={(e) => {
                     setRoleFilter(e.target.value);
                     setCurrentPage(1);
                   }}
+                  style={{ width: '100%' }}
                   options={[
                     { value: 'ALL', label: 'All Roles' },
                     { value: 'SUPER_ADMIN', label: 'Super Admin' },
@@ -648,13 +659,14 @@ export const AdminUsersPage: React.FC = () => {
                 />
               </div>
 
-              <div style={{ width: '150px' }}>
+              <div style={{ flex: '0 1 150px', minWidth: 0 }}>
                 <ThemeSelect
                   value={statusFilter}
                   onChange={(e) => {
                     setStatusFilter(e.target.value);
                     setCurrentPage(1);
                   }}
+                  style={{ width: '100%' }}
                   options={[
                     { value: 'ALL', label: 'All Statuses' },
                     { value: 'ACTIVE', label: 'Active Only' },
@@ -663,13 +675,16 @@ export const AdminUsersPage: React.FC = () => {
                 />
               </div>
 
-              <DateFilterSelect
-                value={dateFilter}
-                onChange={(df) => {
-                  setDateFilter(df);
-                  setCurrentPage(1);
-                }}
-              />
+              <div style={{ flex: '0 0 auto', minWidth: 0, gridColumn: '1 / -1' }}>
+                <DateFilterSelect
+                  value={dateFilter}
+                  onChange={(df) => {
+                    setDateFilter(df);
+                    setCurrentPage(1);
+                  }}
+                  style={{ width: '100%' }}
+                />
+              </div>
             </div>
           </div>
 
@@ -683,7 +698,107 @@ export const AdminUsersPage: React.FC = () => {
               boxShadow: '0 2px 6px rgba(15,23,42,0.02)',
             }}
           >
-            <div style={{ overflowX: 'auto', width: '100%' }}>
+            {/* Mobile Compact Staff Cards (<= 768px) */}
+            <div className="admin-mobile-entity-list">
+              {usersLoading ? (
+                <div style={{ padding: '24px 12px', textAlign: 'center' }}>
+                  <ZealLoader
+                    variant="inline"
+                    title="Loading Staff Directory..."
+                    subtitle="Fetching staff profiles..."
+                    size="sm"
+                  />
+                </div>
+              ) : dateFilteredUsers.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '28px 14px', color: '#64748B' }}>
+                  <Users size={30} style={{ color: '#CBD5E1', marginBottom: '8px' }} />
+                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#0F172A' }}>No staff members found</div>
+                  <div style={{ fontSize: '12px', marginTop: '4px' }}>Try adjusting your search or filters.</div>
+                </div>
+              ) : (
+                paginatedUsers.map((u) => {
+                  const roleCode = getRoleCode(u.role);
+                  return (
+                    <div key={u._id} className="admin-entity-mcard">
+                      <div className="admin-entity-mcard-top">
+                        <div
+                          className="admin-entity-mcard-thumb"
+                          style={{
+                            borderRadius: '50%',
+                            background: '#EDE9FE',
+                            color: '#6828DC',
+                            fontWeight: 800,
+                            fontSize: '14px',
+                          }}
+                        >
+                          {u.name.charAt(0).toUpperCase()}
+                        </div>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div className="admin-entity-mcard-title">{u.name}</div>
+                          <div style={{ fontSize: '11px', color: '#64748B', marginTop: '1px', overflowWrap: 'anywhere' }}>
+                            {u.email}
+                          </div>
+                          <div className="admin-entity-mcard-chips">
+                            <span className="admin-mchip-purple">{roleCode}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleStatus(u)}
+                              className={`admin-mstatus ${u.isActive ? 'active' : 'inactive'}`}
+                              style={{ border: 'none', cursor: 'pointer' }}
+                            >
+                              {u.isActive ? '● Active' : 'Inactive'}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="admin-entity-mcard-ftr">
+                        <div className="admin-entity-mcard-meta">
+                          {u.phone ? (
+                            <a
+                              href={`tel:${u.phone}`}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#334155', fontWeight: 700, textDecoration: 'none' }}
+                            >
+                              <Phone size={11} style={{ color: '#6828DC' }} />
+                              <span>{u.phone}</span>
+                            </a>
+                          ) : (
+                            <span>No phone added</span>
+                          )}
+                        </div>
+                        <div className="admin-entity-mcard-actions">
+                          <button
+                            type="button"
+                            className="admin-maction-btn"
+                            style={{ width: 'auto', padding: '0 9px', gap: '4px', fontSize: '11px', fontWeight: 700 }}
+                            onClick={() => {
+                              setSelectedTargetRole(roleCode);
+                              setActiveTab('matrix');
+                            }}
+                            title="Configure Permissions Matrix"
+                          >
+                            <Settings2 size={12} />
+                            <span>Permissions</span>
+                          </button>
+                          {roleCode !== 'SUPER_ADMIN' && (
+                            <button
+                              type="button"
+                              className="admin-maction-btn danger"
+                              onClick={() => handleDeleteUser(u._id, u.name)}
+                              title="Delete Staff"
+                            >
+                              <Trash2 size={13} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            <div className="admin-desktop-table-wrap" style={{ overflowX: 'auto', width: '100%' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '950px' }}>
                 <thead>
                   <tr>
@@ -863,6 +978,7 @@ export const AdminUsersPage: React.FC = () => {
       {/* ============================================================ */}
       {isAddUserModalOpen && (
         <div
+          className="admin-modal-overlay"
           style={{
             position: 'fixed',
             inset: 0,
@@ -876,25 +992,28 @@ export const AdminUsersPage: React.FC = () => {
           }}
         >
           <div
+            className="admin-modal-dialog admin-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
               width: '100%',
               maxWidth: '480px',
+              maxHeight: '92vh',
+              overflowY: 'auto',
               padding: '28px',
               boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Plus size={18} style={{ color: '#6828DC' }} />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                <Plus size={18} style={{ color: '#6828DC', flexShrink: 0 }} />
                 <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
                   Add New Staff Member
                 </h3>
               </div>
               <button
                 onClick={() => setIsAddUserModalOpen(false)}
-                style={{ background: '#F1F5F9', border: 'none', borderRadius: '8px', padding: '6px', cursor: 'pointer' }}
+                style={{ background: '#F1F5F9', border: 'none', borderRadius: '8px', padding: '6px', cursor: 'pointer', flexShrink: 0 }}
               >
                 <X size={18} />
               </button>
@@ -902,10 +1021,10 @@ export const AdminUsersPage: React.FC = () => {
 
             <form onSubmit={handleCreateStaff} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {/* Profile Photo Avatar Picker */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '10px 14px', background: '#F8FAFC', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', padding: '10px 12px', background: '#F8FAFC', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
                 <div style={{
-                  width: '46px',
-                  height: '46px',
+                  width: '42px',
+                  height: '42px',
                   borderRadius: '50%',
                   background: createForm.profileImage ? `url(${createForm.profileImage}) center/cover no-repeat` : '#EDE9FE',
                   display: 'flex',
@@ -915,11 +1034,11 @@ export const AdminUsersPage: React.FC = () => {
                   flexShrink: 0,
                   border: '1.5px solid #DDD6FE'
                 }}>
-                  {!createForm.profileImage && <Users size={20} />}
+                  {!createForm.profileImage && <Users size={18} />}
                 </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#1E293B' }}>Profile Picture</div>
-                  <div style={{ fontSize: '11px', color: '#64748B' }}>Select professional staff photo from gallery</div>
+                <div style={{ flex: '1 1 130px', minWidth: 0 }}>
+                  <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#1E293B' }}>Profile Picture</div>
+                  <div style={{ fontSize: '11px', color: '#64748B' }}>Pick staff photo from gallery</div>
                 </div>
                 <button
                   type="button"
@@ -1007,6 +1126,7 @@ export const AdminUsersPage: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Controls Bar: Role Selector, Simulate Button & Save */}
           <div
+            className="admin-card"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -1019,15 +1139,16 @@ export const AdminUsersPage: React.FC = () => {
               gap: '16px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-              <div>
-                <label style={{ fontSize: '12px', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', width: '100%', minWidth: 0 }}>
+              <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+                <label style={{ fontSize: '11.5px', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '6px' }}>
                   SELECT STAFF ROLE TO CONFIGURE:
                 </label>
-                <div style={{ width: '260px' }}>
+                <div style={{ width: '100%', maxWidth: '280px', minWidth: 0 }}>
                   <ThemeSelect
                     value={selectedTargetRole}
                     onChange={(e) => setSelectedTargetRole(e.target.value)}
+                    style={{ width: '100%' }}
                     options={[
                       { value: 'HR_MANAGER', label: 'ðŸ’¼ HR Manager' },
                       { value: 'SALES_MANAGER', label: 'ðŸ“ˆ Sales Manager' },
@@ -1052,7 +1173,7 @@ export const AdminUsersPage: React.FC = () => {
             </div>
 
             {/* Actions: Simulate Role & Save */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="admin-career-actions-btns" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <Button
                 variant="secondary"
                 onClick={() => {
@@ -1078,7 +1199,7 @@ export const AdminUsersPage: React.FC = () => {
           </div>
 
           {/* Permissions Module Checkboxes Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '16px' }}>
             {PERMISSION_MODULES.map((mod) => {
               const currentPerms = activePermissionsMap[selectedTargetRole] || [];
               const isSuper = selectedTargetRole === 'SUPER_ADMIN';

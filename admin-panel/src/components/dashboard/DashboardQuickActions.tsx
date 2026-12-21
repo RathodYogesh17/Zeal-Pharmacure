@@ -78,6 +78,7 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({ ha
     <div className="dashboard-bottom-grid">
       {/* Quick Actions Grid */}
       <div
+        className="admin-card"
         style={{
           background: '#FFFFFF',
           borderRadius: '16px',
@@ -116,13 +117,14 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({ ha
                 Shortcut Hub
               </span>
             </div>
-            <span style={{ fontSize: '12px', color: '#64748B' }}>Frequent Shortcuts</span>
+            <span className="admin-hide-mobile" style={{ fontSize: '12px', color: '#64748B' }}>Frequent Shortcuts</span>
           </div>
 
           <div
+            className="admin-mobile-2col"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 210px), 1fr))',
               gap: '12px',
               width: '100%',
             }}
@@ -207,6 +209,7 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({ ha
 
       {/* Quality & Compliance Card */}
       <div
+        className="admin-card"
         style={{
           background: 'linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #312E81 100%)',
           borderRadius: '16px',

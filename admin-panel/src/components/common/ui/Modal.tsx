@@ -32,19 +32,21 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, subtitle, 
 
   return (
     <div
+      className="admin-modal-overlay"
       style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(4px)',display: 'flex',alignItems: 'center',justifyContent: 'center', zIndex: 9999, padding: '16px',}}
       onClick={onClose}
     >
       <div
+        className="admin-modal-dialog"
         style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', width: '100%', maxWidth: resolvedMaxWidth, maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', animation: 'fadeInScale 0.2s ease-out', overflow: 'hidden',}}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         {(title || subtitle) && (
-          <div style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',gap: '12px', }}>
-            <div>
+          <div className="admin-modal-hdr" style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',gap: '12px', }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
               {title && (
-                <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: 0, wordBreak: 'break-word' }}>
                   {title}
                 </h3>
               )}
@@ -64,11 +66,11 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, subtitle, 
         )}
 
         {/* Body */}
-        <div style={{ padding: '24px', overflowY: 'auto', flex: 1 }}>{children}</div>
+        <div className="admin-modal-body" style={{ padding: '24px', overflowY: 'auto', flex: 1 }}>{children}</div>
 
         {/* Footer */}
         {footer && (
-          <div style={{ padding: '16px 24px', borderTop: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px', }}>
+          <div className="admin-modal-ftr" style={{ padding: '16px 24px', borderTop: '1px solid #E2E8F0', backgroundColor: '#F8FAFC', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px', }}>
             {footer}
           </div>
         )}

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Inbox, RefreshCw, Download, CheckCircle2, Building2, Briefcase, Layers, Pill } from 'lucide-react';
+import { Inbox, RefreshCw, Download, CheckCircle2, Building2, Briefcase, Layers, Pill, Phone, MapPin, Eye, Trash2 } from 'lucide-react';
 import { enquiryService } from '../api/enquiryService';
 import { careerService } from '../api/careerService';
-import { AdminEnquiryDetailModal, EnquiryStatsCards, EnquiryCategoryTabs, EnquiryFilterToolbar, EnquiryTableRow, StatusChangeConfirmModal, isCareerLead, isStockistLead, isBulkLead, isSingleProductLead, computeEnquiryStats, exportEnquiriesCSV, } from '../components/enquiries';
+import { AdminEnquiryDetailModal, EnquiryStatsCards, EnquiryCategoryTabs, EnquiryFilterToolbar, EnquiryTableRow, StatusChangeConfirmModal, isCareerLead, isStockistLead, isBulkLead, isSingleProductLead, computeEnquiryStats, exportEnquiriesCSV, getStatusBadge, getTypeBadge } from '../components/enquiries';
 import { TablePagination, filterByDateRange, type DateFilterType, ZealLoader } from '../components/common';
 import type { IEnquiry, EnquiryStatus } from '../types';
 import { useAdminEnquiriesQuery, useUpdateEnquiryStatusMutation } from '../hooks/queries/useEnquiriesQuery';
@@ -310,7 +310,7 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
   };
 
   return (
-    <div style={{ maxWidth: '1400px', margin: '0 auto', paddingBottom: '60px' }}>
+    <div style={{ maxWidth: '1400px', margin: '0 auto', paddingBottom: '24px' }}>
       {/* Toast Alert */}
       {toastMessage && (
         <div
@@ -339,6 +339,7 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
 
       {/* Header */}
       <div
+        className="page-header"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -355,13 +356,13 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
             {pageMode === 'career' && <>Talent Pipeline &gt; <strong>Career Applications &amp; ATS</strong></>}
             {pageMode === 'all' && <>CRM &amp; Sales Pipeline &gt; <strong>Stockists Distribution &amp; Product Leads</strong></>}
           </div>
-          <h1 style={{ fontSize: '26px', fontWeight: 800, color: '#0F172A', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            {pageMode === 'product' && <><Pill size={26} style={{ color: '#059669' }} /><span>Product Formulation &amp; Bulk Orders</span></>}
-            {pageMode === 'franchise' && <><Building2 size={26} style={{ color: '#6828DC' }} /><span>Stockist Distribution Network</span></>}
-            {pageMode === 'career' && <><Briefcase size={26} style={{ color: '#4F46E5' }} /><span>Career Applications &amp; Candidate ATS</span></>}
-            {pageMode === 'all' && <><Layers size={26} style={{ color: '#6828DC' }} /><span>B2B Lead Pipeline &amp; Inquiries</span></>}
+          <h1 className="admin-page-title" style={{ fontSize: '26px', fontWeight: 800, color: '#0F172A', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            {pageMode === 'product' && <><Pill size={22} style={{ color: '#059669', flexShrink: 0 }} /><span>Product Formulation &amp; Bulk Orders</span></>}
+            {pageMode === 'franchise' && <><Building2 size={22} style={{ color: '#6828DC', flexShrink: 0 }} /><span>Stockist Distribution Network</span></>}
+            {pageMode === 'career' && <><Briefcase size={22} style={{ color: '#4F46E5', flexShrink: 0 }} /><span>Career Applications &amp; Candidate ATS</span></>}
+            {pageMode === 'all' && <><Layers size={22} style={{ color: '#6828DC', flexShrink: 0 }} /><span>B2B Lead Pipeline &amp; Inquiries</span></>}
           </h1>
-          <p style={{ fontSize: '13.5px', color: '#64748B', marginTop: '2px' }}>
+          <p className="admin-hide-mobile admin-page-subtitle" style={{ fontSize: '13.5px', color: '#64748B', marginTop: '2px' }}>
             {pageMode === 'product' && 'Manage Single Formulation quotes and Institutional Multi-Item Wholesale Batch Orders.'}
             {pageMode === 'franchise' && 'Review exclusive district monopoly applications, drug license credentials & commercial logistics.'}
             {pageMode === 'career' && 'Track candidate job applications, qualification credentials, CTC expectations & resume downloads.'}
@@ -369,7 +370,7 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="header-actions-wrap" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <button
             type="button"
             onClick={loadEnquiries}
@@ -452,7 +453,172 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
           boxShadow: '0 4px 14px rgba(15, 23, 42, 0.03)',
         }}
       >
-        <div className="table-responsive">
+        {/* Mobile Compact Lead Cards (<= 768px) */}
+        <div className="admin-mobile-entity-list">
+          {loading ? (
+            <div style={{ padding: '24px 12px', textAlign: 'center' }}>
+              <ZealLoader
+                variant="inline"
+                title="Loading Leads..."
+                subtitle="Fetching enquiries & applications..."
+                size="sm"
+              />
+            </div>
+          ) : paginatedEnquiries.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '32px 16px', color: '#94A3B8' }}>
+              <Inbox size={30} style={{ color: '#CBD5E1', marginBottom: '8px' }} />
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#475569' }}>
+                No leads found matching your filters
+              </div>
+              <div style={{ fontSize: '12px', marginTop: '4px' }}>
+                Try clearing search keywords or switching category tabs.
+              </div>
+            </div>
+          ) : (
+            paginatedEnquiries.map((item, idx) => {
+              const name = item.name || item.fullName || 'Applicant';
+              const statusMeta = getStatusBadge(item.status || 'NEW');
+              const typeMeta = getTypeBadge(item.enquiryType || 'PRODUCT', item.enquiryCategory, item);
+              const isCareer = isCareerLead(item);
+              const isBulk = isBulkLead(item);
+              const isStockist = isStockistLead(item);
+              const singleProd = typeof item.product === 'object' && item.product !== null ? item.product : null;
+              const phoneNum = item.phone || item.whatsappNumber || '';
+              const locParts = [item.city || item.district || item.territoryDistrict, item.state].filter(Boolean);
+
+              const summaryText = isCareer
+                ? item.positionAppliedFor || 'Career Opening'
+                : isBulk
+                  ? `${item.products?.length || 0} Formulations Batch`
+                  : singleProd?.name || item.territoryDistrict || item.preferredTerritory || 'Wholesale Enquiry';
+
+              const detailChip = isCareer
+                ? {
+                    text: item.totalExperienceYears ? `${item.totalExperienceYears} Yrs Exp` : 'Fresher',
+                    bg: '#EEF2FF',
+                    color: '#4F46E5',
+                  }
+                : isStockist
+                  ? {
+                      text: item.drugLicenseNumber || item.hasDrugLicense || item.drugLicenseStatus === 'YES' ? 'DL Verified' : 'DL Pending',
+                      bg: item.drugLicenseNumber || item.hasDrugLicense || item.drugLicenseStatus === 'YES' ? '#ECFDF5' : '#FFF7ED',
+                      color: item.drugLicenseNumber || item.hasDrugLicense || item.drugLicenseStatus === 'YES' ? '#047857' : '#C2410C',
+                    }
+                  : item.quantity
+                    ? {
+                        text: `Qty: ${item.quantity} ${item.quantityUnit || ''}`.trim(),
+                        bg: '#ECFDF5',
+                        color: '#047857',
+                      }
+                    : null;
+
+              return (
+                <div key={item._id} className="admin-entity-mcard">
+                  <div className="admin-entity-mcard-top">
+                    <div
+                      className="admin-entity-mcard-thumb"
+                      style={{
+                        background: typeMeta.bg,
+                        color: typeMeta.color,
+                        borderColor: typeMeta.border,
+                        fontWeight: 800,
+                        fontSize: '14px',
+                      }}
+                    >
+                      {name.charAt(0).toUpperCase()}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div className="admin-entity-mcard-title">{name}</div>
+                      {item.companyName && (
+                        <div style={{ fontSize: '11px', fontWeight: 600, color: '#6828DC', marginTop: '1px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {item.companyName}
+                        </div>
+                      )}
+                      <div className="admin-entity-mcard-chips">
+                        <span
+                          className="admin-mchip-purple"
+                          style={{ background: typeMeta.bg, color: typeMeta.color }}
+                        >
+                          {typeMeta.label}
+                        </span>
+                        <span
+                          className="admin-mchip-indigo"
+                          style={{ background: statusMeta.bg, color: statusMeta.color }}
+                        >
+                          {statusMeta.label}
+                        </span>
+                        {detailChip && (
+                          <span
+                            className="admin-mchip-purple"
+                            style={{ background: detailChip.bg, color: detailChip.color }}
+                          >
+                            {detailChip.text}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <span style={{ fontSize: '10px', fontWeight: 700, color: '#94A3B8', flexShrink: 0 }}>
+                      #{(currentPage - 1) * pageSize + idx + 1}
+                    </span>
+                  </div>
+
+                  <div className="admin-entity-mcard-slug" style={{ justifyContent: 'space-between', gap: '6px' }}>
+                    <span style={{ fontWeight: 700, color: '#0F172A', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
+                      {summaryText}
+                    </span>
+                    {locParts.length > 0 && (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', color: '#64748B', flexShrink: 0, maxWidth: '48%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <MapPin size={10} /> {locParts.join(', ')}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="admin-entity-mcard-ftr">
+                    <div className="admin-entity-mcard-meta">
+                      {phoneNum ? (
+                        <a
+                          href={`tel:${phoneNum}`}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#334155', fontWeight: 700, textDecoration: 'none' }}
+                        >
+                          <Phone size={11} style={{ color: '#6828DC' }} />
+                          <span>{phoneNum}</span>
+                        </a>
+                      ) : (
+                        <span>{item.email || 'No contact'}</span>
+                      )}
+                      {item.createdAt && (
+                        <span>· {new Date(item.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                      )}
+                    </div>
+                    <div className="admin-entity-mcard-actions">
+                      <button
+                        type="button"
+                        className="admin-maction-btn"
+                        style={{ width: 'auto', padding: '0 9px', gap: '4px', fontSize: '11px', fontWeight: 700 }}
+                        onClick={() => setSelectedEnquiry(item)}
+                        title="View Lead Details"
+                      >
+                        <Eye size={13} />
+                        <span>View</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="admin-maction-btn danger"
+                        onClick={() => handleDeleteEnquiry(item._id, name)}
+                        disabled={updatingId === item._id}
+                        title="Delete Lead"
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        <div className="table-responsive admin-desktop-table-wrap">
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '1180px' }}>
             <thead>
               <tr>
