@@ -1,0 +1,661 @@
+/* ==========================================================================
+   Zeal Pharmacure - Legal & Regulatory Policy Pages (Shared Stylesheet)
+   Matches brand Purple + White + Emerald Green identity & responsive down to 280px
+   ========================================================================== */
+
+.zp-policy-page {
+  background: #F8FAFC;
+  min-height: 100vh;
+  color: #0F172A;
+}
+
+@keyframes zpPolicyFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zp-policy-animate-data {
+  animation: zpPolicyFadeSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Hero Header ---------- */
+.zp-policy-hero {
+  position: relative;
+  background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 45%, #2E1065 80%, #3B0764 100%);
+  color: #FFFFFF;
+  padding: clamp(32px, 5vw, 56px) 0 clamp(34px, 5vw, 54px);
+  border-bottom: 3px solid #A78BFA;
+  overflow: hidden;
+}
+
+.zp-policy-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.zp-policy-hero-glow {
+  position: absolute;
+  top: -110px;
+  right: -80px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.34) 0%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+
+.zp-policy-hero .zp-breadcrumb {
+  margin-bottom: 14px;
+  color: #CBD5E1;
+}
+
+.zp-policy-hero .zp-breadcrumb a {
+  color: #CBD5E1;
+}
+
+.zp-policy-hero .zp-breadcrumb a:hover {
+  color: #FFFFFF;
+}
+
+.zp-policy-hero .zp-breadcrumb-active {
+  color: #DDD6FE;
+}
+
+.zp-policy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(30, 27, 75, 0.78);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: #DDD6FE;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  margin-bottom: 12px;
+}
+
+.zp-policy-hero-title {
+  margin: 0 0 12px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.zp-policy-hero-sub {
+  margin: 0 0 18px;
+  max-width: 760px;
+  font-size: clamp(13.5px, 1.4vw, 16px);
+  line-height: 1.6;
+  color: #E2E8F0;
+}
+
+.zp-policy-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zp-policy-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 600;
+  color: #F1F5F9;
+}
+
+/* ---------- Mobile Horizontal Switcher ---------- */
+.zp-policy-mobile-tabs {
+  display: none;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  position: sticky;
+  top: 80px;
+  z-index: 40;
+}
+
+.zp-policy-mobile-tabs-inner {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.zp-policy-mobile-tabs-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.zp-policy-mobile-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #475569;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.zp-policy-mobile-tab.is-active {
+  background: linear-gradient(135deg, #7C3AED 0%, #5218B8 100%);
+  border-color: #7C3AED;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+}
+
+/* ---------- Main Two-Column Content ---------- */
+.zp-policy-body-section {
+  padding: clamp(28px, 4vw, 52px) 0 clamp(44px, 5vw, 72px);
+}
+
+.zp-policy-layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Sidebar */
+.zp-policy-sidebar {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.zp-policy-nav-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.zp-policy-nav-heading {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0 0 12px 6px;
+}
+
+.zp-policy-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zp-policy-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.zp-policy-nav-link:hover {
+  background: #F8FAFC;
+  color: #7C3AED;
+}
+
+.zp-policy-nav-link.is-active {
+  background: #F5F3FF;
+  border-color: #DDD6FE;
+  color: #5B21B6;
+  font-weight: 700;
+}
+
+.zp-policy-nav-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #F1F5F9;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.zp-policy-nav-link.is-active .zp-policy-nav-icon {
+  background: #7C3AED;
+  color: #FFFFFF;
+}
+
+.zp-policy-support-card {
+  background: linear-gradient(155deg, #FAF5FF 0%, #FFFFFF 100%);
+  border: 1.5px solid #DDD6FE;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.zp-policy-support-title {
+  margin: 0 0 6px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: #1E1B4B;
+}
+
+.zp-policy-support-desc {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.zp-policy-support-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zp-policy-support-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid #DDD6FE;
+  background: #FFFFFF;
+  color: #5B21B6;
+  transition: all 0.2s ease;
+}
+
+.zp-policy-support-btn.is-primary {
+  background: linear-gradient(135deg, #7C3AED 0%, #5218B8 100%);
+  border-color: #7C3AED;
+  color: #FFFFFF;
+}
+
+/* Main Document Card */
+.zp-policy-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.zp-policy-card-header {
+  padding: clamp(18px, 3vw, 28px);
+  background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 100%);
+  border-bottom: 1px solid #EDE9FE;
+}
+
+.zp-policy-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.zp-policy-highlight-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E9D5FF;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1E293B;
+}
+
+.zp-policy-card-body {
+  padding: clamp(18px, 3.2vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.zp-policy-section-block {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.zp-policy-section-block:last-of-type {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.zp-policy-section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.zp-policy-section-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #F5F3FF;
+  border: 1px solid #DDD6FE;
+  color: #7C3AED;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.zp-policy-section-title {
+  margin: 0;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.3;
+}
+
+.zp-policy-para {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: #334155;
+}
+
+.zp-policy-para:last-child {
+  margin-bottom: 0;
+}
+
+.zp-policy-bullets {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.zp-policy-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 13.8px;
+  line-height: 1.58;
+  color: #334155;
+}
+
+/* Notice Callout */
+.zp-policy-notice {
+  border-radius: 16px;
+  padding: 18px 20px;
+  border: 1.5px solid #DDD6FE;
+  background: #FAF5FF;
+}
+
+.zp-policy-notice.tone-green {
+  border-color: #A7F3D0;
+  background: #ECFDF5;
+}
+
+.zp-policy-notice.tone-amber {
+  border-color: #FDE68A;
+  background: #FFFBEB;
+}
+
+.zp-policy-notice.tone-red {
+  border-color: #FECACA;
+  background: #FEF2F2;
+}
+
+.zp-policy-notice-title {
+  margin: 0 0 6px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zp-policy-notice-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.zp-policy-contact-row {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zp-policy-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.zp-policy-contact-pill:hover {
+  border-color: #7C3AED;
+  color: #7C3AED;
+}
+
+/* Corporate Details Footer Strip inside Card */
+.zp-policy-office-footer {
+  padding: 18px clamp(18px, 3vw, 28px);
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.zp-policy-office-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #475569;
+  max-width: 560px;
+}
+
+.zp-policy-office-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.zp-policy-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  cursor: pointer;
+}
+
+.zp-policy-cta-btn.is-primary {
+  background: linear-gradient(135deg, #7C3AED 0%, #5218B8 100%);
+  border-color: #7C3AED;
+  color: #FFFFFF;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 991px) {
+  .zp-policy-mobile-tabs {
+    display: block;
+  }
+
+  .zp-policy-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .zp-policy-sidebar {
+    display: none;
+  }
+
+  .zp-policy-highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .zp-policy-mobile-tabs {
+    top: 64px;
+  }
+
+  .zp-policy-hero {
+    padding: 24px 0 26px;
+  }
+
+  .zp-policy-badge {
+    font-size: 10px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+  }
+
+  .zp-policy-hero-title {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .zp-policy-hero-sub {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .zp-policy-meta-chips {
+    gap: 6px;
+  }
+
+  .zp-policy-meta-chip {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+
+  .zp-policy-body-section {
+    padding: 18px 0 36px;
+  }
+
+  .zp-policy-card {
+    border-radius: 16px;
+  }
+
+  .zp-policy-para {
+    font-size: 13.5px;
+    line-height: 1.62;
+  }
+
+  .zp-policy-bullet-item {
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+
+  .zp-policy-office-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .zp-policy-office-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .zp-policy-cta-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .zp-policy-mobile-tabs {
+    top: 56px;
+  }
+
+  .zp-policy-card-header,
+  .zp-policy-card-body {
+    padding: 14px;
+  }
+
+  .zp-policy-notice {
+    padding: 14px;
+  }
+
+  .zp-policy-contact-pill {
+    width: 100%;
+    font-size: 12px;
+  }
+}

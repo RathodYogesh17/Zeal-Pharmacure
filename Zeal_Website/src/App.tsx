@@ -20,6 +20,8 @@ import { JobDetailPage } from './pages/JobDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { ProductVisualAidPage } from './pages/ProductVisualAidPage';
 import { StockistEnquiryPage } from './pages/StockistEnquiryPage';
+import { LegalPolicyPage } from './pages/LegalPolicyPage';
+import { LEGAL_POLICIES } from './constants/legalPolicies';
 
 // Customer Auth & Profile Pages
 import { LoginPage } from './pages/auth/LoginPage';
@@ -77,6 +79,17 @@ export const App: React.FC = () => {
               <Route path="career" element={<CareerPage />} />
               <Route path="career/:slug" element={<JobDetailPage />} />
               <Route path="contact" element={<ContactPage />} />
+
+              {/* Legal, Compliance & Policy Pages (shared persistent layout for instant smooth transitions) */}
+              <Route element={<LegalPolicyPage />}>
+                {LEGAL_POLICIES.map((policy) => (
+                  <Route
+                    key={policy.key}
+                    path={policy.path.replace(/^\//, '')}
+                    element={null}
+                  />
+                ))}
+              </Route>
 
               {/* Customer Authentication & Profile */}
               <Route path="login" element={<LoginPage />} />

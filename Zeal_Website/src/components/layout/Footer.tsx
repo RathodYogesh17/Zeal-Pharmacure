@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Phone,
@@ -13,32 +13,16 @@ import {
 } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { VERIFIED_CORPORATE_ADDRESS, VERIFIED_GOOGLE_MAPS_URL } from '../../utils/pharmaUtils';
-import { ComplianceModal, type ComplianceTab } from '../modals/ComplianceModal';
+import { LEGAL_POLICIES } from '../../constants/legalPolicies';
 
 export const Footer: React.FC = () => {
   const { settings, openFranchiseModal } = useSiteSettings();
-  const [complianceModalOpen, setComplianceModalOpen] = useState(false);
-  const [complianceTab, setComplianceTab] = useState<ComplianceTab>('terms');
   const corporateAddress = settings.headOfficeAddress || VERIFIED_CORPORATE_ADDRESS;
   const corporatePhone = settings.phone || '+91 9909160190';
   const corporateEmail = settings.email || 'zealpharmacure@gmail.com';
   const mapsLink = settings.headOfficeAddress?.trim() && !settings.headOfficeAddress.includes('Punagam') && !settings.headOfficeAddress.includes('PUNAGAM')
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(corporateAddress)}`
     : VERIFIED_GOOGLE_MAPS_URL;
-  const legalLinks: { label: string; tab: ComplianceTab }[] = [
-    { label: 'Terms & Conditions', tab: 'terms' },
-    { label: 'Privacy Policy', tab: 'privacy' },
-    { label: 'Disclaimer', tab: 'disclaimer' },
-    { label: 'Shipping & Delivery Policy', tab: 'shipping' },
-    { label: 'Return / Replacement Policy', tab: 'returns' },
-    { label: 'Pharmacovigilance', tab: 'pharmacovigilance' },
-  ];
-
-  const openCompliance = (tab: ComplianceTab) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    setComplianceTab(tab);
-    setComplianceModalOpen(true);
-  };
 
   return (
     <footer
@@ -567,27 +551,20 @@ export const Footer: React.FC = () => {
           </div>
 
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-            {legalLinks.map((link) => (
-              <a
-                key={link.tab}
-                href={`#${link.tab}`}
-                onClick={openCompliance(link.tab)}
-                style={{ color: '#94A3B8', textDecoration: 'none', transition: 'color 0.2s ease', cursor: 'pointer' }}
+            {LEGAL_POLICIES.map((policy) => (
+              <Link
+                key={policy.key}
+                to={policy.path}
+                style={{ color: '#94A3B8', textDecoration: 'none', transition: 'color 0.2s ease' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = '#EDE9FE')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = '#94A3B8')}
               >
-                {link.label}
-              </a>
+                {policy.shortLabel}
+              </Link>
             ))}
           </div>
         </div>
       </div>
-
-      <ComplianceModal
-        isOpen={complianceModalOpen}
-        onClose={() => setComplianceModalOpen(false)}
-        initialTab={complianceTab}
-      />
     </footer>
   );
 };

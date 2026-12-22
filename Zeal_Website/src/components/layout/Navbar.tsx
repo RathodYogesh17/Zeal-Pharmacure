@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Menu, X, User as UserIcon, LogOut, ChevronDown, ShieldCheck, ExternalLink, ChevronRight, Building2, MessageSquare, Phone } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
@@ -39,6 +40,16 @@ export const Navbar: React.FC = () => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Close enquiry chooser modal on Escape key
+  useEffect(() => {
+    if (!enquiryChooserOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setEnquiryChooserOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [enquiryChooserOpen]);
 
   const handleLogout = () => {
     setUserMenuOpen(false);
@@ -722,7 +733,7 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* Enquiry Selection Modal (Prioritizes Stockist & Distributor Enquiries) */}
-      {enquiryChooserOpen && (
+      {enquiryChooserOpen && createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -731,13 +742,15 @@ export const Navbar: React.FC = () => {
           style={{
             position: 'fixed',
             inset: 0,
-            zIndex: 2000,
+            zIndex: 3000,
             background: 'rgba(15, 23, 42, 0.55)',
             backdropFilter: 'blur(4px)',
+            WebkitBackdropFilter: 'blur(4px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             padding: '16px',
+            overflowY: 'auto',
           }}
         >
           <div
@@ -745,11 +758,12 @@ export const Navbar: React.FC = () => {
             style={{
               width: '100%',
               maxWidth: '480px',
+              maxHeight: 'calc(100dvh - 32px)',
+              overflowY: 'auto',
               background: '#FFFFFF',
               borderRadius: '22px',
               border: '1.5px solid #DDD6FE',
               boxShadow: '0 24px 48px rgba(15, 23, 42, 0.22)',
-              overflow: 'hidden',
             }}
           >
             <div
@@ -919,7 +933,8 @@ export const Navbar: React.FC = () => {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Responsive styles for mobile navbar down to 280px */}
