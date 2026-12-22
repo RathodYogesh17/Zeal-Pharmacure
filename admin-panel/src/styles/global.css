@@ -479,12 +479,14 @@ button {
     gap: 16px !important;
   }
 
-  .responsive-filter-bar {
+  .responsive-filter-bar,
+  .admin-toolbar-single-row {
     flex-direction: column !important;
     align-items: stretch !important;
   }
 
-  .responsive-filter-bar>* {
+  .responsive-filter-bar>*,
+  .admin-toolbar-single-row>* {
     width: 100% !important;
     flex: 0 0 auto !important;
     flex-basis: auto !important;
@@ -492,22 +494,114 @@ button {
     min-width: 0 !important;
   }
 
-  .responsive-filter-bar .admin-mobile-2col {
+  .responsive-filter-bar .admin-mobile-2col,
+  .admin-toolbar-single-row .admin-mobile-2col {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
     width: 100% !important;
   }
 
-  .responsive-filter-bar .admin-mobile-2col > * {
+  .responsive-filter-bar .admin-mobile-2col > *,
+  .admin-toolbar-single-row .admin-mobile-2col > * {
     min-width: 0 !important;
     max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .responsive-filter-bar .admin-mobile-2col > * > div,
+  .responsive-filter-bar .admin-mobile-2col > * > div > button,
+  .responsive-filter-bar .admin-mobile-2col button,
+  .admin-toolbar-single-row .admin-mobile-2col button {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .responsive-filter-bar .admin-filter-reset-btn {
     grid-column: 1 / -1 !important;
     width: 100% !important;
     justify-content: center !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .admin-toolbar .admin-mobile-2col {
+    width: auto !important;
+  }
+
+  .admin-toolbar .admin-mobile-2col > * {
+    width: auto !important;
+  }
+}
+
+@media (min-width: 901px) {
+  .admin-toolbar-single-row {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .admin-toolbar-single-row .admin-search-wrap {
+    flex: 1 1 200px !important;
+    max-width: none !important;
+    min-width: 160px !important;
+  }
+
+  .admin-toolbar-single-row .admin-mobile-2col {
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    width: auto !important;
+    gap: 8px !important;
+  }
+
+  .admin-toolbar-single-row .admin-mobile-2col > * {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: 195px !important;
+  }
+
+  /* Product Catalog toolbar has 7 controls: compact slightly so all fit cleanly on 1 row at >=1180px */
+  .admin-products-toolbar .admin-search-wrap {
+    flex: 1 1 160px !important;
+    min-width: 140px !important;
+  }
+
+  .admin-products-toolbar .admin-mobile-2col {
+    gap: 6px !important;
+  }
+
+  .admin-products-toolbar .admin-mobile-2col > * {
+    max-width: 150px !important;
+  }
+
+  .admin-products-toolbar .admin-mobile-2col button {
+    padding: 7.5px 9px !important;
+    font-size: 12px !important;
+  }
+
+  /* Upload gallery header controls sit cleanly beside title on laptop & PC */
+  .admin-upload-hdr-controls {
+    width: auto !important;
+    flex-wrap: nowrap !important;
+    flex: 0 0 auto !important;
+  }
+
+  .admin-upload-cat-wrap {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    max-width: 260px !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .admin-products-toolbar {
+    flex-wrap: wrap !important;
+  }
+
+  .admin-products-toolbar .admin-mobile-2col {
+    flex-wrap: wrap !important;
   }
 }
 
@@ -3812,6 +3906,26 @@ button {
 
   .admin-cms-faq-actions > * {
     justify-content: center !important;
+  }
+
+  /* Users Page 3-Tab Switcher on 320px */
+  .admin-users-tabs {
+    width: 100% !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-users-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-users-tabs > button {
+    flex: 0 0 auto !important;
+    padding: 7px 10px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
   }
 
   .dossier-page-container {

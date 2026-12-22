@@ -29,7 +29,7 @@ const getFallbackSlides = () => [
   {
     title: 'Become an Authorized Stockist with Zeal Pharmacure',
     subtitle: 'Partner with Zeal Pharmacure to access a growing portfolio of quality pharmaceutical formulations, competitive wholesale opportunities and dedicated distribution support across India.',
-    badge: 'WHO-GMP & DCGI COMPLIANT BULK DISTRIBUTION',
+    badge: 'QUALITY-FOCUSED WHOLESALE & STOCKIST DISTRIBUTION',
     ctaText: 'Become a Stockist',
     ctaLink: '/contact',
     secondaryCtaText: 'Explore Products',
@@ -69,6 +69,10 @@ export const HomePage: React.FC = () => {
   const [categoriesLoading, setCategoriesLoading] = useState(true);
   const [realProducts, setRealProducts] = useState<IProduct[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
+
+  useEffect(() => {
+    document.title = 'Zeal Pharmacure | Pharmaceutical Stockist & Distribution';
+  }, []);
 
   // Combine CMS banners with default slides
   const heroSlides = useMemo(() => {

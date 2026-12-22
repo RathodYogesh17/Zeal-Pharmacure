@@ -146,7 +146,7 @@ export const HomeCategoriesGrid: React.FC<HomeCategoriesGridProps> = ({ categori
             </h2>
 
             <p className="zp-home-testimonials-sub">
-              Comprehensive pharmaceutical portfolio formulated in cGMP-certified facilities covering {productCount || 130}+ DCGI-approved formulations.
+              Explore Zeal Pharmacure's portfolio of {productCount || 130}+ pharmaceutical formulations manufactured through WHO-GMP certified partners for stockists and wholesale buyers.
             </p>
           </div>
 

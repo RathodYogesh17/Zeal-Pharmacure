@@ -197,7 +197,7 @@ const defaultCmsSeeds: Array<{
           title: "Become an Authorized Stockist with Zeal Pharmacure",
           subtitle:
             "Partner with Zeal Pharmacure to access a growing portfolio of quality pharmaceutical formulations, competitive wholesale opportunities and dedicated distribution support across India.",
-          badge: "WHO-GMP & DCGI COMPLIANT BULK DISTRIBUTION",
+          badge: "QUALITY-FOCUSED WHOLESALE & STOCKIST DISTRIBUTION",
           imageUrl: "/banners/home_animated_world.jpg",
           ctaText: "Become a Stockist",
           ctaLink: "/contact",

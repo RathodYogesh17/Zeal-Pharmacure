@@ -127,7 +127,7 @@ export const VisualAidCorporateHeader: React.FC<{
           }}
         >
           <Award size={11} style={{ color: theme.primary, flexShrink: 0 }} />
-          <span style={{ lineHeight: 1 }}>DCGI APPROVED</span>
+          <span style={{ lineHeight: 1 }}>QUALITY FORMULATION</span>
         </span>
       </div>
     </div>

@@ -187,7 +187,12 @@ export const AdminUsersPage: React.FC = () => {
   const dispatch = useAppDispatch();
   const customPermissions = useAppSelector((state) => state.auth.customRolePermissions);
 
-  const [activeTab, setActiveTab] = useState<'users' | 'matrix'>('users');
+  const isWebsiteUser = (u: IStaffUser): boolean => {
+    const code = getRoleCode(u.role).toUpperCase();
+    return code === 'USER' || code === 'CUSTOMER';
+  };
+
+  const [activeTab, setActiveTab] = useState<'staff' | 'website_users' | 'matrix'>('staff');
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -401,15 +406,27 @@ export const AdminUsersPage: React.FC = () => {
     );
   };
 
-  // Filter staff users
-  const filteredUsers = displayUsers.filter((u) => {
+  // Split into Admin Panel Staff (default) vs Website Self-Registered Users
+  const staffUsers = displayUsers.filter((u) => !isWebsiteUser(u));
+  const websiteUsers = displayUsers.filter(isWebsiteUser);
+  const isWebsiteTab = activeTab === 'website_users';
+  const scopedUsers = isWebsiteTab ? websiteUsers : staffUsers;
+
+  const handleSwitchTab = (tab: 'staff' | 'website_users' | 'matrix') => {
+    setActiveTab(tab);
+    setCurrentPage(1);
+    setRoleFilter('ALL');
+  };
+
+  // Filter scoped directory users
+  const filteredUsers = scopedUsers.filter((u) => {
     const term = searchQuery.toLowerCase().trim();
     const matchesSearch =
       !term ||
       u.name?.toLowerCase().includes(term) ||
       u.email?.toLowerCase().includes(term) ||
       u.phone?.toLowerCase().includes(term);
-    const matchesRole = roleFilter === 'ALL' || getRoleCode(u.role) === roleFilter;
+    const matchesRole = isWebsiteTab || roleFilter === 'ALL' || getRoleCode(u.role) === roleFilter;
     const matchesStatus =
       statusFilter === 'ALL' ||
       (statusFilter === 'ACTIVE' && u.isActive) ||
@@ -424,7 +441,7 @@ export const AdminUsersPage: React.FC = () => {
   );
 
   const getRoleVariant = (role: any): any => {
-    const code = getRoleCode(role);
+    const code = getRoleCode(role).toUpperCase();
     const map: Record<string, any> = {
       SUPER_ADMIN: 'purple',
       ADMIN: 'blue',
@@ -432,6 +449,7 @@ export const AdminUsersPage: React.FC = () => {
       SALES_MANAGER: 'green',
       CONTENT_MANAGER: 'gray',
       EMPLOYEE: 'gray',
+      USER: 'gray',
     };
     return map[code] || 'purple';
   };
@@ -498,15 +516,18 @@ export const AdminUsersPage: React.FC = () => {
             <h1 className="admin-page-title" style={{ fontSize: '26px', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.5px', margin: 0 }}>
               Users, Staff Roles &amp; Permissions
             </h1>
-            <Badge variant="purple">{displayUsers.length} Staff</Badge>
+            <Badge variant="purple">{staffUsers.length} Staff</Badge>
+            <Badge variant="gray">{websiteUsers.length} Website Users</Badge>
           </div>
           <p className="admin-hide-mobile admin-page-subtitle" style={{ fontSize: '13.5px', color: '#64748B', marginTop: '4px' }}>
-            Manage staff profiles, assign granular module permissions, and configure access controls.
+            {isWebsiteTab
+              ? 'Self-registered website customer accounts (Website login only — no Admin Panel permissions).'
+              : 'Manage admin-panel staff accounts, assign module permissions, and separate website user accounts.'}
           </p>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', maxWidth: '100%' }}>
-          {activeTab === 'users' && (
+          {activeTab === 'staff' && (
             <button
               onClick={() => setIsAddUserModalOpen(true)}
               className="btn btn-primary btn-primary-action"
@@ -526,9 +547,9 @@ export const AdminUsersPage: React.FC = () => {
 
           {/* View Switcher Tabs */}
           <div
-            className="admin-mobile-2col"
+            className="admin-users-tabs"
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               background: '#F1F5F9',
               padding: '4px',
               borderRadius: '10px',
@@ -536,63 +557,56 @@ export const AdminUsersPage: React.FC = () => {
               maxWidth: '100%',
             }}
           >
-            <button
-              onClick={() => setActiveTab('users')}
-              style={{
-                padding: '8px 14px',
-                borderRadius: '8px',
-                border: 'none',
-                background: activeTab === 'users' ? '#FFFFFF' : 'transparent',
-                color: activeTab === 'users' ? '#6828DC' : '#64748B',
-                fontWeight: 700,
-                fontSize: '12px',
-                cursor: 'pointer',
-                boxShadow: activeTab === 'users' ? '0 2px 4px rgba(0,0,0,0.06)' : 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '5px',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <Users size={14} />
-              <span>Staff Directory</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('matrix')}
-              style={{
-                padding: '8px 14px',
-                borderRadius: '8px',
-                border: 'none',
-                background: activeTab === 'matrix' ? '#6828DC' : 'transparent',
-                color: activeTab === 'matrix' ? '#FFFFFF' : '#64748B',
-                fontWeight: 700,
-                fontSize: '12px',
-                cursor: 'pointer',
-                boxShadow: activeTab === 'matrix' ? '0 2px 8px rgba(104,40,220,0.25)' : 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '5px',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <ShieldCheck size={14} />
-              <span>Permissions</span>
-            </button>
+            {[
+              { id: 'staff' as const, label: `Staff Directory (${staffUsers.length})`, icon: <Users size={14} /> },
+              { id: 'website_users' as const, label: `Website Users (${websiteUsers.length})`, icon: <UserCheck size={14} /> },
+              { id: 'matrix' as const, label: 'Permissions', icon: <ShieldCheck size={14} /> },
+            ].map((t) => {
+              const isSelected = activeTab === t.id;
+              const isMatrix = t.id === 'matrix';
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => handleSwitchTab(t.id)}
+                  style={{
+                    padding: '8px 14px',
+                    borderRadius: '8px',
+                    border: 'none',
+                    background: isSelected ? (isMatrix ? '#6828DC' : '#FFFFFF') : 'transparent',
+                    color: isSelected ? (isMatrix ? '#FFFFFF' : '#6828DC') : '#64748B',
+                    fontWeight: 700,
+                    fontSize: '12.5px',
+                    cursor: 'pointer',
+                    boxShadow: isSelected
+                      ? isMatrix
+                        ? '0 2px 8px rgba(104,40,220,0.25)'
+                        : '0 2px 4px rgba(0,0,0,0.06)'
+                      : 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '5px',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {t.icon}
+                  <span>{t.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
       {/* ============================================================ */}
-      {/* TAB 1: STAFF DIRECTORY TABLE */}
+      {/* TAB 1 & TAB 2: ADMIN STAFF DIRECTORY / WEBSITE USERS LIST */}
       {/* ============================================================ */}
-      {activeTab === 'users' && (
+      {(activeTab === 'staff' || activeTab === 'website_users') && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Filter Toolbar */}
           <div
-            className="responsive-filter-bar"
+            className="responsive-filter-bar admin-toolbar-single-row"
             style={{
               background: '#FFFFFF',
               borderRadius: '12px',
@@ -619,7 +633,7 @@ export const AdminUsersPage: React.FC = () => {
               />
               <input
                 type="text"
-                placeholder="Search staff by name, email, phone..."
+                placeholder={isWebsiteTab ? 'Search website users by name, email, phone...' : 'Search staff by name, email, phone...'}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -639,25 +653,27 @@ export const AdminUsersPage: React.FC = () => {
             </div>
 
             <div className="admin-mobile-2col" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', minWidth: 0 }}>
-              <div style={{ flex: '0 1 180px', minWidth: 0 }}>
-                <ThemeSelect
-                  value={roleFilter}
-                  onChange={(e) => {
-                    setRoleFilter(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  style={{ width: '100%' }}
-                  options={[
-                    { value: 'ALL', label: 'All Roles' },
-                    { value: 'SUPER_ADMIN', label: 'Super Admin' },
-                    { value: 'ADMIN', label: 'Administrator' },
-                    { value: 'HR_MANAGER', label: 'HR Manager' },
-                    { value: 'SALES_MANAGER', label: 'Sales Manager' },
-                    { value: 'CONTENT_MANAGER', label: 'Content Manager' },
-                    { value: 'EMPLOYEE', label: 'Standard Employee' },
-                  ]}
-                />
-              </div>
+              {!isWebsiteTab && (
+                <div style={{ flex: '0 1 180px', minWidth: 0 }}>
+                  <ThemeSelect
+                    value={roleFilter}
+                    onChange={(e) => {
+                      setRoleFilter(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    style={{ width: '100%' }}
+                    options={[
+                      { value: 'ALL', label: 'All Staff Roles' },
+                      { value: 'SUPER_ADMIN', label: 'Super Admin' },
+                      { value: 'ADMIN', label: 'Administrator' },
+                      { value: 'HR_MANAGER', label: 'HR Manager' },
+                      { value: 'SALES_MANAGER', label: 'Sales Manager' },
+                      { value: 'CONTENT_MANAGER', label: 'Content Manager' },
+                      { value: 'EMPLOYEE', label: 'Standard Employee' },
+                    ]}
+                  />
+                </div>
+              )}
 
               <div style={{ flex: '0 1 150px', minWidth: 0 }}>
                 <ThemeSelect
@@ -675,7 +691,7 @@ export const AdminUsersPage: React.FC = () => {
                 />
               </div>
 
-              <div style={{ flex: '0 0 auto', minWidth: 0, gridColumn: '1 / -1' }}>
+              <div style={{ flex: '0 0 auto', minWidth: 0, gridColumn: isWebsiteTab ? undefined : '1 / -1' }}>
                 <DateFilterSelect
                   value={dateFilter}
                   onChange={(df) => {
@@ -688,6 +704,27 @@ export const AdminUsersPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Info strip for Website Users */}
+          {isWebsiteTab && (
+            <div
+              style={{
+                background: '#F8FAFC',
+                border: '1px solid #E2E8F0',
+                borderRadius: '10px',
+                padding: '10px 14px',
+                fontSize: '12.5px',
+                color: '#475569',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <Badge variant="gray">WEBSITE ONLY</Badge>
+              <span>Self-registered accounts shown here can only log in on the public website and have no Admin Panel access or permissions.</span>
+            </div>
+          )}
+
           {/* Full-width Table Card */}
           <div
             style={{
@@ -698,21 +735,23 @@ export const AdminUsersPage: React.FC = () => {
               boxShadow: '0 2px 6px rgba(15,23,42,0.02)',
             }}
           >
-            {/* Mobile Compact Staff Cards (<= 768px) */}
+            {/* Mobile Compact Cards (<= 768px) */}
             <div className="admin-mobile-entity-list">
               {usersLoading ? (
                 <div style={{ padding: '24px 12px', textAlign: 'center' }}>
                   <ZealLoader
                     variant="inline"
-                    title="Loading Staff Directory..."
-                    subtitle="Fetching staff profiles..."
+                    title={isWebsiteTab ? 'Loading Website Users...' : 'Loading Staff Directory...'}
+                    subtitle={isWebsiteTab ? 'Fetching registered website accounts...' : 'Fetching staff profiles...'}
                     size="sm"
                   />
                 </div>
               ) : dateFilteredUsers.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '28px 14px', color: '#64748B' }}>
                   <Users size={30} style={{ color: '#CBD5E1', marginBottom: '8px' }} />
-                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#0F172A' }}>No staff members found</div>
+                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#0F172A' }}>
+                    {isWebsiteTab ? 'No website users found' : 'No staff members found'}
+                  </div>
                   <div style={{ fontSize: '12px', marginTop: '4px' }}>Try adjusting your search or filters.</div>
                 </div>
               ) : (
@@ -725,8 +764,8 @@ export const AdminUsersPage: React.FC = () => {
                           className="admin-entity-mcard-thumb"
                           style={{
                             borderRadius: '50%',
-                            background: '#EDE9FE',
-                            color: '#6828DC',
+                            background: isWebsiteTab ? '#F1F5F9' : '#EDE9FE',
+                            color: isWebsiteTab ? '#475569' : '#6828DC',
                             fontWeight: 800,
                             fontSize: '14px',
                           }}
@@ -739,15 +778,16 @@ export const AdminUsersPage: React.FC = () => {
                             {u.email}
                           </div>
                           <div className="admin-entity-mcard-chips">
-                            <span className="admin-mchip-purple">{roleCode}</span>
-                            <button
-                              type="button"
-                              onClick={() => handleToggleStatus(u)}
+                            <span className={isWebsiteTab ? 'admin-mchip-indigo' : 'admin-mchip-purple'}>
+                              {isWebsiteTab ? 'Website User' : roleCode}
+                            </span>
+                            <span
                               className={`admin-mstatus ${u.isActive ? 'active' : 'inactive'}`}
-                              style={{ border: 'none', cursor: 'pointer' }}
+                              onClick={!isWebsiteTab ? () => handleToggleStatus(u) : undefined}
+                              style={{ cursor: isWebsiteTab ? 'default' : 'pointer' }}
                             >
                               {u.isActive ? '● Active' : 'Inactive'}
-                            </button>
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -767,27 +807,31 @@ export const AdminUsersPage: React.FC = () => {
                           )}
                         </div>
                         <div className="admin-entity-mcard-actions">
-                          <button
-                            type="button"
-                            className="admin-maction-btn"
-                            style={{ width: 'auto', padding: '0 9px', gap: '4px', fontSize: '11px', fontWeight: 700 }}
-                            onClick={() => {
-                              setSelectedTargetRole(roleCode);
-                              setActiveTab('matrix');
-                            }}
-                            title="Configure Permissions Matrix"
-                          >
-                            <Settings2 size={12} />
-                            <span>Permissions</span>
-                          </button>
-                          {roleCode !== 'SUPER_ADMIN' && (
+                          {!isWebsiteTab && (
+                            <button
+                              type="button"
+                              className="admin-maction-btn"
+                              style={{ width: 'auto', padding: '0 9px', gap: '4px', fontSize: '11px', fontWeight: 700 }}
+                              onClick={() => {
+                                setSelectedTargetRole(roleCode);
+                                setActiveTab('matrix');
+                              }}
+                              title="Configure Permissions Matrix"
+                            >
+                              <Settings2 size={12} />
+                              <span>Permissions</span>
+                            </button>
+                          )}
+                          {(isWebsiteTab || roleCode.toUpperCase() !== 'SUPER_ADMIN') && (
                             <button
                               type="button"
                               className="admin-maction-btn danger"
+                              style={isWebsiteTab ? { width: 'auto', padding: '0 10px', gap: '4px', fontSize: '11px', fontWeight: 700 } : undefined}
                               onClick={() => handleDeleteUser(u._id, u.name)}
-                              title="Delete Staff"
+                              title={isWebsiteTab ? 'Delete Website User' : 'Delete Staff'}
                             >
                               <Trash2 size={13} />
+                              {isWebsiteTab && <span>Delete</span>}
                             </button>
                           )}
                         </div>
@@ -802,7 +846,7 @@ export const AdminUsersPage: React.FC = () => {
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '950px' }}>
                 <thead>
                   <tr>
-                    {['Staff Member', 'Role', 'Phone', 'Status', 'Created & Updated Date', 'Created & Updated By'].map((h) => (
+                    {[isWebsiteTab ? 'Website User' : 'Staff Member', 'Role', 'Phone', 'Status', 'Created & Updated Date', 'Created & Updated By'].map((h) => (
                       <th key={h} className="admin-th" style={{ padding: '14px 18px', fontSize: '12px' }}>
                         {h}
                       </th>
@@ -817,15 +861,17 @@ export const AdminUsersPage: React.FC = () => {
                     <ZealLoader
                       variant="table-row"
                       colSpan={7}
-                      title="Loading Staff & Role Permissions"
-                      subtitle="Verifying administrative access control directory..."
+                      title={isWebsiteTab ? 'Loading Website Users' : 'Loading Staff & Role Permissions'}
+                      subtitle={isWebsiteTab ? 'Fetching self-registered website accounts...' : 'Verifying administrative access control directory...'}
                       size="md"
                     />
                   ) : dateFilteredUsers.length === 0 ? (
                     <tr>
                       <td colSpan={7} style={{ padding: '48px 20px', textAlign: 'center', color: '#64748B' }}>
                         <Users size={36} style={{ color: '#94A3B8', margin: '0 auto 10px' }} />
-                        <div style={{ fontSize: '15px', fontWeight: 700, color: '#0F172A' }}>No staff members found</div>
+                        <div style={{ fontSize: '15px', fontWeight: 700, color: '#0F172A' }}>
+                          {isWebsiteTab ? 'No website users found' : 'No staff members found'}
+                        </div>
                         <div style={{ fontSize: '13px', marginTop: '4px' }}>Try adjusting your search query or filters.</div>
                       </td>
                     </tr>
@@ -837,7 +883,7 @@ export const AdminUsersPage: React.FC = () => {
                         onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#F8FAFC')}
                         onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#FFFFFF')}
                       >
-                        {/* Staff Member */}
+                        {/* User / Staff Member */}
                         <td style={{ padding: '14px 18px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <div
@@ -845,8 +891,8 @@ export const AdminUsersPage: React.FC = () => {
                                 width: '36px',
                                 height: '36px',
                                 borderRadius: '50%',
-                                backgroundColor: '#EDE9FE',
-                                color: '#6828DC',
+                                backgroundColor: isWebsiteTab ? '#F1F5F9' : '#EDE9FE',
+                                color: isWebsiteTab ? '#475569' : '#6828DC',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -866,7 +912,7 @@ export const AdminUsersPage: React.FC = () => {
 
                         {/* Role */}
                         <td style={{ padding: '14px 18px' }}>
-                          <Badge variant={getRoleVariant(u.role)}>{getRoleCode(u.role)}</Badge>
+                          <Badge variant={getRoleVariant(u.role)}>{isWebsiteTab ? 'USER (Website Only)' : getRoleCode(u.role)}</Badge>
                         </td>
 
                         {/* Phone */}
@@ -879,21 +925,37 @@ export const AdminUsersPage: React.FC = () => {
 
                         {/* Status */}
                         <td style={{ padding: '14px 18px' }}>
-                          <button
-                            onClick={() => handleToggleStatus(u)}
-                            style={{
-                              border: 'none',
-                              background: u.isActive ? '#ECFDF5' : '#FEF2F2',
-                              color: u.isActive ? '#059669' : '#DC2626',
-                              padding: '4px 10px',
-                              borderRadius: '999px',
-                              fontSize: '11.5px',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                            }}
-                          >
-                            {u.isActive ? 'Active' : 'Inactive'}
-                          </button>
+                          {isWebsiteTab ? (
+                            <span
+                              style={{
+                                display: 'inline-block',
+                                background: u.isActive ? '#ECFDF5' : '#FEF2F2',
+                                color: u.isActive ? '#059669' : '#DC2626',
+                                padding: '4px 10px',
+                                borderRadius: '999px',
+                                fontSize: '11.5px',
+                                fontWeight: 700,
+                              }}
+                            >
+                              {u.isActive ? 'Active' : 'Inactive'}
+                            </span>
+                          ) : (
+                            <button
+                              onClick={() => handleToggleStatus(u)}
+                              style={{
+                                border: 'none',
+                                background: u.isActive ? '#ECFDF5' : '#FEF2F2',
+                                color: u.isActive ? '#059669' : '#DC2626',
+                                padding: '4px 10px',
+                                borderRadius: '999px',
+                                fontSize: '11.5px',
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              {u.isActive ? 'Active' : 'Inactive'}
+                            </button>
+                          )}
                         </td>
 
                         {/* Combined Date Cell */}
@@ -903,50 +965,58 @@ export const AdminUsersPage: React.FC = () => {
 
                         {/* Combined User Cell */}
                         <td style={{ padding: '14px 18px' }}>
-                          <CombinedUserCell createdBy={u.createdBy || 'System Administrator'} updatedBy={u.updatedBy} />
+                          <CombinedUserCell createdBy={u.createdBy || (isWebsiteTab ? 'Self Registered' : 'System Administrator')} updatedBy={u.updatedBy} />
                         </td>
 
                         {/* Actions */}
                         <td style={{ padding: '14px 18px', textAlign: 'right' }}>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px' }}>
-                            <button
-                              onClick={() => {
-                                setSelectedTargetRole(getRoleCode(u.role));
-                                setActiveTab('matrix');
-                              }}
-                              title="Configure Permissions Matrix"
-                              style={{
-                                padding: '6px 10px',
-                                borderRadius: '6px',
-                                border: '1.5px solid #CBD5E1',
-                                backgroundColor: '#FFFFFF',
-                                color: '#6828DC',
-                                fontSize: '12px',
-                                fontWeight: 600,
-                                cursor: 'pointer',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '4px',
-                              }}
-                            >
-                              <Settings2 size={13} />
-                              <span>Permissions</span>
-                            </button>
+                            {!isWebsiteTab && (
+                              <button
+                                onClick={() => {
+                                  setSelectedTargetRole(getRoleCode(u.role));
+                                  setActiveTab('matrix');
+                                }}
+                                title="Configure Permissions Matrix"
+                                style={{
+                                  padding: '6px 10px',
+                                  borderRadius: '6px',
+                                  border: '1.5px solid #CBD5E1',
+                                  backgroundColor: '#FFFFFF',
+                                  color: '#6828DC',
+                                  fontSize: '12px',
+                                  fontWeight: 600,
+                                  cursor: 'pointer',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '4px',
+                                }}
+                              >
+                                <Settings2 size={13} />
+                                <span>Permissions</span>
+                              </button>
+                            )}
 
-                            {getRoleCode(u.role) !== 'SUPER_ADMIN' && (
+                            {(isWebsiteTab || getRoleCode(u.role).toUpperCase() !== 'SUPER_ADMIN') && (
                               <button
                                 onClick={() => handleDeleteUser(u._id, u.name)}
-                                title="Delete Staff"
+                                title={isWebsiteTab ? 'Delete Website User' : 'Delete Staff'}
                                 style={{
-                                  padding: '6px',
+                                  padding: isWebsiteTab ? '6px 12px' : '6px',
                                   borderRadius: '6px',
                                   border: '1.5px solid #FEE2E2',
                                   backgroundColor: '#FEF2F2',
                                   color: '#DC2626',
+                                  fontSize: '12px',
+                                  fontWeight: 600,
                                   cursor: 'pointer',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '5px',
                                 }}
                               >
                                 <Trash2 size={14} />
+                                {isWebsiteTab && <span>Delete</span>}
                               </button>
                             )}
                           </div>

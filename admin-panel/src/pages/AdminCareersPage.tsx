@@ -538,7 +538,7 @@ export const AdminCareersPage: React.FC = () => {
       {activeTab === 'applications' && (
         <div>
           {/* Applications Toolbar */}
-          <div className="admin-toolbar">
+          <div className="admin-toolbar admin-toolbar-single-row">
             <div className="admin-search-wrap">
               <Search size={15} className="admin-search-icon" />
               <input
@@ -863,7 +863,7 @@ export const AdminCareersPage: React.FC = () => {
       {activeTab === 'vacancies' && (
         <div>
           {/* Vacancies Toolbar */}
-          <div className="admin-toolbar">
+          <div className="admin-toolbar admin-toolbar-single-row">
             <div className="admin-search-wrap">
               <Search size={15} className="admin-search-icon" />
               <input
@@ -1196,7 +1196,7 @@ export const AdminCareersPage: React.FC = () => {
       {activeTab === 'reviews' && (
         <div>
           {/* Reviews Toolbar */}
-          <div className="admin-toolbar">
+          <div className="admin-toolbar admin-toolbar-single-row">
             <div className="admin-search-wrap">
               <Search size={15} className="admin-search-icon" />
               <input

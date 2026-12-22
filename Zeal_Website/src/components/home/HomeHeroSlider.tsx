@@ -76,7 +76,7 @@ const getHomeHeroSlides = (productCount: number): HomeSlideConfig[] => [
   {
     id: 0,
     theme: 'violet',
-    badgeText: 'WHO-GMP & DCGI COMPLIANT BULK DISTRIBUTION',
+    badgeText: 'QUALITY-FOCUSED WHOLESALE & STOCKIST DISTRIBUTION',
     badgeColor: '#DDD6FE',
     badgeBg: 'rgba(30, 27, 75, 0.72)',
     badgeBorder: 'rgba(139, 92, 246, 0.45)',
@@ -371,7 +371,7 @@ export const HomeHeroSlider: React.FC<HomeHeroSliderProps> = ({
             <div className="zp-home-chips-row">
               <div className="zp-home-chip">
                 <ShieldCheck size={14} style={{ color: '#34D399' }} />
-                <span>{productCount}+ DCGI Formulations</span>
+                <span>{productCount}+ Pharma Formulations</span>
               </div>
               <div className="zp-home-chip">
                 <Truck size={14} style={{ color: '#FBBF24' }} />

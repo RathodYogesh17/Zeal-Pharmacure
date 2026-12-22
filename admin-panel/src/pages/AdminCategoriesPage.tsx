@@ -741,7 +741,7 @@ export const AdminCategoriesPage: React.FC = () => {
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="admin-toolbar">
+      <div className="admin-toolbar responsive-filter-bar admin-toolbar-single-row">
         <div className="admin-search-wrap">
           <Search size={16} className="admin-search-icon" />
           <input
@@ -752,45 +752,46 @@ export const AdminCategoriesPage: React.FC = () => {
             className="admin-search-input"
           />
         </div>
-        <DateFilterSelect value={dateFilter} onChange={(val) => { setDateFilter(val); setCatPage(1); setSubPage(1); }} />
+        <div className="admin-mobile-2col" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <DateFilterSelect value={dateFilter} onChange={(val) => { setDateFilter(val); setCatPage(1); setSubPage(1); }} />
 
-        {activeTab === 'subcategories' && (
-          <CustomThemeSelect
-            value={filterParentCat}
-            onChange={(val) => {
-              setFilterParentCat(val);
-              setSubPage(1);
-            }}
-            placeholder={`All Parent Categories (${categories.length})`}
-            options={[
-              { value: '', label: `All Parent Categories (${categories.length})` },
-              ...categories.map((c) => ({
-                value: c._id,
-                label: c.name,
-              })),
-            ]}
-            icon={<Layers size={14} style={{ color: '#6828DC' }} />}
-            style={{ minWidth: 0, width: '100%' }}
-            searchable={categories.length > 5}
-          />
-        )}
+          {activeTab === 'subcategories' && (
+            <CustomThemeSelect
+              value={filterParentCat}
+              onChange={(val) => {
+                setFilterParentCat(val);
+                setSubPage(1);
+              }}
+              placeholder={`All Parent Categories (${categories.length})`}
+              options={[
+                { value: '', label: `All Parent Categories (${categories.length})` },
+                ...categories.map((c) => ({
+                  value: c._id,
+                  label: c.name,
+                })),
+              ]}
+              icon={<Layers size={14} style={{ color: '#6828DC' }} />}
+              searchable={categories.length > 5}
+            />
+          )}
 
-        {(searchQuery || filterParentCat || dateFilter !== 'ALL') && (
-          <button
-            type="button"
-            onClick={() => {
-              setSearchQuery('');
-              setFilterParentCat('');
-              setDateFilter('ALL');
-              setCatPage(1);
-              setSubPage(1);
-            }}
-            className="btn btn-secondary"
-            style={{ borderRadius: '8px', padding: '9px 14px', fontSize: '13px' }}
-          >
-            Reset Filters
-          </button>
-        )}
+          {(searchQuery || filterParentCat || dateFilter !== 'ALL') && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setFilterParentCat('');
+                setDateFilter('ALL');
+                setCatPage(1);
+                setSubPage(1);
+              }}
+              className="btn btn-secondary admin-filter-reset-btn"
+              style={{ borderRadius: '8px', padding: '9px 14px', fontSize: '13px' }}
+            >
+              Reset Filters
+            </button>
+          )}
+        </div>
       </div>
 
       {/* =======================================================

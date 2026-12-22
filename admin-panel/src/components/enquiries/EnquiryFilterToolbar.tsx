@@ -31,7 +31,7 @@ export const EnquiryFilterToolbar: React.FC<EnquiryFilterToolbarProps> = ({
 }) => {
   return (
     <div
-      className="responsive-filter-bar"
+      className="responsive-filter-bar admin-toolbar-single-row"
       style={{
         display: 'flex',
         gap: '12px',

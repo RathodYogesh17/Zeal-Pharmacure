@@ -372,21 +372,21 @@ export const AdminProductsPage: React.FC = () => {
       )}
 
       {/* FILTER CONTROLS BAR */}
-      <div className="admin-toolbar responsive-filter-bar">
+      <div className="admin-toolbar responsive-filter-bar admin-toolbar-single-row admin-products-toolbar">
         {/* Search */}
         <div className="admin-search-wrap">
           <Search size={16} className="admin-search-icon" />
           <input
             type="text"
-            placeholder="Search product name, generic formula, composition..."
+            placeholder="Search product name, generic formula..."
             value={search}
             onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
             className="admin-search-input"
           />
         </div>
 
-        {/* Dropdowns */}
-        <div className="admin-mobile-2col" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', width: '100%' }}>
+        {/* Dropdowns (1 row on laptop/PC via CSS, clean 2-col grid on mobile) */}
+        <div className="admin-mobile-2col" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           {/* Date Filter */}
           <DateFilterSelect
             value={dateFilter}
@@ -400,9 +400,8 @@ export const AdminProductsPage: React.FC = () => {
           <ThemeSelect
             value={selectedCategory}
             onChange={(e) => { setSelectedCategory(e.target.value); setCurrentPage(1); }}
-            style={{ minWidth: 0, width: '100%' }}
           >
-            <option value="ALL">All Categories ({products.length})</option>
+            <option value="ALL">{`All Categories (${products.length})`}</option>
             {categories.map((c) => (
               <option key={c._id} value={c.name}>
                 {c.name}
@@ -414,12 +413,11 @@ export const AdminProductsPage: React.FC = () => {
           <ThemeSelect
             value={selectedDosage}
             onChange={(e) => { setSelectedDosage(e.target.value); setCurrentPage(1); }}
-            style={{ minWidth: 0, width: '100%' }}
           >
             <option value="ALL">All Dosage Forms</option>
             {dosageOptions.map((d) => (
               <option key={d.value} value={d.value}>
-                {d.label} {d.count > 0 ? `(${d.count})` : ''}
+                {`${d.label}${d.count > 0 ? ` (${d.count})` : ''}`}
               </option>
             ))}
           </ThemeSelect>
@@ -428,7 +426,6 @@ export const AdminProductsPage: React.FC = () => {
           <ThemeSelect
             value={selectedStatus}
             onChange={(e) => { setSelectedStatus(e.target.value); setCurrentPage(1); }}
-            style={{ minWidth: 0, width: '100%' }}
           >
             <option value="ALL">All Status</option>
             <option value="active">Active Products</option>
@@ -439,7 +436,6 @@ export const AdminProductsPage: React.FC = () => {
           <ThemeSelect
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            style={{ minWidth: 0, width: '100%' }}
           >
             <option value="name">Sort: Product Name (A-Z)</option>
             <option value="genericName">Sort: Generic Name</option>
@@ -449,7 +445,7 @@ export const AdminProductsPage: React.FC = () => {
           {/* Reset Filters */}
           <button
             onClick={resetFilters}
-            className="btn btn-secondary btn-sm"
+            className="btn btn-secondary btn-sm admin-filter-reset-btn"
             title="Reset Filters"
           >
             <RotateCcw size={13} />

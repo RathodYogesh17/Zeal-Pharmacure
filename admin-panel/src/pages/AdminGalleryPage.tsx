@@ -515,8 +515,8 @@ export const AdminGalleryPage: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', width: '100%', minWidth: 0 }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#475569', cursor: 'pointer' }}>
+          <div className="admin-upload-hdr-controls" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', width: '100%', minWidth: 0 }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#475569', cursor: 'pointer', whiteSpace: 'nowrap' }}>
               <input
                 type="checkbox"
                 checked={autoUpload}
@@ -526,7 +526,7 @@ export const AdminGalleryPage: React.FC = () => {
               <span style={{ fontWeight: 600 }}>⚡ Auto-upload on file selection</span>
             </label>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', flex: '1 1 220px', width: '100%', maxWidth: '100%', minWidth: 0 }}>
+            <div className="admin-upload-cat-wrap" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', flex: '1 1 220px', width: '100%', maxWidth: '100%', minWidth: 0 }}>
               <label style={{ fontSize: '12.5px', fontWeight: 700, color: '#475569', flexShrink: 0 }}>
                 Target Category:
               </label>
