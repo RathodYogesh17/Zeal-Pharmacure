@@ -11,6 +11,7 @@ import {
   ProductDetailGallery,
   ProductDetailInfo,
   ProductDetailTabs,
+  ProductDetailFaq,
   ProductDetailSidebar,
   ProductDetailLeadForm,
   ProductDetailPromoBanner,
@@ -23,11 +24,11 @@ import { BulkEnquiryFloatingBar } from '../components/products/BulkEnquiryFloati
 import { PageLoader } from '../components/common';
 import {
   buildProductShareLines,
-  getProductPackDisplay,
   loadBulkSelectionState,
   saveBulkSelectionState,
   toggleBulkSelectionItem,
 } from '../utils/pharmaUtils';
+import { buildProductSeoPayload, DEFAULT_SITE_LOGO, usePageSeo } from '../utils/seoUtils';
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -114,89 +115,51 @@ export const ProductDetailPage: React.FC = () => {
     }
   }, [slug]);
 
-  // Dynamic OpenGraph, SEO & WhatsApp Sharing Meta Tags
-  useEffect(() => {
-    if (!product) return;
-
-    // 1. Page Title
-    const pageTitle = `${product.name} (${product.dosageForm || 'Pharma'}) | Zeal Pharmacure Surat`;
-    document.title = pageTitle;
-
-    // 2. OpenGraph & Twitter Meta Tags
-    const ogTitle = `${product.name} - ${product.dosageForm || 'Formulation'} | Zeal Pharmacure`;
-    const ogDesc = `${product.genericName || product.composition || 'Pharmaceutical Formulation by Zeal Pharmacure, Surat'}. Packaging: ${getProductPackDisplay(product.packaging, product.packSize)}. Available for stockist and wholesale enquiries.`;
-    const galleryFirst = Array.isArray(product.mediaGallery) && product.mediaGallery[0]
-      ? (typeof product.mediaGallery[0] === 'string' ? product.mediaGallery[0] : product.mediaGallery[0]?.url)
-      : '';
-    const rawImg = product.featuredImage || galleryFirst || '';
-    const ogImage = rawImg ? getMediaUrl(rawImg) : 'https://res.cloudinary.com/dll2ppcmu/image/upload/v1791789054/zeal-pharma/logos/czdkyvkh1vtp3bgqd9il.png';
-    const ogUrl = window.location.href;
-
-    const setMeta = (attr: string, key: string, content: string) => {
-      let el = document.querySelector(`meta[${attr}="${key}"]`);
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-
-    setMeta('name', 'description', ogDesc);
-    setMeta('property', 'og:title', ogTitle);
-    setMeta('property', 'og:description', ogDesc);
-    setMeta('property', 'og:image', ogImage);
-    setMeta('property', 'og:image:alt', `${product.name} Packshot`);
-    setMeta('property', 'og:url', ogUrl);
-    setMeta('property', 'og:type', 'product');
-    setMeta('property', 'og:site_name', 'Zeal Pharmacure');
-
-    setMeta('name', 'twitter:card', 'summary_large_image');
-    setMeta('name', 'twitter:title', ogTitle);
-    setMeta('name', 'twitter:description', ogDesc);
-    setMeta('name', 'twitter:image', ogImage);
-
-    // 3. Structured JSON-LD Schema for Google & Rich Previews
-    let scriptTag = document.getElementById('zp-product-schema') as HTMLScriptElement | null;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = 'zp-product-schema';
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
+  const { categoryName, categorySlug } = React.useMemo(() => {
+    if (!product) {
+      return { categoryName: 'Therapeutic Formulations', categorySlug: '' };
     }
-    scriptTag.text = JSON.stringify({
-      '@context': 'https://schema.org/',
-      '@type': 'Product',
-      name: product.name,
-      image: [ogImage],
-      description: ogDesc,
-      brand: {
-        '@type': 'Brand',
-        name: 'Zeal Pharmacure',
-      },
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'INR',
-        price: product.mrp || 0,
-        availability:
-          product.availabilityStatus === 'OUT_OF_STOCK'
-            ? 'https://schema.org/OutOfStock'
-            : product.availabilityStatus === 'LIMITED_STOCK'
-              ? 'https://schema.org/LimitedAvailability'
-              : 'https://schema.org/InStock',
-        seller: {
-          '@type': 'Organization',
-          name: 'Zeal Pharmacure',
-        },
-      },
-    });
+    const name =
+      typeof product.category === 'object' && product.category?.name
+        ? product.category.name
+        : product.subCategoryName
+          ? product.subCategoryName
+          : product.therapeuticClass
+            ? product.therapeuticClass
+            : typeof product.category === 'string' &&
+                product.category &&
+                !product.category.match(/^[0-9a-fA-F]{24}$/)
+              ? product.category
+              : product.dosageForm
+                ? `${product.dosageForm} Formulation`
+                : 'Therapeutic Formulations';
 
-    return () => {
-      document.title = 'Zeal Pharmacure | Pharmaceutical Marketing & Distribution — Surat, Gujarat';
-      const sTag = document.getElementById('zp-product-schema');
-      if (sTag) sTag.remove();
-    };
+    const resolvedSlug =
+      typeof product.category === 'object' && product.category?.slug
+        ? product.category.slug
+        : typeof product.category === 'string' && !product.category.match(/^[0-9a-fA-F]{24}$/)
+          ? product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+          : product.subCategoryName
+            ? product.subCategoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+            : '';
+
+    return { categoryName: name, categorySlug: resolvedSlug };
   }, [product]);
+
+  const productSeoConfig = React.useMemo(() => {
+    if (!product) return null;
+    const galleryFirst =
+      Array.isArray(product.mediaGallery) && product.mediaGallery[0]
+        ? typeof product.mediaGallery[0] === 'string'
+          ? product.mediaGallery[0]
+          : product.mediaGallery[0]?.url
+        : '';
+    const rawImg = product.featuredImage || galleryFirst || '';
+    const ogImage = rawImg ? getMediaUrl(rawImg) : DEFAULT_SITE_LOGO;
+    return buildProductSeoPayload(product, categoryName, ogImage, categorySlug);
+  }, [product, categoryName, categorySlug]);
+
+  usePageSeo(productSeoConfig);
 
   const loadProduct = async (productSlug: string) => {
     let hadCached = false;
@@ -437,26 +400,6 @@ export const ProductDetailPage: React.FC = () => {
     );
   }
 
-  const categoryName = typeof product.category === 'object' && product.category?.name
-    ? product.category.name
-    : product.subCategoryName
-      ? product.subCategoryName
-      : product.therapeuticClass
-        ? product.therapeuticClass
-        : typeof product.category === 'string' && product.category && !product.category.match(/^[0-9a-fA-F]{24}$/)
-          ? product.category
-          : product.dosageForm
-            ? `${product.dosageForm} Formulation`
-            : 'Therapeutic Formulations';
-
-  const categorySlug = typeof product.category === 'object' && product.category?.slug
-    ? product.category.slug
-    : typeof product.category === 'string' && !product.category.match(/^[0-9a-fA-F]{24}$/)
-      ? product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-      : product.subCategoryName
-        ? product.subCategoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-        : '';
-
   const isCurrentInBulk = bulkProducts.some((p) => p._id === product._id);
 
   // Compute Prev & Next Product
@@ -609,6 +552,9 @@ export const ProductDetailPage: React.FC = () => {
             categoryName={categoryName}
           />
         </div>
+
+        {/* 4.5 Crawl-visible Product Composition & FAQs Section */}
+        <ProductDetailFaq product={product} categoryName={categoryName} />
 
         {/* 5. FULL WIDTH SECTION 2: Dynamic Related Formulations */}
         <div style={{ width: '100%', marginBottom: 'clamp(20px, 4vw, 40px)' }}>

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { careerService } from '../api/careerService';
 import type { IJobOpening } from '../types';
+import { usePageSeo } from '../utils/seoUtils';
 import {
   CareerHero,
   CareerJobListItem,
@@ -128,8 +129,14 @@ export const CareerPage: React.FC = () => {
 
   const requestedPosition = searchParams.get('position') || searchParams.get('job') || '';
 
+  usePageSeo({
+    title: 'Careers | Build Your Career with Zeal Pharmacure, Surat',
+    description:
+      'Explore career opportunities at Zeal Pharmacure in Surat, Gujarat across pharmaceutical sales, marketing, pharmacy compliance, accounts, and warehouse logistics.',
+    canonicalPath: '/career',
+  });
+
   useEffect(() => {
-    document.title = 'Careers | Build Your Career with Zeal Pharmacure, Surat';
     fetchJobs();
   }, []);
 

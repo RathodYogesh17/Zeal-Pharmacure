@@ -10,7 +10,7 @@
     },
     {
       "source": "/sitemap.xml",
-      "destination": "/sitemap.xml"
+      "destination": "/api/sitemap"
     },
     {
       "source": "/products/:slug",
@@ -18,10 +18,32 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": "(.*WhatsApp.*|.*facebookexternalhit.*|.*Facebot.*|.*Twitterbot.*|.*TelegramBot.*|.*LinkedInBot.*|.*SkypeUriPreview.*)"
+          "value": "(.*WhatsApp.*|.*facebookexternalhit.*|.*Facebot.*|.*Twitterbot.*|.*TelegramBot.*|.*LinkedInBot.*|.*SkypeUriPreview.*|.*Slackbot.*|.*Googlebot.*|.*googlebot.*|.*Google-InspectionTool.*|.*Storebot-Google.*|.*AdsBot-Google.*|.*Google-Extended.*|.*Bingbot.*|.*bingbot.*|.*msnbot.*|.*Applebot.*|.*DuckDuckBot.*|.*YandexBot.*|.*OAI-SearchBot.*|.*ChatGPT-User.*|.*GPTBot.*|.*PerplexityBot.*|.*ClaudeBot.*)"
         }
       ],
       "destination": "/api/og?slug=:slug"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(.*Googlebot.*|.*googlebot.*|.*Google-InspectionTool.*|.*Storebot-Google.*|.*AdsBot-Google.*|.*Google-Extended.*|.*Bingbot.*|.*bingbot.*|.*msnbot.*|.*Applebot.*|.*DuckDuckBot.*|.*YandexBot.*|.*OAI-SearchBot.*|.*ChatGPT-User.*|.*GPTBot.*|.*PerplexityBot.*|.*ClaudeBot.*)"
+        }
+      ],
+      "destination": "/api/og?route=home"
+    },
+    {
+      "source": "/:route(products|about|career|contact|stockist-enquiry|terms-and-conditions|privacy-policy|disclaimer|shipping-delivery-policy|return-replacement-policy|pharmacovigilance)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(.*Googlebot.*|.*googlebot.*|.*Google-InspectionTool.*|.*Storebot-Google.*|.*AdsBot-Google.*|.*Google-Extended.*|.*Bingbot.*|.*bingbot.*|.*msnbot.*|.*Applebot.*|.*DuckDuckBot.*|.*YandexBot.*|.*OAI-SearchBot.*|.*ChatGPT-User.*|.*GPTBot.*|.*PerplexityBot.*|.*ClaudeBot.*)"
+        }
+      ],
+      "destination": "/api/og?route=:route"
     },
     {
       "source": "/(.*)",

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { usePageSeo, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../utils/seoUtils';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { productService } from '../api/productService';
 import { categoryService } from '../api/categoryService';
@@ -70,9 +71,11 @@ export const HomePage: React.FC = () => {
   const [realProducts, setRealProducts] = useState<IProduct[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
 
-  useEffect(() => {
-    document.title = 'Zeal Pharmacure | Pharmaceutical Stockist & Distribution';
-  }, []);
+  usePageSeo({
+    title: DEFAULT_SEO_TITLE,
+    description: DEFAULT_SEO_DESCRIPTION,
+    canonicalPath: '/',
+  });
 
   // Combine CMS banners with default slides
   const heroSlides = useMemo(() => {

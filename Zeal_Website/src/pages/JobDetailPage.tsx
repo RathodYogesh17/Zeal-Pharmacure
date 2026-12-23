@@ -21,6 +21,7 @@ import { CareerPerksBanner } from '../components/career/CareerPerksBanner';
 import { CareerHiringProcess } from '../components/career/CareerHiringProcess';
 import { normalizeJobOpeningDisplay } from '../utils/pharmaUtils';
 import { PageLoader } from '../components/common';
+import { usePageSeo } from '../utils/seoUtils';
 import '../components/career/CareerStyles.css';
 
 export const JobDetailPage: React.FC = () => {
@@ -31,6 +32,42 @@ export const JobDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [copiedLink, setCopiedLink] = useState(false);
+
+  const jobSeoConfig = React.useMemo(() => {
+    if (!job) return null;
+    const jobSlug = job.slug || slug || '';
+    return {
+      title: `${job.title} Job in ${job.location || 'Surat, Gujarat'} | Careers — Zeal Pharmacure`,
+      description:
+        job.shortDescription ||
+        job.description?.slice(0, 160) ||
+        `Apply for ${job.title} (${job.department}) at Zeal Pharmacure, Surat, Gujarat.`,
+      canonicalPath: `/career/${jobSlug}`,
+      structuredData: {
+        '@context': 'https://schema.org/',
+        '@type': 'JobPosting',
+        title: job.title,
+        description: job.description || job.shortDescription || `${job.title} role at Zeal Pharmacure.`,
+        employmentType: job.jobType || 'FULL_TIME',
+        hiringOrganization: {
+          '@type': 'Organization',
+          name: 'Zeal Pharmacure',
+          sameAs: 'https://zealpharmacure.com',
+        },
+        jobLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Surat',
+            addressRegion: 'Gujarat',
+            addressCountry: 'IN',
+          },
+        },
+      },
+    };
+  }, [job, slug]);
+
+  usePageSeo(jobSeoConfig);
 
   useEffect(() => {
     if (slug) {

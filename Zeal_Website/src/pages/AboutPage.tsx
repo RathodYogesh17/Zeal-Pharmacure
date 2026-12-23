@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { usePageSeo } from '../utils/seoUtils';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
 import {
   AboutHero,
@@ -14,9 +15,12 @@ import {
 export const AboutPage: React.FC = () => {
   const { about } = useSiteSettings();
 
-  useEffect(() => {
-    document.title = 'About Us | Zeal Pharmacure - Legacy & Quality Excellence';
-  }, []);
+  usePageSeo({
+    title: 'About Us | Zeal Pharmacure - Legacy & Quality Excellence',
+    description:
+      'Learn about Zeal Pharmacure in Surat, Gujarat — a pharmaceutical marketing and wholesale distribution company partnering with WHO-GMP certified manufacturers and ISO 9001:2015 quality management.',
+    canonicalPath: '/about',
+  });
 
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh', color: '#0F172A' }}>

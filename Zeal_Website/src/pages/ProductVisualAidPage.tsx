@@ -19,6 +19,7 @@ import {
   VISUAL_AID_THEMES,
 } from '../components/visual-aid';
 import '../components/visual-aid/VisualAidStyles.css';
+import { usePageSeo } from '../utils/seoUtils';
 
 export const ProductVisualAidPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -42,6 +43,18 @@ export const ProductVisualAidPage: React.FC = () => {
 
   const [zoomScale, setZoomScale] = useState<number>(0.9);
 
+  const visualAidSeo = React.useMemo(() => {
+    if (!product) return null;
+    const targetSlug = product.slug || slug || '';
+    return {
+      title: `${product.name} - Scientific Visual Aid | Zeal Pharmacure Surat`,
+      description: `${product.name} (${product.composition || product.genericName || product.dosageForm || 'Formulation'}) scientific visual aid and composition overview by Zeal Pharmacure, Surat.`,
+      canonicalPath: `/products/${targetSlug}/visual-aid`,
+    };
+  }, [product, slug]);
+
+  usePageSeo(visualAidSeo);
+
   useEffect(() => {
     if (!slug) return;
     let isMounted = true;
@@ -53,7 +66,6 @@ export const ProductVisualAidPage: React.FC = () => {
         if (isMounted) {
           if (data) {
             setProduct(data);
-            document.title = `${data.name} - Scientific Visual Aid | Zeal Pharmacure Surat`;
           } else {
             setError('Product dossier not found');
           }

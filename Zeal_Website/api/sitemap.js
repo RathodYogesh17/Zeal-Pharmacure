@@ -1,0 +1,88 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { API_BASE, STATIC_ROUTES, escapeHtml, fetchJson, SITE_ORIGIN } from './_seoData.js';
+
+function loadFallbackProductLocs() {
+  try {
+    const fallbackPath = path.resolve(process.cwd(), 'public', 'sitemap.xml');
+    if (!fs.existsSync(fallbackPath)) return [];
+    const raw = fs.readFileSync(fallbackPath, 'utf8');
+    const matches = [...raw.matchAll(/<loc>(https:\/\/zealpharmacure\.com\/products\/[^<]+)<\/loc>/g)];
+    return matches.map((m) => m[1]);
+  } catch {
+    return [];
+  }
+}
+
+export default async function handler(_req, res) {
+  const today = new Date().toISOString().split('T')[0];
+
+  const allProducts = [];
+  let page = 1;
+  let totalPages = 1;
+
+  // Fetch all published products cleanly up to 5 pages (up to 1250 products)
+  while (page <= totalPages && page <= 5) {
+    const json = await fetchJson(`${API_BASE}/products?limit=250&page=${page}`, 7000);
+    const data = json?.data || json;
+    const batch = Array.isArray(data?.products) ? data.products : [];
+    if (batch.length === 0) break;
+    allProducts.push(...batch);
+    totalPages = Number(data?.totalPages || 1);
+    page += 1;
+  }
+
+  const staticEntries = Object.values(STATIC_ROUTES).map((route) => {
+    const loc = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`;
+    const priority = route.path === '/' ? '1.0' : route.path === '/products' ? '0.9' : '0.7';
+    const changefreq = route.path === '/' || route.path === '/products' ? 'daily' : 'weekly';
+    return `  <url>
+    <loc>${escapeHtml(loc)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
+  });
+
+  const seenUrls = new Set();
+  const productEntries = [];
+
+  for (const prod of allProducts) {
+    const slug = prod?.slug;
+    if (!slug) continue;
+    const loc = `${SITE_ORIGIN}/products/${slug}`;
+    if (seenUrls.has(loc)) continue;
+    seenUrls.add(loc);
+    const rawDate = prod.updatedAt || prod.createdAt;
+    const lastmod = rawDate ? new Date(rawDate).toISOString().split('T')[0] : today;
+    productEntries.push(`  <url>
+    <loc>${escapeHtml(loc)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>`);
+  }
+
+  // Graceful fallback to bundled static product URLs if live API is cold-starting/unreachable
+  if (productEntries.length === 0) {
+    for (const loc of loadFallbackProductLocs()) {
+      if (seenUrls.has(loc)) continue;
+      seenUrls.add(loc);
+      productEntries.push(`  <url>
+    <loc>${escapeHtml(loc)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>`);
+    }
+  }
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...staticEntries, ...productEntries].join('\n')}
+</urlset>`;
+
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400');
+  return res.status(200).send(xml);
+}

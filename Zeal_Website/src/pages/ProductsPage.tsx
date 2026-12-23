@@ -10,6 +10,7 @@ import { PreFooterBanner } from '../components/layout/PreFooterBanner';
 import { Pagination, SectionHeader, ProductGrid, ProductSkeletonGrid } from '../components/common';
 import { SingleProductEnquiryModal, BulkProductEnquiryModal } from '../components/modals';
 import { getMediaUrl } from '../utils/mediaUtils';
+import { usePageSeo } from '../utils/seoUtils';
 import {
   loadBulkSelectionState,
   resolvePopularFormulations,
@@ -105,10 +106,13 @@ export const ProductsPage: React.FC = () => {
   // Pagination state
   const [currentPage, setCurrentPage] = useState<number>(1);
 
-  // SEO Page Title
-  useEffect(() => {
-    document.title = 'Pharmaceutical Formulations & Products Catalog | Zeal Pharmacure';
-  }, []);
+  // SEO Page Title, Description & Canonical URL
+  usePageSeo({
+    title: 'Pharmaceutical Formulations & Products Catalog | Zeal Pharmacure',
+    description:
+      'Explore over 130 branded pharmaceutical formulations from Zeal Pharmacure, Surat — tablets, capsules, syrups, creams, and nutraceuticals available for stockists and wholesale buyers across India.',
+    canonicalPath: '/products',
+  });
 
   useEffect(() => {
     // Load categories: cache-first then refresh

@@ -1,0 +1,498 @@
+export const SITE_ORIGIN = 'https://zealpharmacure.com';
+export const SITE_LOGO = `${SITE_ORIGIN}/favicon-192x192.png`;
+export const API_BASE = 'https://zeal-pharmacure-backend.vercel.app/api';
+
+export const STATIC_ROUTES = {
+  home: {
+    path: '/',
+    title: 'Zeal Pharmacure | Pharmaceutical Stockist & Distribution',
+    description:
+      'Zeal Pharmacure, Surat is an ISO 9001:2015 certified pharmaceutical marketing and distribution company offering 130+ formulations for stockist partners in India.',
+    keywords:
+      'Zeal Pharma, Zeal Pharmacure, Pharmaceutical Stockist Gujarat, Pharma Distributor Surat, Wholesale Medicine Distribution India, Authorized Stockist Zeal Pharmacure',
+    heading: 'Zeal Pharmacure — Pharmaceutical Marketing & Wholesale Distribution',
+  },
+  products: {
+    path: '/products',
+    title: 'Pharmaceutical Formulations & Products Catalog | Zeal Pharmacure',
+    description:
+      'Explore over 130 branded pharmaceutical formulations from Zeal Pharmacure, Surat — tablets, capsules, syrups, creams, and nutraceuticals available for stockists and wholesale buyers across India.',
+    keywords:
+      'Zeal Pharmacure Products, Pharmaceutical Formulations Catalog, Wholesale Medicines Surat, Stockist Price List, Zeal Pharma Formulations',
+    heading: 'Explore Our Pharmaceutical Product Portfolio',
+  },
+  about: {
+    path: '/about',
+    title: 'About Us | Zeal Pharmacure - Legacy & Quality Excellence',
+    description:
+      'Learn about Zeal Pharmacure in Surat, Gujarat — a pharmaceutical marketing and wholesale distribution company partnering with WHO-GMP certified manufacturers and ISO 9001:2015 quality management.',
+    keywords: 'About Zeal Pharmacure, Zeal Pharmacure Surat Gujarat, ISO 9001:2015 Pharma Marketing',
+    heading: 'About Zeal Pharmacure — Surat, Gujarat',
+  },
+  career: {
+    path: '/career',
+    title: 'Careers | Build Your Career with Zeal Pharmacure, Surat',
+    description:
+      'Explore career opportunities at Zeal Pharmacure in Surat, Gujarat across pharmaceutical sales, marketing, pharmacy compliance, accounts, and warehouse logistics.',
+    keywords: 'Zeal Pharmacure Careers, Pharma Jobs Surat, Pharmacist Vacancy Surat',
+    heading: 'Build Your Career with Zeal Pharmacure',
+  },
+  contact: {
+    path: '/contact',
+    title: 'Contact Us | Zeal Pharmacure - Business, Stockist & Distribution Enquiries',
+    description:
+      'Contact Zeal Pharmacure in Surat, Gujarat for authorized stockist partnerships, bulk pharmaceutical orders, and institutional healthcare enquiries across India.',
+    keywords: 'Contact Zeal Pharmacure, Stockist Enquiry Surat, Wholesale Pharma Contact',
+    heading: 'Connect with Zeal Pharmacure for Business & Distribution Enquiries',
+  },
+  'stockist-enquiry': {
+    path: '/stockist-enquiry',
+    title: 'Become an Authorized Stockist & Distributor | Zeal Pharmacure',
+    description:
+      'Apply for authorized wholesale stockist and pharmaceutical distribution partnerships with Zeal Pharmacure in Surat, Gujarat.',
+    keywords: 'Become Stockist Zeal Pharmacure, Pharma Distributor Application Gujarat',
+    heading: 'Apply for Authorized Stockist & Distributor Partnership',
+  },
+  'terms-and-conditions': {
+    path: '/terms-and-conditions',
+    title: 'Terms & Conditions | Zeal Pharmacure',
+    description:
+      'Trade, website usage, and stockist partnership terms and conditions for Zeal Pharmacure, Surat, Gujarat.',
+    heading: 'Terms & Conditions',
+  },
+  'privacy-policy': {
+    path: '/privacy-policy',
+    title: 'Privacy Policy | Zeal Pharmacure',
+    description:
+      'How Zeal Pharmacure collects, protects, and manages enquiry, partner, and applicant information under applicable Indian data protection laws.',
+    heading: 'Privacy Policy',
+  },
+  disclaimer: {
+    path: '/disclaimer',
+    title: 'Disclaimer | Zeal Pharmacure',
+    description:
+      'Medical reference, third-party WHO-GMP manufacturing partnership, and product information accuracy disclaimer for Zeal Pharmacure.',
+    heading: 'Website & Regulatory Disclaimer',
+  },
+  'shipping-delivery-policy': {
+    path: '/shipping-delivery-policy',
+    title: 'Shipping & Delivery Policy | Zeal Pharmacure',
+    description:
+      'Wholesale pharmaceutical order verification, FEFO storage packaging, and dispatch schedule guidelines from Zeal Pharmacure, Surat.',
+    heading: 'Shipping & Delivery Policy',
+  },
+  'return-replacement-policy': {
+    path: '/return-replacement-policy',
+    title: 'Return / Replacement Policy | Zeal Pharmacure',
+    description:
+      'Authorized trade return, transit damage reporting, and batch discrepancy resolution guidelines for Zeal Pharmacure buyers.',
+    heading: 'Return / Replacement Policy',
+  },
+  pharmacovigilance: {
+    path: '/pharmacovigilance',
+    title: 'Pharmacovigilance & Safety Reporting | Zeal Pharmacure',
+    description:
+      'Report adverse drug reactions (ADR) or product quality concerns directly to Zeal Pharmacure pharmacy and safety oversight desk in Surat.',
+    heading: 'Pharmacovigilance & Safety Reporting',
+  },
+};
+
+export function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+export function normalizeImageUrl(rawImage, forSocial = false) {
+  let imageUrl = SITE_LOGO;
+  if (rawImage && typeof rawImage === 'string') {
+    if (rawImage.startsWith('http://') || rawImage.startsWith('https://')) {
+      imageUrl = rawImage;
+    } else if (rawImage.startsWith('/')) {
+      imageUrl = `${SITE_ORIGIN}${rawImage}`;
+    } else {
+      imageUrl = `https://res.cloudinary.com/dll2ppcmu/image/upload/${rawImage.replace(/^\/+/, '')}`;
+    }
+  }
+  if (
+    forSocial &&
+    imageUrl.includes('res.cloudinary.com') &&
+    imageUrl.includes('/image/upload/') &&
+    !imageUrl.includes('/c_')
+  ) {
+    imageUrl = imageUrl.replace('/image/upload/', '/image/upload/c_limit,w_800,f_jpg,q_80/');
+  }
+  return imageUrl;
+}
+
+export async function fetchJson(url, timeoutMs = 4500) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function isSocialPreviewBot(userAgent = '') {
+  return /(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|SkypeUriPreview|Slackbot)/i.test(
+    userAgent
+  );
+}
+
+export function resolvePackDisplay(product) {
+  if (product?.packaging && String(product.packaging).trim()) {
+    return String(product.packaging).trim();
+  }
+  if (product?.packSize?.value && product?.packSize?.unit) {
+    return `${product.packSize.value} ${product.packSize.unit}`;
+  }
+  if (product?.packSize?.unit) {
+    return String(product.packSize.unit);
+  }
+  return 'Standard Pharmaceutical Pack';
+}
+
+export function resolveCategoryName(product) {
+  if (product?.category && typeof product.category === 'object' && product.category.name) {
+    return String(product.category.name);
+  }
+  if (product?.subCategoryName) return String(product.subCategoryName);
+  if (product?.therapeuticClass) return String(product.therapeuticClass);
+  if (product?.dosageForm) return `${product.dosageForm} Formulations`;
+  return 'Pharmaceutical Formulations';
+}
+
+export function renderHeadHtml({
+  title,
+  description,
+  keywords,
+  canonicalUrl,
+  ogType = 'website',
+  imageUrl = SITE_LOGO,
+  imageAlt = 'Zeal Pharmacure',
+  redirectUrl = null,
+  schemaGraph = null,
+}) {
+  return `<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="${SITE_ORIGIN}/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="${SITE_ORIGIN}/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="${SITE_ORIGIN}/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="${SITE_ORIGIN}/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="${SITE_ORIGIN}/apple-touch-icon.png">
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  ${keywords ? `<meta name="keywords" content="${escapeHtml(keywords)}">` : ''}
+  <meta property="og:type" content="${escapeHtml(ogType)}">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="Zeal Pharmacure">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:image" content="${escapeHtml(imageUrl)}">
+  <meta property="og:image:alt" content="${escapeHtml(imageAlt)}">
+  <meta name="twitter:card" content="${imageUrl === SITE_LOGO ? 'summary' : 'summary_large_image'}">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(imageUrl)}">
+  ${
+    schemaGraph
+      ? `<script type="application/ld+json">${JSON.stringify(schemaGraph).replace(/</g, '\\u003c')}</script>`
+      : ''
+  }
+  ${
+    redirectUrl
+      ? `<meta http-equiv="refresh" content="0;url=${escapeHtml(redirectUrl)}"><script>window.location.replace(${JSON.stringify(redirectUrl)});</script>`
+      : ''
+  }
+</head>`;
+}
+
+export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocialBot = false) {
+  const safeSlug = product?.slug || slug || '';
+  const canonicalUrl = safeSlug ? `${SITE_ORIGIN}/products/${safeSlug}` : `${SITE_ORIGIN}/products`;
+  const name = product?.name || 'Zeal Pharmacure Formulations';
+  const composition = product?.composition || product?.genericName || '';
+  const dosage = product?.dosageForm || 'Pharmaceutical Formulation';
+  const categoryName = resolveCategoryName(product);
+  const packDisplay = resolvePackDisplay(product);
+  const mrpNum = product?.mrp && Number(product.mrp) > 0 ? Number(product.mrp) : 0;
+  const mrpText = mrpNum ? `Rs. ${mrpNum.toLocaleString('en-IN')}` : 'On Trade Enquiry';
+
+  const rawGallery =
+    Array.isArray(product?.mediaGallery) && product.mediaGallery[0]
+      ? typeof product.mediaGallery[0] === 'string'
+        ? product.mediaGallery[0]
+        : product.mediaGallery[0]?.url
+      : '';
+  const rawImg = product?.featuredImage || rawGallery || (Array.isArray(product?.images) && product.images[0]) || '';
+  const imageUrl = normalizeImageUrl(rawImg, isSocialBot);
+
+  const pageTitle = `${name}${composition ? ` — ${composition.slice(0, 48)}` : ''} | Zeal Pharmacure`;
+  const pageDesc = [
+    name,
+    composition ? `Composition: ${composition}.` : '',
+    categoryName ? `Category: ${categoryName}.` : '',
+    `Pack Size: ${packDisplay}.`,
+    mrpNum ? `MRP: ${mrpText}.` : '',
+    'Marketed by Zeal Pharmacure, Surat, Gujarat for authorized stockists and wholesale buyers.',
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .slice(0, 300);
+
+  const keywords = [
+    name,
+    product?.brandName,
+    product?.genericName,
+    composition,
+    dosage,
+    categoryName,
+    'Zeal Pharmacure',
+    'Surat Gujarat',
+    'Stockist Enquiry',
+    'Wholesale Pharmaceutical Distribution',
+  ]
+    .filter(Boolean)
+    .join(', ');
+
+  const availabilitySchema =
+    product?.availabilityStatus === 'OUT_OF_STOCK'
+      ? 'https://schema.org/OutOfStock'
+      : product?.availabilityStatus === 'LIMITED_STOCK'
+        ? 'https://schema.org/LimitedAvailability'
+        : 'https://schema.org/InStock';
+
+  const faqItems = [
+    {
+      question: `What is the composition of ${name}?`,
+      answer: `${name} is formulated with ${composition || 'verified active pharmaceutical ingredients'} in ${dosage} form under Zeal Pharmacure's ${categoryName} portfolio.`,
+    },
+    {
+      question: `What is the pack size and MRP of ${name}?`,
+      answer: `${name} is supplied in ${packDisplay} packaging with an MRP of ${mrpText}. Wholesale stockist rates are shared upon authorized trade enquiry.`,
+    },
+    {
+      question: `How can stockists order ${name} from Zeal Pharmacure?`,
+      answer: `Licensed stockists, distributors, and institutional buyers can submit a wholesale enquiry on zealpharmacure.com or call +91 9909160190 (Surat, Gujarat).`,
+    },
+  ];
+
+  const schemaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Product',
+        '@id': `${canonicalUrl}#product`,
+        mainEntityOfPage: canonicalUrl,
+        name,
+        url: canonicalUrl,
+        image: [imageUrl],
+        description: pageDesc,
+        category: categoryName,
+        sku: product?.productCode || safeSlug,
+        brand: { '@type': 'Brand', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
+        additionalProperty: [
+          composition ? { '@type': 'PropertyValue', name: 'Composition', value: composition } : null,
+          { '@type': 'PropertyValue', name: 'Dosage Form', value: dosage },
+          { '@type': 'PropertyValue', name: 'Pack Size', value: packDisplay },
+          product?.storage ? { '@type': 'PropertyValue', name: 'Storage', value: product.storage } : null,
+        ].filter(Boolean),
+        offers: {
+          '@type': 'Offer',
+          url: canonicalUrl,
+          priceCurrency: 'INR',
+          price: mrpNum,
+          availability: availabilitySchema,
+          seller: { '@type': 'Organization', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_ORIGIN}/products` },
+          { '@type': 'ListItem', position: 3, name, item: canonicalUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      },
+    ],
+  };
+
+  if (isSocialBot) {
+    return `<!DOCTYPE html><html lang="en">${renderHeadHtml({
+      title: pageTitle,
+      description: pageDesc,
+      keywords,
+      canonicalUrl,
+      ogType: 'product',
+      imageUrl,
+      imageAlt: `${name} Packshot`,
+      redirectUrl: canonicalUrl,
+      schemaGraph,
+    })}<body><p><a href="${escapeHtml(canonicalUrl)}">${escapeHtml(name)} - Zeal Pharmacure</a></p></body></html>`;
+  }
+
+  const indications = Array.isArray(product?.indicationTags) && product.indicationTags.length
+    ? product.indicationTags.join(', ')
+    : Array.isArray(product?.indications)
+      ? product.indications.map((i) => (typeof i === 'string' ? i : i?.name)).filter(Boolean).join(', ')
+      : '';
+
+  const relatedLinksHtml = relatedProducts
+    .filter((r) => r?.slug && r.slug !== safeSlug)
+    .slice(0, 8)
+    .map(
+      (r) =>
+        `<li><a href="${SITE_ORIGIN}/products/${escapeHtml(r.slug)}">${escapeHtml(r.name)}${
+          r.composition ? ` — ${escapeHtml(r.composition)}` : ''
+        }</a></li>`
+    )
+    .join('');
+
+  const headHtml = renderHeadHtml({
+    title: pageTitle,
+    description: pageDesc,
+    keywords,
+    canonicalUrl,
+    ogType: 'product',
+    imageUrl,
+    imageAlt: `${name} Packshot - Zeal Pharmacure`,
+    schemaGraph,
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en">
+${headHtml}
+<body style="font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:0 auto;padding:24px;line-height:1.6;color:#0F172A;">
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="${SITE_ORIGIN}/">Home</a> |
+      <a href="${SITE_ORIGIN}/products">Products</a> |
+      <a href="${SITE_ORIGIN}/about">About Us</a> |
+      <a href="${SITE_ORIGIN}/stockist-enquiry">Stockist Partnership</a> |
+      <a href="${SITE_ORIGIN}/contact">Contact Us</a>
+    </nav>
+  </header>
+  <main>
+    <p>Home &gt; Formulations &gt; ${escapeHtml(categoryName)} &gt; ${escapeHtml(name)}</p>
+    <h1>${escapeHtml(name)}</h1>
+    <p><strong>Marketed by:</strong> Zeal Pharmacure, Surat, Gujarat, India (WHO-GMP Certified Manufacturing Partners | ISO 9001:2015 Quality Management)</p>
+    <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(name)} packaging by Zeal Pharmacure" width="400" />
+    <dl>
+      <dt>Composition</dt><dd>${escapeHtml(composition || 'Verified pharmaceutical composition')}</dd>
+      <dt>Therapeutic Category</dt><dd>${escapeHtml(categoryName)}</dd>
+      <dt>Dosage Form</dt><dd>${escapeHtml(dosage)}</dd>
+      <dt>Pack Size</dt><dd>${escapeHtml(packDisplay)}</dd>
+      <dt>MRP</dt><dd>${escapeHtml(mrpText)}</dd>
+      ${product?.storage ? `<dt>Storage</dt><dd>${escapeHtml(product.storage)}</dd>` : ''}
+      ${indications ? `<dt>Therapeutic Profile</dt><dd>${escapeHtml(indications)}</dd>` : ''}
+    </dl>
+    ${product?.shortDescription ? `<section><h2>Overview</h2><p>${escapeHtml(product.shortDescription)}</p></section>` : ''}
+    ${product?.description ? `<section><h2>Product Details</h2><p>${escapeHtml(product.description)}</p></section>` : ''}
+    ${product?.howToUse ? `<section><h2>Directions &amp; Usage</h2><p>${escapeHtml(product.howToUse)}</p></section>` : ''}
+    ${product?.precautions ? `<section><h2>Precautions &amp; Warnings</h2><p>${escapeHtml(product.precautions)}</p></section>` : ''}
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      ${faqItems
+        .map((f) => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`)
+        .join('')}
+    </section>
+    <section>
+      <h2>Wholesale &amp; Stockist Enquiries</h2>
+      <p>Call: +91 9909160190 | Email: zealpharmacure@gmail.com | Address: 7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam, Surat - 395010, Gujarat, India.</p>
+      <p><a href="${SITE_ORIGIN}/stockist-enquiry">Apply for Authorized Stockist / Distributor</a></p>
+    </section>
+    ${
+      relatedLinksHtml
+        ? `<section><h2>Related Formulations</h2><ul>${relatedLinksHtml}</ul></section>`
+        : ''
+    }
+  </main>
+</body>
+</html>`;
+}
+
+export function buildStaticOrCatalogBotHtml(routeKey, products = []) {
+  const meta = STATIC_ROUTES[routeKey] || STATIC_ROUTES.home;
+  const canonicalUrl = meta.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${meta.path}`;
+  const headHtml = renderHeadHtml({
+    title: meta.title,
+    description: meta.description,
+    keywords: meta.keywords,
+    canonicalUrl,
+    ogType: 'website',
+    imageUrl: SITE_LOGO,
+    imageAlt: 'Zeal Pharmacure Logo',
+  });
+
+  const productListHtml = products
+    .filter((p) => p?.slug && p?.name)
+    .map(
+      (p) =>
+        `<li><a href="${SITE_ORIGIN}/products/${escapeHtml(p.slug)}">${escapeHtml(p.name)}</a>${
+          p.composition ? ` — ${escapeHtml(p.composition)}` : ''
+        }${p.mrp ? ` (MRP: Rs. ${Number(p.mrp).toLocaleString('en-IN')})` : ''}</li>`
+    )
+    .join('');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+${headHtml}
+<body style="font-family:system-ui,-apple-system,sans-serif;max-width:1000px;margin:0 auto;padding:24px;line-height:1.6;color:#0F172A;">
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="${SITE_ORIGIN}/">Home</a> |
+      <a href="${SITE_ORIGIN}/about">About Us</a> |
+      <a href="${SITE_ORIGIN}/products">Products</a> |
+      <a href="${SITE_ORIGIN}/career">Careers</a> |
+      <a href="${SITE_ORIGIN}/contact">Contact Us</a> |
+      <a href="${SITE_ORIGIN}/stockist-enquiry">Stockist Partnership</a>
+    </nav>
+  </header>
+  <main>
+    <h1>${escapeHtml(meta.heading)}</h1>
+    <p>${escapeHtml(meta.description)}</p>
+    <p>Zeal Pharmacure operates from Surat, Gujarat, India (7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam, Surat - 395010), marketing branded pharmaceutical formulations manufactured through WHO-GMP certified third-party manufacturing partners under ISO 9001:2015 quality management.</p>
+    ${
+      productListHtml
+        ? `<section><h2>Pharmaceutical Product Portfolio (${products.length}+ Formulations)</h2><ul>${productListHtml}</ul></section>`
+        : ''
+    }
+  </main>
+  <footer>
+    <nav aria-label="Legal & Compliance">
+      <a href="${SITE_ORIGIN}/terms-and-conditions">Terms &amp; Conditions</a> |
+      <a href="${SITE_ORIGIN}/privacy-policy">Privacy Policy</a> |
+      <a href="${SITE_ORIGIN}/disclaimer">Disclaimer</a> |
+      <a href="${SITE_ORIGIN}/shipping-delivery-policy">Shipping &amp; Delivery Policy</a> |
+      <a href="${SITE_ORIGIN}/return-replacement-policy">Return / Replacement Policy</a> |
+      <a href="${SITE_ORIGIN}/pharmacovigilance">Pharmacovigilance</a>
+    </nav>
+  </footer>
+</body>
+</html>`;
+}

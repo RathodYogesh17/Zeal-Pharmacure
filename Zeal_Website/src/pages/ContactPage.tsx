@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { usePageSeo } from '../utils/seoUtils';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
 import { FaqAccordion } from '../components/common';
 import { mergeContactFaqs } from '../api/contentService';
@@ -17,9 +18,12 @@ export const ContactPage: React.FC = () => {
   const formSectionRef = useRef<HTMLDivElement>(null);
   const [selectedInquirySubject, setSelectedInquirySubject] = useState<ContactInquiryNature | undefined>(undefined);
 
-  useEffect(() => {
-    document.title = 'Contact Us | Zeal Pharmacure - Business, Stockist & Distribution Enquiries';
-  }, []);
+  usePageSeo({
+    title: 'Contact Us | Zeal Pharmacure - Business, Stockist & Distribution Enquiries',
+    description:
+      'Contact Zeal Pharmacure in Surat, Gujarat for authorized stockist partnerships, bulk pharmaceutical orders, and institutional healthcare enquiries across India.',
+    canonicalPath: '/contact',
+  });
 
   const contactFaqs = useMemo(() => mergeContactFaqs(faqs), [faqs]);
 

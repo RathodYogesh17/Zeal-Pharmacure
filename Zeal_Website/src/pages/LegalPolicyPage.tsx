@@ -24,6 +24,7 @@ import {
   type PolicyKey,
 } from '../constants/legalPolicies';
 import { VERIFIED_CORPORATE_ADDRESS, VERIFIED_GOOGLE_MAPS_URL } from '../utils/pharmaUtils';
+import { usePageSeo } from '../utils/seoUtils';
 import './LegalPolicyStyles.css';
 
 interface LegalPolicyPageProps {
@@ -61,8 +62,13 @@ export const LegalPolicyPage: React.FC<LegalPolicyPageProps> = ({ policyKey: pro
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(corporateAddress)}`
       : VERIFIED_GOOGLE_MAPS_URL;
 
+  usePageSeo({
+    title: `${policy.title} | Zeal Pharmacure`,
+    description: policy.subtitle,
+    canonicalPath: policy.path,
+  });
+
   useEffect(() => {
-    document.title = `${policy.title} | Zeal Pharmacure`;
     const fromPolicyNav = Boolean((location.state as { fromPolicyNav?: boolean } | null)?.fromPolicyNav);
 
     if (!fromPolicyNav) {
