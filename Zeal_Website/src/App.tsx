@@ -1,5 +1,5 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from 'react-router-dom';
 import { SiteSettingsProvider, useSiteSettings } from './context/SiteSettingsContext';
 import { AuthProvider } from './context/AuthContext';
 import { EnquiryAuthProvider } from './context/EnquiryAuthContext';
@@ -8,6 +8,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { MobileAppBottomNav } from './components/layout/MobileAppBottomNav';
 import { PageLoader } from './components/common';
+import { useGlobalScrollReveal } from './utils/scrollReveal';
 
 // Heavy interactive modals/widgets loaded lazily so initial / bundle stays ultra-fast
 const FranchiseEnquiryModal = lazy(() =>
@@ -20,6 +21,13 @@ const FloatingWhatsAppWidget = lazy(() =>
 // Home Page loads eagerly for instant FCP/LCP; secondary routes are code-split
 import { HomePage } from './pages/HomePage';
 import { LEGAL_POLICIES } from './constants/legalPolicies';
+
+const LEGAL_POLICY_PATHS = new Set(LEGAL_POLICIES.map((p) => p.path));
+
+const getRouteTransitionKey = (pathname: string): string => {
+  if (LEGAL_POLICY_PATHS.has(pathname)) return '/__legal-policy__';
+  return pathname;
+};
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ProductsPage = lazy(() => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })));
@@ -61,14 +69,31 @@ const LazyFranchiseModalHost: React.FC = () => {
 
 // Public Website Layout wrapper
 const PublicLayout: React.FC = () => {
+  const location = useLocation();
+  const mainContentRef = useRef<HTMLDivElement>(null);
+  const transitionKey = getRouteTransitionKey(location.pathname);
+
+  // Smooth scroll-to-top on route change (preserving hash anchors & in-page policy tab switches)
+  useEffect(() => {
+    const state = location.state as { fromPolicyNav?: boolean } | null;
+    if (state?.fromPolicyNav || location.hash) return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname, location.hash, location.state]);
+
+  // Unified scroll reveal across all sections & async-loaded content on every page
+  useGlobalScrollReveal(location.pathname, mainContentRef);
+
   return (
     <div className="app-wrapper">
+      <div key={location.pathname} className="zp-route-progress" aria-hidden="true" />
       <TopBar />
       <Navbar />
-      <div className="main-content">
-        <Suspense fallback={<PageLoader title="Loading page..." minHeight="65vh" />}>
-          <Outlet />
-        </Suspense>
+      <div ref={mainContentRef} className="main-content">
+        <div key={transitionKey} className="zp-page-stage">
+          <Suspense fallback={<PageLoader title="Loading page..." minHeight="65vh" />}>
+            <Outlet />
+          </Suspense>
+        </div>
       </div>
       <Footer />
       <MobileAppBottomNav />

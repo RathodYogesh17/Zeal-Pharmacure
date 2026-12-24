@@ -43,9 +43,9 @@ export const ProductSkeletonGrid: React.FC<ProductSkeletonGridProps> = ({
           <div
             style={{
               height: '190px',
-              background: 'linear-gradient(110deg, #F8FAFC 8%, #F1F5F9 18%, #F8FAFC 33%)',
+              background: 'linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%)',
               backgroundSize: '200% 100%',
-              animation: 'pulse 1.6s ease-in-out infinite',
+              animation: 'zpShimmer 1.4s ease-in-out infinite',
             }}
           />
 
@@ -57,8 +57,9 @@ export const ProductSkeletonGrid: React.FC<ProductSkeletonGridProps> = ({
                 width: '70px',
                 height: '18px',
                 borderRadius: '999px',
-                background: '#EDE9FE',
-                opacity: 0.7,
+                background: 'linear-gradient(90deg, #EDE9FE 25%, #DDD6FE 50%, #EDE9FE 75%)',
+                backgroundSize: '200% 100%',
+                animation: 'zpShimmer 1.4s ease-in-out infinite',
               }}
             />
 
@@ -68,8 +69,9 @@ export const ProductSkeletonGrid: React.FC<ProductSkeletonGridProps> = ({
                 height: '18px',
                 width: '85%',
                 borderRadius: '6px',
-                background: '#E2E8F0',
-                animation: 'pulse 1.6s ease-in-out infinite',
+                background: 'linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%)',
+                backgroundSize: '200% 100%',
+                animation: 'zpShimmer 1.4s ease-in-out infinite',
               }}
             />
 
@@ -79,7 +81,9 @@ export const ProductSkeletonGrid: React.FC<ProductSkeletonGridProps> = ({
                 height: '12px',
                 width: '65%',
                 borderRadius: '4px',
-                background: '#F1F5F9',
+                background: 'linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%)',
+                backgroundSize: '200% 100%',
+                animation: 'zpShimmer 1.4s ease-in-out infinite',
               }}
             />
 

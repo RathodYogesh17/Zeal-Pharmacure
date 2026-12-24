@@ -98,7 +98,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
       </div>
 
       {/* CONTENT BODY */}
-      <div className="zp-tabs-content-body">
+      <div key={activeTab} className="zp-tabs-content-body zp-data-enter">
         {/* TAB 1: PHARMACOLOGY, INDICATIONS & SAFETY (3 MERGED SUB-SECTIONS) */}
         {activeTab === 'clinical' && (
           <div className="zp-tabs-sections-stack" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>

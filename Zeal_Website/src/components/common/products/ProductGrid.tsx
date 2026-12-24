@@ -65,7 +65,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
   }
 
   return (
-    <div className={className} style={style}>
+    <div className={`${className} zp-data-enter`} style={style}>
       {products.map((prod) => (
         <ProductCard
           key={prod._id || prod.slug}

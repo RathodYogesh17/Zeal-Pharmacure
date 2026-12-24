@@ -742,7 +742,10 @@ export const ProductsPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <>
+          <div
+            key={`${viewMode}-${currentPage}-${selectedCategory}-${selectedDosage}-${selectedPrescription}-${selectedLetter}-${sortBy}-${searchQuery}`}
+            className="zp-data-enter"
+          >
             {viewMode === 'grid' ? (
               <ProductGrid
                 products={paginatedProducts}
@@ -775,7 +778,7 @@ export const ProductsPage: React.FC = () => {
               onPageChange={handlePageChange}
               scrollToId="product-catalog-anchor"
             />
-          </>
+          </div>
         )}
       </section>
 

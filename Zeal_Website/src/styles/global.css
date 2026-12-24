@@ -529,3 +529,120 @@ img {
     line-height: 1.48 !important;
   }
 }
+
+/* ==========================================================================
+   SMOOTH ROUTE TRANSITION & GLOBAL SCROLL REVEAL ENGINE
+   GPU-composited (opacity + transform only), settles to transform:none for sticky safety
+   ========================================================================== */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes zpShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes zpPageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  99% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zpRouteProgressSweep {
+  0% {
+    transform: scaleX(0.08);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleX(0.86);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.zp-route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 99999;
+  pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #7C3AED 0%, #A855F7 55%, #10B981 100%);
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.55);
+  animation: zpRouteProgressSweep 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.zp-page-stage {
+  animation: zpPageEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.zp-data-enter {
+  animation: zpPageEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zp-sr-item {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.zp-sr-item.is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .zp-route-progress,
+  .zp-page-stage,
+  .zp-data-enter,
+  .zp-sr-item {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .zp-route-progress,
+  .zp-page-stage,
+  .zp-data-enter,
+  .zp-sr-item {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
