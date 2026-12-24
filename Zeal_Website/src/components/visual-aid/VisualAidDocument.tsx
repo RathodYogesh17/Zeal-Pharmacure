@@ -1,6 +1,7 @@
 import React from 'react';
 import type { IProduct } from '../../types';
 import type { IVisualAidConfig } from './types';
+import { getDistinctGalleryUrls } from '../../utils/pharmaUtils';
 import { VisualAidHero, VisualAidMasterHeader } from './VisualAidHero';
 import { VisualAidGallery } from './VisualAidGallery';
 import { VisualAidSpecifications } from './VisualAidSpecifications';
@@ -24,16 +25,9 @@ export const VisualAidDocument: React.FC<VisualAidDocumentProps> = ({
   categoryName,
   previewPage = 0,
 }) => {
-  // Check if product has valid extra packaging angle images
-  const galleryItems = Array.isArray(product.mediaGallery)
-    ? product.mediaGallery.filter((item) => {
-      if (!item) return false;
-      const url = typeof item === 'string' ? item : item?.url;
-      return typeof url === 'string' && url.trim().length > 0;
-    })
-    : [];
-
-  const hasGallery = config.showAngleGallery && galleryItems.length > 0;
+  // Use only distinct extra angle images (excludes featuredImage & duplicates)
+  const distinctGalleryUrls = getDistinctGalleryUrls(product);
+  const hasGallery = config.showAngleGallery && distinctGalleryUrls.length > 0;
   const hasExtendedClinical = Boolean(
     config.customMoa ||
     config.customClinicalNotes ||
@@ -61,8 +55,8 @@ export const VisualAidDocument: React.FC<VisualAidDocumentProps> = ({
           + (IF 1-PAGE: APPROVED INDICATIONS, DOSAGE & SAFETY PROFILE)
           ========================================================================= */}
       {(previewPage === 0 || previewPage === 1) && (
-        <div className="zp-a4-page" id="zp-va-page-1">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: totalPages === 1 ? '10px' : '14px' }}>
+        <div className={`zp-a4-page${totalPages === 1 ? ' is-single-page' : ''}`} id="zp-va-page-1">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: totalPages === 1 ? '6px' : '12px' }}>
             <VisualAidHero
               product={product}
               config={config}

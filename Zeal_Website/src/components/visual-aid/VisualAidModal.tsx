@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Printer,
   X,
@@ -43,6 +44,14 @@ export const VisualAidModal: React.FC<VisualAidModalProps> = ({
 
   const [zoomScale, setZoomScale] = useState<number>(0.85);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.classList.add('zp-va-printing-modal');
+    return () => {
+      document.body.classList.remove('zp-va-printing-modal');
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const handlePrint = () => {
@@ -51,8 +60,9 @@ export const VisualAidModal: React.FC<VisualAidModalProps> = ({
 
   const currentTheme = VISUAL_AID_THEMES[config.theme];
 
-  return (
+  return createPortal(
     <div
+      className="zp-va-modal-root"
       style={{
         position: 'fixed',
         inset: 0,
@@ -228,10 +238,9 @@ export const VisualAidModal: React.FC<VisualAidModalProps> = ({
         }}
       >
         <div
+          className="zp-va-zoom-stage"
           style={{
             transform: `scale(${zoomScale})`,
-            transformOrigin: 'top center',
-            transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
           <VisualAidDocument
@@ -241,6 +250,7 @@ export const VisualAidModal: React.FC<VisualAidModalProps> = ({
           />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

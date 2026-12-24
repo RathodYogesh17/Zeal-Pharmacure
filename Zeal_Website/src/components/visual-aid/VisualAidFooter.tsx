@@ -46,7 +46,7 @@ export const VisualAidFooter: React.FC<VisualAidFooterProps> = ({
             whiteSpace: 'nowrap',
           }}
         >
-          ZEAL PHARMACURE PVT. LTD.
+          ZEAL PHARMACURE
         </span>
         <span style={{ color: '#CBD5E1', fontSize: '11px' }}>•</span>
         <span

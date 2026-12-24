@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePageSeo, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../utils/seoUtils';
+import { readTimedCache, writeTimedCache } from '../utils/pharmaUtils';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { productService } from '../api/productService';
 import { categoryService } from '../api/categoryService';
@@ -109,25 +110,9 @@ export const HomePage: React.FC = () => {
     let isMounted = true;
     const CAT_CACHE_KEY = 'zeal_home_categories';
     const PROD_CACHE_KEY = 'zeal_home_featured';
-    const TTL = 10 * 60 * 1000; // 10 minutes
-
-    const loadFromCache = <T,>(key: string): T | null => {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw) {
-          const { ts, data } = JSON.parse(raw);
-          if (Date.now() - ts < TTL && data) return data as T;
-        }
-      } catch {}
-      return null;
-    };
-
-    const saveToCache = (key: string, data: any) => {
-      try { localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data })); } catch {}
-    };
 
     // Load categories (from cache first, then API)
-    const cachedCats = loadFromCache<ICategory[]>(CAT_CACHE_KEY);
+    const cachedCats = readTimedCache<ICategory[]>(CAT_CACHE_KEY);
     if (cachedCats && cachedCats.length > 0) {
       if (isMounted) { setCategories(cachedCats); setCategoriesLoading(false); }
     }
@@ -136,13 +121,13 @@ export const HomePage: React.FC = () => {
         if (isMounted && data && data.length > 0) {
           setCategories(data);
           setCategoriesLoading(false);
-          saveToCache(CAT_CACHE_KEY, data);
+          writeTimedCache(CAT_CACHE_KEY, data);
         }
       })
       .catch(() => { if (isMounted) { setCategories([]); setCategoriesLoading(false); } });
 
     // Load featured products (from cache first, then API)
-    const cachedProds = loadFromCache<IProduct[]>(PROD_CACHE_KEY);
+    const cachedProds = readTimedCache<IProduct[]>(PROD_CACHE_KEY);
     const isFake = Array.isArray(cachedProds) && (cachedProds.length <= 6 && cachedProds[0]?._id === 'prod-1');
     if (cachedProds && cachedProds.length > 0 && !isFake) {
       if (isMounted) { setRealProducts(cachedProds); setProductsLoading(false); }
@@ -153,7 +138,7 @@ export const HomePage: React.FC = () => {
         if (isMounted) {
           setRealProducts(prods);
           setProductsLoading(false);
-          if (prods.length > 0) saveToCache(PROD_CACHE_KEY, prods);
+          if (prods.length > 0) writeTimedCache(PROD_CACHE_KEY, prods);
         }
       })
       .catch(() => { if (isMounted) { setRealProducts([]); setProductsLoading(false); } });

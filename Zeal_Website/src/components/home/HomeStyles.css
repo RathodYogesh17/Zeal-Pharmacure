@@ -133,20 +133,6 @@
   margin-bottom: 16px;
 }
 
-.zp-home-hero-title .highlight-purple {
-  background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 50%, #A78BFA 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.zp-home-hero-title .highlight-emerald {
-  background: linear-gradient(135deg, #A7F3D0 0%, #6EE7B7 50%, #34D399 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .zp-home-hero-sub {
   font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(14.5px, 1.8vw, 16px);
@@ -231,30 +217,6 @@
 .zp-home-hero-btn-outline:hover {
   border-color: #FFFFFF;
   background: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
-  transform: translateY(-2px);
-}
-
-.zp-home-hero-btn-wa {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 20px;
-  border-radius: 999px;
-  background: #25D366;
-  color: #FFFFFF;
-  font-family: var(--font-heading, 'Outfit', sans-serif);
-  font-size: 14px;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
-  transition: all 0.2s ease;
-  text-decoration: none;
-}
-
-.zp-home-hero-btn-wa:hover {
-  background: #20BA5A;
   color: #FFFFFF;
   transform: translateY(-2px);
 }
@@ -891,8 +853,7 @@
     gap: 10px;
   }
   .zp-home-hero-btn-primary,
-  .zp-home-hero-btn-outline,
-  .zp-home-hero-btn-wa {
+  .zp-home-hero-btn-outline {
     padding: 11px 16px;
     font-size: 13px;
     max-width: 100%;
@@ -971,8 +932,7 @@
     overflow: hidden;
   }
   .zp-home-hero-btn-primary,
-  .zp-home-hero-btn-outline,
-  .zp-home-hero-btn-wa {
+  .zp-home-hero-btn-outline {
     padding: 9px 13px;
     font-size: 12px;
     gap: 6px;

@@ -170,7 +170,7 @@ export const generateVisualAidPdf = async (
         margins: { top: 20, bottom: 20, left: 24, right: 24 },
         info: {
           Title: `${product.name} - Scientific Visual Aid & Product Monograph`,
-          Author: "ZEAL PHARMACURE PRIVATE LIMITED",
+          Author: "ZEAL PHARMACURE",
           Subject: `Clinical Visual Aid and Formulation Monograph for ${product.name}`,
           CreationDate: new Date(),
         },
@@ -184,7 +184,7 @@ export const generateVisualAidPdf = async (
       const margin = 24;
       const contentWidth = 595.28 - margin * 2; // ~547.28 pt
 
-      const companyName = options.companyName || "ZEAL PHARMACURE PVT. LTD.";
+      const companyName = options.companyName || "ZEAL PHARMACURE";
       const phone = options.phone || "+91 9909160190";
       const email = options.email || "zealpharmacure@gmail.com";
       const website = options.website || "www.zealpharmacure.com";
@@ -214,19 +214,19 @@ export const generateVisualAidPdf = async (
 
         // Company Name + Slogan
         doc.font("Helvetica-Bold").fontSize(13.5).fillColor(THEME.PRIMARY).text(companyName, margin + 48, hY + 6);
-        doc.font("Helvetica-Bold").fontSize(8).fillColor(THEME.TEXT_MUTED).text("Better Health, Brighter Tomorrow", margin + 48, hY + 24);
+        doc.font("Helvetica-Bold").fontSize(8).fillColor(THEME.TEXT_MUTED).text("A Legacy of Better Healthcare", margin + 48, hY + 24);
 
         // Right Badges
         const bY = hY + 10;
-        const b2W = 86;
+        const b2W = 96;
         const b2X = margin + contentWidth - b2W;
         doc.roundedRect(b2X, bY, b2W, 19, 4).fillAndStroke(THEME.PRIMARY_LIGHT, THEME.PRIMARY_BORDER);
-        doc.font("Helvetica-Bold").fontSize(7.5).fillColor(THEME.PRIMARY).text("DCGI APPROVED", b2X, bY + 5.5, { width: b2W, align: "center" });
+        doc.font("Helvetica-Bold").fontSize(7.2).fillColor(THEME.PRIMARY).text("QUALITY FORMULATION", b2X, bY + 5.5, { width: b2W, align: "center" });
 
-        const b1W = 96;
+        const b1W = 80;
         const b1X = b2X - b1W - 6;
         doc.roundedRect(b1X, bY, b1W, 19, 4).fillAndStroke(THEME.PRIMARY_LIGHT, THEME.PRIMARY_BORDER);
-        doc.font("Helvetica-Bold").fontSize(7.5).fillColor(THEME.PRIMARY).text("WHO-GMP CERTIFIED", b1X, bY + 5.5, { width: b1W, align: "center" });
+        doc.font("Helvetica-Bold").fontSize(7.5).fillColor(THEME.PRIMARY).text("ISO 9001:2015", b1X, bY + 5.5, { width: b1W, align: "center" });
 
         // Underline
         doc.moveTo(margin, hY + 46).lineTo(margin + contentWidth, hY + 46).lineWidth(1).strokeColor(THEME.BORDER_LIGHT).stroke();
@@ -337,7 +337,7 @@ export const generateVisualAidPdf = async (
           { width: rightW - 16, height: showcaseH > 140 ? 32 : 24, ellipsis: true }
         );
 
-      // Packaging & Schedule stats (2 mini cards)
+      // Packaging & Supply Channel stats (2 mini cards)
       const statY = curY + (showcaseH > 140 ? 66 : 58);
       const halfW = (rightW - 6) / 2;
       doc.roundedRect(rightX, statY, halfW, 28, 5).fillAndStroke(THEME.WHITE, THEME.BORDER_LIGHT);
@@ -345,15 +345,15 @@ export const generateVisualAidPdf = async (
       doc.font("Helvetica-Bold").fontSize(8.5).fillColor(THEME.TEXT_HEADING).text(product.packaging || "Standard Unit", rightX + 6, statY + 15, { width: halfW - 12, ellipsis: true });
 
       doc.roundedRect(rightX + halfW + 6, statY, halfW, 28, 5).fillAndStroke(THEME.WHITE, THEME.BORDER_LIGHT);
-      doc.font("Helvetica-Bold").fontSize(6.5).fillColor(THEME.TEXT_MUTED).text("PRESCRIPTION SCHEDULE", rightX + halfW + 12, statY + 5);
-      doc.font("Helvetica-Bold").fontSize(8.5).fillColor(THEME.PRIMARY).text(product.prescriptionType || "Schedule H (Rx)", rightX + halfW + 12, statY + 15);
+      doc.font("Helvetica-Bold").fontSize(6.5).fillColor(THEME.TEXT_MUTED).text("SUPPLY CHANNEL", rightX + halfW + 12, statY + 5);
+      doc.font("Helvetica-Bold").fontSize(8.5).fillColor(THEME.PRIMARY).text("Stockist & Wholesale", rightX + halfW + 12, statY + 15);
 
       // 3 Assurances
       const bulletY = statY + 34;
       const bullets = [
-        "WHO-GMP compliant manufacturing with verified dissolution bioavailability.",
-        "Barrier-protected packaging engineered for tropical climate stability.",
-        "Exclusive stockist distribution rights with zero territory overlap.",
+        "Manufactured through WHO-GMP certified third-party partners.",
+        "Barrier-protected packaging designed for stability and safe storage.",
+        "Marketed by Zeal Pharmacure, Surat for authorized distribution partners.",
       ];
       bullets.forEach((b, idx) => {
         const bLineY = bulletY + idx * 11;
@@ -390,17 +390,16 @@ export const generateVisualAidPdf = async (
       }
 
       // 4. Commercial Specifications Table
-      doc.font("Helvetica-Bold").fontSize(8.5).fillColor(THEME.TEXT_HEADING).text("PHARMACEUTICAL DOSSIER & COMMERCIAL SPECIFICATIONS", margin, curY);
+      doc.font("Helvetica-Bold").fontSize(8.5).fillColor(THEME.TEXT_HEADING).text("REGULATORY DOSSIER & COMMERCIAL SPECIFICATIONS", margin, curY);
       curY += 13;
 
       const specRows = [
-        { label: "Pharmaceutical Strength / Grade", value: product.strength || "Standard DCGI Pharmacopoeial Specification" },
+        { label: "Pharmaceutical Strength / Grade", value: product.strength || "Standard Pharmacopoeial Specification (IP/BP)" },
         { label: "Prescription Schedule", value: product.prescriptionType || "Schedule H (Rx Only)" },
         { label: "Formulation Product Code", value: product.productCode || `ZP-${(product.slug || product.name || "FORM").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8)}`, isCode: true },
         { label: "Target Therapeutic Division", value: product.subCategoryName || product.therapeuticClass || categoryName },
-        { label: "Recommended Storage", value: product.storage || "Store below 25°C in a dry place. Protect from moisture & sunlight." },
-        { label: "Quality Accreditation", value: "WHO-GMP & ISO 9001:2015 Certified Manufacturing" },
-        { label: "Supply & Distribution Hub", value: "Surat Central Depot, Gujarat, India (Pan-India Dispatch)" },
+        { label: "Quality & Manufacturing Standards", value: "ISO 9001:2015 Quality Management • WHO-GMP Partners" },
+        { label: "Supply & Distribution Hub", value: "Surat, Gujarat, India (Wholesale & Stockist Supply)" },
       ];
 
       const rowH = validExtraBuffers.length > 0 ? 19 : 23;

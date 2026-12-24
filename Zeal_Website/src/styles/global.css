@@ -40,7 +40,6 @@ h1, h2, h3, h4, h5, h6,
 [class*="-badge"],
 [class*="__badge"],
 .badge,
-.ant-btn,
 .btn-primary,
 .btn,
 .zp-btn-primary,
@@ -118,10 +117,6 @@ img {
 /* Section Spacing */
 .section {
   padding: 80px 0;
-}
-
-.section-sm {
-  padding: 48px 0;
 }
 
 .section-title-wrap {
@@ -329,36 +324,6 @@ img {
 .badge-blue {
   background: #EFF6FF;
   color: #2563EB;
-}
-
-.badge-orange {
-  background: #FFF7ED;
-  color: #EA580C;
-}
-
-/* Pulse animation for live indicators */
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  animation: pulseGreen 2s infinite;
-}
-
-@keyframes pulseGreen {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
-  }
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-  }
 }
 
 /* Brand-aligned purple circular page loader */

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
 import { SiteSettingsProvider } from './context/SiteSettingsContext';
 import { AuthProvider } from './context/AuthContext';
@@ -9,25 +9,27 @@ import { Footer } from './components/layout/Footer';
 import { FranchiseEnquiryModal } from './components/modals/FranchiseEnquiryModal';
 import { FloatingWhatsAppWidget } from './components/layout/FloatingWhatsAppWidget';
 import { MobileAppBottomNav } from './components/layout/MobileAppBottomNav';
+import { PageLoader } from './components/common';
 
-// Public Pages
+// Home Page loads eagerly for instant FCP/LCP; secondary routes are code-split
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { CareerPage } from './pages/CareerPage';
-import { JobDetailPage } from './pages/JobDetailPage';
-import { ContactPage } from './pages/ContactPage';
-import { ProductVisualAidPage } from './pages/ProductVisualAidPage';
-import { StockistEnquiryPage } from './pages/StockistEnquiryPage';
-import { LegalPolicyPage } from './pages/LegalPolicyPage';
 import { LEGAL_POLICIES } from './constants/legalPolicies';
 
-// Customer Auth & Profile Pages
-import { LoginPage } from './pages/auth/LoginPage';
-import { RegisterPage } from './pages/auth/RegisterPage';
-import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
-import { UserProfilePage } from './pages/auth/UserProfilePage';
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ProductsPage = lazy(() => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })));
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage })));
+const CareerPage = lazy(() => import('./pages/CareerPage').then((m) => ({ default: m.CareerPage })));
+const JobDetailPage = lazy(() => import('./pages/JobDetailPage').then((m) => ({ default: m.JobDetailPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const ProductVisualAidPage = lazy(() => import('./pages/ProductVisualAidPage').then((m) => ({ default: m.ProductVisualAidPage })));
+const StockistEnquiryPage = lazy(() => import('./pages/StockistEnquiryPage'));
+const LegalPolicyPage = lazy(() => import('./pages/LegalPolicyPage').then((m) => ({ default: m.LegalPolicyPage })));
+
+// Customer Auth & Profile Pages (lazy)
+const LoginPage = lazy(() => import('./pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('./pages/auth/RegisterPage').then((m) => ({ default: m.RegisterPage })));
+const ForgotPasswordPage = lazy(() => import('./pages/auth/ForgotPasswordPage').then((m) => ({ default: m.ForgotPasswordPage })));
+const UserProfilePage = lazy(() => import('./pages/auth/UserProfilePage').then((m) => ({ default: m.UserProfilePage })));
 
 // Admin Portal Redirect to Dedicated Enterprise Portal
 const ADMIN_PORTAL_URL = import.meta.env.VITE_ADMIN_PORTAL_URL || 'https://admin.zealpharmacure.com';
@@ -48,7 +50,9 @@ const PublicLayout: React.FC = () => {
       <TopBar />
       <Navbar />
       <div className="main-content">
-        <Outlet />
+        <Suspense fallback={<PageLoader title="Loading page..." minHeight="65vh" />}>
+          <Outlet />
+        </Suspense>
       </div>
       <Footer />
       <MobileAppBottomNav />
@@ -64,7 +68,8 @@ export const App: React.FC = () => {
       <SiteSettingsProvider>
         <BrowserRouter>
           <EnquiryAuthProvider>
-            <Routes>
+            <Suspense fallback={<PageLoader title="Loading..." minHeight="80vh" />}>
+              <Routes>
             {/* Dedicated Standalone Scientific Visual Aid Studio (Print-optimized, borderless A4) */}
             <Route path="/products/:slug/visual-aid" element={<ProductVisualAidPage />} />
             {/* Dedicated public landing page for stockist campaign traffic */}
@@ -105,6 +110,7 @@ export const App: React.FC = () => {
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+            </Suspense>
           </EnquiryAuthProvider>
         </BrowserRouter>
       </SiteSettingsProvider>

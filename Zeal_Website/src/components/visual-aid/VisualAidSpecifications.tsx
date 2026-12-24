@@ -21,9 +21,8 @@ export const VisualAidSpecifications: React.FC<VisualAidSpecificationsProps> = (
     { label: 'Prescription Schedule', value: product.prescriptionType || 'Schedule H (Rx Only)' },
     { label: 'Formulation Product Code', value: product.productCode || `ZP-${(product.slug || product.name || 'FORM').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8)}`, isCode: true },
     { label: 'Target Therapeutic Division', value: product.subCategoryName || product.therapeuticClass || categoryName },
-    { label: 'Recommended Storage', value: product.storage || 'Store below 25°C in a dry place. Protect from moisture & direct sunlight.' },
-    { label: 'Quality Accreditation', value: 'WHO-GMP & ISO 9001:2015 Certified Manufacturing' },
-    { label: 'Supply & Distribution Hub', value: 'Surat Central Depot, Gujarat, India (Pan-India Dispatch)' },
+    { label: 'Quality & Manufacturing Standards', value: 'ISO 9001:2015 Quality Management • WHO-GMP Manufacturing Partners' },
+    { label: 'Supply & Distribution Hub', value: 'Surat, Gujarat, India (Wholesale & Stockist Supply)' },
   ];
 
   return (

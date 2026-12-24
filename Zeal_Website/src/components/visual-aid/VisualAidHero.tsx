@@ -70,7 +70,7 @@ export const VisualAidCorporateHeader: React.FC<{
               fontFamily: 'Roboto, Outfit, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
             }}
           >
-            ZEAL PHARMACURE PVT. LTD.
+            ZEAL PHARMACURE
           </div>
           <div
             style={{
@@ -82,7 +82,7 @@ export const VisualAidCorporateHeader: React.FC<{
               lineHeight: '1.2',
             }}
           >
-            Better Health, Brighter Tomorrow
+            A Legacy of Better Healthcare
           </div>
         </div>
       </div>
@@ -107,7 +107,7 @@ export const VisualAidCorporateHeader: React.FC<{
           }}
         >
           <ShieldCheck size={11} style={{ color: theme.primary, flexShrink: 0 }} />
-          <span style={{ lineHeight: 1 }}>WHO-GMP CERTIFIED</span>
+          <span style={{ lineHeight: 1 }}>ISO 9001:2015</span>
         </span>
         <span
           style={{
@@ -355,26 +355,26 @@ export const VisualAidHeroShowcase: React.FC<{
           </div>
         </div>
 
-        {/* Packaging & Schedule Stats */}
+        {/* Packaging & Supply Channel Stats */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
           <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '7px', padding: '6px 11px' }}>
             <div style={{ fontSize: '7.5px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>Packaging Unit</div>
             <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#1E293B' }}>{product.packaging || 'Standard Unit'}</div>
           </div>
           <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '7px', padding: '6px 11px' }}>
-            <div style={{ fontSize: '7.5px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>Prescription Category</div>
+            <div style={{ fontSize: '7.5px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>Supply Channel</div>
             <div style={{ fontSize: '10.5px', fontWeight: 800, color: theme.primary }}>
-              {product.prescriptionType || 'Schedule H (Rx Only)'}
+              Stockist &amp; Wholesale
             </div>
           </div>
         </div>
 
-        {/* Key Quality Assurances (Theme-styled icons, NO GREEN) */}
+        {/* Key Quality Assurances */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginTop: '2px' }}>
           {[
-            'WHO-GMP compliant manufacturing with validated batch consistency.',
-            'Barrier-protected packaging engineered for tropical stability.',
-            'Exclusive stockist distribution rights with zero territory overlap.',
+            'Manufactured through WHO-GMP certified third-party partners.',
+            'Barrier-protected packaging designed for stability and safe storage.',
+            'Marketed by Zeal Pharmacure, Surat for authorized distribution partners.',
           ].map((bullet, idx) => (
             <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '9.5px', color: '#334155' }}>
               <CheckCircle size={11} style={{ color: theme.accent, flexShrink: 0 }} />

@@ -40,33 +40,13 @@ export const VisualAidIndications: React.FC<VisualAidIndicationsProps> = ({
     : [product.therapeuticClass || 'Clinical Therapeutic Indications as Directed by Physician'];
 
   return (
-    <div style={{ marginBottom: '16px' }}>
+    <div style={{ marginBottom: '12px' }}>
       <div className="zp-va-section-header">
         <Stethoscope size={15} style={{ color: theme.accent }} />
         <h3 className="zp-va-section-title">Approved Clinical Indications &amp; Therapeutic Scope</h3>
       </div>
 
-      {/* Description / Medical Overview */}
-      {(product.shortDescription || product.description) && (
-        <div
-          style={{
-            background: '#F8FAFC',
-            border: '1px solid #E2E8F0',
-            borderLeft: `4px solid ${theme.primary}`,
-            borderRadius: '8px',
-            padding: '10px 14px',
-            fontSize: '10.5px',
-            lineHeight: 1.6,
-            color: '#334155',
-            marginBottom: '12px',
-          }}
-        >
-          <strong style={{ color: '#0F172A' }}>Clinical Pharmacology: </strong>
-          {product.shortDescription || product.description}
-        </div>
-      )}
-
-      {/* 2-Column Grid of Indication Badges (Theme-styled icons - NO GREEN) */}
+      {/* 2-Column Grid of Indication Badges */}
       <div
         style={{
           display: 'grid',

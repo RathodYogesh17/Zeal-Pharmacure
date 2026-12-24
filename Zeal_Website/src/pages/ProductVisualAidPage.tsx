@@ -20,6 +20,7 @@ import {
 } from '../components/visual-aid';
 import '../components/visual-aid/VisualAidStyles.css';
 import { usePageSeo } from '../utils/seoUtils';
+import { resolveProductCategory } from '../utils/pharmaUtils';
 
 export const ProductVisualAidPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -120,12 +121,10 @@ export const ProductVisualAidPage: React.FC = () => {
   }
 
   const currentTheme = VISUAL_AID_THEMES[config.theme];
-  const categoryName = typeof product.category === 'object' && product.category?.name
-    ? product.category.name
-    : product.subCategoryName || product.therapeuticClass || 'Pharmaceutical Formulation';
+  const { categoryName } = resolveProductCategory(product);
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#0B0F17' }}>
+    <div className="zp-va-page-shell" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#0B0F17' }}>
       {/* 1. TOP TOOLBAR (Hidden in print) */}
       <div
         className="no-print"
@@ -294,10 +293,9 @@ export const ProductVisualAidPage: React.FC = () => {
         }}
       >
         <div
+          className="zp-va-zoom-stage"
           style={{
             transform: `scale(${zoomScale})`,
-            transformOrigin: 'top center',
-            transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
           <VisualAidDocument

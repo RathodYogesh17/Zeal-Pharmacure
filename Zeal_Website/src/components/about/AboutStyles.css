@@ -659,35 +659,6 @@
 }
 
 /* Pagination Dots */
-.zp-about-slider-nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 22px;
-}
-
-.zp-about-slider-dot {
-  height: 8px;
-  border-radius: 999px;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.zp-about-slider-dot.is-active {
-  width: 28px;
-}
-
-.zp-about-slider-dot.is-inactive {
-  width: 8px;
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.zp-about-slider-dot.is-inactive:hover {
-  background: rgba(255, 255, 255, 0.6);
-}
-
 /* ==========================================================================
    Right Column: Visual Card Matching Home Page Visual Media Exact Size
    ========================================================================== */

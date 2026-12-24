@@ -20,6 +20,7 @@ export * from './SectionHeader';
 export * from './FaqAccordion';
 export * from './StatsBar';
 export * from './PageLoader';
+export * from './WhatsAppIcon';
 
 export * from './auth';
 export * from './forms';

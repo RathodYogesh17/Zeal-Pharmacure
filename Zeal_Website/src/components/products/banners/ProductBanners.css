@@ -271,10 +271,6 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
 }
 
-.zp-middle-promo-glow {
-  display: none;
-}
-
 .zp-middle-promo-img {
   width: 100%;
   height: 100%;
@@ -423,10 +419,6 @@
   overflow: hidden;
   background: #FFFFFF;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-}
-
-.zp-bottom-promo-glow {
-  display: none;
 }
 
 .zp-bottom-promo-img {

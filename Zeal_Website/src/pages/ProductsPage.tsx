@@ -13,9 +13,11 @@ import { getMediaUrl } from '../utils/mediaUtils';
 import { usePageSeo } from '../utils/seoUtils';
 import {
   loadBulkSelectionState,
+  readTimedCache,
   resolvePopularFormulations,
   saveBulkSelectionState,
   toggleBulkSelectionItem,
+  writeTimedCache,
 } from '../utils/pharmaUtils';
 import {
   ProductListItem,
@@ -117,20 +119,14 @@ export const ProductsPage: React.FC = () => {
   useEffect(() => {
     // Load categories: cache-first then refresh
     const CAT_CACHE_KEY = 'zeal_home_categories';
-    const TTL = 10 * 60 * 1000;
-    try {
-      const raw = localStorage.getItem(CAT_CACHE_KEY);
-      if (raw) {
-        const { ts, data } = JSON.parse(raw);
-        if (Date.now() - ts < TTL && Array.isArray(data) && data.length > 0) {
-          setCategories(data);
-        }
-      }
-    } catch {}
+    const cachedCats = readTimedCache<ICategory[]>(CAT_CACHE_KEY);
+    if (Array.isArray(cachedCats) && cachedCats.length > 0) {
+      setCategories(cachedCats);
+    }
     categoryService.getCategories().then(cats => {
       if (cats && cats.length > 0) {
         setCategories(cats);
-        try { localStorage.setItem(CAT_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: cats })); } catch {}
+        writeTimedCache(CAT_CACHE_KEY, cats);
       }
     });
     fetchProducts();
@@ -152,32 +148,26 @@ export const ProductsPage: React.FC = () => {
   }, [selectedCategory]);
 
   const PRODUCT_CACHE_KEY = 'zeal_products_cache_v2';
-  const PRODUCT_CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 
   const fetchProducts = async () => {
     // Try to load from cache first for instant display
-    try {
-      const raw = localStorage.getItem(PRODUCT_CACHE_KEY);
-      if (raw) {
-        const { ts, data } = JSON.parse(raw);
-        const isFakeCache = Array.isArray(data) && (data.length <= 6 || data[0]?._id === 'prod-1');
-        if (!isFakeCache && Date.now() - ts < PRODUCT_CACHE_TTL && Array.isArray(data) && data.length > 0) {
-          setProducts(data);
-          setLoading(false);
-          // Still refresh in background silently
-          productService.getProducts({ limit: 1000, sort: 'name' })
-            .then(res => {
-              const fresh = res?.products || [];
-              if (fresh.length > 0) {
-                setProducts(fresh);
-                try { localStorage.setItem(PRODUCT_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: fresh })); } catch {}
-              }
-            })
-            .catch(() => {});
-          return;
-        }
-      }
-    } catch {}
+    const cached = readTimedCache<IProduct[]>(PRODUCT_CACHE_KEY);
+    const isFakeCache = Array.isArray(cached) && (cached.length <= 6 || cached[0]?._id === 'prod-1');
+    if (!isFakeCache && Array.isArray(cached) && cached.length > 0) {
+      setProducts(cached);
+      setLoading(false);
+      // Still refresh in background silently
+      productService.getProducts({ limit: 1000, sort: 'name' })
+        .then(res => {
+          const fresh = res?.products || [];
+          if (fresh.length > 0) {
+            setProducts(fresh);
+            writeTimedCache(PRODUCT_CACHE_KEY, fresh);
+          }
+        })
+        .catch(() => {});
+      return;
+    }
 
     setLoading(true);
     try {
@@ -188,7 +178,7 @@ export const ProductsPage: React.FC = () => {
       const prods = res?.products || [];
       setProducts(prods);
       // Cache the fresh result
-      try { localStorage.setItem(PRODUCT_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: prods })); } catch {}
+      writeTimedCache(PRODUCT_CACHE_KEY, prods);
     } catch (err) {
       console.warn('Failed to fetch products', err);
     } finally {

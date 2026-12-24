@@ -75,6 +75,99 @@ export const getProductStockDisplay = (availabilityStatus?: string | null): Stoc
   }
 };
 
+export const DEFAULT_CACHE_TTL_MS = 10 * 60 * 1000;
+
+export const readTimedCache = <T,>(key: string, ttlMs = DEFAULT_CACHE_TTL_MS): T | null => {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const { ts, data } = JSON.parse(raw);
+    if (Date.now() - Number(ts) < ttlMs && data) {
+      return data as T;
+    }
+  } catch {
+    // Ignore invalid/blocked storage
+  }
+  return null;
+};
+
+export const writeTimedCache = <T,>(key: string, data: T): void => {
+  try {
+    localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
+  } catch {
+    // Ignore storage quota errors
+  }
+};
+
+export const resolveProductCategory = (
+  product?: Partial<IProduct> | null
+): { categoryName: string; categorySlug: string } => {
+  if (!product) {
+    return { categoryName: 'Therapeutic Formulations', categorySlug: '' };
+  }
+  const categoryName =
+    typeof product.category === 'object' && product.category?.name
+      ? product.category.name
+      : product.subCategoryName
+        ? product.subCategoryName
+        : product.therapeuticClass
+          ? product.therapeuticClass
+          : typeof product.category === 'string' &&
+              product.category &&
+              !product.category.match(/^[0-9a-fA-F]{24}$/)
+            ? product.category
+            : product.dosageForm
+              ? `${product.dosageForm} Formulation`
+              : 'Therapeutic Formulations';
+
+  const categorySlug =
+    typeof product.category === 'object' && product.category?.slug
+      ? product.category.slug
+      : typeof product.category === 'string' && !product.category.match(/^[0-9a-fA-F]{24}$/)
+        ? product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+        : product.subCategoryName
+          ? product.subCategoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+          : '';
+
+  return { categoryName, categorySlug };
+};
+
+/**
+ * Normalizes an image reference so gallery deduplication detects matching paths/URLs cleanly.
+ */
+const normalizeMediaCompareKey = (url?: string | null): string => {
+  if (!url || typeof url !== 'string') return '';
+  return url.trim().split('?')[0].split('#')[0].replace(/^https?:\/\/[^/]+/i, '').replace(/^\/+/, '').toLowerCase();
+};
+
+/**
+ * Returns up to 4 distinct extra packaging/gallery image URLs excluding featuredImage and duplicates.
+ */
+export const getDistinctGalleryUrls = (product?: Partial<IProduct> | null): string[] => {
+  if (!product || !Array.isArray(product.mediaGallery)) return [];
+  const featuredRaw =
+    typeof product.featuredImage === 'string'
+      ? product.featuredImage
+      : (product.featuredImage as { url?: string } | null)?.url || '';
+  const seen = new Set<string>();
+  if (featuredRaw) {
+    seen.add(normalizeMediaCompareKey(featuredRaw));
+  }
+
+  const distinct: string[] = [];
+  for (const item of product.mediaGallery) {
+    if (!item) continue;
+    const rawUrl = typeof item === 'string' ? item : item?.url;
+    if (typeof rawUrl !== 'string' || !rawUrl.trim()) continue;
+    const key = normalizeMediaCompareKey(rawUrl);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    distinct.push(rawUrl.trim());
+    if (distinct.length >= 4) break;
+  }
+  return distinct;
+};
+
 export const getProductPackDisplay = (
   packaging?: string | null,
   packSize?: { value?: number; unit?: string } | null
