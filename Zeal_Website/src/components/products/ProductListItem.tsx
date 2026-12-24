@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Pill, FileText, Send, CheckSquare, Square, ArrowRight } from "lucide-react";
 import type { IProduct } from "../../types";
-import { getMediaUrl } from "../../utils/mediaUtils";
+import { getOptimizedProductImageUrl } from "../../utils/mediaUtils";
 import {
   getProductPackDisplay,
   getProductStockDisplay,
@@ -45,7 +45,7 @@ export const ProductListItem: React.FC<ProductListItemProps> = ({
         >
           {hasValidImage ? (
             <img
-              src={getMediaUrl(product.featuredImage)}
+              src={getOptimizedProductImageUrl(product.featuredImage, "card")}
               alt={product.name}
               className="zp-pli-img"
               onError={() => setImageError(true)}

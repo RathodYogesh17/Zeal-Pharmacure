@@ -5,4 +5,3 @@ export * from './HomeWhyChooseUs';
 export * from './HomeCertifications';
 export * from './HomeTestimonialsSlider';
 export * from './HomeShowcaseCards';
-export * from './HomeStoryModal';

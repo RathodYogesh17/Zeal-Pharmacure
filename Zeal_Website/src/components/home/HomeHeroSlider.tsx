@@ -558,6 +558,9 @@ export const HomeHeroSlider: React.FC<HomeHeroSliderProps> = ({
                     key={slide.id}
                     src={slide.image}
                     alt={slide.imageAlt}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchPriority={idx === 0 ? 'high' : 'low'}
                     className={`zp-home-card-img ${currentSlide === idx ? 'is-active' : 'is-inactive'}`}
                   />
                 ))}

@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { Pill, ShieldCheck, Sparkles, ZoomIn, X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import type { IProduct } from '../../types';
-import { getMediaUrl } from '../../utils/mediaUtils';
+import { getOptimizedProductImageUrl } from '../../utils/mediaUtils';
 import './ProductDetailStyles.css';
 
 interface ProductDetailGalleryProps {
@@ -29,7 +29,7 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
   const galleryImages = useMemo(() => {
     const list: string[] = [];
     if (product.featuredImage) {
-      const url = getMediaUrl(product.featuredImage);
+      const url = getOptimizedProductImageUrl(product.featuredImage, 'detail');
       if (url && !list.includes(url) && !failedImages.includes(url)) {
         list.push(url);
       }
@@ -37,7 +37,7 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
     if (product.mediaGallery && product.mediaGallery.length > 0) {
       product.mediaGallery.forEach((item) => {
         const rawUrl = typeof item === 'object' && (item as any)?.url ? (item as any).url : String(item);
-        const url = getMediaUrl(rawUrl);
+        const url = getOptimizedProductImageUrl(rawUrl, 'detail');
         if (url && !list.includes(url) && !failedImages.includes(url)) {
           list.push(url);
         }
@@ -46,7 +46,10 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
     return list;
   }, [product, failedImages]);
 
-  const rawDisplay = getMediaUrl(activeImage || product.featuredImage || galleryImages[0] || '');
+  const rawDisplay = getOptimizedProductImageUrl(
+    activeImage || product.featuredImage || galleryImages[0] || '',
+    'detail'
+  );
   const currentDisplayImage = failedImages.includes(rawDisplay) ? (galleryImages[0] || '') : rawDisplay;
   const currentIndex = Math.max(0, galleryImages.findIndex((img) => img === currentDisplayImage));
 

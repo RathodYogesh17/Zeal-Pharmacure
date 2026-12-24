@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FileText, Send, CheckSquare, Square, ArrowRight } from 'lucide-react';
 import type { IProduct } from '../../types';
-import { getMediaUrl } from '../../utils/mediaUtils';
+import { getOptimizedProductImageUrl } from '../../utils/mediaUtils';
 import {
   getDosageFormDetails,
   getProductPackDisplay,
@@ -96,7 +96,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         >
           {hasValidImage ? (
             <img
-              src={getMediaUrl(product.featuredImage)}
+              src={getOptimizedProductImageUrl(product.featuredImage, 'card')}
               alt={product.name}
               onError={() => setImageError(true)}
               loading="lazy"

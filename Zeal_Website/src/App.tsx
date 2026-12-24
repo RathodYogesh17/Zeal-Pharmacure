@@ -1,15 +1,21 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
-import { SiteSettingsProvider } from './context/SiteSettingsContext';
+import { SiteSettingsProvider, useSiteSettings } from './context/SiteSettingsContext';
 import { AuthProvider } from './context/AuthContext';
 import { EnquiryAuthProvider } from './context/EnquiryAuthContext';
 import { TopBar } from './components/layout/TopBar';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { FranchiseEnquiryModal } from './components/modals/FranchiseEnquiryModal';
-import { FloatingWhatsAppWidget } from './components/layout/FloatingWhatsAppWidget';
 import { MobileAppBottomNav } from './components/layout/MobileAppBottomNav';
 import { PageLoader } from './components/common';
+
+// Heavy interactive modals/widgets loaded lazily so initial / bundle stays ultra-fast
+const FranchiseEnquiryModal = lazy(() =>
+  import('./components/modals/FranchiseEnquiryModal').then((m) => ({ default: m.FranchiseEnquiryModal }))
+);
+const FloatingWhatsAppWidget = lazy(() =>
+  import('./components/layout/FloatingWhatsAppWidget').then((m) => ({ default: m.FloatingWhatsAppWidget }))
+);
 
 // Home Page loads eagerly for instant FCP/LCP; secondary routes are code-split
 import { HomePage } from './pages/HomePage';
@@ -43,6 +49,16 @@ const AdminPortalRedirect: React.FC = () => {
 
 import './App.css';
 
+const LazyFranchiseModalHost: React.FC = () => {
+  const { isFranchiseModalOpen } = useSiteSettings();
+  if (!isFranchiseModalOpen) return null;
+  return (
+    <Suspense fallback={null}>
+      <FranchiseEnquiryModal />
+    </Suspense>
+  );
+};
+
 // Public Website Layout wrapper
 const PublicLayout: React.FC = () => {
   return (
@@ -56,8 +72,10 @@ const PublicLayout: React.FC = () => {
       </div>
       <Footer />
       <MobileAppBottomNav />
-      <FranchiseEnquiryModal />
-      <FloatingWhatsAppWidget />
+      <LazyFranchiseModalHost />
+      <Suspense fallback={null}>
+        <FloatingWhatsAppWidget />
+      </Suspense>
     </div>
   );
 };

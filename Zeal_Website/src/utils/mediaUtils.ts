@@ -95,3 +95,23 @@ export const getMediaUrl = (
   return `${apiBase}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
 };
 
+/**
+ * Serves crisp Retina-ready Cloudinary images using highest lossless-tier visual quality (`q_auto:best`)
+ * and automatic AVIF/WebP delivery (`f_auto`) sized cleanly via `c_limit` without upscaling.
+ */
+export const getOptimizedProductImageUrl = (
+  url?: string | null,
+  preset: 'card' | 'detail' | 'original' = 'card',
+  fallback = ''
+): string => {
+  if (preset === 'original') {
+    return getMediaUrl(url, fallback);
+  }
+  return getMediaUrl(url, fallback, {
+    format: 'auto',
+    quality: 'auto:best',
+    width: preset === 'card' ? 600 : 1200,
+    crop: 'c_limit',
+  });
+};
+

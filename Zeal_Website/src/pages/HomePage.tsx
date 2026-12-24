@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePageSeo, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../utils/seoUtils';
 import { readTimedCache, writeTimedCache } from '../utils/pharmaUtils';
@@ -6,7 +6,6 @@ import { useSiteSettings } from '../context/SiteSettingsContext';
 import { productService } from '../api/productService';
 import { categoryService } from '../api/categoryService';
 import type { IProduct, ICategory } from '../types';
-import { SingleProductEnquiryModal } from '../components/modals/SingleProductEnquiryModal';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
 import { FaqAccordion, StatsBar } from '../components/common';
 import {
@@ -17,8 +16,14 @@ import {
   HomeCertifications,
   HomeTestimonialsSlider,
   HomeShowcaseCards,
-  HomeStoryModal,
 } from '../components/home';
+
+const SingleProductEnquiryModal = lazy(() =>
+  import('../components/modals/SingleProductEnquiryModal').then((m) => ({ default: m.SingleProductEnquiryModal }))
+);
+const HomeStoryModal = lazy(() =>
+  import('../components/home/HomeStoryModal').then((m) => ({ default: m.HomeStoryModal }))
+);
 
 const DEFAULT_HERO_IMAGES = [
   '/banners/banner_franchise_meeting.jpg',
@@ -192,17 +197,25 @@ export const HomePage: React.FC = () => {
       {/* 10. Pre-Footer Monopoly Call-to-Action */}
       <PreFooterBanner />
 
-      {/* Modals */}
-      <SingleProductEnquiryModal
-        product={enquiryProduct}
-        onClose={() => setEnquiryProduct(null)}
-      />
+      {/* Lazy Modals (loaded only when user opens them) */}
+      {enquiryProduct && (
+        <Suspense fallback={null}>
+          <SingleProductEnquiryModal
+            product={enquiryProduct}
+            onClose={() => setEnquiryProduct(null)}
+          />
+        </Suspense>
+      )}
 
-      <HomeStoryModal
-        isOpen={showStoryModal}
-        onClose={() => setShowStoryModal(false)}
-        onOpenFranchiseModal={openFranchiseModal}
-      />
+      {showStoryModal && (
+        <Suspense fallback={null}>
+          <HomeStoryModal
+            isOpen={showStoryModal}
+            onClose={() => setShowStoryModal(false)}
+            onOpenFranchiseModal={openFranchiseModal}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };
