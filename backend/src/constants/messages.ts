@@ -87,7 +87,7 @@ const MESSAGES = {
   INVALID_ENQUIRY_ID: "Invalid enquiry ID",
 
   // Review & Ratings
-  REVIEW_SUBMITTED: "Review submitted successfully and sent for admin verification",
+  REVIEW_SUBMITTED: "Review published successfully under your verified account.",
   REVIEW_APPROVED: "Review approved successfully",
   REVIEW_REJECTED: "Review rejected successfully",
   REVIEW_DELETED: "Review deleted successfully",
@@ -133,4 +133,4 @@ const MESSAGES = {
   SERVER_ERROR: "Internal server error",
 } as const;
 
-export default MESSAGES;
+export default MESSAGES;

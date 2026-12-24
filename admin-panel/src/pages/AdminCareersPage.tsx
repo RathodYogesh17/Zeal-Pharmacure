@@ -1264,6 +1264,11 @@ export const AdminCareersPage: React.FC = () => {
                         <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A' }}>
                           {rev.reviewerName}
                         </h3>
+                        {(rev.reviewerEmail || rev.createdBy?.email) && (
+                          <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>
+                            Email: {rev.reviewerEmail || rev.createdBy?.email}
+                          </div>
+                        )}
                         {rev.product?.name && (
                           <div style={{ fontSize: '12.5px', color: '#6828DC', fontWeight: 600 }}>
                             Product: {rev.product.name}

@@ -75,6 +75,38 @@ export interface IProductsResponse {
   totalPages: number;
 }
 
+export interface IProductReview {
+  _id: string;
+  product: string;
+  reviewerName: string;
+  reviewerRole: string;
+  reviewerDesignation?: string;
+  rating: number;
+  title?: string;
+  comment: string;
+  city?: string;
+  state?: string;
+  isVerified: boolean;
+  isApproved: boolean;
+  isFeatured?: boolean;
+  adminReply?: string;
+  adminReplyAt?: string | null;
+  source?: string;
+  createdBy?: string | null;
+  createdAt?: string;
+}
+
+export interface IProductReviewsResponse {
+  reviews: IProductReview[];
+  total: number;
+  averageRating: number;
+  totalReviews: number;
+  distribution: Record<1 | 2 | 3 | 4 | 5, number>;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
 // Career Types
 export interface IJobOpening {
   _id: string;

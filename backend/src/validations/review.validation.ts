@@ -3,18 +3,31 @@ import Joi from "joi";
 const createReviewSchema = Joi.object({
   reviewerName: Joi.string().trim().min(2).max(100).optional(),
   name: Joi.string().trim().min(2).max(100).optional(),
+  doctorName: Joi.string().trim().min(2).max(100).optional(),
   reviewerRole: Joi.string().trim().max(100).allow(null, "").optional(),
   reviewerDesignation: Joi.string().trim().max(100).allow(null, "").optional(),
   doctorSpeciality: Joi.string().trim().max(100).allow(null, "").optional(),
+  qualification: Joi.string().trim().max(100).allow(null, "").optional(),
   hospitalClinicName: Joi.string().trim().max(150).allow(null, "").optional(),
+  clinicName: Joi.string().trim().max(150).allow(null, "").optional(),
   rating: Joi.number().integer().min(1).max(5).required().messages({
     "number.base": "Rating must be a number between 1 and 5",
     "number.min": "Rating must be at least 1 star",
     "number.max": "Rating cannot exceed 5 stars",
   }),
   title: Joi.string().trim().max(150).allow(null, "").optional(),
-  comment: Joi.string().trim().min(5).max(1500).optional(),
-  review: Joi.string().trim().min(5).max(1500).optional(),
+  comment: Joi.string().trim().min(5).max(1500).optional().messages({
+    "string.min": "Please write at least 5 characters in your review",
+    "string.max": "Review cannot exceed 1500 characters",
+  }),
+  review: Joi.string().trim().min(5).max(1500).optional().messages({
+    "string.min": "Please write at least 5 characters in your review",
+    "string.max": "Review cannot exceed 1500 characters",
+  }),
+  reviewText: Joi.string().trim().min(5).max(1500).optional().messages({
+    "string.min": "Please write at least 5 characters in your review",
+    "string.max": "Review cannot exceed 1500 characters",
+  }),
   city: Joi.string().trim().max(100).allow(null, "").optional(),
   state: Joi.string().trim().max(100).allow(null, "").optional(),
   phone: Joi.string().trim().max(20).allow(null, "").optional(),
@@ -22,8 +35,10 @@ const createReviewSchema = Joi.object({
   source: Joi.string().trim().max(50).default("WEBSITE").optional(),
   productId: Joi.string().hex().length(24).optional(),
 })
-  .or("reviewerName", "name")
-  .or("comment", "review")
+  .or("comment", "review", "reviewText")
+  .messages({
+    "object.missing": "Please write your review feedback before submitting",
+  })
   .options({
     abortEarly: false,
     stripUnknown: true,

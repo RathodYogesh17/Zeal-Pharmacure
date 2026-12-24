@@ -11,6 +11,7 @@ import {
   ProductDetailGallery,
   ProductDetailInfo,
   ProductDetailTabs,
+  ProductDetailReviews,
   ProductDetailFaq,
   ProductDetailSidebar,
   ProductDetailLeadForm,
@@ -64,18 +65,6 @@ export const ProductDetailPage: React.FC = () => {
     });
   }, [bulkProducts, bulkQuantities, initialBulk.units]);
 
-  // Reviews state
-  const [reviewForm, setReviewForm] = useState({
-    doctorName: user?.name || '',
-    clinicName: '',
-    qualification: 'MBBS / MD / B.Pharm',
-    rating: 5,
-    reviewText: '',
-  });
-  const [submittingReview, setSubmittingReview] = useState(false);
-  const [reviewSuccess, setReviewSuccess] = useState('');
-  const [reviewError, setReviewError] = useState('');
-
   // Quick Inline Stockist Lead Form
   const [leadForm, setLeadForm] = useState({
     fullName: user?.name || '',
@@ -101,10 +90,6 @@ export const ProductDetailPage: React.FC = () => {
         fullName: prev.fullName || user.name || '',
         phone: prev.phone || user.phone || '',
         email: prev.email || user.email || '',
-      }));
-      setReviewForm((prev) => ({
-        ...prev,
-        doctorName: prev.doctorName || user.name || '',
       }));
     }
   }, [user]);
@@ -317,39 +302,6 @@ export const ProductDetailPage: React.FC = () => {
     }
   };
 
-  const handleReviewSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!product || !reviewForm.doctorName.trim() || !reviewForm.reviewText.trim()) return;
-
-    setSubmittingReview(true);
-    setReviewSuccess('');
-    setReviewError('');
-
-    try {
-      await productService.submitReview(product.slug || product._id, {
-        doctorName: reviewForm.doctorName.trim(),
-        clinicName: reviewForm.clinicName.trim() || undefined,
-        qualification: reviewForm.qualification.trim() || undefined,
-        rating: reviewForm.rating,
-        reviewText: reviewForm.reviewText.trim(),
-      });
-
-      setReviewSuccess('Thank you! Your clinical review has been submitted for moderation and will appear once approved by the QA team.');
-      setReviewForm({
-        doctorName: '',
-        clinicName: '',
-        qualification: 'MBBS / MD / B.Pharm',
-        rating: 5,
-        reviewText: '',
-      });
-      setTimeout(() => setReviewSuccess(''), 5000);
-    } catch (err: any) {
-      setReviewError(err?.message || 'Failed to submit review. Please try again.');
-    } finally {
-      setSubmittingReview(false);
-    }
-  };
-
   if (loading) {
     return (
       <PageLoader
@@ -487,12 +439,6 @@ export const ProductDetailPage: React.FC = () => {
               categoryName={categoryName}
               activeTab={activeTab}
               setActiveTab={setActiveTab}
-              reviewForm={reviewForm}
-              setReviewForm={setReviewForm}
-              submittingReview={submittingReview}
-              reviewSuccess={reviewSuccess}
-              reviewError={reviewError}
-              handleReviewSubmit={handleReviewSubmit}
             />
 
             {/* Shifted below review/tabs parent box: B2B Stockist Monopoly Inquiry Form */}
@@ -517,6 +463,14 @@ export const ProductDetailPage: React.FC = () => {
             />
           </div>
         </div>
+
+        {/* 3.5 DEDICATED VERIFIED REVIEWS & RATING SECTION (Visible on Mobile & PC) */}
+        <ProductDetailReviews
+          product={product}
+          onRatingUpdated={(avg, total) =>
+            setProduct((prev) => (prev ? { ...prev, averageRating: avg, totalReviews: total } : prev))
+          }
+        />
 
         {/* 4. FULL WIDTH SECTION 1: Stockist Partnership Promo Banner */}
         <div style={{ width: '100%', marginBottom: 'clamp(20px, 4vw, 40px)' }}>

@@ -56,9 +56,10 @@ productRouter.get("/", validateQuery(productQuerySchema), asyncHandler(getPublic
 productRouter.get("/filters", asyncHandler(getProductFilters));
 productRouter.get("/related/:slugOrId", asyncHandler(getRelatedProducts));
 
-// Public Reviews
+// Authenticated Reviews (Real logged-in email required to post; public GET for viewing)
 productRouter.post(
   "/:productId/reviews",
+  authMiddleware,
   validate(createReviewSchema),
   asyncHandler(createReview)
 );

@@ -198,17 +198,38 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           flexWrap: 'wrap',
         }}
       >
-        <RatingStars
-          rating={product.averageRating}
-          totalReviews={product.totalReviews}
-          fallbackText="Quality-Focused Formulation"
-          size={14}
-        />
-        {product.totalReviews && product.totalReviews > 0 ? (
-          <span style={{ fontSize: '12px', color: '#64748B' }}>
-            ({product.totalReviews} Verified Doctor Reviews)
-          </span>
-        ) : (
+        <button
+          type="button"
+          onClick={() => document.getElementById('product-reviews-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            cursor: 'pointer',
+            flexWrap: 'wrap',
+          }}
+          title="Read or write verified product reviews"
+        >
+          <RatingStars
+            rating={product.averageRating}
+            totalReviews={product.totalReviews}
+            fallbackText="Quality-Focused Formulation"
+            size={14}
+          />
+          {product.totalReviews && product.totalReviews > 0 ? (
+            <span style={{ fontSize: '12px', color: '#64748B' }}>
+              ({product.totalReviews} Verified Reviews)
+            </span>
+          ) : (
+            <span style={{ fontSize: '12px', color: '#7C3AED', fontWeight: 700 }}>
+              • Write a Review
+            </span>
+          )}
+        </button>
+        {!product.totalReviews && (
           <span style={{ fontSize: '12px', color: '#64748B' }}>
             Pack Size: {packDisplay}
           </span>

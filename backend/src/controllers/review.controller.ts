@@ -19,16 +19,28 @@ const createReview = async (req: Request, res: Response): Promise<void> => {
   const body: any = req.body;
   const user = (req as any).user as IAuthenticatedUser | undefined;
   const normalizedBody: ICreateReviewRequest = {
-    reviewerName: (body.reviewerName || body.name || "").trim(),
-    reviewerRole: (body.reviewerRole || body.doctorSpeciality || "").trim(),
+    reviewerName: (
+      body.reviewerName ||
+      body.name ||
+      body.doctorName ||
+      user?.name ||
+      ""
+    ).trim(),
+    reviewerRole: (
+      body.reviewerRole ||
+      body.doctorSpeciality ||
+      body.qualification ||
+      ""
+    ).trim(),
     reviewerDesignation: (
       body.reviewerDesignation ||
       body.hospitalClinicName ||
+      body.clinicName ||
       ""
     ).trim(),
     rating: Number(body.rating),
     title: (body.title || "").trim(),
-    comment: (body.comment || body.review || "").trim(),
+    comment: (body.comment || body.review || body.reviewText || "").trim(),
     city: (body.city || "").trim(),
     state: (body.state || "").trim(),
     source: (body.source || "WEBSITE").trim(),

@@ -38,6 +38,7 @@ interface IUser extends IBaseDocument {
 
 interface IAuthenticatedUser {
   _id: mongoose.Types.ObjectId | string;
+  name?: string | undefined;
   role: UserRole;
   email: string;
   permissions: string[];

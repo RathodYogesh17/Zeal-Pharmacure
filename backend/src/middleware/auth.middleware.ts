@@ -34,6 +34,7 @@ const authMiddleware = async (
     });
     req.user = {
       _id: String(user._id),
+      name: user.name,
       email: user.email,
       role: roleName,
       permissions: [...effectivePermissions],

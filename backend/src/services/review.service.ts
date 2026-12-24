@@ -11,9 +11,30 @@ import type {
 } from "../types/review.types";
 import type { IAuthenticatedUser } from "../types/user.types";
 
-const recalculateProductRating = async (
+const resolveProductByIdOrSlug = async (productIdOrSlug: string) => {
+  const key = String(productIdOrSlug || "").trim();
+  if (!key) {
+    throw new AppError(MESSAGES.INVALID_PRODUCT_ID, HTTP_STATUS.BAD_REQUEST);
+  }
+
+  const product = mongoose.Types.ObjectId.isValid(key)
+    ? await Product.findOne({ _id: key, isDeleted: false }).select("_id name slug")
+    : await Product.findOne({ slug: key.toLowerCase(), isDeleted: false }).select("_id name slug");
+
+  if (!product) {
+    throw new AppError(MESSAGES.PRODUCT_NOT_FOUND, HTTP_STATUS.NOT_FOUND);
+  }
+
+  return product;
+};
+
+const getProductRatingStats = async (
   productId: string | mongoose.Types.ObjectId
-): Promise<void> => {
+): Promise<{
+  averageRating: number;
+  totalReviews: number;
+  distribution: Record<1 | 2 | 3 | 4 | 5, number>;
+}> => {
   const prodId = new mongoose.Types.ObjectId(String(productId));
 
   const stats = await Review.aggregate([
@@ -26,21 +47,48 @@ const recalculateProductRating = async (
     },
     {
       $group: {
-        _id: "$product",
-        avgRating: { $avg: "$rating" },
+        _id: "$rating",
         count: { $sum: 1 },
       },
     },
   ]);
 
+  const distribution: Record<1 | 2 | 3 | 4 | 5, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  let totalReviews = 0;
+  let weightedSum = 0;
+
+  for (const row of stats) {
+    const ratingVal = Number(row._id) as 1 | 2 | 3 | 4 | 5;
+    const countVal = Number(row.count || 0);
+    if (ratingVal >= 1 && ratingVal <= 5) {
+      distribution[ratingVal] = countVal;
+      totalReviews += countVal;
+      weightedSum += ratingVal * countVal;
+    }
+  }
+
   const averageRating =
-    stats.length > 0 ? Math.round(stats[0].avgRating * 10) / 10 : 0;
-  const totalReviews = stats.length > 0 ? stats[0].count : 0;
+    totalReviews > 0 ? Math.round((weightedSum / totalReviews) * 10) / 10 : 0;
+
+  return { averageRating, totalReviews, distribution };
+};
+
+const recalculateProductRating = async (
+  productId: string | mongoose.Types.ObjectId
+): Promise<{
+  averageRating: number;
+  totalReviews: number;
+  distribution: Record<1 | 2 | 3 | 4 | 5, number>;
+}> => {
+  const prodId = new mongoose.Types.ObjectId(String(productId));
+  const summary = await getProductRatingStats(prodId);
 
   await Product.findByIdAndUpdate(prodId, {
-    averageRating,
-    totalReviews,
+    averageRating: summary.averageRating,
+    totalReviews: summary.totalReviews,
   });
+
+  return summary;
 };
 
 const createReview = async (
@@ -48,43 +96,71 @@ const createReview = async (
   body: ICreateReviewRequest,
   user?: IAuthenticatedUser
 ) => {
-  if (!mongoose.Types.ObjectId.isValid(productId)) {
-    throw new AppError(MESSAGES.INVALID_PRODUCT_ID, HTTP_STATUS.BAD_REQUEST);
+  if (!user?._id || !user?.email) {
+    throw new AppError(
+      "Please sign in with your registered email account to submit a review.",
+      HTTP_STATUS.UNAUTHORIZED
+    );
   }
 
-  const product = await Product.findOne({ _id: productId, isDeleted: false });
-  if (!product) {
-    throw new AppError(MESSAGES.PRODUCT_NOT_FOUND, HTTP_STATUS.NOT_FOUND);
+  const product = await resolveProductByIdOrSlug(productId);
+  const verifiedEmail = user.email.trim().toLowerCase();
+  const userObjId = new mongoose.Types.ObjectId(String(user._id));
+
+  const existingReview = await Review.findOne({
+    product: product._id,
+    isDeleted: false,
+    $or: [{ createdBy: userObjId }, { reviewerEmail: verifiedEmail }],
+  }).select("_id");
+
+  if (existingReview) {
+    throw new AppError(
+      "You have already submitted a review for this product.",
+      HTTP_STATUS.CONFLICT
+    );
   }
+
+  const fallbackName = user.name?.trim() || verifiedEmail.split("@")[0] || "Verified User";
+  const resolvedName = body.reviewerName.trim() || fallbackName;
 
   const review = await Review.create({
-    product: new mongoose.Types.ObjectId(productId),
-    reviewerName: body.reviewerName.trim(),
-    reviewerRole: body.reviewerRole?.trim() || "",
+    product: product._id,
+    reviewerName: resolvedName,
+    reviewerEmail: verifiedEmail,
+    reviewerRole: body.reviewerRole?.trim() || "Verified Buyer",
     reviewerDesignation: body.reviewerDesignation?.trim() || "",
     rating: Number(body.rating),
     title: body.title?.trim() || "",
     comment: body.comment.trim(),
     city: body.city?.trim() || "",
     state: body.state?.trim() || "",
-    isVerified: false,
-    isApproved: false, // Requires admin moderation
+    isVerified: true,
+    verifiedAt: new Date(),
+    isApproved: true,
+    approvedAt: new Date(),
     isFeatured: false,
     adminReply: "",
     source: body.source?.trim() || "WEBSITE",
-    createdBy: user?._id ? new mongoose.Types.ObjectId(String(user._id)) : null,
+    createdBy: userObjId,
   });
 
-  return review;
+  const stats = await recalculateProductRating(product._id);
+  const reviewObj = review.toObject();
+  const { reviewerEmail: _hiddenEmail, ...publicReview } = reviewObj;
+
+  return {
+    review: publicReview,
+    averageRating: stats.averageRating,
+    totalReviews: stats.totalReviews,
+    distribution: stats.distribution,
+  };
 };
 
 const getProductReviews = async (
   productId: string,
   query: IReviewQuery = {}
 ) => {
-  if (!mongoose.Types.ObjectId.isValid(productId)) {
-    throw new AppError(MESSAGES.INVALID_PRODUCT_ID, HTTP_STATUS.BAD_REQUEST);
-  }
+  const product = await resolveProductByIdOrSlug(productId);
 
   const { page, limit, skip } = buildPagination(
     Number(query.page ?? 1),
@@ -92,7 +168,7 @@ const getProductReviews = async (
   );
 
   const filter: Record<string, unknown> = {
-    product: new mongoose.Types.ObjectId(productId),
+    product: product._id,
     isApproved: true,
     isDeleted: false,
   };
@@ -101,18 +177,29 @@ const getProductReviews = async (
     filter.rating = Number(query.rating);
   }
 
-  const [reviews, total] = await Promise.all([
+  const [reviews, total, stats] = await Promise.all([
     Review.find(filter)
+      .select("-reviewerEmail")
       .populate("adminReplyBy", "name role")
       .sort({ isFeatured: -1, rating: -1, createdAt: -1 })
       .skip(skip)
       .limit(limit)
       .lean(),
     Review.countDocuments(filter),
+    getProductRatingStats(product._id),
   ]);
 
   const totalPages = Math.ceil(total / limit);
-  return { reviews, total, page, limit, totalPages };
+  return {
+    reviews,
+    total,
+    averageRating: stats.averageRating,
+    totalReviews: stats.totalReviews,
+    distribution: stats.distribution,
+    page,
+    limit,
+    totalPages,
+  };
 };
 
 const getAllReviewsAdmin = async (query: IReviewQuery = {}) => {
@@ -151,6 +238,7 @@ const getAllReviewsAdmin = async (query: IReviewQuery = {}) => {
     const searchRegex = { $regex: query.search.trim(), $options: "i" };
     filter.$or = [
       { reviewerName: searchRegex },
+      { reviewerEmail: searchRegex },
       { reviewerRole: searchRegex },
       { reviewerDesignation: searchRegex },
       { comment: searchRegex },

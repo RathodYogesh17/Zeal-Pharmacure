@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   FileText,
   Package,
   Star,
   ShieldCheck,
-  Send,
+  MessageSquare,
   Pill,
   Check,
   AlertTriangle,
@@ -14,6 +14,7 @@ import {
   Sparkles,
   Download,
   Building2,
+  ArrowDown,
 } from 'lucide-react';
 import type { IProduct } from '../../types';
 import {
@@ -28,24 +29,6 @@ interface ProductDetailTabsProps {
   categoryName: string;
   activeTab: 'clinical' | 'commercial' | 'reviews';
   setActiveTab: (tab: 'clinical' | 'commercial' | 'reviews') => void;
-  reviewForm: {
-    doctorName: string;
-    clinicName: string;
-    qualification: string;
-    rating: number;
-    reviewText: string;
-  };
-  setReviewForm: React.Dispatch<React.SetStateAction<{
-    doctorName: string;
-    clinicName: string;
-    qualification: string;
-    rating: number;
-    reviewText: string;
-  }>>;
-  submittingReview: boolean;
-  reviewSuccess: string;
-  reviewError: string;
-  handleReviewSubmit: (e: React.FormEvent) => void;
 }
 
 export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
@@ -53,14 +36,7 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
   categoryName,
   activeTab,
   setActiveTab,
-  reviewForm,
-  setReviewForm,
-  submittingReview,
-  reviewSuccess,
-  reviewError,
-  handleReviewSubmit,
 }) => {
-  const [hoverRating, setHoverRating] = useState<number | null>(null);
   const packDisplay = getProductPackDisplay(product.packaging, product.packSize);
   const dossierAvailable = hasProductDossier(product);
 
@@ -612,158 +588,51 @@ export const ProductDetailTabs: React.FC<ProductDetailTabsProps> = ({
               </div>
             </div>
 
-            {/* INTERACTIVE REVIEW FORM */}
-            <form
-              onSubmit={handleReviewSubmit}
+            {/* Direct Jump Banner to Dedicated Product Reviews Section */}
+            <div
               style={{
                 background: '#F8FAFC',
                 borderRadius: '18px',
                 border: '1.5px solid #E2E8F0',
-                padding: '24px',
+                padding: '20px 22px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '14px',
+                flexWrap: 'wrap',
               }}
             >
-              <h4 style={{ fontSize: '16px', fontWeight: 800, color: '#0F172A', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Send size={16} color="var(--zp-primary)" />
-                <span>Submit Clinical Feedback or Stockist Review</span>
-              </h4>
-
-              {reviewSuccess && (
-                <div style={{ background: '#ECFDF5', color: '#059669', padding: '10px 14px', borderRadius: '8px', marginBottom: '14px', fontSize: '13px', fontWeight: 600 }}>
-                  {reviewSuccess}
-                </div>
-              )}
-
-              {reviewError && (
-                <div style={{ background: '#FEF2F2', color: '#DC2626', padding: '10px 14px', borderRadius: '8px', marginBottom: '14px', fontSize: '13px', fontWeight: 600 }}>
-                  {reviewError}
-                </div>
-              )}
-
-              {/* 5 Yellow Stars Interactive Selector */}
-              <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
-                  Select Clinical Rating:
-                </label>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  {[1, 2, 3, 4, 5].map((starVal) => {
-                    const isFilled = (hoverRating !== null ? hoverRating : reviewForm.rating) >= starVal;
-                    return (
-                      <button
-                        key={starVal}
-                        type="button"
-                        onClick={() => setReviewForm((prev) => ({ ...prev, rating: starVal }))}
-                        onMouseEnter={() => setHoverRating(starVal)}
-                        onMouseLeave={() => setHoverRating(null)}
-                        style={{
-                          background: 'none',
-                          border: 'none',
-                          cursor: 'pointer',
-                          padding: '2px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'transform 0.15s ease',
-                          transform: hoverRating === starVal ? 'scale(1.2)' : 'scale(1)',
-                        }}
-                      >
-                        <Star
-                          size={24}
-                          fill={isFilled ? '#F59E0B' : 'none'}
-                          color={isFilled ? '#F59E0B' : '#CBD5E1'}
-                          strokeWidth={2}
-                        />
-                      </button>
-                    );
-                  })}
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#D97706', marginLeft: '6px' }}>
-                    {hoverRating !== null ? hoverRating : reviewForm.rating} / 5 Stars
-                  </span>
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px', marginBottom: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={reviewForm.doctorName}
-                    onChange={(e) => setReviewForm({ ...reviewForm, doctorName: e.target.value })}
-                    placeholder="Enter Your Full Name"
-                    style={{
-                      width: '100%',
-                      padding: '9px 12px',
-                      borderRadius: '8px',
-                      border: '1px solid #CBD5E1',
-                      fontSize: '13px',
-                      boxSizing: 'border-box',
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
-                    Clinic / Hospital / Agency
-                  </label>
-                  <input
-                    type="text"
-                    value={reviewForm.clinicName}
-                    onChange={(e) => setReviewForm({ ...reviewForm, clinicName: e.target.value })}
-                    placeholder="Enter Clinic, Hospital or Agency Name"
-                    style={{
-                      width: '100%',
-                      padding: '9px 12px',
-                      borderRadius: '8px',
-                      border: '1px solid #CBD5E1',
-                      fontSize: '13px',
-                      boxSizing: 'border-box',
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
-                  Clinical Feedback &amp; Prescription Experience *
-                </label>
-                <textarea
-                  required
-                  rows={3}
-                  value={reviewForm.reviewText}
-                  onChange={(e) => setReviewForm({ ...reviewForm, reviewText: e.target.value })}
-                  placeholder="Share clinical efficacy, patient tolerance, or distribution feedback..."
-                  style={{
-                    width: '100%',
-                    padding: '9px 12px',
-                    borderRadius: '8px',
-                    border: '1px solid #CBD5E1',
-                    fontSize: '13px',
-                    boxSizing: 'border-box',
-                    resize: 'none',
-                  }}
-                />
+              <div style={{ minWidth: 0, flex: '1 1 240px' }}>
+                <h4 style={{ fontSize: '15.5px', fontWeight: 800, color: '#0F172A', margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <MessageSquare size={16} color="var(--zp-primary)" />
+                  <span>Clinical Feedback &amp; Verified Product Reviews</span>
+                </h4>
+                <p style={{ margin: 0, fontSize: '13px', color: '#64748B', lineHeight: 1.5 }}>
+                  Read verified reviews from signed-in doctors and stockists or share your own clinical experience below.
+                </p>
               </div>
 
               <button
-                type="submit"
-                disabled={submittingReview}
+                type="button"
+                onClick={() => {
+                  document.getElementById('product-reviews-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
                 className="btn btn-primary"
                 style={{
-                  padding: '10px 20px',
-                  borderRadius: '8px',
+                  padding: '10px 18px',
+                  borderRadius: '10px',
                   fontSize: '13px',
                   fontWeight: 700,
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
+                  whiteSpace: 'nowrap',
                 }}
               >
-                <Send size={14} />
-                <span>{submittingReview ? 'Submitting...' : 'Submit Doctor Review'}</span>
+                <span>View &amp; Write Reviews</span>
+                <ArrowDown size={14} />
               </button>
-            </form>
+            </div>
           </div>
         )}
       </div>

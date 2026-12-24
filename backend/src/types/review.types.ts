@@ -6,6 +6,7 @@ export interface IReview {
   _id: Types.ObjectId | string;
   product: Types.ObjectId | string;
   reviewerName: string;
+  reviewerEmail?: string;
   reviewerRole: string;
   reviewerDesignation?: string;
   rating: number;
@@ -35,6 +36,7 @@ export interface IReview {
 export interface ICreateReviewRequest {
   productId?: string;
   reviewerName: string;
+  reviewerEmail?: string;
   reviewerRole?: string;
   reviewerDesignation?: string;
   rating: number;

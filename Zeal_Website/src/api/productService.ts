@@ -1,5 +1,5 @@
 import { request, API_BASE } from './apiClient';
-import type { IProduct, IProductsResponse, ICategory } from '../types';
+import type { IProduct, IProductsResponse, ICategory, IProductReviewsResponse, IProductReview } from '../types';
 
 export interface IProductFilterParams {
   category?: string;
@@ -236,10 +236,61 @@ export const productService = {
     window.URL.revokeObjectURL(downloadUrl);
   },
 
-  async submitReview(slugOrId: string, payload: { doctorName: string; clinicName?: string; qualification?: string; rating: number; reviewText: string }): Promise<any> {
-    const res = await request(`/products/${slugOrId}/reviews`, {
+  async getProductReviews(
+    slugOrId: string,
+    params: { page?: number; limit?: number; rating?: number } = {}
+  ): Promise<IProductReviewsResponse> {
+    const query = new URLSearchParams();
+    if (params.page) query.append('page', String(params.page));
+    if (params.limit) query.append('limit', String(params.limit));
+    if (params.rating) query.append('rating', String(params.rating));
+    const qs = query.toString();
+    const res = await request<IProductReviewsResponse>(`/products/${slugOrId}/reviews${qs ? `?${qs}` : ''}`);
+    return (
+      res.data || {
+        reviews: [],
+        total: 0,
+        averageRating: 0,
+        totalReviews: 0,
+        distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
+        page: 1,
+        limit: params.limit || 6,
+        totalPages: 0,
+      }
+    );
+  },
+
+  async submitReview(
+    slugOrId: string,
+    payload: {
+      reviewerName: string;
+      reviewerRole?: string;
+      reviewerDesignation?: string;
+      rating: number;
+      title?: string;
+      comment: string;
+      city?: string;
+      state?: string;
+    }
+  ): Promise<{
+    review: IProductReview;
+    averageRating: number;
+    totalReviews: number;
+    distribution: Record<1 | 2 | 3 | 4 | 5, number>;
+  }> {
+    const res = await request<any>(`/products/${slugOrId}/reviews`, {
       method: 'POST',
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        reviewerName: payload.reviewerName,
+        reviewerRole: payload.reviewerRole,
+        reviewerDesignation: payload.reviewerDesignation,
+        rating: payload.rating,
+        title: payload.title,
+        comment: payload.comment,
+        city: payload.city,
+        state: payload.state,
+        source: 'WEBSITE',
+      }),
     });
     return res.data;
   },

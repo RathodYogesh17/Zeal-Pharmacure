@@ -14,6 +14,7 @@ const reviewSchema = new Schema(
     // ==========================================
 
     reviewerName: { type: String, required: true, trim: true, index: true,},
+    reviewerEmail: { type: String, default: "", trim: true, lowercase: true, index: true,},
     reviewerRole: { type: String, default: "", trim: true, },
     reviewerDesignation: { type: String, default: "", trim: true,}, 
 

@@ -4,6 +4,7 @@ import type { UserRole } from "./user.types";
 export interface IAuthenticatedRequest extends Request {
 	user?: {
 		_id: string;
+		name?: string | undefined;
 		email: string;
 		role: UserRole;
 		permissions: string[];
