@@ -1,6 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { API_BASE, STATIC_ROUTES, escapeHtml, fetchJson, SITE_ORIGIN } from './_seoData.js';
+import {
+  API_BASE,
+  STATIC_ROUTES,
+  escapeHtml,
+  extractProductImageRaw,
+  fetchJson,
+  normalizeImageUrl,
+  SITE_ORIGIN,
+} from './_seoData.js';
 
 function loadFallbackProductLocs() {
   try {
@@ -55,11 +63,19 @@ export default async function handler(_req, res) {
     seenUrls.add(loc);
     const rawDate = prod.updatedAt || prod.createdAt;
     const lastmod = rawDate ? new Date(rawDate).toISOString().split('T')[0] : today;
+    const rawImg = extractProductImageRaw(prod);
+    const imgLoc = rawImg ? normalizeImageUrl(rawImg, false) : '';
+    const imageTag = imgLoc
+      ? `\n    <image:image>\n      <image:loc>${escapeHtml(imgLoc)}</image:loc>\n      <image:title>${escapeHtml(
+          `${prod.name || 'Pharmaceutical Formulation'} - Zeal Pharmacure`
+        )}</image:title>\n    </image:image>`
+      : '';
+
     productEntries.push(`  <url>
     <loc>${escapeHtml(loc)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.85</priority>${imageTag}
   </url>`);
   }
 
@@ -78,7 +94,8 @@ export default async function handler(_req, res) {
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${[...staticEntries, ...productEntries].join('\n')}
 </urlset>`;
 

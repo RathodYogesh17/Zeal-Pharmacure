@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { usePageSeo, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../utils/seoUtils';
+import { buildProductListSchema, usePageSeo, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../utils/seoUtils';
 import { readTimedCache, writeTimedCache } from '../utils/pharmaUtils';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { productService } from '../api/productService';
@@ -77,10 +77,16 @@ export const HomePage: React.FC = () => {
   const [realProducts, setRealProducts] = useState<IProduct[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
 
+  const homeStructuredData = useMemo(
+    () => buildProductListSchema(realProducts, 'Featured Pharmaceutical Formulations — Zeal Pharmacure', '/'),
+    [realProducts]
+  );
+
   usePageSeo({
     title: DEFAULT_SEO_TITLE,
     description: DEFAULT_SEO_DESCRIPTION,
     canonicalPath: '/',
+    structuredData: homeStructuredData,
   });
 
   // Combine CMS banners with default slides

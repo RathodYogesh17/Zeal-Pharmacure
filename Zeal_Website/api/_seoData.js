@@ -107,6 +107,21 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+export function extractProductImageRaw(product) {
+  const rawGallery =
+    Array.isArray(product?.mediaGallery) && product.mediaGallery[0]
+      ? typeof product.mediaGallery[0] === 'string'
+        ? product.mediaGallery[0]
+        : product.mediaGallery[0]?.url
+      : '';
+  return (
+    product?.featuredImage ||
+    rawGallery ||
+    (Array.isArray(product?.images) && product.images[0]) ||
+    ''
+  );
+}
+
 export function normalizeImageUrl(rawImage, forSocial = false) {
   let imageUrl = SITE_LOGO;
   if (rawImage && typeof rawImage === 'string') {
@@ -235,13 +250,7 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
   const mrpNum = product?.mrp && Number(product.mrp) > 0 ? Number(product.mrp) : 0;
   const mrpText = mrpNum ? `Rs. ${mrpNum.toLocaleString('en-IN')}` : 'On Trade Enquiry';
 
-  const rawGallery =
-    Array.isArray(product?.mediaGallery) && product.mediaGallery[0]
-      ? typeof product.mediaGallery[0] === 'string'
-        ? product.mediaGallery[0]
-        : product.mediaGallery[0]?.url
-      : '';
-  const rawImg = product?.featuredImage || rawGallery || (Array.isArray(product?.images) && product.images[0]) || '';
+  const rawImg = extractProductImageRaw(product);
   const imageUrl = normalizeImageUrl(rawImg, isSocialBot);
 
   const pageTitle = `${name}${composition ? ` — ${composition.slice(0, 48)}` : ''} | Zeal Pharmacure`;
@@ -439,18 +448,107 @@ ${headHtml}
 export function buildStaticOrCatalogBotHtml(routeKey, products = []) {
   const meta = STATIC_ROUTES[routeKey] || STATIC_ROUTES.home;
   const canonicalUrl = meta.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${meta.path}`;
+  const validProducts = products.filter((p) => p?.slug && p?.name);
+  const featuredList = validProducts.slice(0, 16);
+
+  const firstFeaturedImgRaw = featuredList.length > 0 ? extractProductImageRaw(featuredList[0]) : '';
+  const primaryImage =
+    (routeKey === 'home' || routeKey === 'products') && firstFeaturedImgRaw
+      ? normalizeImageUrl(firstFeaturedImgRaw, false)
+      : SITE_LOGO;
+
+  const siteNavItems = [
+    { name: 'Pharmaceutical Products', url: `${SITE_ORIGIN}/products` },
+    { name: 'Become a Stockist', url: `${SITE_ORIGIN}/stockist-enquiry` },
+    { name: 'About Zeal Pharmacure', url: `${SITE_ORIGIN}/about` },
+    { name: 'Careers', url: `${SITE_ORIGIN}/career` },
+    { name: 'Contact Us', url: `${SITE_ORIGIN}/contact` },
+  ];
+
+  const schemaGraph =
+    featuredList.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'ItemList',
+              name:
+                routeKey === 'products'
+                  ? 'Zeal Pharmacure Pharmaceutical Product Portfolio'
+                  : 'Featured Formulations by Zeal Pharmacure',
+              url: canonicalUrl,
+              numberOfItems: featuredList.length,
+              itemListElement: featuredList.map((p, idx) => {
+                const pUrl = `${SITE_ORIGIN}/products/${p.slug}`;
+                const pImg = normalizeImageUrl(extractProductImageRaw(p), false);
+                const pDesc = [p.name, p.composition ? `Composition: ${p.composition}` : '', 'Zeal Pharmacure, Surat']
+                  .filter(Boolean)
+                  .join(' — ');
+                return {
+                  '@type': 'ListItem',
+                  position: idx + 1,
+                  item: {
+                    '@type': 'Product',
+                    name: p.name,
+                    url: pUrl,
+                    image: pImg,
+                    description: pDesc,
+                    brand: { '@type': 'Brand', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
+                    offers: {
+                      '@type': 'Offer',
+                      url: pUrl,
+                      priceCurrency: 'INR',
+                      price: p.mrp && Number(p.mrp) > 0 ? Number(p.mrp) : 0,
+                      availability:
+                        p.availabilityStatus === 'OUT_OF_STOCK'
+                          ? 'https://schema.org/OutOfStock'
+                          : 'https://schema.org/InStock',
+                      seller: { '@type': 'Organization', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
+                    },
+                  },
+                };
+              }),
+            },
+            {
+              '@type': 'ItemList',
+              itemListElement: siteNavItems.map((nav, idx) => ({
+                '@type': 'SiteNavigationElement',
+                position: idx + 1,
+                name: nav.name,
+                url: nav.url,
+              })),
+            },
+          ],
+        }
+      : null;
+
   const headHtml = renderHeadHtml({
     title: meta.title,
     description: meta.description,
     keywords: meta.keywords,
     canonicalUrl,
     ogType: 'website',
-    imageUrl: SITE_LOGO,
-    imageAlt: 'Zeal Pharmacure Logo',
+    imageUrl: primaryImage,
+    imageAlt: meta.heading || 'Zeal Pharmacure',
+    schemaGraph,
   });
 
-  const productListHtml = products
-    .filter((p) => p?.slug && p?.name)
+  const featuredCardsHtml = featuredList
+    .map((p) => {
+      const pUrl = `${SITE_ORIGIN}/products/${escapeHtml(p.slug)}`;
+      const pImg = normalizeImageUrl(extractProductImageRaw(p), false);
+      return `<article>
+        <a href="${pUrl}">
+          <img src="${escapeHtml(pImg)}" alt="${escapeHtml(p.name)} — Zeal Pharmacure" width="320" height="320" />
+          <h3>${escapeHtml(p.name)}</h3>
+        </a>
+        ${p.composition ? `<p>Composition: ${escapeHtml(p.composition)}</p>` : ''}
+        ${p.mrp ? `<p>MRP: Rs. ${Number(p.mrp).toLocaleString('en-IN')}</p>` : ''}
+      </article>`;
+    })
+    .join('');
+
+  const productListHtml = validProducts
     .map(
       (p) =>
         `<li><a href="${SITE_ORIGIN}/products/${escapeHtml(p.slug)}">${escapeHtml(p.name)}</a>${
@@ -478,8 +576,13 @@ ${headHtml}
     <p>${escapeHtml(meta.description)}</p>
     <p>Zeal Pharmacure operates from Surat, Gujarat, India (7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam, Surat - 395010), marketing branded pharmaceutical formulations manufactured through WHO-GMP certified third-party manufacturing partners under ISO 9001:2015 quality management.</p>
     ${
+      featuredCardsHtml
+        ? `<section><h2>Featured Formulations</h2>${featuredCardsHtml}</section>`
+        : ''
+    }
+    ${
       productListHtml
-        ? `<section><h2>Pharmaceutical Product Portfolio (${products.length}+ Formulations)</h2><ul>${productListHtml}</ul></section>`
+        ? `<section><h2>Pharmaceutical Product Portfolio (${validProducts.length}+ Formulations)</h2><ul>${productListHtml}</ul></section>`
         : ''
     }
   </main>

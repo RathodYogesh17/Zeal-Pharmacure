@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { IProduct } from '../types';
 import { getProductPackDisplay, getProductStockDisplay } from './pharmaUtils';
+import { getOptimizedProductImageUrl } from './mediaUtils';
 
 export const SITE_ORIGIN = 'https://zealpharmacure.com';
 export const DEFAULT_SITE_LOGO = `${SITE_ORIGIN}/favicon-192x192.png`;
@@ -306,5 +307,72 @@ export const buildProductSeoPayload = (
       '@context': 'https://schema.org',
       '@graph': [productSchema, breadcrumbSchema, faqSchema],
     },
+  };
+};
+
+/**
+ * Builds an ItemList JSON-LD graph of featured/catalog products (no visible UI changes)
+ * so Google Search can surface rich product thumbnails and links for brand queries.
+ */
+export const buildProductListSchema = (
+  products: IProduct[],
+  listName: string,
+  canonicalPath: string
+): Record<string, unknown> | null => {
+  const valid = (products || []).filter((p) => p?.name && (p.slug || p._id)).slice(0, 12);
+  if (valid.length === 0) return null;
+
+  const listUrl = normalizeCanonicalUrl(canonicalPath);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: listName,
+    url: listUrl,
+    numberOfItems: valid.length,
+    itemListElement: valid.map((p, idx) => {
+      const pUrl = `${SITE_ORIGIN}/products/${p.slug || p._id}`;
+      const imgUrl = p.featuredImage
+        ? getOptimizedProductImageUrl(p.featuredImage, 'detail', DEFAULT_SITE_LOGO)
+        : DEFAULT_SITE_LOGO;
+      const desc = [
+        p.name,
+        p.composition || p.genericName ? `Composition: ${p.composition || p.genericName}` : '',
+        'Zeal Pharmacure, Surat',
+      ]
+        .filter(Boolean)
+        .join(' — ');
+
+      return {
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Product',
+          name: p.name,
+          url: pUrl,
+          image: imgUrl,
+          description: desc,
+          brand: {
+            '@type': 'Brand',
+            name: 'Zeal Pharmacure',
+            url: SITE_ORIGIN,
+          },
+          offers: {
+            '@type': 'Offer',
+            url: pUrl,
+            priceCurrency: 'INR',
+            price: p.mrp && Number(p.mrp) > 0 ? Number(p.mrp) : 0,
+            availability:
+              p.availabilityStatus === 'OUT_OF_STOCK'
+                ? 'https://schema.org/OutOfStock'
+                : 'https://schema.org/InStock',
+            seller: {
+              '@type': 'Organization',
+              name: 'Zeal Pharmacure',
+              url: SITE_ORIGIN,
+            },
+          },
+        },
+      };
+    }),
   };
 };
