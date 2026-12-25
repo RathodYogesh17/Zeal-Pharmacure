@@ -6,6 +6,7 @@ import { getMediaUrl } from '../../utils/mediaUtils';
 interface VerifiedUserBadgeProps {
   user: IUser | null;
   compact?: boolean;
+  noteText?: string;
   style?: React.CSSProperties;
   className?: string;
 }
@@ -13,6 +14,7 @@ interface VerifiedUserBadgeProps {
 export const VerifiedUserBadge: React.FC<VerifiedUserBadgeProps> = ({
   user,
   compact = false,
+  noteText = 'Enquiry automatically linked to your registered profile',
   style,
   className,
 }) => {
@@ -191,7 +193,7 @@ export const VerifiedUserBadge: React.FC<VerifiedUserBadgeProps> = ({
         }}
       >
         <CheckCircle2 size={13} style={{ color: '#059669', flexShrink: 0 }} />
-        <span>Enquiry automatically linked to your registered profile</span>
+        <span>{noteText}</span>
       </div>
     </div>
   );

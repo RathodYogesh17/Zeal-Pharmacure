@@ -21,6 +21,7 @@ import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
 interface ProductDetailReviewsProps {
   product: IProduct;
   onRatingUpdated?: (averageRating: number, totalReviews: number) => void;
+  onRequestWholesale?: () => void;
 }
 
 const REVIEWER_ROLES = [
@@ -41,6 +42,7 @@ const EMPTY_DISTRIBUTION: Record<1 | 2 | 3 | 4 | 5, number> = {
 export const ProductDetailReviews: React.FC<ProductDetailReviewsProps> = ({
   product,
   onRatingUpdated,
+  onRequestWholesale,
 }) => {
   const { user, isAuthenticated } = useAuth();
   const { requireAuth } = useEnquiryAuth();
@@ -55,7 +57,7 @@ export const ProductDetailReviews: React.FC<ProductDetailReviewsProps> = ({
   const [page, setPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
 
-  // Mobile toggle so mobile visitors aren't forced to scroll through a tall form unless they tap Write a Review
+  // Expandable Write-a-Review panel (collapsed by default on Desktop & Mobile for balanced layout)
   const [isFormExpanded, setIsFormExpanded] = useState<boolean>(false);
 
   // Form states
@@ -297,7 +299,7 @@ export const ProductDetailReviews: React.FC<ProductDetailReviewsProps> = ({
                 }}
               >
                 <Star size={14} fill="#FFFFFF" color="#FFFFFF" />
-                <span>Write a Review</span>
+                <span>{isFormExpanded && isAuthenticated ? 'Close Form' : 'Write a Review'}</span>
                 {isAuthenticated && (isFormExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />)}
               </button>
             </div>
@@ -372,7 +374,12 @@ export const ProductDetailReviews: React.FC<ProductDetailReviewsProps> = ({
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="zp-reviews-form">
-                <VerifiedUserBadge user={user} compact style={{ marginBottom: '12px' }} />
+                <VerifiedUserBadge
+                  user={user}
+                  compact
+                  noteText="Review will be published under your verified profile"
+                  style={{ marginBottom: '12px' }}
+                />
 
                 {submitSuccess && (
                   <div className="zp-review-alert is-success">
@@ -472,7 +479,7 @@ export const ProductDetailReviews: React.FC<ProductDetailReviewsProps> = ({
                           type="text"
                           value={clinicOrFirm}
                           onChange={(e) => setClinicOrFirm(e.target.value)}
-                          placeholder="Enter Clinic or Agency Name"
+                          placeholder="Clinic / Store Name"
                           className="zp-review-input"
                         />
                       </div>
@@ -699,6 +706,22 @@ export const ProductDetailReviews: React.FC<ProductDetailReviewsProps> = ({
           )}
         </div>
       </div>
+
+      {onRequestWholesale && (
+        <div className="zp-reviews-wholesale-cta">
+          <span>
+            Planning wholesale or authorized stockist supply of <strong>{product.name}</strong>?
+          </span>
+          <button
+            type="button"
+            onClick={onRequestWholesale}
+            className="btn btn-primary btn-sm"
+          >
+            <Send size={13} />
+            <span>Request Wholesale Quote</span>
+          </button>
+        </div>
+      )}
     </section>
   );
 };

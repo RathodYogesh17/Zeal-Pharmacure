@@ -13,6 +13,7 @@ import {
 import { useAuth } from './AuthContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { AuthInputField, AuthSubmitButton } from '../components/common/auth';
+import { BodyPortal } from '../components/common/BodyPortal';
 
 interface RequireAuthOptions {
   title?: string;
@@ -157,23 +158,27 @@ export const EnquiryAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
       {/* Global Enquiry Authentication Modal */}
       {isOpen && (
-        <div
-          className="modal-overlay"
-          onClick={closeAuthModal}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(15, 23, 42, 0.75)',
-            backdropFilter: 'blur(6px)',
-            WebkitBackdropFilter: 'blur(6px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 999999,
-            padding: '16px',
-            animation: 'fadeIn 0.2s ease-out',
-          }}
-        >
+        <BodyPortal>
+          <div
+            className="modal-overlay"
+            onClick={closeAuthModal}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              width: '100vw',
+              height: '100dvh',
+              background: 'rgba(15, 23, 42, 0.75)',
+              backdropFilter: 'blur(6px)',
+              WebkitBackdropFilter: 'blur(6px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 999999,
+              padding: '16px',
+              overflowY: 'auto',
+              animation: 'fadeIn 0.2s ease-out',
+            }}
+          >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
@@ -497,7 +502,8 @@ export const EnquiryAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </BodyPortal>
       )}
     </EnquiryAuthContext.Provider>
   );

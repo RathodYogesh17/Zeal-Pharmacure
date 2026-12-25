@@ -21,6 +21,7 @@ import { useAuth } from '../../context/AuthContext';
 import { enquiryService } from '../../api/enquiryService';
 import { ThemedSelect } from '../common/ThemedSelect';
 import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
+import { BodyPortal } from '../common/BodyPortal';
 import { buildFranchiseWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
 
 const INDIAN_STATES = [
@@ -459,7 +460,7 @@ export const FranchiseEnquiryModal: React.FC<{
     window.open(`https://wa.me/${targetNumber}?text=${encodeURIComponent(waText)}`, '_blank');
   };
 
-  return (
+  const dialogContent = (
     <div
       className={standalone ? 'stockist-enquiry-page' : 'modal-overlay'}
       onClick={standalone ? undefined : dismiss}
@@ -469,6 +470,8 @@ export const FranchiseEnquiryModal: React.FC<{
         left: standalone ? undefined : 0,
         right: standalone ? undefined : 0,
         bottom: standalone ? undefined : 0,
+        width: standalone ? undefined : '100vw',
+        height: standalone ? undefined : '100dvh',
         minHeight: standalone ? '100vh' : undefined,
         background: standalone ? '#F8FAFC' : 'rgba(15, 23, 42, 0.72)',
         backdropFilter: standalone ? undefined : 'blur(8px)',
@@ -477,6 +480,7 @@ export const FranchiseEnquiryModal: React.FC<{
         alignItems: standalone ? 'flex-start' : 'center',
         justifyContent: 'center',
         padding: standalone ? 'clamp(10px, 3vw, 32px) clamp(8px, 2.5vw, 16px)' : '16px',
+        overflowY: standalone ? undefined : 'auto',
       }}
     >
       <div
@@ -1217,4 +1221,6 @@ export const FranchiseEnquiryModal: React.FC<{
       </div>
     </div>
   );
+
+  return standalone ? dialogContent : <BodyPortal>{dialogContent}</BodyPortal>;
 };

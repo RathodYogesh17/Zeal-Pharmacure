@@ -139,21 +139,24 @@ const createProductEnquiry = async (body: ICreateProductEnquiryRequest) => {
       ? Number(body.quantity) || null
       : null;
 
-  const normalizedEmail = body.email.trim().toLowerCase();
+  const normalizedEmail = (body.email || "").trim().toLowerCase();
   const normalizedPhone = body.phone.trim();
   const normalizedMessage = (body as any).subject
     ? `[Subject: ${(body as any).subject}] ${body.message || ""}`.trim()
     : body.message?.trim() || "";
 
   // Prevent accidental duplicate submissions within 2 minutes
-  const recentDuplicate = await ProductEnquiry.findOne({
+  const recentDuplicateFilter: Record<string, unknown> = {
     isDeleted: false,
-    email: normalizedEmail,
     phone: normalizedPhone,
     enquiryType: detectedType,
     message: normalizedMessage,
     createdAt: { $gte: new Date(Date.now() - 2 * 60 * 1000) },
-  })
+  };
+  if (normalizedEmail) {
+    recentDuplicateFilter.email = normalizedEmail;
+  }
+  const recentDuplicate = await ProductEnquiry.findOne(recentDuplicateFilter)
     .populate(productEnquiryPopulate)
     .lean();
 
@@ -183,7 +186,7 @@ const createProductEnquiry = async (body: ICreateProductEnquiryRequest) => {
     quantityUnit: body.quantityUnit?.trim() || "",
     message: normalizedMessage,
     status: "NEW" as const,
-    source: (["WEBSITE", "PRODUCT_PAGE", "BULK_ENQUIRY", "CONTACT_PAGE", "FRANCHISE_PAGE", "ADMIN", "OTHER"].includes(body.source as string) ? body.source : "WEBSITE") as any,
+    source: (["WEBSITE", "PRODUCT_PAGE", "BULK_ENQUIRY", "CONTACT_PAGE", "FRANCHISE_PAGE", "CATALOG_DOWNLOAD", "QUICK_CALLBACK", "ADMIN", "OTHER"].includes(body.source as string) ? body.source : "WEBSITE") as any,
     isConfirmed: body.isConfirmed !== false,
     confirmedAt: body.isConfirmed !== false ? new Date() : null,
     assignedTo: null,
@@ -236,13 +239,15 @@ const createProductEnquiry = async (body: ICreateProductEnquiryRequest) => {
       enquiryId: String(enquiry._id),
     });
 
-    void sendLeadConfirmationEmail({
-      name: enquiry.name,
-      email: enquiry.email,
-      enquiryType: enquiry.enquiryType,
-      productName: resolvedProductName,
-      enquiryId: String(enquiry._id),
-    });
+    if (enquiry.email) {
+      void sendLeadConfirmationEmail({
+        name: enquiry.name,
+        email: enquiry.email,
+        enquiryType: enquiry.enquiryType,
+        productName: resolvedProductName,
+        enquiryId: String(enquiry._id),
+      });
+    }
 
     return {
       ...populated,
@@ -289,7 +294,7 @@ const createFranchiseEnquiry = async (body: ICreateFranchiseEnquiryRequest) => {
     }
   }
 
-  const normalizedEmail = body.email.trim().toLowerCase();
+  const normalizedEmail = (body.email || "").trim().toLowerCase();
   const normalizedPhone = body.phone.trim();
   const normalizedMessage = body.message?.trim() || "";
 

@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react'
 import { Pill, ShieldCheck, Sparkles, ZoomIn, X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { getOptimizedProductImageUrl } from '../../utils/mediaUtils';
+import { BodyPortal } from '../common/BodyPortal';
 import './ProductDetailStyles.css';
 
 interface ProductDetailGalleryProps {
@@ -372,21 +373,25 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
 
       {/* Fullscreen Zoom Lightbox Modal with Slider Icons */}
       {isZoomModalOpen && currentDisplayImage && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(15, 23, 42, 0.88)',
-            backdropFilter: 'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 'clamp(12px, 2.5vw, 24px)',
-          }}
-          onClick={() => setIsZoomModalOpen(false)}
-        >
+        <BodyPortal>
+          <div
+            style={{
+              position: 'fixed',
+              inset: 0,
+              width: '100vw',
+              height: '100dvh',
+              background: 'rgba(15, 23, 42, 0.88)',
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+              zIndex: 99999,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 'clamp(12px, 2.5vw, 24px)',
+              overflowY: 'auto',
+            }}
+            onClick={() => setIsZoomModalOpen(false)}
+          >
           <div
             style={{
               position: 'relative',
@@ -575,7 +580,8 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
               )}
             </div>
           </div>
-        </div>
+          </div>
+        </BodyPortal>
       )}
     </div>
   );

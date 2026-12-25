@@ -52,7 +52,7 @@ const productEnquirySchema = new Schema(
     // ==========================================
 
     name: { type: String,  required: true,  trim: true, index: true,},
-    email: { type: String, required: true, lowercase: true, trim: true,  index: true,},
+    email: { type: String, default: "", lowercase: true, trim: true,  index: true,},
     phone: { type: String, required: true, trim: true, index: true,},
     whatsappNumber: { type: String,  default: "", trim: true,},
     companyName: { type: String, default: "",  trim: true, },

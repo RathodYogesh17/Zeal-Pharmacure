@@ -222,7 +222,7 @@ export const productService = {
     const response = await fetch(url, { headers });
     if (!response.ok) {
       const err = await response.json().catch(() => ({ message: 'Failed to download catalog PDF' }));
-      throw new Error(err.message || 'Failed to download catalog PDF. Please make sure you are logged in.');
+      throw new Error(err.message || 'Failed to download catalog PDF. Please try again.');
     }
 
     const blob = await response.blob();

@@ -1,3 +1,5 @@
+
+
 /* ==========================================================================
    PRODUCT DETAIL PAGE RESPONSIVE SYSTEM (Down to 320px Mobile)
    ========================================================================== */
@@ -716,7 +718,7 @@
 }
 
 .zp-reviews-write-toggle-btn {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -729,6 +731,12 @@
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zp-reviews-write-toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
 }
 
 .zp-reviews-bars {
@@ -789,11 +797,28 @@
 }
 
 .zp-reviews-form-card {
+  display: none;
   background: #F8FAFC;
   border: 1.5px solid #E2E8F0;
   border-radius: 18px;
   padding: 18px;
   box-sizing: border-box;
+  animation: zpReviewFadeIn 0.2s ease-out;
+}
+
+.zp-reviews-form-card.is-expanded {
+  display: block;
+}
+
+@keyframes zpReviewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .zp-reviews-form-heading {
@@ -1193,18 +1218,6 @@
   }
 }
 
-@media (max-width: 768px) {
-  .zp-reviews-write-toggle-btn {
-    display: inline-flex;
-  }
-  .zp-reviews-form-card {
-    display: none;
-  }
-  .zp-reviews-form-card.is-expanded {
-    display: block;
-  }
-}
-
 @media (max-width: 450px) {
   .zp-reviews-section {
     padding: 14px 10px;
@@ -1242,5 +1255,118 @@
     flex: 0 0 auto;
     padding: 5px 10px;
     font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   10. REVIEWS BOTTOM CONVERSION STRIP & MOBILE STICKY PRODUCT BAR
+   ========================================================================== */
+.zp-reviews-wholesale-cta {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1.5px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.zp-pd-mobile-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .zp-pd-mobile-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 997;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1.5px solid #DDD6FE;
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
+    box-sizing: border-box;
+  }
+  .zp-pd-mobile-sticky-info {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .zp-pd-mobile-sticky-name {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zp-pd-mobile-sticky-meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zp-pd-mobile-sticky-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .zp-pd-sticky-rate-btn {
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: none;
+    background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .zp-pd-sticky-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid #16A34A;
+    background: linear-gradient(135deg, #25D366 0%, #16A34A 100%);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 450px) {
+  .zp-pd-mobile-sticky-bar {
+    bottom: 58px;
+    padding: 7px 10px;
+  }
+  .zp-pd-mobile-sticky-name {
+    font-size: 11.5px;
+  }
+  .zp-pd-mobile-sticky-meta {
+    font-size: 10px;
+  }
+  .zp-pd-sticky-rate-btn,
+  .zp-pd-sticky-wa-btn {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .zp-pd-sticky-wa-btn span {
+    display: none;
   }
 }

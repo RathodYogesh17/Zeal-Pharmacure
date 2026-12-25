@@ -331,6 +331,17 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
           availability: availabilitySchema,
           seller: { '@type': 'Organization', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
         },
+        ...(Number(product?.totalReviews) > 0 && Number(product?.averageRating) > 0
+          ? {
+              aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: Number(product.averageRating),
+                reviewCount: Number(product.totalReviews),
+                bestRating: 5,
+                worstRating: 1,
+              },
+            }
+          : {}),
       },
       {
         '@type': 'BreadcrumbList',

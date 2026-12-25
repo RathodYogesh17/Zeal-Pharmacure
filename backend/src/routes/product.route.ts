@@ -178,10 +178,9 @@ productRouter.post(
   asyncHandler(duplicateProduct)
 );
 
-// Full Formulation Catalog & Wholesale Price Directory PDF (Login Required)
+// Full Formulation Catalog & Wholesale Price Directory PDF (Unlocked via Lead Capture or Login)
 productRouter.get(
   "/export/catalog-pdf",
-  authMiddleware,
   asyncHandler(downloadCatalogPdf)
 );
 

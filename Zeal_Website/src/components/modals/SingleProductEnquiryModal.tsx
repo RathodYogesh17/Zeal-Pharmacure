@@ -11,7 +11,7 @@ import type { IProduct } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { enquiryService } from '../../api/enquiryService';
-import { FormAlert, SuccessStateView, ThemedSelect } from '../common';
+import { FormAlert, SuccessStateView, ThemedSelect, BodyPortal } from '../common';
 import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
 import { getMediaUrl } from '../../utils/mediaUtils';
 import { B2BCustomerFields } from '../common/forms';
@@ -169,7 +169,8 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
   };
 
   return (
-    <div className="zp-modal-overlay" onClick={onClose}>
+    <BodyPortal>
+      <div className="zp-modal-overlay" onClick={onClose}>
       <div
         className="zp-modal-box"
         style={{ maxWidth: '680px', maxHeight: '92vh', overflowY: 'auto' }}
@@ -464,5 +465,6 @@ export const SingleProductEnquiryModal: React.FC<SingleProductEnquiryModalProps>
         )}
       </div>
     </div>
+    </BodyPortal>
   );
 };

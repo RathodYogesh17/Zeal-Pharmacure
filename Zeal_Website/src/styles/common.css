@@ -643,12 +643,15 @@
 .zp-modal-overlay {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100dvh;
   background: rgba(15, 23, 42, 0.65);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
+  overflow-y: auto;
   z-index: 9999;
   animation: zpFadeIn 0.2s ease-out;
 }
@@ -2171,11 +2174,12 @@
     display: none !important;
   }
 
-  /* Compact App Modals & Forms (<= 450px) */
+  /* Compact App Modals & Forms (<= 450px) — Centered in Screen Viewport */
   .zp-modal-overlay,
   .modal-overlay {
-    padding: 8px !important;
-    align-items: flex-end !important;
+    padding: 10px !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 
   .zp-modal-box,
@@ -2437,5 +2441,158 @@
   flex-direction: column;
   gap: 16px;
 }
+
+/* ========================================================
+   QUICK WHOLESALE CALLBACK STRIP (Products & Detail Page)
+   ======================================================== */
+.zp-quick-callback-strip {
+  background: linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 100%);
+  border: 1.5px solid #DDD6FE;
+  border-radius: clamp(14px, 2.5vw, 18px);
+  padding: clamp(14px, 3vw, 22px);
+  margin-bottom: clamp(18px, 3vw, 26px);
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.06);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.zp-qcb-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.zp-qcb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FFFFFF;
+  color: #7C3AED;
+  border: 1px solid #E9D5FF;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.zp-qcb-title {
+  margin: 0 0 3px;
+  font-family: var(--font-heading, "Outfit", sans-serif);
+  font-size: clamp(16px, 3.2vw, 20px);
+  font-weight: 900;
+  color: #0F172A;
+  line-height: 1.25;
+}
+
+.zp-qcb-sub {
+  margin: 0;
+  font-size: clamp(12px, 2.4vw, 13px);
+  color: #475569;
+  line-height: 1.45;
+}
+
+.zp-qcb-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #16A34A;
+  background: linear-gradient(135deg, #25D366 0%, #16A34A 100%);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+}
+
+.zp-qcb-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.zp-qcb-input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.zp-qcb-input:focus {
+  border-color: #7C3AED;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.zp-qcb-submit {
+  padding: 10px 18px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+  justify-content: center;
+}
+
+.zp-qcb-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.zp-qcb-alert.is-error {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+}
+
+.zp-qcb-alert.is-success {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .zp-qcb-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zp-qcb-submit {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .zp-qcb-form {
+    grid-template-columns: 1fr;
+  }
+  .zp-qcb-submit {
+    grid-column: span 1;
+    width: 100%;
+  }
+  .zp-qcb-wa-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 
 

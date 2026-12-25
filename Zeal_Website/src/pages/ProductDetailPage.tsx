@@ -22,7 +22,8 @@ import '../components/product-detail/ProductDetailStyles.css';
 import { SingleProductEnquiryModal } from '../components/modals/SingleProductEnquiryModal';
 import { BulkProductEnquiryModal } from '../components/modals/BulkProductEnquiryModal';
 import { BulkEnquiryFloatingBar } from '../components/products/BulkEnquiryFloatingBar';
-import { PageLoader, WhatsAppIcon } from '../components/common';
+import { PageLoader, WhatsAppIcon, QuickCallbackStrip } from '../components/common';
+import { buildDirect1ClickWhatsAppMessage } from '../utils/whatsappMessageBuilder';
 import {
   buildProductShareLines,
   loadBulkSelectionState,
@@ -464,9 +465,17 @@ export const ProductDetailPage: React.FC = () => {
           </div>
         </div>
 
+        {/* 3.3 QUICK 15-SECOND WHOLESALE CALLBACK STRIP */}
+        <QuickCallbackStrip
+          product={product}
+          selectedQuantity={selectedVolume}
+          source="PRODUCT_PAGE"
+        />
+
         {/* 3.5 DEDICATED VERIFIED REVIEWS & RATING SECTION (Visible on Mobile & PC) */}
         <ProductDetailReviews
           product={product}
+          onRequestWholesale={() => handleWholesaleEnquiry(selectedVolume)}
           onRatingUpdated={(avg, total) =>
             setProduct((prev) => (prev ? { ...prev, averageRating: avg, totalReviews: total } : prev))
           }
@@ -566,6 +575,51 @@ export const ProductDetailPage: React.FC = () => {
               <ChevronRight size={16} />
             </Link>
           )}
+        </div>
+      </div>
+
+      {/* Mobile Sticky Bottom Conversion Bar (Tablet & Phone) */}
+      <div className="zp-pd-mobile-sticky-bar" role="region" aria-label="Quick Product Actions">
+        <div className="zp-pd-mobile-sticky-info">
+          <div className="zp-pd-mobile-sticky-name">{product.name}</div>
+          <div className="zp-pd-mobile-sticky-meta">
+            {product.mrp !== undefined && product.mrp !== null
+              ? `MRP ₹${product.mrp.toLocaleString('en-IN')} • ${selectedVolume}`
+              : `${product.dosageForm || 'Formulation'} • ${selectedVolume}`}
+          </div>
+        </div>
+        <div className="zp-pd-mobile-sticky-actions">
+          <button
+            type="button"
+            onClick={() => handleWholesaleEnquiry(selectedVolume)}
+            className="zp-pd-sticky-rate-btn"
+          >
+            Get Rate
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const waText = buildDirect1ClickWhatsAppMessage({
+                productName: product.name,
+                genericName: product.genericName || product.composition,
+                dosageForm: product.dosageForm,
+                packaging: product.packaging,
+                mrp: product.mrp,
+                quantity: selectedVolume,
+                productUrl: window.location.href,
+                authUser: user
+                  ? { name: user.name, phone: user.phone, email: user.email }
+                  : undefined,
+              });
+              const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
+              window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(waText)}`, '_blank');
+            }}
+            className="zp-pd-sticky-wa-btn"
+            aria-label="WhatsApp Enquiry"
+          >
+            <WhatsAppIcon size={16} />
+            <span>WhatsApp</span>
+          </button>
         </div>
       </div>
 

@@ -22,8 +22,7 @@ const createProductEnquirySchema = Joi.object({
   products: Joi.array().items(productItemValidationSchema).default([]).optional(),
   name: Joi.string().trim().min(2).max(100).optional(),
   fullName: Joi.string().trim().min(2).max(100).optional(),
-  email: Joi.string().trim().email().required().messages({
-    "string.empty": "Email is required",
+  email: Joi.string().trim().email().allow(null, "").optional().messages({
     "string.email": "Please provide a valid email address",
   }),
   phone: Joi.string().trim().min(8).max(20).required().messages({
@@ -52,7 +51,7 @@ const createProductEnquirySchema = Joi.object({
   quantityUnit: Joi.string().trim().max(50).allow(null, "").optional(),
   message: Joi.string().trim().max(2000).allow(null, "").optional(),
   source: Joi.string()
-    .valid("WEBSITE", "PRODUCT_PAGE", "BULK_ENQUIRY", "CONTACT_PAGE", "FRANCHISE_PAGE", "ADMIN", "OTHER")
+    .valid("WEBSITE", "PRODUCT_PAGE", "BULK_ENQUIRY", "CONTACT_PAGE", "FRANCHISE_PAGE", "CATALOG_DOWNLOAD", "QUICK_CALLBACK", "ADMIN", "OTHER")
     .default("WEBSITE")
     .optional(),
   isConfirmed: Joi.boolean().default(true).optional(),
@@ -64,8 +63,7 @@ const createProductEnquirySchema = Joi.object({
 const createFranchiseEnquirySchema = Joi.object({
   name: Joi.string().trim().min(2).max(100).optional(),
   fullName: Joi.string().trim().min(2).max(100).optional(),
-  email: Joi.string().trim().email().required().messages({
-    "string.empty": "Email is required",
+  email: Joi.string().trim().email().allow(null, "").optional().messages({
     "string.email": "Please provide a valid email address",
   }),
   phone: Joi.string().trim().min(8).max(20).required().messages({
@@ -132,8 +130,7 @@ const createEnquirySchema = Joi.object({
   products: Joi.array().items(productItemValidationSchema).default([]).optional(),
   name: Joi.string().trim().min(2).max(100).allow(null, "").optional(),
   fullName: Joi.string().trim().min(2).max(100).allow(null, "").optional(),
-  email: Joi.string().trim().email().required().messages({
-    "string.empty": "Email is required",
+  email: Joi.string().trim().email().allow(null, "").optional().messages({
     "string.email": "Please provide a valid email address",
   }),
   phone: Joi.string().trim().min(8).max(20).required().messages({

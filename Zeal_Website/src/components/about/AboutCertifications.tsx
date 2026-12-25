@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FileCheck, ShieldCheck, ExternalLink, X, Award, Calendar, Building2, FileText } from 'lucide-react';
-import { SectionHeader } from '../common';
+import { SectionHeader, BodyPortal } from '../common';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import {
   QUALITY_STANDARDS,
@@ -85,23 +85,27 @@ export const AboutCertifications: React.FC = () => {
 
       {/* Verified Certificate / Licence Details Modal */}
       {selectedRecord && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="zp-cert-modal-title"
-          onClick={() => setSelectedRecord(null)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 2000,
-            background: 'rgba(15, 23, 42, 0.6)',
-            backdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '16px',
-          }}
-        >
+        <BodyPortal>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="zp-cert-modal-title"
+            onClick={() => setSelectedRecord(null)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              width: '100vw',
+              height: '100dvh',
+              zIndex: 99999,
+              background: 'rgba(15, 23, 42, 0.6)',
+              backdropFilter: 'blur(4px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '16px',
+              overflowY: 'auto',
+            }}
+          >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
@@ -218,7 +222,8 @@ export const AboutCertifications: React.FC = () => {
               )}
             </div>
           </div>
-        </div>
+          </div>
+        </BodyPortal>
       )}
     </section>
   );

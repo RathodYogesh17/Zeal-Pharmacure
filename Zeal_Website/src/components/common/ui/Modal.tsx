@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { BodyPortal } from '../BodyPortal';
 
 export interface ModalProps {
   isOpen: boolean;
@@ -23,9 +24,10 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, subtitle, 
   if (!isOpen) return null;
 
   return (
-    <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,  backgroundColor: 'rgba(15, 23, 42, 0.65)',  backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center',  zIndex: 9999, padding: '16px',}}
-      onClick={onClose}
-    >
+    <BodyPortal>
+      <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, width: '100vw', height: '100dvh', backgroundColor: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '16px', overflowY: 'auto' }}
+        onClick={onClose}
+      >
       <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', width: '100%',  maxWidth, maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', animation: 'fadeInScale 0.2s ease-out', overflow: 'hidden',}}
         onClick={(e) => e.stopPropagation()}
       >
@@ -62,5 +64,6 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, subtitle, 
         )}
       </div>
     </div>
+    </BodyPortal>
   );
 };

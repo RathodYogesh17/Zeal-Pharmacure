@@ -5,10 +5,10 @@ import { productService } from '../api/productService';
 import { categoryService } from '../api/categoryService';
 import type { IProduct, ICategory } from '../types';
 import { useSiteSettings } from '../context/SiteSettingsContext';
-import { useEnquiryAuth } from '../context/EnquiryAuthContext';
+import { useAuth } from '../context/AuthContext';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
-import { Pagination, SectionHeader, ProductGrid, ProductSkeletonGrid } from '../components/common';
-import { SingleProductEnquiryModal, BulkProductEnquiryModal } from '../components/modals';
+import { Pagination, SectionHeader, ProductGrid, ProductSkeletonGrid, QuickCallbackStrip } from '../components/common';
+import { SingleProductEnquiryModal, BulkProductEnquiryModal, CatalogLeadModal } from '../components/modals';
 import { getMediaUrl } from '../utils/mediaUtils';
 import { buildProductListSchema, usePageSeo } from '../utils/seoUtils';
 import {
@@ -35,7 +35,7 @@ export const ProductsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { openFranchiseModal } = useSiteSettings();
-  const { requireAuth } = useEnquiryAuth();
+  const { isAuthenticated } = useAuth();
   const [categories, setCategories] = useState<ICategory[]>([]);
   const [products, setProducts] = useState<IProduct[]>([]);
   const [loading, setLoading] = useState(true);
@@ -48,6 +48,7 @@ export const ProductsPage: React.FC = () => {
   const [bulkUnits, setBulkUnits] = useState<Record<string, string>>(initialBulk.units);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+  const [isCatalogLeadOpen, setIsCatalogLeadOpen] = useState(false);
 
   useEffect(() => {
     saveBulkSelectionState({
@@ -57,39 +58,27 @@ export const ProductsPage: React.FC = () => {
     });
   }, [bulkEnquiryList, bulkQuantities, bulkUnits]);
 
-  const handleDownloadCatalogPdf = () => {
-    requireAuth(async () => {
-      try {
-        setIsDownloadingPdf(true);
-        await productService.downloadCatalogPdf();
-      } catch (err: any) {
-        alert(err.message || 'Failed to download catalog PDF. Please try again.');
-      } finally {
-        setIsDownloadingPdf(false);
-      }
-    }, {
-      title: 'Download Wholesale Product Catalog (PDF)',
-      subtitle: 'Please login or register to securely download our complete wholesale product price list with compositions and packaging specifications.',
-      source: 'catalog_pdf_download',
-    });
+  const handleDownloadCatalogPdf = async () => {
+    if (!isAuthenticated) {
+      setIsCatalogLeadOpen(true);
+      return;
+    }
+    try {
+      setIsDownloadingPdf(true);
+      await productService.downloadCatalogPdf();
+    } catch (err: any) {
+      alert(err.message || 'Failed to download catalog PDF. Please try again.');
+    } finally {
+      setIsDownloadingPdf(false);
+    }
   };
 
   const handleOpenSingleEnquiry = (p: IProduct) => {
-    requireAuth(() => {
-      setSingleEnquiryProduct(p);
-    }, {
-      title: `Inquiry for ${p.name}`,
-      subtitle: 'Please sign in or register so your inquiry is verified with the sales manager.',
-    });
+    setSingleEnquiryProduct(p);
   };
 
   const handleOpenBulkModal = () => {
-    requireAuth(() => {
-      setIsBulkModalOpen(true);
-    }, {
-      title: 'Bulk Order Wholesale Enquiry',
-      subtitle: 'Please sign in or register to submit your wholesale bulk requisition.',
-    });
+    setIsBulkModalOpen(true);
   };
 
   // Filter states
@@ -617,7 +606,7 @@ export const ProductsPage: React.FC = () => {
               type="button"
               onClick={handleDownloadCatalogPdf}
               disabled={isDownloadingPdf}
-              title="Download official formulation & price catalog PDF (Login required)"
+              title="Download official formulation & MRP catalog PDF"
               style={{
                 padding: '10px 18px',
                 fontSize: '13px',
@@ -667,6 +656,9 @@ export const ProductsPage: React.FC = () => {
             </button>
           </div>
         </div>
+
+        {/* 15-Second Wholesale Rate & Callback Strip */}
+        <QuickCallbackStrip />
 
         {/* Filter Bar */}
         <ProductFilterBar
@@ -853,6 +845,12 @@ export const ProductsPage: React.FC = () => {
       <SingleProductEnquiryModal
         product={singleEnquiryProduct}
         onClose={() => setSingleEnquiryProduct(null)}
+      />
+
+      {/* Quick 3-Field Catalog PDF Lead Capture Modal */}
+      <CatalogLeadModal
+        isOpen={isCatalogLeadOpen}
+        onClose={() => setIsCatalogLeadOpen(false)}
       />
 
       {/* Bulk Multi-Product Enquiry Modal */}

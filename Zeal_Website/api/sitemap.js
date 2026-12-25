@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   API_BASE,
   STATIC_ROUTES,
@@ -10,10 +11,16 @@ import {
   SITE_ORIGIN,
 } from './_seoData.js';
 
+const CURRENT_DIR = path.dirname(fileURLToPath(import.meta.url));
+
 function loadFallbackProductLocs() {
   try {
-    const fallbackPath = path.resolve(process.cwd(), 'public', 'sitemap.xml');
-    if (!fs.existsSync(fallbackPath)) return [];
+    const candidates = [
+      path.join(CURRENT_DIR, '_fallbackSitemap.xml'),
+      path.resolve(process.cwd(), 'api', '_fallbackSitemap.xml'),
+    ];
+    const fallbackPath = candidates.find((p) => fs.existsSync(p));
+    if (!fallbackPath) return [];
     const raw = fs.readFileSync(fallbackPath, 'utf8');
     const matches = [...raw.matchAll(/<loc>(https:\/\/zealpharmacure\.com\/products\/[^<]+)<\/loc>/g)];
     return matches.map((m) => m[1]);
@@ -68,7 +75,9 @@ export default async function handler(_req, res) {
     const imageTag = imgLoc
       ? `\n    <image:image>\n      <image:loc>${escapeHtml(imgLoc)}</image:loc>\n      <image:title>${escapeHtml(
           `${prod.name || 'Pharmaceutical Formulation'} - Zeal Pharmacure`
-        )}</image:title>\n    </image:image>`
+        )}</image:title>\n      <image:caption>${escapeHtml(
+          `${prod.name || 'Pharmaceutical Formulation'}${prod.composition ? ` (${prod.composition})` : ''} - Official Packshot by Zeal Pharmacure, Surat`
+        )}</image:caption>\n    </image:image>`
       : '';
 
     productEntries.push(`  <url>

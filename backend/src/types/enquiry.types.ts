@@ -64,7 +64,7 @@ export interface IProductEnquiry {
   product?: Types.ObjectId | string | null;
   products?: IProductItem[];
   name: string;
-  email: string;
+  email?: string | null | undefined;
   phone: string;
   whatsappNumber?: string;
   companyName?: string;
@@ -102,7 +102,7 @@ export interface ICreateProductEnquiryRequest {
     message?: string;
   }>;
   name: string;
-  email: string;
+  email?: string | null | undefined;
   phone: string;
   whatsappNumber?: string;
   companyName?: string;
@@ -124,7 +124,7 @@ export interface ICreateProductEnquiryRequest {
 export interface IFranchiseEnquiry {
   _id: Types.ObjectId | string;
   name: string;
-  email: string;
+  email?: string | null | undefined;
   phone: string;
   whatsappNumber?: string;
   companyName?: string;
@@ -168,7 +168,7 @@ export interface IFranchiseEnquiry {
 
 export interface ICreateFranchiseEnquiryRequest {
   name: string;
-  email: string;
+  email?: string | null | undefined;
   phone: string;
   whatsappNumber?: string;
   companyName?: string;
@@ -219,7 +219,7 @@ export interface ICreateEnquiryRequest {
     message?: string;
   }> | undefined;
   name: string;
-  email: string;
+  email?: string | null | undefined;
   phone: string;
   whatsappNumber?: string | undefined;
   companyName?: string | undefined;

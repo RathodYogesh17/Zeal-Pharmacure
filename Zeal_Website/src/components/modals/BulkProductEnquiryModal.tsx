@@ -23,6 +23,7 @@ import { useAuth } from '../../context/AuthContext';
 import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
 import { B2BCustomerFields } from '../common/forms';
 import { buildBulkBatchWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
+import { BodyPortal } from '../common/BodyPortal';
 import {
   validateB2BCustomerFields,
   PACK_UNIT_OPTIONS,
@@ -228,7 +229,8 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
   };
 
   return (
-    <div className="zp-modal-overlay" onClick={onClose}>
+    <BodyPortal>
+      <div className="zp-modal-overlay" onClick={onClose}>
       <div
         className="zp-modal-box"
         style={{
@@ -857,5 +859,6 @@ export const BulkProductEnquiryModal: React.FC<BulkProductEnquiryModalProps> = (
         )}
       </div>
     </div>
+    </BodyPortal>
   );
 };
