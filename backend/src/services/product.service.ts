@@ -33,7 +33,7 @@ const publicPopulate = [
 ];
 
 const publicProductFields =
-  "_id name slug brandName genericName composition strength dosageForm packaging packSize category subCategory subCategoryName indications indicationTags therapeuticClass mrp availabilityStatus featuredImage isFeatured featuredOrder isNewLaunch prescriptionType allowEnquiry brochureUrl brochureName averageRating totalReviews status isActive createdAt";
+  "_id name slug brandName genericName composition strength dosageForm packaging packSize category subCategory subCategoryName indications indicationTags therapeuticClass shortDescription mrp availabilityStatus featuredImage isFeatured featuredOrder isNewLaunch prescriptionType allowEnquiry brochureUrl brochureName averageRating totalReviews status isActive createdAt";
 
 const validateProductId = (id: string): void => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
