@@ -18,7 +18,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": "(.*WhatsApp.*|.*facebookexternalhit.*|.*Facebot.*|.*Twitterbot.*|.*TelegramBot.*|.*LinkedInBot.*|.*SkypeUriPreview.*|.*Slackbot.*|.*Googlebot.*|.*googlebot.*|.*Google-InspectionTool.*|.*Storebot-Google.*|.*AdsBot-Google.*|.*Google-Extended.*|.*Bingbot.*|.*bingbot.*|.*msnbot.*|.*Applebot.*|.*DuckDuckBot.*|.*YandexBot.*|.*OAI-SearchBot.*|.*ChatGPT-User.*|.*GPTBot.*|.*PerplexityBot.*|.*ClaudeBot.*)"
+          "value": "(.*WhatsApp.*|.*facebookexternalhit.*|.*Facebot.*|.*Twitterbot.*|.*TelegramBot.*|.*LinkedInBot.*|.*SkypeUriPreview.*|.*Slackbot.*|.*Googlebot.*|.*googlebot.*|.*Google-InspectionTool.*|.*Storebot-Google.*|.*AdsBot-Google.*|.*Google-Extended.*|.*GoogleOther.*|.*Bingbot.*|.*bingbot.*|.*msnbot.*|.*Applebot.*|.*DuckDuckBot.*|.*YandexBot.*|.*OAI-SearchBot.*|.*ChatGPT-User.*|.*GPTBot.*|.*PerplexityBot.*|.*ClaudeBot.*)"
         }
       ],
       "destination": "/api/og?slug=:slug"

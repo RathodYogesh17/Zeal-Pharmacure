@@ -185,17 +185,20 @@ export const buildProductSeoPayload = (
   const mrpSuffix =
     product.mrp && Number(product.mrp) > 0 ? ` MRP: Rs. ${Number(product.mrp).toLocaleString('en-IN')}.` : '';
 
-  const title = `${product.name}${composition ? ` — ${composition.slice(0, 48)}` : ''} | Zeal Pharmacure`;
-  const description = [
-    product.name,
-    composition ? `Composition: ${composition}.` : '',
-    categoryName ? `Category: ${categoryName}.` : '',
-    `Pack: ${packDisplay}.${mrpSuffix}`,
-    'Available for authorized stockists and wholesale enquiries from Zeal Pharmacure, Surat.',
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .slice(0, 300);
+  const title = `${product.name}${composition ? ` (${composition.slice(0, 46)})` : ''} | Official Brand — Zeal Pharmacure`;
+  const customShortDesc = product.shortDescription?.trim();
+  const description = (
+    customShortDesc ||
+    [
+      product.name,
+      composition ? `Composition: ${composition}.` : '',
+      categoryName ? `Category: ${categoryName}.` : '',
+      `Pack: ${packDisplay}.${mrpSuffix}`,
+      'Official brand marketed by Zeal Pharmacure, Surat for authorized stockists and wholesale enquiries.',
+    ]
+      .filter(Boolean)
+      .join(' ')
+  ).slice(0, 300);
 
   const keywords = [
     product.name,
@@ -229,18 +232,31 @@ export const buildProductSeoPayload = (
     product.storage ? { '@type': 'PropertyValue', name: 'Storage', value: product.storage } : null,
   ].filter(Boolean);
 
+  const galleryImgs = Array.isArray(product.mediaGallery)
+    ? product.mediaGallery
+        .map((m) => (typeof m === 'string' ? m : m?.url))
+        .filter(Boolean)
+        .map((raw) => getOptimizedProductImageUrl(raw, 'detail', DEFAULT_SITE_LOGO))
+    : [];
+  const schemaImages = Array.from(new Set([imageUrl, ...galleryImgs].filter(Boolean))).slice(0, 5);
+
   const productSchema: Record<string, unknown> = {
     '@type': 'Product',
     '@id': `${canonicalUrl}#product`,
     mainEntityOfPage: canonicalUrl,
     name: product.name,
     url: canonicalUrl,
-    image: [imageUrl],
+    image: schemaImages,
     description,
     category: categoryName,
     sku: product.productCode || slugOrId,
     brand: {
       '@type': 'Brand',
+      name: 'Zeal Pharmacure',
+      url: SITE_ORIGIN,
+    },
+    manufacturer: {
+      '@type': 'Organization',
       name: 'Zeal Pharmacure',
       url: SITE_ORIGIN,
     },
@@ -250,6 +266,7 @@ export const buildProductSeoPayload = (
       url: canonicalUrl,
       priceCurrency: 'INR',
       price: product.mrp || 0,
+      priceValidUntil: '2027-12-31',
       availability: availabilitySchema,
       itemCondition: 'https://schema.org/NewCondition',
       seller: {

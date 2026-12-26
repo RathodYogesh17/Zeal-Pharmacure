@@ -107,6 +107,33 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+export function extractProductImages(product, forSocial = false, maxCount = 5) {
+  const candidates = [];
+  if (product?.featuredImage) candidates.push(product.featuredImage);
+  if (Array.isArray(product?.mediaGallery)) {
+    for (const item of product.mediaGallery) {
+      const url = typeof item === 'string' ? item : item?.url;
+      if (url) candidates.push(url);
+    }
+  }
+  if (Array.isArray(product?.images)) {
+    for (const url of product.images) {
+      if (url) candidates.push(url);
+    }
+  }
+
+  const normalized = [];
+  const seen = new Set();
+  for (const raw of candidates) {
+    const url = normalizeImageUrl(raw, forSocial);
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    normalized.push(url);
+    if (normalized.length >= maxCount) break;
+  }
+  return normalized.length > 0 ? normalized : [SITE_LOGO];
+}
+
 export function extractProductImageRaw(product) {
   const rawGallery =
     Array.isArray(product?.mediaGallery) && product.mediaGallery[0]
@@ -250,21 +277,24 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
   const mrpNum = product?.mrp && Number(product.mrp) > 0 ? Number(product.mrp) : 0;
   const mrpText = mrpNum ? `Rs. ${mrpNum.toLocaleString('en-IN')}` : 'On Trade Enquiry';
 
-  const rawImg = extractProductImageRaw(product);
-  const imageUrl = normalizeImageUrl(rawImg, isSocialBot);
+  const productImages = extractProductImages(product, isSocialBot, 5);
+  const imageUrl = productImages[0];
 
-  const pageTitle = `${name}${composition ? ` — ${composition.slice(0, 48)}` : ''} | Zeal Pharmacure`;
-  const pageDesc = [
-    name,
-    composition ? `Composition: ${composition}.` : '',
-    categoryName ? `Category: ${categoryName}.` : '',
-    `Pack Size: ${packDisplay}.`,
-    mrpNum ? `MRP: ${mrpText}.` : '',
-    'Marketed by Zeal Pharmacure, Surat, Gujarat for authorized stockists and wholesale buyers.',
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .slice(0, 300);
+  const pageTitle = `${name}${composition ? ` (${composition.slice(0, 46)})` : ''} | Official Brand — Zeal Pharmacure`;
+  const customShortDesc = typeof product?.shortDescription === 'string' ? product.shortDescription.trim() : '';
+  const pageDesc = (
+    customShortDesc ||
+    [
+      name,
+      composition ? `Composition: ${composition}.` : '',
+      categoryName ? `Category: ${categoryName}.` : '',
+      `Pack Size: ${packDisplay}.`,
+      mrpNum ? `MRP: ${mrpText}.` : '',
+      'Official brand marketed by Zeal Pharmacure, Surat, Gujarat for authorized stockists and wholesale buyers.',
+    ]
+      .filter(Boolean)
+      .join(' ')
+  ).slice(0, 300);
 
   const keywords = [
     name,
@@ -312,11 +342,12 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
         mainEntityOfPage: canonicalUrl,
         name,
         url: canonicalUrl,
-        image: [imageUrl],
+        image: productImages,
         description: pageDesc,
         category: categoryName,
         sku: product?.productCode || safeSlug,
         brand: { '@type': 'Brand', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
+        manufacturer: { '@type': 'Organization', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
         additionalProperty: [
           composition ? { '@type': 'PropertyValue', name: 'Composition', value: composition } : null,
           { '@type': 'PropertyValue', name: 'Dosage Form', value: dosage },
@@ -328,6 +359,8 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
           url: canonicalUrl,
           priceCurrency: 'INR',
           price: mrpNum,
+          priceValidUntil: '2027-12-31',
+          itemCondition: 'https://schema.org/NewCondition',
           availability: availabilitySchema,
           seller: { '@type': 'Organization', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
         },
@@ -421,7 +454,14 @@ ${headHtml}
     <p>Home &gt; Formulations &gt; ${escapeHtml(categoryName)} &gt; ${escapeHtml(name)}</p>
     <h1>${escapeHtml(name)}</h1>
     <p><strong>Marketed by:</strong> Zeal Pharmacure, Surat, Gujarat, India (WHO-GMP Certified Manufacturing Partners | ISO 9001:2015 Quality Management)</p>
-    <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(name)} packaging by Zeal Pharmacure" width="400" />
+    <div>
+      ${productImages
+        .map(
+          (img, idx) =>
+            `<img src="${escapeHtml(img)}" alt="${escapeHtml(name)} packaging${idx > 0 ? ` angle ${idx + 1}` : ''} by Zeal Pharmacure" width="400" height="400" />`
+        )
+        .join('\n      ')}
+    </div>
     <dl>
       <dt>Composition</dt><dd>${escapeHtml(composition || 'Verified pharmaceutical composition')}</dd>
       <dt>Therapeutic Category</dt><dd>${escapeHtml(categoryName)}</dd>
@@ -544,13 +584,14 @@ export function buildStaticOrCatalogBotHtml(routeKey, products = []) {
     schemaGraph,
   });
 
-  const featuredCardsHtml = featuredList
+  const catalogListForCards = routeKey === 'products' ? validProducts : featuredList;
+  const featuredCardsHtml = catalogListForCards
     .map((p) => {
       const pUrl = `${SITE_ORIGIN}/products/${escapeHtml(p.slug)}`;
       const pImg = normalizeImageUrl(extractProductImageRaw(p), false);
       return `<article>
         <a href="${pUrl}">
-          <img src="${escapeHtml(pImg)}" alt="${escapeHtml(p.name)} — Zeal Pharmacure" width="320" height="320" />
+          <img src="${escapeHtml(pImg)}" alt="${escapeHtml(p.name)} — Zeal Pharmacure" width="320" height="320" loading="lazy" />
           <h3>${escapeHtml(p.name)}</h3>
         </a>
         ${p.composition ? `<p>Composition: ${escapeHtml(p.composition)}</p>` : ''}
