@@ -107,6 +107,7 @@ export const ProfileDetailsTab: React.FC<ProfileDetailsTabProps> = ({
       <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
         {/* Profile Photo & Identity Header Card */}
         <div
+          className="zp-profile-photo-card"
           style={{
             background: 'linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 100%)',
             borderRadius: '16px',
@@ -151,7 +152,7 @@ export const ProfileDetailsTab: React.FC<ProfileDetailsTabProps> = ({
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div className="zp-profile-photo-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             {onImageSelect && (
               <>
                 <input

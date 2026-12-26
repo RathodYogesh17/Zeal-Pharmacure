@@ -1454,6 +1454,91 @@
 }
 
 @media (max-width: 768px) {
+  .zp-about-hero-wrapper {
+    padding: 18px 0 22px !important;
+  }
+  .zp-about-hero-glow-1,
+  .zp-about-hero-glow-2 {
+    display: none !important;
+  }
+  .zp-about-hero-grid {
+    gap: 14px !important;
+  }
+  .zp-about-badge {
+    font-size: 9.5px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 8px !important;
+    letter-spacing: 0.4px !important;
+  }
+  .zp-about-hero-title {
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.4px !important;
+    margin-bottom: 6px !important;
+  }
+  .zp-about-hero-desc {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 10px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .zp-about-chips-row {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .zp-about-chips-row::-webkit-scrollbar {
+    display: none;
+  }
+  .zp-about-chip {
+    flex-shrink: 0;
+    font-size: 10.5px !important;
+    padding: 4px 9px !important;
+    gap: 5px !important;
+  }
+  .zp-about-actions-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .zp-about-btn-primary,
+  .zp-about-btn-outline {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 9px 10px !important;
+    font-size: 11.5px !important;
+    border-radius: 12px !important;
+    min-height: 36px !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+  }
+  .zp-about-visual-card {
+    padding: 6px !important;
+    border-radius: 16px !important;
+  }
+  .zp-about-visual-media {
+    height: clamp(145px, 44vw, 185px) !important;
+    border-radius: 12px !important;
+  }
+  .zp-about-floating-card-1,
+  .zp-about-floating-card-2 {
+    display: none !important;
+  }
+  .zp-about-visual-bottom-bar {
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+  }
+
   .zp-about-profile-section,
   .zp-about-mission-section,
   .zp-about-pillars-section {

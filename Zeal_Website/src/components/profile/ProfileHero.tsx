@@ -48,6 +48,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
 
   return (
     <div
+      className="zp-profile-hero-card"
       style={{
         position: 'relative',
         background: 'linear-gradient(135deg, #13092D 0%, #240E54 35%, #3B1278 70%, #5B21B6 100%)',
@@ -86,6 +87,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
       />
 
       <div
+        className="zp-profile-hero-inner"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -97,9 +99,10 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
         }}
       >
         {/* Left: Avatar & Identity */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '22px', flexWrap: 'wrap' }}>
-          <div style={{ position: 'relative' }}>
+        <div className="zp-profile-hero-identity" style={{ display: 'flex', alignItems: 'center', gap: '22px', flexWrap: 'wrap' }}>
+          <div style={{ position: 'relative', flexShrink: 0 }}>
             <div
+              className="zp-profile-avatar-ring"
               style={{
                 width: '96px',
                 height: '96px',
@@ -135,6 +138,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
             {/* Camera upload badge */}
             <button
               type="button"
+              className="zp-profile-avatar-cam-btn"
               onClick={() => fileInputRef.current?.click()}
               title="Upload / Change Profile Photo"
               style={{
@@ -159,9 +163,9 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
             </button>
           </div>
 
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '8px' }}>
-              <h1 style={{ fontSize: '27px', fontWeight: 900, margin: 0, letterSpacing: '-0.5px', color: '#FFFFFF', fontFamily: 'var(--font-heading, "Outfit", sans-serif)' }}>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div className="zp-profile-hero-name-row" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '8px' }}>
+              <h1 className="zp-profile-hero-name" style={{ fontSize: '27px', fontWeight: 900, margin: 0, letterSpacing: '-0.5px', color: '#FFFFFF', fontFamily: 'var(--font-heading, "Outfit", sans-serif)' }}>
                 {user.name}
               </h1>
               {(() => {
@@ -193,7 +197,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
               })()}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', fontSize: '13px' }}>
+            <div className="zp-profile-hero-meta-pills" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', fontSize: '13px' }}>
               <span style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -237,7 +241,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
             </div>
 
             {user.createdAt && (
-              <div style={{ marginTop: '10px', opacity: 0.75, fontSize: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div className="zp-profile-hero-since" style={{ marginTop: '10px', opacity: 0.75, fontSize: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Calendar size={13} />
                 <span>Member since {formatDate(user.createdAt)}</span>
                 <span>&bull;</span>
@@ -248,9 +252,10 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
         </div>
 
         {/* Right: Quick Action CTAs */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+        <div className="zp-profile-hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <Link
             to="/products"
+            className="zp-profile-hero-btn-secondary"
             style={{
               background: 'rgba(255, 255, 255, 0.12)',
               color: '#FFFFFF',
@@ -274,6 +279,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
           <button
             type="button"
             onClick={onOpenFranchise}
+            className="zp-profile-hero-btn-primary"
             style={{
               background: '#FFFFFF',
               color: '#4C1D95',
@@ -299,6 +305,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
           <button
             type="button"
             onClick={onLogout}
+            className="zp-profile-hero-btn-logout"
             title="Sign out of account"
             style={{
               background: 'rgba(239, 68, 68, 0.18)',

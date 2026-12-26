@@ -247,7 +247,7 @@ export const UserProfilePage: React.FC = () => {
   }
 
   return (
-    <div style={{ minHeight: 'calc(100vh - 160px)', background: '#F8FAFC', padding: '32px 16px 70px' }}>
+    <div className="zp-profile-page-wrap" style={{ minHeight: 'calc(100vh - 160px)', background: '#F8FAFC', padding: '32px 16px 70px' }}>
       <div className="container" style={{ maxWidth: '1080px', margin: '0 auto' }}>
         {/* === UNIVERSAL BREADCRUMB === */}
         <Breadcrumb
@@ -270,7 +270,7 @@ export const UserProfilePage: React.FC = () => {
         />
 
         {/* === REUSABLE PHARMA METRIC STAT CARDS === */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '16px', marginBottom: '28px' }}>
+        <div className="zp-profile-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '16px', marginBottom: '28px' }}>
           <StatCard
             icon={<ShieldCheck size={22} />}
             label="Account Health"
