@@ -23,10 +23,12 @@ import { SingleProductEnquiryModal } from '../components/modals/SingleProductEnq
 import { BulkProductEnquiryModal } from '../components/modals/BulkProductEnquiryModal';
 import { BulkEnquiryFloatingBar } from '../components/products/BulkEnquiryFloatingBar';
 import { PageLoader, WhatsAppIcon, QuickCallbackStrip } from '../components/common';
+import { RecentlyViewedStrip } from '../components/common/RecentlyViewedStrip';
 import { buildDirect1ClickWhatsAppMessage } from '../utils/whatsappMessageBuilder';
 import {
   buildProductShareLines,
   loadBulkSelectionState,
+  recordRecentlyViewedProduct,
   resolveProductCategory,
   saveBulkSelectionState,
   toggleBulkSelectionItem,
@@ -101,6 +103,12 @@ export const ProductDetailPage: React.FC = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [slug]);
+
+  useEffect(() => {
+    if (product?._id && product?.slug) {
+      recordRecentlyViewedProduct(product);
+    }
+  }, [product?._id, product?.slug]);
 
   const { categoryName, categorySlug } = React.useMemo(
     () => resolveProductCategory(product),
@@ -507,6 +515,9 @@ export const ProductDetailPage: React.FC = () => {
             onToggleBulk={handleToggleBulk}
           />
         </div>
+
+        {/* 5.5 Recently Viewed Medicines Comparison Strip */}
+        <RecentlyViewedStrip excludeSlug={product.slug} compact nested />
 
         {/* 6. FULL WIDTH SECTION 3: Bottom Prev / Next Formulation Navigation Links */}
         <div className="zp-product-nav-row">

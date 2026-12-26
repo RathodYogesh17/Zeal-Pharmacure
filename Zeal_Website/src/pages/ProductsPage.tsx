@@ -8,6 +8,8 @@ import { useSiteSettings } from '../context/SiteSettingsContext';
 import { useAuth } from '../context/AuthContext';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
 import { Pagination, SectionHeader, ProductGrid, ProductSkeletonGrid, QuickCallbackStrip } from '../components/common';
+import { RecentlyViewedStrip } from '../components/common/RecentlyViewedStrip';
+import { CategoryQuickPillsBar } from '../components/products/CategoryQuickPillsBar';
 import { SingleProductEnquiryModal, BulkProductEnquiryModal, CatalogLeadModal } from '../components/modals';
 import { getMediaUrl } from '../utils/mediaUtils';
 import { buildProductListSchema, usePageSeo } from '../utils/seoUtils';
@@ -153,6 +155,14 @@ export const ProductsPage: React.FC = () => {
     });
     fetchProducts();
   }, []);
+
+  // Sync URL ?search= parameter when user navigates from global mobile search bar
+  const urlSearchParam = searchParams.get('search');
+  useEffect(() => {
+    if (urlSearchParam !== null) {
+      setSearchQuery(urlSearchParam);
+    }
+  }, [urlSearchParam]);
 
   // Reset to page 1 whenever any filter changes
   useEffect(() => {
@@ -691,6 +701,16 @@ export const ProductsPage: React.FC = () => {
 
         {/* 15-Second Wholesale Rate & Callback Strip */}
         <QuickCallbackStrip />
+
+        {/* Mobile/Tablet Swipeable Category Pills (<= 768px) */}
+        <CategoryQuickPillsBar
+          options={categoryOptions}
+          selectedValue={selectedCategory}
+          onSelect={handleCategoryChange}
+        />
+
+        {/* Recently Viewed Medicines Quick Switcher (shown once visitor inspects products) */}
+        <RecentlyViewedStrip compact nested />
 
         {/* Filter Bar */}
         <ProductFilterBar

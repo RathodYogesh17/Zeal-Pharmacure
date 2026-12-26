@@ -677,7 +677,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
 
       {/* CSS Keyframes & Mobile App Responsive Chat Window */}
       <style>{`
-        @media (max-width: 450px) {
+        @media (max-width: 768px) {
           .zp-wa-tooltip {
             bottom: 58px !important;
             right: 0 !important;
@@ -696,6 +696,8 @@ export const FloatingWhatsAppWidget: React.FC = () => {
             border-radius: 16px !important;
             z-index: 1050 !important;
           }
+        }
+        @media (max-width: 450px) {
           .zp-wa-chat-header {
             padding: 10px 12px !important;
           }

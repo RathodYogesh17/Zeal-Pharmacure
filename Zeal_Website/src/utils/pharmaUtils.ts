@@ -494,3 +494,111 @@ export const normalizeJobOpeningDisplay = (job: IJobOpening): IJobOpening => {
       'We are looking for a qualified and responsible Pharmacist to support pharmaceutical documentation, inventory management, procurement coordination and quality-related operations at Zeal Pharmacure. The role involves coordinating with approved third-party manufacturing partners and supporting product quality documentation and distribution activities.',
   };
 };
+
+export interface IRecentlyViewedItem {
+  _id: string;
+  slug: string;
+  name: string;
+  dosageForm?: string;
+  packaging?: string;
+  composition?: string;
+  featuredImage?: string | null;
+  categoryName?: string;
+  viewedAt: number;
+}
+
+export const RECENTLY_VIEWED_STORAGE_KEY = 'zeal_recently_viewed_v1';
+const MAX_RECENTLY_VIEWED = 8;
+
+export const recordRecentlyViewedProduct = (product?: Partial<IProduct> | null): void => {
+  if (!product?.slug || !product?.name) return;
+  try {
+    const existing = readRecentlyViewedProducts();
+    const { categoryName } = resolveProductCategory(product);
+    const nextItem: IRecentlyViewedItem = {
+      _id: String(product._id || product.slug),
+      slug: product.slug,
+      name: product.name,
+      dosageForm: product.dosageForm,
+      packaging: product.packaging,
+      composition: product.composition || product.genericName,
+      featuredImage: product.featuredImage || null,
+      categoryName,
+      viewedAt: Date.now(),
+    };
+    const deduped = existing.filter(
+      (item) => item.slug !== nextItem.slug && item._id !== nextItem._id
+    );
+    localStorage.setItem(
+      RECENTLY_VIEWED_STORAGE_KEY,
+      JSON.stringify([nextItem, ...deduped].slice(0, MAX_RECENTLY_VIEWED))
+    );
+  } catch {
+    // Ignore storage quota or blocked localStorage
+  }
+};
+
+export const readRecentlyViewedProducts = (excludeSlug?: string): IRecentlyViewedItem[] => {
+  try {
+    const raw = localStorage.getItem(RECENTLY_VIEWED_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const clean = parsed.filter(
+      (item): item is IRecentlyViewedItem => Boolean(item && item.slug && item.name)
+    );
+    if (!excludeSlug) return clean;
+    const normalized = excludeSlug.toLowerCase();
+    return clean.filter((item) => item.slug.toLowerCase() !== normalized);
+  } catch {
+    return [];
+  }
+};
+
+export const clearRecentlyViewedProducts = (): void => {
+  try {
+    localStorage.removeItem(RECENTLY_VIEWED_STORAGE_KEY);
+  } catch {
+    // Ignore blocked localStorage
+  }
+};
+
+export interface ISaltToken {
+  label: string;
+  searchTerm: string;
+}
+
+const SALT_NOISE_REGEX =
+  /\b(ip|bp|usp|nf|eq\.?\s*to|equivalent\s+to|elemental|coated|sustained\s+release|extended\s+release|delayed\s+release|softgel|soft\s+gelatin|tablets?|capsules?|creams?|gels?|syrups?|lotions?|injections?|sachets?|ointments?|drops?|solutions?|suspensions?|w\/w|w\/v|v\/v)\b/gi;
+
+const SALT_STRENGTH_REGEX = /\b\d+(?:\.\d+)?\s*(?:mg|mcg|ug|gm|g|ml|l|iu|%|billion|million|crores?|lakh)?\b/gi;
+
+/**
+ * Extracts distinct active molecule/salt tokens from a composition string
+ * for internal cross-linking (/products?search=<molecule>).
+ */
+export const extractSaltTokens = (composition?: string | null): ISaltToken[] => {
+  if (!composition || !composition.trim()) return [];
+  const rawParts = composition.split(/\s*[+,;&|]\s*|\s+with\s+/i);
+  const seen = new Set<string>();
+  const tokens: ISaltToken[] = [];
+
+  for (const part of rawParts) {
+    const cleaned = part
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(SALT_STRENGTH_REGEX, ' ')
+      .replace(SALT_NOISE_REGEX, ' ')
+      .replace(/[:\-–—/.]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (cleaned.length < 4 || cleaned.length > 48) continue;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    tokens.push({ label: cleaned, searchTerm: cleaned });
+    if (tokens.length >= 6) break;
+  }
+
+  return tokens;
+};

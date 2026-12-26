@@ -372,7 +372,7 @@ img {
    Minimizes vertical scroll, hides decorative clutter, and
    provides shared 2-col & horizontal swipe app primitives.
    ======================================================== */
-@media (max-width: 450px) {
+@media (max-width: 768px) {
   body {
     padding-bottom: 66px;
   }
@@ -390,6 +390,9 @@ img {
     width: 50px !important;
     height: 50px !important;
   }
+}
+
+@media (max-width: 450px) {
 
   .zp-hide-mobile-app {
     display: none !important;

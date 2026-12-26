@@ -1,0 +1,51 @@
+{
+  "name": "Zeal Pharmacure — Stockist & Product Catalog",
+  "short_name": "Zeal Pharma",
+  "description": "ISO 9001:2015 certified pharmaceutical marketing and stockist distribution portfolio in India. Search 130+ formulations, download visual aids, and connect with our Surat headquarters.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#7C3AED",
+  "background_color": "#FFFFFF",
+  "categories": ["medical", "business", "shopping"],
+  "icons": [
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Products",
+      "short_name": "Products",
+      "description": "Search medicines, salts, and formulations",
+      "url": "/products"
+    },
+    {
+      "name": "Contact & Support",
+      "short_name": "Contact",
+      "description": "Call, WhatsApp, or visit Surat headquarters",
+      "url": "/contact"
+    },
+    {
+      "name": "About Zeal Pharmacure",
+      "short_name": "About",
+      "description": "Company quality standards and certifications",
+      "url": "/about"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { IProduct } from '../types';
+import type { IProduct, IFaqItem } from '../types';
 import { getProductPackDisplay, getProductStockDisplay } from './pharmaUtils';
 import { getOptimizedProductImageUrl } from './mediaUtils';
 
@@ -171,6 +171,28 @@ export const buildProductFaqItems = (product: IProduct, categoryName: string): P
   return items;
 };
 
+/**
+ * Builds a clean schema.org FAQPage node from visible FAQ entries.
+ */
+export const buildFaqPageSchema = (
+  faqs: Array<{ question: string; answer: string }>
+): Record<string, unknown> | null => {
+  const validFaqs = (faqs || []).filter((f) => f?.question?.trim() && f?.answer?.trim());
+  if (validFaqs.length === 0) return null;
+
+  return {
+    '@type': 'FAQPage',
+    mainEntity: validFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question.trim(),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer.trim(),
+      },
+    })),
+  };
+};
+
 export const buildProductSeoPayload = (
   product: IProduct,
   categoryName: string,
@@ -300,17 +322,7 @@ export const buildProductSeoPayload = (
     ],
   };
 
-  const faqSchema = {
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer,
-      },
-    })),
-  };
+  const faqSchema = buildFaqPageSchema(faqItems);
 
   return {
     title,
@@ -322,7 +334,7 @@ export const buildProductSeoPayload = (
     imageAlt: `${product.name} Packshot - Zeal Pharmacure`,
     structuredData: {
       '@context': 'https://schema.org',
-      '@graph': [productSchema, breadcrumbSchema, faqSchema],
+      '@graph': [productSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])],
     },
   };
 };
@@ -391,5 +403,29 @@ export const buildProductListSchema = (
         },
       };
     }),
+  };
+};
+
+/**
+ * Combines Home featured ItemList schema and visible Homepage FAQPage schema into one @graph.
+ */
+export const buildHomeSeoStructuredData = (
+  products: IProduct[],
+  faqs: IFaqItem[]
+): Record<string, unknown> | null => {
+  const graphNodes: Record<string, unknown>[] = [];
+  const itemList = buildProductListSchema(products, 'Featured Pharmaceutical Formulations — Zeal Pharmacure', '/');
+  if (itemList) {
+    const { ['@context']: _ctx, ...rest } = itemList;
+    graphNodes.push(rest);
+  }
+  const faqSchema = buildFaqPageSchema(faqs);
+  if (faqSchema) {
+    graphNodes.push(faqSchema);
+  }
+  if (graphNodes.length === 0) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graphNodes,
   };
 };

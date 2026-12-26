@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { buildProductListSchema, usePageSeo, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../utils/seoUtils';
+import { buildHomeSeoStructuredData, usePageSeo, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../utils/seoUtils';
 import { readTimedCache, writeTimedCache } from '../utils/pharmaUtils';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { fallbackFaqs } from '../api/contentService';
 import { productService } from '../api/productService';
 import { categoryService } from '../api/categoryService';
 import type { IProduct, ICategory } from '../types';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
 import { FaqAccordion, StatsBar } from '../components/common';
+import { RecentlyViewedStrip } from '../components/common/RecentlyViewedStrip';
 import {
   HomeHeroSlider,
   HomeCategoriesGrid,
@@ -78,8 +80,8 @@ export const HomePage: React.FC = () => {
   const [productsLoading, setProductsLoading] = useState(true);
 
   const homeStructuredData = useMemo(
-    () => buildProductListSchema(realProducts, 'Featured Pharmaceutical Formulations — Zeal Pharmacure', '/'),
-    [realProducts]
+    () => buildHomeSeoStructuredData(realProducts, faqs && faqs.length > 0 ? faqs : fallbackFaqs),
+    [realProducts, faqs]
   );
 
   usePageSeo({
@@ -171,6 +173,9 @@ export const HomePage: React.FC = () => {
 
       {/* 3. Therapeutic Segments Categories Grid */}
       <HomeCategoriesGrid categories={categories} loading={categoriesLoading} />
+
+      {/* 3.5 Recently Viewed Medicines Strip (only visible if visitor viewed a product) */}
+      <RecentlyViewedStrip compact />
 
       {/* 4. Featured Formulations */}
       <HomeFeaturedProducts

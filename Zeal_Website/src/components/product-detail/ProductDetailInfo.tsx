@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Send,
   Download,
@@ -21,6 +22,7 @@ import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { buildDirect1ClickWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
 import {
   buildProductShareLines,
+  extractSaltTokens,
   getProductPackDisplay,
   getProductStockDisplay,
   hasProductDossier,
@@ -60,6 +62,10 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
   const stockInfo = getProductStockDisplay(product.availabilityStatus);
   const packDisplay = getProductPackDisplay(product.packaging, product.packSize);
   const dossierAvailable = hasProductDossier(product);
+  const saltTokens = useMemo(
+    () => extractSaltTokens(product.composition || product.genericName),
+    [product.composition, product.genericName]
+  );
 
   // 1-Click Direct WhatsApp Enquiry (Bina Login Ke)
   const handleDirectWhatsApp = () => {
@@ -358,6 +364,24 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         >
           {product.composition}
         </p>
+
+        {saltTokens.length > 0 && (
+          <div className="zp-salt-chips-wrap">
+            <span className="zp-salt-chips-label">Explore by Molecule:</span>
+            <div className="zp-salt-chips-list">
+              {saltTokens.map((salt) => (
+                <Link
+                  key={salt.label}
+                  to={`/products?search=${encodeURIComponent(salt.searchTerm)}`}
+                  className="zp-salt-chip-link"
+                  title={`Browse Zeal Pharmacure formulations containing ${salt.label}`}
+                >
+                  {salt.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 5. Pack Size & Bulk Quantity Selector */}

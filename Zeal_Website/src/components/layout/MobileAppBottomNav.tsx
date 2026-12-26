@@ -1,14 +1,47 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Home, Pill, Send, Info, PhoneCall } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Home, Pill, Send, Info, PhoneCall, MapPin, X, ChevronRight, ShieldCheck } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
+import { BodyPortal, WhatsAppIcon } from '../common';
+import { buildWhatsAppBusinessUrl, VERIFIED_CORPORATE_ADDRESS } from '../../utils/pharmaUtils';
 
+/**
+ * Native app-style bottom tab navigation + 1-Tap Quick Contact Action Sheet
+ * rendered across mobile and tablet screens (<= 768px via common.css).
+ */
 export const MobileAppBottomNav: React.FC = () => {
   const { pathname } = useLocation();
-  const { openFranchiseModal } = useSiteSettings();
+  const navigate = useNavigate();
+  const { settings, openFranchiseModal } = useSiteSettings();
+  const [isContactSheetOpen, setIsContactSheetOpen] = useState(false);
 
   const isActive = (path: string) =>
     path === '/' ? pathname === '/' : pathname.startsWith(path);
+
+  useEffect(() => {
+    setIsContactSheetOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isContactSheetOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsContactSheetOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isContactSheetOpen]);
+
+  const rawPhone = settings.phone || settings.salesHelpline || '+91 99091 60190';
+  const telHref = `tel:${rawPhone.replace(/[^0-9+]/g, '') || '+919909160190'}`;
+  const whatsappUrl = buildWhatsAppBusinessUrl(
+    settings.whatsappNumber || rawPhone,
+    'Hello Zeal Pharmacure team, I would like product details, wholesale rates, and stockist distribution information.'
+  );
+
+  const handleOpenEnquiry = () => {
+    setIsContactSheetOpen(false);
+    openFranchiseModal();
+  };
 
   return (
     <>
@@ -25,7 +58,7 @@ export const MobileAppBottomNav: React.FC = () => {
 
         <button
           type="button"
-          onClick={openFranchiseModal}
+          onClick={handleOpenEnquiry}
           className="zp-app-tab zp-app-tab-cta"
           aria-label="Stockist & Wholesale Enquiry"
         >
@@ -40,72 +73,114 @@ export const MobileAppBottomNav: React.FC = () => {
           <span>About</span>
         </Link>
 
-        <Link to="/contact" className={`zp-app-tab ${isActive('/contact') ? 'is-active' : ''}`}>
-          <PhoneCall size={18} strokeWidth={isActive('/contact') ? 2.4 : 1.9} />
+        <button
+          type="button"
+          onClick={() => setIsContactSheetOpen((prev) => !prev)}
+          className={`zp-app-tab ${isContactSheetOpen || isActive('/contact') ? 'is-active' : ''}`}
+          aria-label="Open 1-Tap Quick Contact Menu"
+          aria-expanded={isContactSheetOpen}
+        >
+          <PhoneCall size={18} strokeWidth={isContactSheetOpen || isActive('/contact') ? 2.4 : 1.9} />
           <span>Contact</span>
-        </Link>
+        </button>
       </nav>
 
-      <style>{`
-        .zp-mobile-app-bottom-nav {
-          display: none;
-        }
-        @media (max-width: 450px) {
-          .zp-mobile-app-bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 998;
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            align-items: end;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-top: 1px solid #E2E8F0;
-            box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
-            padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
-          }
-          .zp-app-tab {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            color: #64748B;
-            font-size: 10px;
-            font-weight: 700;
-            text-decoration: none;
-            background: none;
-            border: none;
-            padding: 4px 2px;
-            min-width: 0;
-            cursor: pointer;
-            transition: color 0.15s ease;
-          }
-          .zp-app-tab.is-active {
-            color: #7C3AED;
-          }
-          .zp-app-tab-cta {
-            color: #7C3AED;
-            font-weight: 800;
-            margin-top: -12px;
-          }
-          .zp-app-tab-cta-pill {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
-            color: #FFFFFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
-            border: 2px solid #FFFFFF;
-          }
-        }
-      `}</style>
+      {isContactSheetOpen && (
+        <BodyPortal>
+          <div
+            className="zp-contact-sheet-backdrop"
+            role="presentation"
+            onClick={() => setIsContactSheetOpen(false)}
+          >
+            <div
+              className="zp-contact-sheet-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Quick Contact & Support Options"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="zp-contact-sheet-handle" aria-hidden="true" />
+
+              <div className="zp-contact-sheet-header">
+                <div>
+                  <div className="zp-contact-sheet-badge">
+                    <ShieldCheck size={12} />
+                    <span>Instant Desk Connect</span>
+                  </div>
+                  <h3 className="zp-contact-sheet-title">Connect with Zeal Pharmacure</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsContactSheetOpen(false)}
+                  className="zp-contact-sheet-close"
+                  aria-label="Close Quick Contact Sheet"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="zp-contact-sheet-actions">
+                <a href={telHref} className="zp-contact-sheet-item is-call" onClick={() => setIsContactSheetOpen(false)}>
+                  <span className="zp-contact-sheet-icon is-call">
+                    <PhoneCall size={19} />
+                  </span>
+                  <span className="zp-contact-sheet-copy">
+                    <strong>1-Tap Call Sales Helpline</strong>
+                    <small>{rawPhone} &bull; Direct Office Line</small>
+                  </span>
+                  <ChevronRight size={16} className="zp-contact-sheet-arrow" />
+                </a>
+
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="zp-contact-sheet-item is-wa"
+                  onClick={() => setIsContactSheetOpen(false)}
+                >
+                  <span className="zp-contact-sheet-icon is-wa">
+                    <WhatsAppIcon size={19} color="#FFFFFF" />
+                  </span>
+                  <span className="zp-contact-sheet-copy">
+                    <strong>WhatsApp Product &amp; Rate List</strong>
+                    <small>Instant catalog, pricing &amp; stockist availability</small>
+                  </span>
+                  <ChevronRight size={16} className="zp-contact-sheet-arrow" />
+                </a>
+
+                <button type="button" onClick={handleOpenEnquiry} className="zp-contact-sheet-item is-enquiry">
+                  <span className="zp-contact-sheet-icon is-enquiry">
+                    <Send size={18} />
+                  </span>
+                  <span className="zp-contact-sheet-copy">
+                    <strong>Request Stockist / Wholesale Enquiry</strong>
+                    <small>Submit city, drug licence &amp; wholesale requirement</small>
+                  </span>
+                  <ChevronRight size={16} className="zp-contact-sheet-arrow" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsContactSheetOpen(false);
+                    navigate('/contact');
+                  }}
+                  className="zp-contact-sheet-item"
+                >
+                  <span className="zp-contact-sheet-icon">
+                    <MapPin size={18} />
+                  </span>
+                  <span className="zp-contact-sheet-copy">
+                    <strong>Office Address, Map &amp; Support</strong>
+                    <small>{VERIFIED_CORPORATE_ADDRESS}</small>
+                  </span>
+                  <ChevronRight size={16} className="zp-contact-sheet-arrow" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </BodyPortal>
+      )}
     </>
   );
 };
