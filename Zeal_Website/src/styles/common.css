@@ -3370,3 +3370,172 @@
   transform: translateY(-1px);
 }
 
+/* ============================================================
+   PWA INSTALL FLOATING FAB (BOTTOM-LEFT, 10S EXPAND -> ICON)
+   ============================================================ */
+.zp-pwa-install-fab {
+  position: fixed;
+  left: 20px;
+  bottom: 22px;
+  z-index: 996;
+  height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.38);
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.zp-pwa-install-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(109, 40, 217, 0.48);
+}
+
+.zp-pwa-install-fab.is-icon-only {
+  padding: 0 10.5px;
+}
+
+.zp-pwa-install-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.zp-pwa-install-text {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  max-width: 150px;
+  margin-left: 7px;
+  opacity: 1;
+  overflow: hidden;
+  transition:
+    max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    margin-left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zp-pwa-install-fab.is-icon-only .zp-pwa-install-text {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .zp-pwa-install-fab {
+    left: 12px;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    height: 42px;
+    padding: 0 14px 0 11px;
+  }
+
+  .zp-pwa-install-fab.is-icon-only {
+    padding: 0 9.5px;
+  }
+
+  .zp-pwa-install-fab.is-above-product-bar {
+    bottom: calc(122px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .zp-contact-sheet-item.is-install {
+    background: #FAF5FF;
+    border-color: #C4B5FD;
+  }
+
+  .zp-contact-sheet-icon.is-install {
+    background: #6D28D9;
+  }
+}
+
+/* QuickCallbackStrip compact accordion on mobile (<= 768px) to prevent excessive scroll */
+.zp-qcb-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.zp-qcb-toggle-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .zp-quick-callback-strip {
+    padding: 12px 13px !important;
+    border-radius: 14px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .zp-qcb-header {
+    gap: 8px !important;
+  }
+
+  .zp-quick-callback-strip.is-mobile-collapsed .zp-qcb-header {
+    margin-bottom: 0 !important;
+  }
+
+  .zp-quick-callback-strip.is-mobile-collapsed .zp-qcb-sub {
+    display: none !important;
+  }
+
+  .zp-qcb-title {
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    margin: 4px 0 0 !important;
+  }
+
+  .zp-qcb-header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .zp-qcb-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #DDD6FE;
+    background: #FFFFFF;
+    color: #6D28D9;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .zp-qcb-wa-btn {
+    width: 100%;
+    justify-content: center !important;
+    padding: 8px 10px !important;
+    font-size: 11.5px !important;
+    border-radius: 10px !important;
+  }
+
+  .zp-quick-callback-strip.is-mobile-collapsed .zp-qcb-collapsible-body {
+    display: none;
+  }
+
+  .zp-quick-callback-strip.is-mobile-expanded .zp-qcb-collapsible-body {
+    margin-top: 10px;
+  }
+}
+

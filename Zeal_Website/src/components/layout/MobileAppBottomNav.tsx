@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Home, Pill, Send, Info, PhoneCall, MapPin, X, ChevronRight, ShieldCheck } from 'lucide-react';
+import { Home, Pill, Send, Info, PhoneCall, MapPin, X, ChevronRight, ShieldCheck, Download } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { BodyPortal, WhatsAppIcon } from '../common';
 import { buildWhatsAppBusinessUrl, VERIFIED_CORPORATE_ADDRESS } from '../../utils/pharmaUtils';
+import { usePwaInstall } from '../../utils/pwaInstall';
 
 /**
  * Native app-style bottom tab navigation + 1-Tap Quick Contact Action Sheet
@@ -13,7 +14,22 @@ export const MobileAppBottomNav: React.FC = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { settings, openFranchiseModal } = useSiteSettings();
+  const {
+    isIosSafari,
+    isInstalled,
+    isInstallHelpOpen,
+    promptInstall,
+    closeInstallHelpModal,
+  } = usePwaInstall();
   const [isContactSheetOpen, setIsContactSheetOpen] = useState(false);
+  const [isInstallTextExpanded, setIsInstallTextExpanded] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setIsInstallTextExpanded(false);
+    }, 10000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const isActive = (path: string) =>
     path === '/' ? pathname === '/' : pathname.startsWith(path);
@@ -43,8 +59,27 @@ export const MobileAppBottomNav: React.FC = () => {
     openFranchiseModal();
   };
 
+  const isProductDetailPage = pathname.startsWith('/products/') && !pathname.startsWith('/products/category/');
+
   return (
     <>
+      {!isInstalled && (
+        <button
+          type="button"
+          onClick={() => {
+            void promptInstall();
+          }}
+          className={`zp-pwa-install-fab ${isInstallTextExpanded ? 'is-expanded' : 'is-icon-only'} ${isProductDetailPage ? 'is-above-product-bar' : ''}`}
+          aria-label="App Install"
+          title="App Install"
+        >
+          <span className="zp-pwa-install-icon-wrap" aria-hidden="true">
+            <Download size={18} strokeWidth={2.3} />
+          </span>
+          <span className="zp-pwa-install-text">App Install</span>
+        </button>
+      )}
+
       <nav aria-label="Mobile App Navigation" className="zp-mobile-app-bottom-nav">
         <Link to="/" className={`zp-app-tab ${isActive('/') ? 'is-active' : ''}`}>
           <Home size={18} strokeWidth={isActive('/') ? 2.4 : 1.9} />
@@ -176,6 +211,91 @@ export const MobileAppBottomNav: React.FC = () => {
                   </span>
                   <ChevronRight size={16} className="zp-contact-sheet-arrow" />
                 </button>
+
+                {!isInstalled && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsContactSheetOpen(false);
+                      void promptInstall();
+                    }}
+                    className="zp-contact-sheet-item is-install"
+                  >
+                    <span className="zp-contact-sheet-icon is-install">
+                      <Download size={18} />
+                    </span>
+                    <span className="zp-contact-sheet-copy">
+                      <strong>Install Zeal Pharma App (Free)</strong>
+                      <small>Add Zeal Pharmacure icon to your phone home screen</small>
+                    </span>
+                    <ChevronRight size={16} className="zp-contact-sheet-arrow" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </BodyPortal>
+      )}
+
+      {isInstallHelpOpen && (
+        <BodyPortal>
+          <div
+            className="zp-contact-sheet-backdrop"
+            role="presentation"
+            onClick={closeInstallHelpModal}
+          >
+            <div
+              className="zp-contact-sheet-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Install Zeal Pharma App Guide"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="zp-contact-sheet-handle" aria-hidden="true" />
+              <div className="zp-contact-sheet-header">
+                <div>
+                  <div className="zp-contact-sheet-badge">
+                    <Download size={12} />
+                    <span>100% Free App Install</span>
+                  </div>
+                  <h3 className="zp-contact-sheet-title">Install Zeal Pharmacure App</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={closeInstallHelpModal}
+                  className="zp-contact-sheet-close"
+                  aria-label="Close Install Guide"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="zp-contact-sheet-actions">
+                {isIosSafari ? (
+                  <div className="zp-contact-sheet-item is-install">
+                    <span className="zp-contact-sheet-icon is-install">
+                      <Download size={18} />
+                    </span>
+                    <span className="zp-contact-sheet-copy">
+                      <strong>iPhone / iPad (Safari)</strong>
+                      <small style={{ whiteSpace: 'normal' }}>
+                        1. Tap the Share button at the bottom of Safari. 2. Scroll and tap &ldquo;Add to Home Screen&rdquo;.
+                      </small>
+                    </span>
+                  </div>
+                ) : (
+                  <div className="zp-contact-sheet-item is-install">
+                    <span className="zp-contact-sheet-icon is-install">
+                      <Download size={18} />
+                    </span>
+                    <span className="zp-contact-sheet-copy">
+                      <strong>Android Chrome / Edge Browser</strong>
+                      <small style={{ whiteSpace: 'normal' }}>
+                        1. Tap the top-right browser menu (&#8942;). 2. Select &ldquo;Install app&rdquo; or &ldquo;Add to Home screen&rdquo;.
+                      </small>
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           </div>

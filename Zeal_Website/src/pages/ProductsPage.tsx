@@ -622,8 +622,8 @@ export const ProductsPage: React.FC = () => {
       <div id="product-catalog-anchor" />
 
       {/* 2. COMPLETE FORMULATIONS CATALOG & FILTER SUITE */}
-      <section className="zp-container" style={{ marginTop: '48px', marginBottom: '64px' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '26px' }}>
+      <section className="zp-container zp-products-catalog-section" style={{ marginTop: '48px', marginBottom: '64px' }}>
+        <div className="zp-products-catalog-header-row" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '26px' }}>
           <SectionHeader
             title="Explore Our Pharmaceutical Product Portfolio"
             subtitle="Explore Zeal Pharmacure's growing portfolio of pharmaceutical formulations across multiple therapeutic categories. Discover our branded products, product compositions and pack details, and connect with us for wholesale and distribution enquiries."

@@ -127,7 +127,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
   };
 
   return (
-    <section className="zp-container" style={{ paddingTop: '24px' }}>
+    <section className="zp-container zp-product-hero-section" style={{ paddingTop: '24px' }}>
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
@@ -298,7 +298,7 @@ export const ProductHeroBanners: React.FC<ProductHeroBannersProps> = ({
         </div>
 
         {/* RIGHT SIDE: TOP BANNER + BOTTOM 2 CARDS */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
+        <div className="zp-product-hero-right-col" style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
           
           {/* Top Card: Stockists / Distribution Supply Chain */}
           <div style={{

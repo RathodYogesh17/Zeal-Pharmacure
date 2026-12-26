@@ -10,13 +10,16 @@ import {
   Sparkles,
   Award,
   CheckCircle2,
+  Download,
 } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
+import { usePwaInstall } from '../../utils/pwaInstall';
 import { VERIFIED_CORPORATE_ADDRESS, VERIFIED_GOOGLE_MAPS_URL } from '../../utils/pharmaUtils';
 import { LEGAL_POLICIES } from '../../constants/legalPolicies';
 
 export const Footer: React.FC = () => {
   const { settings, openFranchiseModal } = useSiteSettings();
+  const { isInstalled, promptInstall } = usePwaInstall();
   const corporateAddress = settings.headOfficeAddress || VERIFIED_CORPORATE_ADDRESS;
   const corporatePhone = settings.phone || '+91 9909160190';
   const corporateEmail = settings.email || 'zealpharmacure@gmail.com';
@@ -250,7 +253,7 @@ export const Footer: React.FC = () => {
             </div>
 
             {/* Partnership CTA Button */}
-            <div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
               <button
                 type="button"
                 onClick={openFranchiseModal}
@@ -282,6 +285,32 @@ export const Footer: React.FC = () => {
                 <span>Apply for Stockists / Distribution</span>
                 <ArrowRight size={14} />
               </button>
+
+              {!isInstalled && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void promptInstall();
+                  }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    background: 'rgba(16, 185, 129, 0.14)',
+                    color: '#A7F3D0',
+                    border: '1px solid rgba(16, 185, 129, 0.45)',
+                    padding: '9px 15px',
+                    borderRadius: '8px',
+                    fontSize: '12.5px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  <Download size={14} />
+                  <span>Install App</span>
+                </button>
+              )}
             </div>
           </div>
 

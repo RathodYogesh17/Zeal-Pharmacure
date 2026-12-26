@@ -45,6 +45,26 @@
   pointer-events: none;
 }
 
+@media (max-width: 768px) {
+  .zp-product-hero-section {
+    padding-top: 12px !important;
+  }
+  .zp-product-hero-right-col {
+    display: none !important;
+  }
+  .zp-products-catalog-section {
+    margin-top: 16px !important;
+    margin-bottom: 36px !important;
+  }
+  .zp-products-catalog-header-row {
+    margin-bottom: 12px !important;
+    gap: 10px !important;
+  }
+  .zp-products-catalog-header-row p {
+    display: none !important;
+  }
+}
+
 @media (max-width: 520px) {
   .zp-product-hero-slide-card {
     padding: 12px !important;
@@ -57,7 +77,7 @@
     inset: auto !important;
     order: -1;
     width: 100% !important;
-    height: clamp(145px, 44vw, 195px) !important;
+    height: clamp(120px, 34vw, 155px) !important;
     opacity: 1 !important;
     border-radius: 14px !important;
     background: rgba(255, 255, 255, 0.72);

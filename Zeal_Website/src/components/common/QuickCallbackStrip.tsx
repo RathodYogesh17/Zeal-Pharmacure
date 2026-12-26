@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { PhoneCall, Send, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
+import { PhoneCall, Send, CheckCircle2, AlertCircle, Sparkles, ChevronDown } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
@@ -32,6 +32,7 @@ export const QuickCallbackStrip: React.FC<QuickCallbackStripProps> = ({
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [mobileExpanded, setMobileExpanded] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -118,8 +119,13 @@ export const QuickCallbackStrip: React.FC<QuickCallbackStripProps> = ({
     window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(text)}`, '_blank');
   };
 
+  const isExpandedOnMobile = mobileExpanded || Boolean(errorMsg) || Boolean(successMsg);
+
   return (
-    <section className="zp-quick-callback-strip" aria-label="Quick Wholesale Rate Callback">
+    <section
+      className={`zp-quick-callback-strip ${isExpandedOnMobile ? 'is-mobile-expanded' : 'is-mobile-collapsed'}`}
+      aria-label="Quick Wholesale Rate Callback"
+    >
       <div className="zp-qcb-header">
         <div>
           <div className="zp-qcb-eyebrow">
@@ -138,16 +144,37 @@ export const QuickCallbackStrip: React.FC<QuickCallbackStripProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleQuickWhatsApp}
-          className="zp-qcb-wa-btn"
-          title="Instant WhatsApp Rate Enquiry"
-        >
-          <WhatsAppIcon size={16} />
-          <span>WhatsApp Rate</span>
-        </button>
+        <div className="zp-qcb-header-actions">
+          <button
+            type="button"
+            onClick={() => setMobileExpanded((prev) => !prev)}
+            className="zp-qcb-toggle-btn"
+            aria-expanded={isExpandedOnMobile}
+          >
+            <PhoneCall size={13} />
+            <span>{isExpandedOnMobile ? 'Hide Form' : 'Request Callback'}</span>
+            <ChevronDown
+              size={14}
+              style={{
+                transform: isExpandedOnMobile ? 'rotate(180deg)' : 'rotate(0deg)',
+                transition: 'transform 0.2s ease',
+              }}
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleQuickWhatsApp}
+            className="zp-qcb-wa-btn"
+            title="Instant WhatsApp Rate Enquiry"
+          >
+            <WhatsAppIcon size={16} />
+            <span>WhatsApp Rate</span>
+          </button>
+        </div>
       </div>
+
+      <div className="zp-qcb-collapsible-body">
 
       {errorMsg && (
         <div className="zp-qcb-alert is-error">
@@ -207,6 +234,7 @@ export const QuickCallbackStrip: React.FC<QuickCallbackStripProps> = ({
           </button>
         </form>
       )}
+      </div>
     </section>
   );
 };
