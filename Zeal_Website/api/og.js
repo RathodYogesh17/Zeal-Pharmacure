@@ -1,5 +1,6 @@
 import {
   API_BASE,
+  buildCategoryBotHtml,
   buildProductSeoHtml,
   buildStaticOrCatalogBotHtml,
   fetchJson,
@@ -7,7 +8,7 @@ import {
 } from './_seoData.js';
 
 export default async function handler(req, res) {
-  const { slug, route } = req.query || {};
+  const { slug, route, category } = req.query || {};
   const userAgent = String(req.headers?.['user-agent'] || '');
   const socialBot = isSocialPreviewBot(userAgent);
 
@@ -35,6 +36,23 @@ export default async function handler(req, res) {
     }
 
     return res.status(200).send(buildProductSeoHtml(product, String(slug), relatedList, socialBot));
+  }
+
+  if (category) {
+    const catSlug = String(category).trim().toLowerCase();
+    const [catListRes, prodListRes] = await Promise.all([
+      fetchJson(`${API_BASE}/categories`),
+      fetchJson(`${API_BASE}/products?category=${encodeURIComponent(catSlug)}&limit=250&page=1`),
+    ]);
+    const catList = catListRes?.data?.categories || (Array.isArray(catListRes?.data) ? catListRes.data : []);
+    const matchedCat = Array.isArray(catList)
+      ? catList.find((c) => String(c?.slug || '').toLowerCase() === catSlug)
+      : null;
+    const catProducts =
+      prodListRes?.data?.products ||
+      prodListRes?.products ||
+      (Array.isArray(prodListRes?.data) ? prodListRes.data : []);
+    return res.status(200).send(buildCategoryBotHtml(catSlug, matchedCat, catProducts));
   }
 
   const routeKey = String(route || 'home').replace(/^\/+/, '').toLowerCase() || 'home';

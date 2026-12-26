@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate, useParams } from 'react-router-dom';
 import { Search, ShoppingBag, Send, FileDown, Loader2 } from 'lucide-react';
 import { productService } from '../api/productService';
 import { categoryService } from '../api/categoryService';
@@ -33,6 +33,7 @@ const ALPHABET = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
 
 export const ProductsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { categorySlug: routeCategorySlug } = useParams<{ categorySlug?: string }>();
   const navigate = useNavigate();
   const { openFranchiseModal } = useSiteSettings();
   const { isAuthenticated } = useAuth();
@@ -82,7 +83,7 @@ export const ProductsPage: React.FC = () => {
   };
 
   // Filter states
-  const selectedCategory = searchParams.get('category') || 'ALL';
+  const selectedCategory = routeCategorySlug || searchParams.get('category') || 'ALL';
   const selectedLetter = searchParams.get('letter') || 'ALL';
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
   const [selectedDosage, setSelectedDosage] = useState<string>('ALL');
@@ -97,17 +98,43 @@ export const ProductsPage: React.FC = () => {
   // Pagination state
   const [currentPage, setCurrentPage] = useState<number>(1);
 
+  const activeCategoryObj = useMemo(() => {
+    if (!selectedCategory || selectedCategory === 'ALL') return null;
+    const target = selectedCategory.toLowerCase().trim();
+    return (
+      categories.find(
+        (c) => c.slug?.toLowerCase().trim() === target || c.name?.toLowerCase().trim() === target || String(c._id) === selectedCategory
+      ) || null
+    );
+  }, [categories, selectedCategory]);
+
   // SEO Page Title, Description, Canonical URL & Structured Catalog Schema (zero visual changes)
+  const seoCanonicalPath =
+    selectedCategory && selectedCategory !== 'ALL'
+      ? `/products/category/${activeCategoryObj?.slug || selectedCategory}`
+      : '/products';
+  const seoTitle = activeCategoryObj
+    ? `${activeCategoryObj.name} Formulations | Official Brand Catalog — Zeal Pharmacure`
+    : 'Pharmaceutical Formulations & Products Catalog | Zeal Pharmacure';
+  const seoDescription = activeCategoryObj
+    ? activeCategoryObj.description?.trim() ||
+      `Explore ${activeCategoryObj.name} branded pharmaceutical formulations from Zeal Pharmacure, Surat — available for authorized stockists, chemists, and wholesale buyers across India.`
+    : 'Explore over 130 branded pharmaceutical formulations from Zeal Pharmacure, Surat — tablets, capsules, syrups, creams, and nutraceuticals available for stockists and wholesale buyers across India.';
+
   const catalogStructuredData = useMemo(
-    () => buildProductListSchema(products, 'Zeal Pharmacure Pharmaceutical Product Portfolio', '/products'),
-    [products]
+    () =>
+      buildProductListSchema(
+        products,
+        activeCategoryObj ? `${activeCategoryObj.name} — Zeal Pharmacure` : 'Zeal Pharmacure Pharmaceutical Product Portfolio',
+        seoCanonicalPath
+      ),
+    [products, activeCategoryObj, seoCanonicalPath]
   );
 
   usePageSeo({
-    title: 'Pharmaceutical Formulations & Products Catalog | Zeal Pharmacure',
-    description:
-      'Explore over 130 branded pharmaceutical formulations from Zeal Pharmacure, Surat — tablets, capsules, syrups, creams, and nutraceuticals available for stockists and wholesale buyers across India.',
-    canonicalPath: '/products',
+    title: seoTitle,
+    description: seoDescription,
+    canonicalPath: seoCanonicalPath,
     structuredData: catalogStructuredData,
   });
 
@@ -183,12 +210,13 @@ export const ProductsPage: React.FC = () => {
 
   const handleCategoryChange = (slug: string) => {
     const params = new URLSearchParams(searchParams);
+    params.delete('category');
+    const qs = params.toString();
     if (slug === 'ALL') {
-      params.delete('category');
+      navigate(`/products${qs ? `?${qs}` : ''}`);
     } else {
-      params.set('category', slug);
+      navigate(`/products/category/${encodeURIComponent(slug)}${qs ? `?${qs}` : ''}`);
     }
-    setSearchParams(params);
     scrollToCatalog();
   };
 
@@ -203,7 +231,11 @@ export const ProductsPage: React.FC = () => {
   };
 
   const clearAllFilters = () => {
-    setSearchParams({});
+    if (routeCategorySlug) {
+      navigate('/products');
+    } else {
+      setSearchParams({});
+    }
     setSearchQuery('');
     setSelectedDosage('ALL');
     setSelectedPrescription('ALL');

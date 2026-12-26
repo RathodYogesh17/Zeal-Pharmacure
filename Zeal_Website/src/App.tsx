@@ -123,6 +123,7 @@ export const App: React.FC = () => {
               <Route index element={<HomePage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="products" element={<ProductsPage />} />
+              <Route path="products/category/:categorySlug" element={<ProductsPage />} />
               <Route path="products/:slug" element={<ProductDetailPage />} />
               <Route path="career" element={<CareerPage />} />
               <Route path="career/:slug" element={<JobDetailPage />} />

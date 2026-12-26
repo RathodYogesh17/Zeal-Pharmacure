@@ -1,6 +1,7 @@
 import PDFDocument from "pdfkit";
 import fs from "fs";
 import path from "path";
+import { generateQrCodeBuffer } from "../utils/qrCodeHelper";
 
 export interface IVisualAidProduct {
   name: string;
@@ -154,10 +155,15 @@ export const generateVisualAidPdf = async (
     });
   }
 
-  const [logoBuffer, primaryImageBuffer, extraImageBuffers] = await Promise.all([
+  const productOnlineUrl = product.slug
+    ? `https://zealpharmacure.com/products/${product.slug}`
+    : "https://zealpharmacure.com/products";
+
+  const [logoBuffer, primaryImageBuffer, extraImageBuffers, qrBuffer] = await Promise.all([
     Promise.resolve(getLogoBuffer()),
     loadSingleImage(primaryUrl),
     Promise.all(galleryUrls.slice(0, 4).map((u) => loadSingleImage(u))),
+    generateQrCodeBuffer(productOnlineUrl),
   ]);
 
   const validExtraBuffers = extraImageBuffers.filter(Boolean) as Buffer[];
@@ -563,6 +569,38 @@ export const generateVisualAidPdf = async (
         reg2X + 10,
         p2Y + 20,
         { width: regW2 - 20, height: 22, ellipsis: true }
+      );
+
+      // 5. Scannable QR Code Call-To-Action Box (Offline PDF -> Online Enquiry)
+      const qrBoxY = p2Y + regH + 14;
+      const qrBoxH = 66;
+      doc.roundedRect(margin, qrBoxY, contentWidth, qrBoxH, 7).fillAndStroke(THEME.PRIMARY_LIGHT, THEME.PRIMARY_BORDER);
+      if (qrBuffer) {
+        try {
+          doc.roundedRect(margin + 10, qrBoxY + 7, 52, 52, 5).fill(THEME.WHITE);
+          doc.image(qrBuffer, margin + 12, qrBoxY + 9, { width: 48, height: 48 });
+        } catch {
+          // Ignore QR draw fallback
+        }
+      }
+      const qrTextX = qrBuffer ? margin + 74 : margin + 14;
+      doc.font("Helvetica-Bold").fontSize(8.5).fillColor(THEME.PRIMARY).text(
+        "SCAN QR TO ORDER OR REQUEST WHOLESALE QUOTE ONLINE",
+        qrTextX,
+        qrBoxY + 12,
+        { width: contentWidth - 90, lineBreak: false, ellipsis: true }
+      );
+      doc.font("Helvetica").fontSize(7.5).fillColor(THEME.TEXT_BODY).text(
+        `View live packshots, composition, verified reviews & submit instant stockist/bulk enquiries for ${product.name}:`,
+        qrTextX,
+        qrBoxY + 26,
+        { width: contentWidth - 90, lineBreak: true }
+      );
+      doc.font("Helvetica-Bold").fontSize(7.5).fillColor("#0F172A").text(
+        `${productOnlineUrl}   |   WhatsApp / Call: ${phone}`,
+        qrTextX,
+        qrBoxY + 47,
+        { width: contentWidth - 90, lineBreak: false, ellipsis: true }
       );
 
       drawFooter(2);

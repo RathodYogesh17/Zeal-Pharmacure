@@ -235,7 +235,7 @@ export const HomeCategoriesGrid: React.FC<HomeCategoriesGridProps> = ({ categori
             {displayItems.map((item) => (
               <Link
                 key={item.slug}
-                to={`/products?category=${encodeURIComponent(item.slug)}`}
+                to={`/products/category/${encodeURIComponent(item.slug)}`}
                 className="zp-home-cat-card"
                 title={`Explore ${item.name} Formulations`}
               >

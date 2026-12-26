@@ -31,6 +31,9 @@ function loadFallbackProductLocs() {
 export default async function handler(_req, res) {
   const today = new Date().toISOString().split('T')[0];
 
+  const [allCategoriesRes] = await Promise.all([fetchJson(`${API_BASE}/categories`, 5000)]);
+  const liveCategories = allCategoriesRes?.data?.categories || (Array.isArray(allCategoriesRes?.data) ? allCategoriesRes.data : []);
+
   const allProducts = [];
   let page = 1;
   let totalPages = 1;
@@ -103,10 +106,27 @@ export default async function handler(_req, res) {
     }
   }
 
+  const categoryEntries = [];
+  const seenCatUrls = new Set();
+  if (Array.isArray(liveCategories)) {
+    for (const cat of liveCategories) {
+      if (!cat?.slug) continue;
+      const loc = `${SITE_ORIGIN}/products/category/${cat.slug}`;
+      if (seenCatUrls.has(loc)) continue;
+      seenCatUrls.add(loc);
+      categoryEntries.push(`  <url>
+    <loc>${escapeHtml(loc)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>`);
+    }
+  }
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${[...staticEntries, ...productEntries].join('\n')}
+${[...staticEntries, ...categoryEntries, ...productEntries].join('\n')}
 </urlset>`;
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');

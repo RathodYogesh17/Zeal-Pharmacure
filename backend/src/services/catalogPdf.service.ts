@@ -1,6 +1,7 @@
 import PDFDocument from "pdfkit";
 import fs from "fs";
 import path from "path";
+import { generateQrCodeBuffer } from "../utils/qrCodeHelper";
 
 export interface ICatalogProduct {
   name: string;
@@ -59,6 +60,7 @@ export const generateProductCatalogPdf = async (
   products: ICatalogProduct[],
   options: ICatalogPdfOptions = {}
 ): Promise<Buffer> => {
+  const catalogQrBuffer = await generateQrCodeBuffer("https://zealpharmacure.com/products");
   return new Promise((resolve, reject) => {
     try {
       // margins.bottom: 0 prevents PDFKit auto-page-break from creating blank pages at the end
@@ -158,16 +160,33 @@ export const generateProductCatalogPdf = async (
           .fillColor("#64748B")
           .text(`Helpline: ${phone}   |   Email: ${email}   |   ${website}`, textStartX, 67, { lineBreak: false });
 
-        // 3. Right side Header Badge & Meta Details
-        const badgeWidth = 150;
-        const badgeX = margin + contentWidth - badgeWidth;
+        // 3. Right side QR Code + Header Badge & Meta Details
+        const qrSize = catalogQrBuffer ? 46 : 0;
+        const qrGap = catalogQrBuffer ? 8 : 0;
+        if (catalogQrBuffer) {
+          const qrX = margin + contentWidth - qrSize;
+          try {
+            doc.roundedRect(qrX - 2, 21, qrSize + 4, qrSize + 4, 4).fillAndStroke("#FFFFFF", "#DDD6FE");
+            doc.image(catalogQrBuffer, qrX, 23, { width: qrSize, height: qrSize });
+            doc
+              .font("Helvetica-Bold")
+              .fontSize(5.5)
+              .fillColor("#6D28D9")
+              .text("SCAN ONLINE", qrX - 2, 70, { width: qrSize + 4, align: "center", lineBreak: false });
+          } catch {
+            // Ignore QR draw error
+          }
+        }
+
+        const badgeWidth = 136;
+        const badgeX = margin + contentWidth - qrSize - qrGap - badgeWidth;
         doc
           .roundedRect(badgeX, 23, badgeWidth, 23, 4)
           .fillAndStroke("#F5F3FF", "#DDD6FE");
 
         doc
           .font("Helvetica-Bold")
-          .fontSize(7.8)
+          .fontSize(7.4)
           .fillColor("#7C3AED")
           .text("WHOLESALE PRICE CATALOG", badgeX + 4, 30, {
             width: badgeWidth - 8,
@@ -187,9 +206,9 @@ export const generateProductCatalogPdf = async (
 
         doc
           .font("Helvetica")
-          .fontSize(6.8)
+          .fontSize(6.6)
           .fillColor("#64748B")
-          .text(`Catalog Date: ${dateStr}   |   Govt. Licensed Directory`, badgeX - 35, 66, {
+          .text(`Date: ${dateStr} | Govt. Licensed Directory`, badgeX - 35, 66, {
             width: badgeWidth + 35,
             align: "right",
             lineBreak: false,
