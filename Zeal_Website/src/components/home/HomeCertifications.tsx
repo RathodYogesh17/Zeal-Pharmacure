@@ -2,6 +2,7 @@ import React from 'react';
 import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { isGenuineCertificationRecord } from '../../constants/qualityStandards';
 import type { ICertificationItem } from '../../types';
+import { AutoSnapCarousel } from '../common/AutoSnapCarousel';
 
 export interface HomeCertificationsProps {
   certifications?: ICertificationItem[];
@@ -72,13 +73,18 @@ export const HomeCertifications: React.FC<HomeCertificationsProps> = ({ certific
           </div>
         </div>
 
-        <div className="zp-mobile-hscroll" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
+        <AutoSnapCarousel
+          itemCount={certifications.length}
+          intervalMs={5000}
+          trackClassName="zp-wide-mobile-cards"
+          gridStyle={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}
+        >
           {certifications.map((c, idx) => {
             const hasVerified = isGenuineCertificationRecord(c);
             return (
               <div
                 key={c.id || c._id || idx}
-                className="zp-card-interactive"
+                className="zp-card-interactive zp-wide-mobile-card zp-wide-cert-card"
                 style={{
                   background: '#FFFFFF',
                   borderRadius: '16px',
@@ -90,28 +96,31 @@ export const HomeCertifications: React.FC<HomeCertificationsProps> = ({ certific
                   boxShadow: '0 4px 12px rgba(15, 23, 42, 0.03)',
                 }}
               >
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+                <div className="zp-wide-cert-inner">
+                  <div className="zp-wide-cert-icon-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
                     <div
+                      className="zp-wide-mobile-icon"
                       style={{ width: '46px', height: '46px', borderRadius: '12px', background: 'var(--zp-primary-light, #F5F3FF)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
                       <ShieldCheck size={26} style={{ color: 'var(--zp-primary, #7C3AED)' }} />
                     </div>
                   </div>
 
-                  <h4 style={{ fontSize: '16.5px', fontWeight: 800, color: '#0F172A', marginBottom: '6px' }}>
-                    {c.title}
-                  </h4>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <h4 style={{ fontSize: '16.5px', fontWeight: 800, color: '#0F172A', marginBottom: '6px' }}>
+                      {c.title}
+                    </h4>
 
-                  {hasVerified && (c.code || c.certificateNumber) && (
-                    <div style={{ fontSize: '11.5px', color: 'var(--zp-primary, #7C3AED)', fontWeight: 700, marginBottom: '8px' }}>
-                      Code: {c.certificateNumber || c.code}
-                    </div>
-                  )}
+                    {hasVerified && (c.code || c.certificateNumber) && (
+                      <div style={{ fontSize: '11.5px', color: 'var(--zp-primary, #7C3AED)', fontWeight: 700, marginBottom: '8px' }}>
+                        Code: {c.certificateNumber || c.code}
+                      </div>
+                    )}
 
-                  <p style={{ fontSize: '13px', color: '#64748B', lineHeight: 1.6, margin: 0 }}>
-                    {c.description}
-                  </p>
+                    <p style={{ fontSize: '13px', color: '#64748B', lineHeight: 1.6, margin: 0 }}>
+                      {c.description}
+                    </p>
+                  </div>
                 </div>
 
                 {hasVerified && (c.issuer || c.validUntil) && (
@@ -123,7 +132,7 @@ export const HomeCertifications: React.FC<HomeCertificationsProps> = ({ certific
               </div>
             );
           })}
-        </div>
+        </AutoSnapCarousel>
       </div>
     </section>
   );

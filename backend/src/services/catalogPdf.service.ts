@@ -198,7 +198,7 @@ export const generateProductCatalogPdf = async (
           .font("Helvetica-Bold")
           .fontSize(7)
           .fillColor("#334155")
-          .text(`130+ WHO-GMP Formulations`, badgeX - 35, 53, {
+          .text(`${products.length > 0 ? products.length : 130}+ WHO-GMP Formulations`, badgeX - 35, 53, {
             width: badgeWidth + 35,
             align: "right",
             lineBreak: false,
@@ -403,60 +403,43 @@ export const generateProductCatalogPdf = async (
       for (let i = 0; i < totalPages; i++) {
         doc.switchToPage(i);
 
-        const footerLineY = 797;
-        const footerRow1Y = 805;
-        const footerRow2Y = 819;
+        const footerLineY = 802;
+        const footerContentY = 813;
 
-        // Separator line above footer
+        // Clean purple accent divider line above footer
         doc
           .moveTo(margin, footerLineY)
           .lineTo(margin + contentWidth, footerLineY)
-          .lineWidth(0.75)
-          .strokeColor("#CBD5E1")
+          .lineWidth(0.85)
+          .strokeColor("#DDD6FE")
           .stroke();
 
-        // Footer Contact Line (Row 1)
+        // Bottom Left: Clean Brand Footer Only (contact details live cleanly in page header)
         doc
           .font("Helvetica-Bold")
-          .fontSize(7.5)
-          .fillColor("#1E293B")
-          .text(`Official Helpline: ${phone}   |   Email: ${email}   |   Website: ${website}`, margin, footerRow1Y, {
-            width: contentWidth - 95,
+          .fontSize(9.5)
+          .fillColor("#6D28D9")
+          .text("ZEAL PHARMACURE", margin, footerContentY, {
+            width: contentWidth - 90,
             align: "left",
             lineBreak: false,
           });
 
-        // Page Number (Row 1 Right: "Page 1 of X")
+        // Bottom Right: Executive Page Number Badge ("Page 1 of X")
+        const pagePillW = 76;
+        const pagePillH = 16;
+        const pagePillX = margin + contentWidth - pagePillW;
+        doc
+          .roundedRect(pagePillX, footerContentY - 3, pagePillW, pagePillH, 4)
+          .fillAndStroke("#F5F3FF", "#DDD6FE");
+
         doc
           .font("Helvetica-Bold")
-          .fontSize(8.5)
-          .fillColor("#7C3AED")
-          .text(`Page ${i + 1} of ${totalPages}`, margin + contentWidth - 90, footerRow1Y, {
-            width: 90,
-            align: "right",
-            lineBreak: false,
-          });
-
-        // Disclaimer Note (Row 2 Left - with comfortable spacing)
-        doc
-          .font("Helvetica")
-          .fontSize(6.8)
-          .fillColor("#64748B")
-          .text(
-            "* Strictly for Licensed Wholesale Stockists, Doctors & Registered Chemists. All rates inclusive of applicable GST.",
-            margin,
-            footerRow2Y,
-            { width: contentWidth - 95, align: "left", lineBreak: false }
-          );
-
-        // Verified watermark timestamp (Row 2 Right)
-        doc
-          .font("Helvetica")
-          .fontSize(6.8)
-          .fillColor("#94A3B8")
-          .text("Verified by Zeal Quality Control", margin + contentWidth - 90, footerRow2Y, {
-            width: 90,
-            align: "right",
+          .fontSize(8)
+          .fillColor("#6D28D9")
+          .text(`Page ${i + 1} of ${totalPages}`, pagePillX, footerContentY + 1, {
+            width: pagePillW,
+            align: "center",
             lineBreak: false,
           });
       }

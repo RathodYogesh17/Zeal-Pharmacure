@@ -118,8 +118,13 @@ const createProductEnquiry = async (body: ICreateProductEnquiryRequest) => {
     }
   }
 
+  const allowedTypes = ["SINGLE_PRODUCT", "BULK_PRODUCT", "GENERAL", "THIRD_PARTY", "PRODUCT"];
   const detectedType =
-    body.enquiryType === "BULK_PRODUCT" || bulkItems.length > 0 ? "BULK_PRODUCT" : "SINGLE_PRODUCT";
+    body.enquiryType === "BULK_PRODUCT" || bulkItems.length > 0
+      ? "BULK_PRODUCT"
+      : body.enquiryType && allowedTypes.includes(body.enquiryType)
+        ? body.enquiryType
+        : "SINGLE_PRODUCT";
 
   // Validate & normalize Drug License number if provided
   let normalizedDl = body.drugLicenseNumber?.trim() || "";

@@ -244,8 +244,10 @@ export const ProductDetailPage: React.FC = () => {
 
   const handleScrollToStockistForm = () => {
     const formEl = document.getElementById('product-stockist-enquiry-form');
-    if (formEl) {
+    if (formEl && formEl.offsetParent !== null) {
       formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      openFranchiseModal();
     }
   };
 
@@ -346,10 +348,18 @@ export const ProductDetailPage: React.FC = () => {
 
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh', paddingBottom: 'clamp(36px, 7vw, 90px)' }}>
-      {/* 1. Top Breadcrumbs Bar */}
+      {/* 1. Top Breadcrumbs / Compact Mobile Back Bar */}
       <div className="zp-product-topbar" style={{ background: '#FFFFFF', borderBottom: '1.5px solid #E2E8F0', padding: 'clamp(8px, 2vw, 14px) clamp(10px, 3vw, 24px)' }}>
-        <div style={{ maxWidth: '1360px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px 12px' }}>
-          <div className="zp-product-topbar-crumbs" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'clamp(11px, 2.8vw, 13px)', color: '#64748B', flexWrap: 'wrap', minWidth: 0 }}>
+        <div className="zp-product-topbar-inner" style={{ maxWidth: '1360px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px 12px' }}>
+          <Link
+            to={`/products${categorySlug ? `?category=${categorySlug}` : ''}`}
+            className="zp-product-mobile-back"
+          >
+            <ArrowLeft size={15} />
+            <span>{categoryName}</span>
+          </Link>
+
+          <div className="zp-product-topbar-crumbs zp-hide-mobile-app" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'clamp(11px, 2.8vw, 13px)', color: '#64748B', flexWrap: 'wrap', minWidth: 0 }}>
             <Link to="/" style={{ color: '#64748B', textDecoration: 'none' }}>Home</Link>
             <span>/</span>
             <Link to="/products" style={{ color: '#64748B', textDecoration: 'none' }}>Formulations</Link>
@@ -402,10 +412,10 @@ export const ProductDetailPage: React.FC = () => {
               style={{ borderRadius: '6px', fontSize: '12px' }}
             >
               {copiedLink ? <Check size={13} style={{ color: '#10B981' }} /> : <Share2 size={13} />}
-              <span>{copiedLink ? 'Link Copied!' : 'Copy Link'}</span>
+              <span>{copiedLink ? 'Copied' : 'Share'}</span>
             </button>
 
-            <Link to="/products" className="btn btn-secondary btn-sm" style={{ borderRadius: '6px', fontSize: '12px' }}>
+            <Link to="/products" className="btn btn-secondary btn-sm zp-hide-mobile-app" style={{ borderRadius: '6px', fontSize: '12px' }}>
               <ArrowLeft size={13} />
               <span>Catalog</span>
             </Link>
@@ -450,20 +460,22 @@ export const ProductDetailPage: React.FC = () => {
               setActiveTab={setActiveTab}
             />
 
-            {/* Shifted below review/tabs parent box: B2B Stockist Monopoly Inquiry Form */}
-            <ProductDetailLeadForm
-              product={product}
-              leadForm={leadForm}
-              setLeadForm={setLeadForm}
-              submittingLead={submittingLead}
-              leadSuccess={leadSuccess}
-              leadError={leadError}
-              handleLeadSubmit={handleLeadSubmit}
-            />
+            {/* Shifted below review/tabs parent box: B2B Stockist Monopoly Inquiry Form (desktop/tablet, mobile uses sticky Get Rate & Callback) */}
+            <div className="zp-hide-mobile-app">
+              <ProductDetailLeadForm
+                product={product}
+                leadForm={leadForm}
+                setLeadForm={setLeadForm}
+                submittingLead={submittingLead}
+                leadSuccess={leadSuccess}
+                leadError={leadError}
+                handleLeadSubmit={handleLeadSubmit}
+              />
+            </div>
           </div>
 
-          {/* RIGHT SIDEBAR STREAM */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          {/* RIGHT SIDEBAR STREAM (hidden on mobile <=768px to keep product view tight) */}
+          <div className="zp-hide-mobile-app" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             <ProductDetailSidebar
               currentProduct={product}
               relatedProducts={relatedProducts}
@@ -489,8 +501,8 @@ export const ProductDetailPage: React.FC = () => {
           }
         />
 
-        {/* 4. FULL WIDTH SECTION 1: Stockist Partnership Promo Banner */}
-        <div style={{ width: '100%', marginBottom: 'clamp(20px, 4vw, 40px)' }}>
+        {/* 4. FULL WIDTH SECTION 1: Stockist Partnership Promo Banner (desktop/tablet, redundant on mobile app view) */}
+        <div className="zp-hide-mobile-app" style={{ width: '100%', marginBottom: 'clamp(20px, 4vw, 40px)' }}>
           <ProductDetailPromoBanner
             onClaimMonopoly={openFranchiseModal}
             categoryName={categoryName}
@@ -519,8 +531,8 @@ export const ProductDetailPage: React.FC = () => {
         {/* 5.5 Recently Viewed Medicines Comparison Strip */}
         <RecentlyViewedStrip excludeSlug={product.slug} compact nested />
 
-        {/* 6. FULL WIDTH SECTION 3: Bottom Prev / Next Formulation Navigation Links */}
-        <div className="zp-product-nav-row">
+        {/* 6. FULL WIDTH SECTION 3: Bottom Prev / Next Formulation Navigation Links (hidden on <=768px since Related & Recent rails live right above) */}
+        <div className="zp-product-nav-row zp-hide-mobile-app">
           {prevProduct && (
             <Link
               to={`/products/${prevProduct.slug || prevProduct._id}`}

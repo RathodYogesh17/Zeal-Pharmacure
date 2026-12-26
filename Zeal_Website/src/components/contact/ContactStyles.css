@@ -499,7 +499,7 @@
   display: block;
 }
 
-@media (max-width: 450px) {
+@media (max-width: 768px) {
   .zp-contact-hero {
     padding: 20px 0 24px !important;
   }

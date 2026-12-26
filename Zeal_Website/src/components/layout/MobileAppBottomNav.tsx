@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Home, Pill, Send, Info, PhoneCall, MapPin, X, ChevronRight, ShieldCheck, Download } from 'lucide-react';
+import { Home, Pill, Send, Info, PhoneCall, MapPin, X, ChevronRight, Download } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { BodyPortal, WhatsAppIcon } from '../common';
 import { buildWhatsAppBusinessUrl, VERIFIED_CORPORATE_ADDRESS } from '../../utils/pharmaUtils';
@@ -15,21 +15,20 @@ export const MobileAppBottomNav: React.FC = () => {
   const navigate = useNavigate();
   const { settings, openFranchiseModal } = useSiteSettings();
   const {
-    isIosSafari,
-    isInstalled,
-    isInstallHelpOpen,
+    canPromptNative,
     promptInstall,
-    closeInstallHelpModal,
   } = usePwaInstall();
   const [isContactSheetOpen, setIsContactSheetOpen] = useState(false);
   const [isInstallTextExpanded, setIsInstallTextExpanded] = useState(true);
 
   useEffect(() => {
+    if (!canPromptNative) return;
+    setIsInstallTextExpanded(true);
     const timer = window.setTimeout(() => {
       setIsInstallTextExpanded(false);
     }, 10000);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [canPromptNative]);
 
   const isActive = (path: string) =>
     path === '/' ? pathname === '/' : pathname.startsWith(path);
@@ -63,7 +62,7 @@ export const MobileAppBottomNav: React.FC = () => {
 
   return (
     <>
-      {!isInstalled && (
+      {canPromptNative && (
         <button
           type="button"
           onClick={() => {
@@ -82,12 +81,16 @@ export const MobileAppBottomNav: React.FC = () => {
 
       <nav aria-label="Mobile App Navigation" className="zp-mobile-app-bottom-nav">
         <Link to="/" className={`zp-app-tab ${isActive('/') ? 'is-active' : ''}`}>
-          <Home size={18} strokeWidth={isActive('/') ? 2.4 : 1.9} />
+          <span className="zp-app-tab-icon-pill">
+            <Home size={17} strokeWidth={isActive('/') ? 2.4 : 1.9} />
+          </span>
           <span>Home</span>
         </Link>
 
         <Link to="/products" className={`zp-app-tab ${isActive('/products') ? 'is-active' : ''}`}>
-          <Pill size={18} strokeWidth={isActive('/products') ? 2.4 : 1.9} />
+          <span className="zp-app-tab-icon-pill">
+            <Pill size={17} strokeWidth={isActive('/products') ? 2.4 : 1.9} />
+          </span>
           <span>Products</span>
         </Link>
 
@@ -104,7 +107,9 @@ export const MobileAppBottomNav: React.FC = () => {
         </button>
 
         <Link to="/about" className={`zp-app-tab ${isActive('/about') ? 'is-active' : ''}`}>
-          <Info size={18} strokeWidth={isActive('/about') ? 2.4 : 1.9} />
+          <span className="zp-app-tab-icon-pill">
+            <Info size={17} strokeWidth={isActive('/about') ? 2.4 : 1.9} />
+          </span>
           <span>About</span>
         </Link>
 
@@ -115,7 +120,9 @@ export const MobileAppBottomNav: React.FC = () => {
           aria-label="Open 1-Tap Quick Contact Menu"
           aria-expanded={isContactSheetOpen}
         >
-          <PhoneCall size={18} strokeWidth={isContactSheetOpen || isActive('/contact') ? 2.4 : 1.9} />
+          <span className="zp-app-tab-icon-pill">
+            <PhoneCall size={17} strokeWidth={isContactSheetOpen || isActive('/contact') ? 2.4 : 1.9} />
+          </span>
           <span>Contact</span>
         </button>
       </nav>
@@ -137,12 +144,22 @@ export const MobileAppBottomNav: React.FC = () => {
               <div className="zp-contact-sheet-handle" aria-hidden="true" />
 
               <div className="zp-contact-sheet-header">
-                <div>
-                  <div className="zp-contact-sheet-badge">
-                    <ShieldCheck size={12} />
-                    <span>Instant Desk Connect</span>
+                <div className="zp-contact-sheet-brand">
+                  <img
+                    src="/icon-512x512.png"
+                    alt="Zeal Pharmacure"
+                    className="zp-contact-sheet-avatar"
+                  />
+                  <div className="zp-contact-sheet-brand-text">
+                    <div className="zp-contact-sheet-title-row">
+                      <h3 className="zp-contact-sheet-title">Zeal Pharmacure</h3>
+                      <span className="zp-contact-online-pill">
+                        <span className="zp-contact-online-dot" aria-hidden="true" />
+                        Online
+                      </span>
+                    </div>
+                    <p className="zp-contact-sheet-subtitle">Surat HQ &bull; ISO 9001:2015</p>
                   </div>
-                  <h3 className="zp-contact-sheet-title">Connect with Zeal Pharmacure</h3>
                 </div>
                 <button
                   type="button"
@@ -150,48 +167,52 @@ export const MobileAppBottomNav: React.FC = () => {
                   className="zp-contact-sheet-close"
                   aria-label="Close Quick Contact Sheet"
                 >
-                  <X size={18} />
+                  <X size={17} />
                 </button>
               </div>
 
-              <div className="zp-contact-sheet-actions">
-                <a href={telHref} className="zp-contact-sheet-item is-call" onClick={() => setIsContactSheetOpen(false)}>
-                  <span className="zp-contact-sheet-icon is-call">
-                    <PhoneCall size={19} />
+              <div className="zp-contact-quick-grid">
+                <a
+                  href={telHref}
+                  className="zp-contact-quick-tile is-call"
+                  onClick={() => setIsContactSheetOpen(false)}
+                >
+                  <span className="zp-contact-quick-icon is-call">
+                    <PhoneCall size={18} strokeWidth={2.2} />
                   </span>
-                  <span className="zp-contact-sheet-copy">
-                    <strong>1-Tap Call Sales Helpline</strong>
-                    <small>{rawPhone} &bull; Direct Office Line</small>
+                  <span className="zp-contact-quick-copy">
+                    <strong>Call Now</strong>
+                    <small>{rawPhone}</small>
                   </span>
-                  <ChevronRight size={16} className="zp-contact-sheet-arrow" />
                 </a>
 
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="zp-contact-sheet-item is-wa"
+                  className="zp-contact-quick-tile is-wa"
                   onClick={() => setIsContactSheetOpen(false)}
                 >
-                  <span className="zp-contact-sheet-icon is-wa">
-                    <WhatsAppIcon size={19} color="#FFFFFF" />
+                  <span className="zp-contact-quick-icon is-wa">
+                    <WhatsAppIcon size={18} color="#FFFFFF" />
                   </span>
-                  <span className="zp-contact-sheet-copy">
-                    <strong>WhatsApp Product &amp; Rate List</strong>
-                    <small>Instant catalog, pricing &amp; stockist availability</small>
+                  <span className="zp-contact-quick-copy">
+                    <strong>WhatsApp</strong>
+                    <small>Rate List &amp; Chat</small>
                   </span>
-                  <ChevronRight size={16} className="zp-contact-sheet-arrow" />
                 </a>
+              </div>
 
-                <button type="button" onClick={handleOpenEnquiry} className="zp-contact-sheet-item is-enquiry">
-                  <span className="zp-contact-sheet-icon is-enquiry">
-                    <Send size={18} />
+              <div className="zp-contact-group-list">
+                <button type="button" onClick={handleOpenEnquiry} className="zp-contact-group-row">
+                  <span className="zp-contact-group-icon is-enquiry">
+                    <Send size={16} />
                   </span>
-                  <span className="zp-contact-sheet-copy">
+                  <span className="zp-contact-group-copy">
                     <strong>Request Stockist / Wholesale Enquiry</strong>
                     <small>Submit city, drug licence &amp; wholesale requirement</small>
                   </span>
-                  <ChevronRight size={16} className="zp-contact-sheet-arrow" />
+                  <ChevronRight size={16} className="zp-contact-group-arrow" />
                 </button>
 
                 <button
@@ -200,101 +221,36 @@ export const MobileAppBottomNav: React.FC = () => {
                     setIsContactSheetOpen(false);
                     navigate('/contact');
                   }}
-                  className="zp-contact-sheet-item"
+                  className="zp-contact-group-row"
                 >
-                  <span className="zp-contact-sheet-icon">
-                    <MapPin size={18} />
+                  <span className="zp-contact-group-icon is-map">
+                    <MapPin size={16} />
                   </span>
-                  <span className="zp-contact-sheet-copy">
-                    <strong>Office Address, Map &amp; Support</strong>
+                  <span className="zp-contact-group-copy">
+                    <strong>Office Location &amp; Map</strong>
                     <small>{VERIFIED_CORPORATE_ADDRESS}</small>
                   </span>
-                  <ChevronRight size={16} className="zp-contact-sheet-arrow" />
+                  <ChevronRight size={16} className="zp-contact-group-arrow" />
                 </button>
 
-                {!isInstalled && (
+                {canPromptNative && (
                   <button
                     type="button"
                     onClick={() => {
                       setIsContactSheetOpen(false);
                       void promptInstall();
                     }}
-                    className="zp-contact-sheet-item is-install"
+                    className="zp-contact-group-row"
                   >
-                    <span className="zp-contact-sheet-icon is-install">
-                      <Download size={18} />
+                    <span className="zp-contact-group-icon is-install">
+                      <Download size={16} />
                     </span>
-                    <span className="zp-contact-sheet-copy">
-                      <strong>Install Zeal Pharma App (Free)</strong>
-                      <small>Add Zeal Pharmacure icon to your phone home screen</small>
+                    <span className="zp-contact-group-copy">
+                      <strong>Install Zeal Pharma App</strong>
+                      <small>Add directly to your phone home screen</small>
                     </span>
-                    <ChevronRight size={16} className="zp-contact-sheet-arrow" />
+                    <ChevronRight size={16} className="zp-contact-group-arrow" />
                   </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </BodyPortal>
-      )}
-
-      {isInstallHelpOpen && (
-        <BodyPortal>
-          <div
-            className="zp-contact-sheet-backdrop"
-            role="presentation"
-            onClick={closeInstallHelpModal}
-          >
-            <div
-              className="zp-contact-sheet-panel"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Install Zeal Pharma App Guide"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="zp-contact-sheet-handle" aria-hidden="true" />
-              <div className="zp-contact-sheet-header">
-                <div>
-                  <div className="zp-contact-sheet-badge">
-                    <Download size={12} />
-                    <span>100% Free App Install</span>
-                  </div>
-                  <h3 className="zp-contact-sheet-title">Install Zeal Pharmacure App</h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={closeInstallHelpModal}
-                  className="zp-contact-sheet-close"
-                  aria-label="Close Install Guide"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <div className="zp-contact-sheet-actions">
-                {isIosSafari ? (
-                  <div className="zp-contact-sheet-item is-install">
-                    <span className="zp-contact-sheet-icon is-install">
-                      <Download size={18} />
-                    </span>
-                    <span className="zp-contact-sheet-copy">
-                      <strong>iPhone / iPad (Safari)</strong>
-                      <small style={{ whiteSpace: 'normal' }}>
-                        1. Tap the Share button at the bottom of Safari. 2. Scroll and tap &ldquo;Add to Home Screen&rdquo;.
-                      </small>
-                    </span>
-                  </div>
-                ) : (
-                  <div className="zp-contact-sheet-item is-install">
-                    <span className="zp-contact-sheet-icon is-install">
-                      <Download size={18} />
-                    </span>
-                    <span className="zp-contact-sheet-copy">
-                      <strong>Android Chrome / Edge Browser</strong>
-                      <small style={{ whiteSpace: 'normal' }}>
-                        1. Tap the top-right browser menu (&#8942;). 2. Select &ldquo;Install app&rdquo; or &ldquo;Add to Home screen&rdquo;.
-                      </small>
-                    </span>
-                  </div>
                 )}
               </div>
             </div>

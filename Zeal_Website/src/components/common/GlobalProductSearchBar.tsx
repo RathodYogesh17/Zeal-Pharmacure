@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Search, X, PhoneCall, ArrowRight, Pill } from 'lucide-react';
+import { Search, X, PhoneCall, ArrowRight, Pill, ChevronRight, Sparkles } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { productService } from '../../api/productService';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
-import { readTimedCache, writeTimedCache } from '../../utils/pharmaUtils';
+import { buildWhatsAppBusinessUrl, readTimedCache, writeTimedCache } from '../../utils/pharmaUtils';
 import { getOptimizedProductImageUrl } from '../../utils/mediaUtils';
 
 const PRODUCT_CACHE_KEY = 'zeal_products_cache_v2';
@@ -17,6 +17,20 @@ const getCategoryLabel = (category: IProduct['category']): string => {
 const getTelHref = (rawPhone?: string): string => {
   const digits = (rawPhone || '+919909160190').replace(/[^0-9+]/g, '');
   return `tel:${digits || '+919909160190'}`;
+};
+
+const renderHighlightedText = (text: string, query: string): React.ReactNode => {
+  const q = query.trim();
+  if (!q) return text;
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if (idx === -1) return text;
+  return (
+    <>
+      {text.slice(0, idx)}
+      <mark className="zp-global-search-mark">{text.slice(idx, idx + q.length)}</mark>
+      {text.slice(idx + q.length)}
+    </>
+  );
 };
 
 /**
@@ -117,8 +131,18 @@ export const GlobalProductSearchBar: React.FC = () => {
     navigate(`/products/${slug}`);
   };
 
+  const showDropdown = isOpen && trimmedQuery.length >= 2;
+
   return (
     <div ref={containerRef} className="zp-global-search-bar" role="search" aria-label="Quick Medicine Search">
+      {showDropdown && (
+        <div
+          className="zp-global-search-backdrop"
+          onClick={() => setIsOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       <div className="container zp-global-search-inner">
         <form onSubmit={handleSubmit} className="zp-global-search-form">
           <Search size={16} className="zp-global-search-icon" aria-hidden="true" />
@@ -149,8 +173,12 @@ export const GlobalProductSearchBar: React.FC = () => {
               <X size={14} />
             </button>
           )}
-          <button type="submit" className="zp-global-search-submit" aria-label="Search products">
-            Find
+          <button
+            type="submit"
+            className={`zp-global-search-submit ${trimmedQuery ? 'has-query' : ''}`}
+            aria-label="Search products"
+          >
+            <ArrowRight size={15} strokeWidth={2.5} />
           </button>
         </form>
 
@@ -160,47 +188,78 @@ export const GlobalProductSearchBar: React.FC = () => {
           aria-label="Call Zeal Pharmacure Sales Helpline"
           title="Call Sales Helpline"
         >
-          <PhoneCall size={15} strokeWidth={2.3} />
+          <PhoneCall size={14} strokeWidth={2.3} />
           <span>Call</span>
         </a>
       </div>
 
-      {isOpen && trimmedQuery.length >= 2 && (
+      {showDropdown && (
         <div className="zp-global-search-dropdown" role="listbox" aria-label="Matching Medicines">
           {isLoading && matches.length === 0 ? (
             <div className="zp-global-search-empty">Searching product catalog...</div>
           ) : matches.length > 0 ? (
             <>
-              {matches.map((item) => {
-                const thumbUrl = getOptimizedProductImageUrl(item.featuredImage, 'card', '/favicon-96x96.png');
-                const categoryName = getCategoryLabel(item.category);
-                return (
-                  <button
-                    key={item._id || item.slug}
-                    type="button"
-                    className="zp-global-search-item"
-                    onClick={() => handleSelectProduct(item.slug)}
-                  >
-                    <img
-                      src={thumbUrl}
-                      alt={item.name}
-                      className="zp-global-search-thumb"
-                      loading="lazy"
-                      width={38}
-                      height={38}
-                    />
-                    <div className="zp-global-search-meta">
-                      <span className="zp-global-search-name">{item.name}</span>
-                      <span className="zp-global-search-sub">
-                        {item.composition || item.genericName || categoryName}
-                      </span>
-                    </div>
-                    {item.dosageForm && (
-                      <span className="zp-global-search-pill">{item.dosageForm}</span>
-                    )}
-                  </button>
-                );
-              })}
+              <div className="zp-global-search-hdr">
+                <span className="zp-global-search-hdr-title">
+                  <Sparkles size={12} />
+                  <span>Top Matches</span>
+                  <span className="zp-global-search-hdr-count">{matches.length}</span>
+                </span>
+                <button
+                  type="button"
+                  className="zp-global-search-hdr-link"
+                  onClick={() => {
+                    setIsOpen(false);
+                    navigate(`/products?search=${encodeURIComponent(trimmedQuery)}`);
+                  }}
+                >
+                  <span>See All</span>
+                  <ArrowRight size={12} />
+                </button>
+              </div>
+
+              <div className="zp-global-search-list">
+                {matches.map((item) => {
+                  const thumbUrl = getOptimizedProductImageUrl(item.featuredImage, 'card', '/favicon-96x96.png');
+                  const categoryName = getCategoryLabel(item.category);
+                  const mrpLabel =
+                    typeof item.mrp === 'number' && item.mrp > 0 ? `MRP ₹${item.mrp}` : '';
+                  const subText = item.composition || item.genericName || categoryName;
+                  return (
+                    <button
+                      key={item._id || item.slug}
+                      type="button"
+                      className="zp-global-search-item"
+                      onClick={() => handleSelectProduct(item.slug)}
+                    >
+                      <img
+                        src={thumbUrl}
+                        alt={item.name}
+                        className="zp-global-search-thumb"
+                        loading="lazy"
+                        width={42}
+                        height={42}
+                      />
+                      <div className="zp-global-search-meta">
+                        <div className="zp-global-search-top-line">
+                          <span className="zp-global-search-name">
+                            {renderHighlightedText(item.name, trimmedQuery)}
+                          </span>
+                          {item.dosageForm && (
+                            <span className="zp-global-search-pill">{item.dosageForm}</span>
+                          )}
+                        </div>
+                        <span className="zp-global-search-sub">
+                          {subText}
+                          {mrpLabel ? ` • ${mrpLabel}` : ''}
+                        </span>
+                      </div>
+                      <ChevronRight size={15} className="zp-global-search-chevron" />
+                    </button>
+                  );
+                })}
+              </div>
+
               <button
                 type="button"
                 className="zp-global-search-view-all"
@@ -209,14 +268,47 @@ export const GlobalProductSearchBar: React.FC = () => {
                   navigate(`/products?search=${encodeURIComponent(trimmedQuery)}`);
                 }}
               >
+                <Search size={13} />
                 <span>View all results for &ldquo;{trimmedQuery}&rdquo;</span>
                 <ArrowRight size={14} />
               </button>
             </>
           ) : (
-            <div className="zp-global-search-empty">
-              <Pill size={15} />
-              <span>No exact match for &ldquo;{trimmedQuery}&rdquo;. Press Find to browse catalog.</span>
+            <div className="zp-global-search-empty-card">
+              <div className="zp-global-search-empty-icon" aria-hidden="true">
+                <Pill size={18} />
+              </div>
+              <div className="zp-global-search-empty-title">
+                No match found for &ldquo;{trimmedQuery}&rdquo;
+              </div>
+              <p className="zp-global-search-empty-sub">
+                Try another salt/brand or ask our dispatch desk directly.
+              </p>
+              <div className="zp-global-search-empty-actions">
+                <button
+                  type="button"
+                  className="zp-global-search-empty-btn is-catalog"
+                  onClick={() => {
+                    setIsOpen(false);
+                    navigate('/products');
+                  }}
+                >
+                  <span>Browse Catalog</span>
+                  <ArrowRight size={13} />
+                </button>
+                <a
+                  href={buildWhatsAppBusinessUrl(
+                    settings.whatsappNumber || settings.phone || '+919909160190',
+                    `Hello Zeal Pharmacure! Do you supply a medicine or salt matching "${trimmedQuery}"?`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="zp-global-search-empty-btn is-wa"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <span>Ask on WhatsApp</span>
+                </a>
+              </div>
             </div>
           )}
         </div>

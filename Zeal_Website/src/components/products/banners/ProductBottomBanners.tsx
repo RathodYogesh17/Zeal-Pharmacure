@@ -4,6 +4,7 @@ import { useSiteSettings } from '../../../context/SiteSettingsContext';
 import { resolveProductBanners } from '../../../utils/productBannerMatcher';
 import type { IProduct } from '../../../types';
 import { PromoBannerCard } from './PromoBannerCard';
+import { AutoSnapCarousel } from '../../common/AutoSnapCarousel';
 import './ProductBanners.css';
 
 export interface ProductBottomBannersProps {
@@ -34,8 +35,12 @@ export const ProductBottomBanners: React.FC<ProductBottomBannersProps> = ({
   };
 
   return (
-    <section className="zp-container" style={{ marginTop: '36px' }}>
-      <div className="zp-bottom-banners-grid">
+    <section className="zp-container zp-section-compact zp-products-promo-section" style={{ marginTop: '28px' }}>
+      <AutoSnapCarousel
+        itemCount={bottomList.length}
+        intervalMs={5000}
+        trackClassName="zp-bottom-banners-grid"
+      >
         {bottomList.map((banner, idx) => (
           <PromoBannerCard
             key={banner.product?._id || banner.title || idx}
@@ -44,7 +49,7 @@ export const ProductBottomBanners: React.FC<ProductBottomBannersProps> = ({
             onAction={handleBannerAction}
           />
         ))}
-      </div>
+      </AutoSnapCarousel>
 
       {/* Wholesale Stockist Partnership Strip */}
       <div className="zp-wholesale-strip" style={{ marginTop: '36px' }}>

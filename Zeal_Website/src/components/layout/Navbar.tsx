@@ -1,17 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Menu, X, User as UserIcon, LogOut, ChevronDown, ShieldCheck, ExternalLink, ChevronRight, Building2, MessageSquare, Phone, Home, Info, Pill, Briefcase, Send, Download } from 'lucide-react';
+import { ArrowRight, Menu, X, User as UserIcon, LogOut, ChevronDown, ShieldCheck, ExternalLink, ChevronRight, Building2, MessageSquare, Phone, Home, Info, Pill, Briefcase, Send } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { useAuth } from '../../context/AuthContext';
 import { UserAvatar } from '../common';
 import { GlobalProductSearchBar } from '../common/GlobalProductSearchBar';
-import { usePwaInstall } from '../../utils/pwaInstall';
 
 export const Navbar: React.FC = () => {
   const { settings, openFranchiseModal, productCount } = useSiteSettings();
   const { user, isAuthenticated, logout } = useAuth();
-  const { isInstalled, promptInstall } = usePwaInstall();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [enquiryChooserOpen, setEnquiryChooserOpen] = useState(false);
@@ -659,24 +657,6 @@ export const Navbar: React.FC = () => {
               </span>
             </button>
 
-            {/* 3.5 Install App Icon (not in bottom bar, shown when not yet installed) */}
-            {!isInstalled && (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  void promptInstall();
-                }}
-                className="zp-fab-menu-row zp-fab-row-install"
-                aria-label="Install Zeal Pharma App"
-                title="Install Zeal Pharma App"
-              >
-                <span className="zp-fab-menu-circle is-install">
-                  <Download size={15} strokeWidth={2.3} />
-                </span>
-              </button>
-            )}
-
             {/* 4. Sign Out Icon (when signed in) */}
             {isAuthenticated && user && (
               <button
@@ -1029,12 +1009,6 @@ export const Navbar: React.FC = () => {
           border-color: #FFFFFF;
           box-shadow: 0 6px 16px rgba(239, 68, 68, 0.36);
         }
-        .zp-fab-menu-circle.is-install {
-          background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
-          color: #FFFFFF;
-          border-color: #FFFFFF;
-          box-shadow: 0 6px 18px rgba(124, 58, 237, 0.42);
-        }
 
         @media (max-width: 900px) {
           .hide-mobile { display: none !important; }
@@ -1063,17 +1037,14 @@ export const Navbar: React.FC = () => {
           }
           .zp-mobile-drawer-shell.is-open .zp-fab-row-profile { transition-delay: 0ms !important; }
           .zp-mobile-drawer-shell.is-open .zp-fab-row-career { transition-delay: 45ms !important; }
-          .zp-mobile-drawer-shell.is-open .zp-fab-row-install { transition-delay: 90ms !important; }
-          .zp-mobile-drawer-shell.is-open .zp-fab-row-logout { transition-delay: 135ms !important; }
+          .zp-mobile-drawer-shell.is-open .zp-fab-row-logout { transition-delay: 90ms !important; }
 
-          .zp-mobile-drawer-shell:not(.is-open) .zp-fab-row-install { transition-delay: 0ms !important; }
-          .zp-mobile-drawer-shell:not(.is-open) .zp-fab-row-career { transition-delay: 45ms !important; }
-          .zp-mobile-drawer-shell:not(.is-open) .zp-fab-row-profile { transition-delay: 90ms !important; }
+          .zp-mobile-drawer-shell:not(.is-open) .zp-fab-row-career { transition-delay: 0ms !important; }
+          .zp-mobile-drawer-shell:not(.is-open) .zp-fab-row-profile { transition-delay: 45ms !important; }
 
           .zp-mobile-drawer-shell.has-auth-logout:not(.is-open) .zp-fab-row-logout { transition-delay: 0ms !important; }
-          .zp-mobile-drawer-shell.has-auth-logout:not(.is-open) .zp-fab-row-install { transition-delay: 45ms !important; }
-          .zp-mobile-drawer-shell.has-auth-logout:not(.is-open) .zp-fab-row-career { transition-delay: 90ms !important; }
-          .zp-mobile-drawer-shell.has-auth-logout:not(.is-open) .zp-fab-row-profile { transition-delay: 135ms !important; }
+          .zp-mobile-drawer-shell.has-auth-logout:not(.is-open) .zp-fab-row-career { transition-delay: 45ms !important; }
+          .zp-mobile-drawer-shell.has-auth-logout:not(.is-open) .zp-fab-row-profile { transition-delay: 90ms !important; }
         }
         @media (max-width: 480px) {
           .zp-navbar-inner { height: 68px; gap: 8px !important; }

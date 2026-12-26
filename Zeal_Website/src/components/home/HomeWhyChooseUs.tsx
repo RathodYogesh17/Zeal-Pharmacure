@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Pill, Users, FileCheck2, Handshake, Truck, Award, Sparkles } from 'lucide-react';
+import { AutoSnapCarousel } from '../common/AutoSnapCarousel';
 import './HomeStyles.css';
 
 export const HomeWhyChooseUs: React.FC = () => {
@@ -110,11 +111,16 @@ export const HomeWhyChooseUs: React.FC = () => {
           </div>
         </div>
 
-        <div className="zp-mobile-hscroll" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '22px' }}>
+        <AutoSnapCarousel
+          itemCount={cards.length}
+          intervalMs={5000}
+          trackClassName="zp-wide-mobile-cards"
+          gridStyle={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '22px' }}
+        >
           {cards.map((c, idx) => (
             <div
               key={idx}
-              className="zp-card-subtle"
+              className="zp-card-subtle zp-wide-mobile-card"
               style={{
                 background: '#FFFFFF',
                 borderRadius: '20px',
@@ -128,6 +134,7 @@ export const HomeWhyChooseUs: React.FC = () => {
               }}
             >
               <div
+                className="zp-wide-mobile-icon"
                 style={{
                   width: '52px',
                   height: '52px',
@@ -142,7 +149,7 @@ export const HomeWhyChooseUs: React.FC = () => {
               >
                 {c.icon}
               </div>
-              <div>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <h4
                   style={{
                     fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
@@ -169,7 +176,7 @@ export const HomeWhyChooseUs: React.FC = () => {
               </div>
             </div>
           ))}
-        </div>
+        </AutoSnapCarousel>
       </div>
     </section>
   );

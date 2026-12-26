@@ -10,6 +10,7 @@ import type { IProduct, ICategory } from '../types';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
 import { FaqAccordion, StatsBar } from '../components/common';
 import { RecentlyViewedStrip } from '../components/common/RecentlyViewedStrip';
+import { MobileAppQuickActions } from '../components/home/MobileAppQuickActions';
 import {
   HomeHeroSlider,
   HomeCategoriesGrid,
@@ -170,6 +171,9 @@ export const HomePage: React.FC = () => {
 
       {/* 2. Key Trust & Statistics Floating Bar */}
       <StatsBar variant="cards" />
+
+      {/* 2.5 Native Mobile App Quick Action Tiles (<= 768px only) */}
+      <MobileAppQuickActions />
 
       {/* 3. Therapeutic Segments Categories Grid */}
       <HomeCategoriesGrid categories={categories} loading={categoriesLoading} />

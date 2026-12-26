@@ -19,7 +19,7 @@ import { LEGAL_POLICIES } from '../../constants/legalPolicies';
 
 export const Footer: React.FC = () => {
   const { settings, openFranchiseModal } = useSiteSettings();
-  const { isInstalled, promptInstall } = usePwaInstall();
+  const { canPromptNative, promptInstall } = usePwaInstall();
   const corporateAddress = settings.headOfficeAddress || VERIFIED_CORPORATE_ADDRESS;
   const corporatePhone = settings.phone || '+91 9909160190';
   const corporateEmail = settings.email || 'zealpharmacure@gmail.com';
@@ -286,7 +286,7 @@ export const Footer: React.FC = () => {
                 <ArrowRight size={14} />
               </button>
 
-              {!isInstalled && (
+              {canPromptNative && (
                 <button
                   type="button"
                   onClick={() => {
@@ -314,8 +314,8 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div>
+          {/* Column 2: Quick Links (hidden on <= 768px since bottom app nav covers core navigation) */}
+          <div className="zp-hide-mobile-app">
             <h4
               style={{
                 color: '#FFFFFF',
@@ -410,7 +410,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 4: Corporate Headquarters & Helplines */}
-          <div>
+          <div className="zp-footer-contact-col">
             <h4
               style={{
                 color: '#FFFFFF',

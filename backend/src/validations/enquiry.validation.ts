@@ -13,7 +13,7 @@ const productItemValidationSchema = Joi.object({
 
 const createProductEnquirySchema = Joi.object({
   enquiryType: Joi.string()
-    .valid("SINGLE_PRODUCT", "BULK_PRODUCT")
+    .valid("SINGLE_PRODUCT", "BULK_PRODUCT", "GENERAL", "THIRD_PARTY", "PRODUCT")
     .default("SINGLE_PRODUCT")
     .optional(),
   productId: Joi.string().hex().length(24).allow(null, "").optional(),

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { X, Send, CheckCheck, Sparkles, MapPin, ShieldCheck, ChevronRight } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { useAuth } from '../../context/AuthContext';
@@ -73,8 +74,10 @@ const QUICK_TOPICS: QuickTopic[] = [
 ];
 
 export const FloatingWhatsAppWidget: React.FC = () => {
+  const { pathname } = useLocation();
   const { settings, productCount } = useSiteSettings();
   const { user } = useAuth();
+  const isProductDetailPage = pathname.startsWith('/products/') && !pathname.startsWith('/products/category/');
   const [isOpen, setIsOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string>('stockist');
   const [userMsg, setUserMsg] = useState(QUICK_TOPICS[0].message);
@@ -129,7 +132,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
 
   return (
     <div
-      className={`zp-whatsapp-fab ${isOpen ? 'is-open' : ''}`}
+      className={`zp-whatsapp-fab ${isOpen ? 'is-open' : ''} ${isProductDetailPage ? 'is-above-product-bar' : ''}`}
       style={{
         position: 'fixed',
         bottom: '24px',
@@ -187,6 +190,15 @@ export const FloatingWhatsAppWidget: React.FC = () => {
             <X size={13} />
           </button>
         </div>
+      )}
+
+      {/* Mobile Backdrop Overlay when Open */}
+      {isOpen && (
+        <div
+          className="zp-wa-mobile-backdrop"
+          onClick={() => setIsOpen(false)}
+          aria-hidden="true"
+        />
       )}
 
       {/* Expanded Quick Chat Modal */}
@@ -355,6 +367,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
           >
               {/* Today Date Badge */}
               <div
+                className="zp-wa-hide-mobile"
                 style={{
                   alignSelf: 'center',
                   background: 'rgba(255, 255, 255, 0.92)',
@@ -370,11 +383,14 @@ export const FloatingWhatsAppWidget: React.FC = () => {
                 Today
               </div>
 
-              {/* Verified User Pill or Prompt */}
+              {/* Verified User Pill (hidden warning banner on mobile) */}
               {user ? (
-                <VerifiedUserBadge user={user} style={{ margin: '2px 0 8px 0' }} />
+                <div className="zp-wa-user-badge-wrap">
+                  <VerifiedUserBadge user={user} style={{ margin: '2px 0 8px 0' }} />
+                </div>
               ) : (
                 <div
+                  className="zp-wa-hide-mobile"
                   style={{
                     background: '#FEF3C7',
                     border: '1px solid #FDE68A',
@@ -395,6 +411,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
 
             {/* Official Zeal Welcome Bubble */}
             <div
+              className="zp-wa-welcome-bubble"
               style={{
                 background: '#FFFFFF',
                 borderRadius: '14px',
@@ -407,11 +424,12 @@ export const FloatingWhatsAppWidget: React.FC = () => {
                 position: 'relative',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
+              <div className="zp-wa-welcome-top" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
                 <span style={{ fontSize: '11.5px', fontWeight: 800, color: '#075E54', letterSpacing: '0.2px' }}>
                   Zeal Pharmacure Desk
                 </span>
                 <span
+                  className="zp-wa-hide-mobile"
                   style={{
                     background: '#EDE9FE',
                     color: '#7C3AED',
@@ -425,18 +443,19 @@ export const FloatingWhatsAppWidget: React.FC = () => {
                 </span>
               </div>
 
-              <div style={{ fontSize: '12.5px', color: '#1E293B', lineHeight: 1.55 }}>
+              <div className="zp-wa-welcome-copy" style={{ fontSize: '12.5px', color: '#1E293B', lineHeight: 1.55 }}>
                 Namaste! 🙏 Welcome to <strong>Zeal Pharmacure</strong>.
-                <div style={{ marginTop: '4px', fontSize: '12px', color: '#475569' }}>
+                <div className="zp-wa-welcome-sub" style={{ marginTop: '4px', fontSize: '12px', color: '#475569' }}>
                   Pharmaceutical marketing &amp; distribution company offering {productCount || 130}+ Tablets, Capsules, Syrups &amp; Injections.
                 </div>
-                <div style={{ marginTop: '5px', fontSize: '11px', color: '#64748B', display: 'flex', alignItems: 'flex-start', gap: '4px' }}>
+                <div className="zp-wa-hide-mobile" style={{ marginTop: '5px', fontSize: '11px', color: '#64748B', display: 'flex', alignItems: 'flex-start', gap: '4px' }}>
                   <MapPin size={11} color="#7C3AED" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <span>{settings.headOfficeAddress || VERIFIED_CORPORATE_ADDRESS}</span>
                 </div>
               </div>
 
               <div
+                className="zp-wa-hide-mobile"
                 style={{
                   alignSelf: 'flex-end',
                   display: 'flex',
@@ -454,6 +473,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
 
             {/* Quick Topic Selector Label */}
             <div
+              className="zp-wa-topics-label"
               style={{
                 fontSize: '11px',
                 fontWeight: 700,
@@ -469,7 +489,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
             </div>
 
             {/* Quick Topics Pills Grid */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <div className="zp-wa-topics-list" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {QUICK_TOPICS.map((topic) => {
                 const isSelected = selectedTopic === topic.id;
                 return (
@@ -477,6 +497,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
                     key={topic.id}
                     type="button"
                     onClick={() => handleSelectTopic(topic)}
+                    className={`zp-wa-topic-item ${isSelected ? 'is-selected' : ''}`}
                     style={{
                       background: isSelected ? '#DCF8C6' : '#FFFFFF',
                       border: isSelected ? '1.5px solid #25D366' : '1px solid #E2E8F0',
@@ -491,16 +512,16 @@ export const FloatingWhatsAppWidget: React.FC = () => {
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontSize: '15px' }}>{topic.emoji}</span>
+                    <div className="zp-wa-topic-inner" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span className="zp-wa-topic-emoji" style={{ fontSize: '15px' }}>{topic.emoji}</span>
                       <div>
-                        <div style={{ fontSize: '12px', fontWeight: 700, color: '#0F172A' }}>
+                        <div className="zp-wa-topic-title" style={{ fontSize: '12px', fontWeight: 700, color: '#0F172A' }}>
                           {topic.label}
                         </div>
-                        <div style={{ fontSize: '10px', color: '#64748B' }}>{topic.shortTag}</div>
+                        <div className="zp-wa-topic-tag" style={{ fontSize: '10px', color: '#64748B' }}>{topic.shortTag}</div>
                       </div>
                     </div>
-                    <ChevronRight size={14} color={isSelected ? '#075E54' : '#94A3B8'} />
+                    <ChevronRight size={14} className="zp-wa-topic-chevron" color={isSelected ? '#075E54' : '#94A3B8'} />
                   </button>
                 );
               })}
@@ -596,6 +617,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
 
             {/* Official Helpline Trust Footer */}
             <div
+              className="zp-wa-helpline-footer"
               style={{
                 fontSize: '10.5px',
                 color: '#64748B',
@@ -675,8 +697,11 @@ export const FloatingWhatsAppWidget: React.FC = () => {
         )}
       </button>
 
-      {/* CSS Keyframes & Mobile App Responsive Chat Window */}
+      {/* CSS Keyframes & Mobile App Responsive Chat Drawer */}
       <style>{`
+        .zp-wa-mobile-backdrop {
+          display: none;
+        }
         @media (max-width: 768px) {
           .zp-wa-tooltip {
             bottom: 58px !important;
@@ -684,40 +709,107 @@ export const FloatingWhatsAppWidget: React.FC = () => {
             font-size: 11px !important;
             padding: 7px 10px !important;
           }
+          .zp-wa-mobile-backdrop {
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(3px);
+            z-index: 1040;
+          }
+          .zp-whatsapp-fab.is-open .zp-whatsapp-trigger-btn {
+            display: none !important;
+          }
           .zp-wa-chat-modal {
             position: fixed !important;
-            left: 8px !important;
-            right: 8px !important;
-            bottom: 126px !important;
+            left: 10px !important;
+            right: 10px !important;
+            bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
             top: auto !important;
             width: auto !important;
             max-width: none !important;
-            max-height: calc(100dvh - 140px) !important;
-            border-radius: 16px !important;
+            max-height: min(64dvh, 460px) !important;
+            border-radius: 20px !important;
             z-index: 1050 !important;
+            box-shadow: 0 -10px 36px rgba(15, 23, 42, 0.25) !important;
           }
-        }
-        @media (max-width: 450px) {
+          .zp-whatsapp-fab.is-above-product-bar .zp-wa-chat-modal {
+            bottom: calc(122px + env(safe-area-inset-bottom, 0px)) !important;
+            max-height: min(62dvh, 430px) !important;
+          }
           .zp-wa-chat-header {
-            padding: 10px 12px !important;
+            padding: 11px 14px !important;
           }
           .zp-wa-chat-canvas {
             padding: 10px 12px !important;
             gap: 8px !important;
             max-height: none !important;
           }
+          .zp-wa-hide-mobile {
+            display: none !important;
+          }
+          .zp-wa-user-badge-wrap > div {
+            margin: 0 !important;
+          }
+          .zp-wa-welcome-bubble {
+            padding: 9px 11px !important;
+            border-radius: 12px !important;
+            gap: 3px !important;
+          }
+          .zp-wa-welcome-copy {
+            font-size: 11.5px !important;
+            line-height: 1.4 !important;
+          }
+          .zp-wa-welcome-sub {
+            font-size: 11px !important;
+            margin-top: 2px !important;
+          }
+          .zp-wa-topics-label {
+            font-size: 10.5px !important;
+            margin-top: 0 !important;
+          }
+          .zp-wa-topics-list {
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            gap: 6px !important;
+          }
+          .zp-wa-topic-item {
+            flex: 0 1 auto !important;
+            padding: 6px 10px !important;
+            border-radius: 999px !important;
+            box-shadow: none !important;
+          }
+          .zp-wa-topic-inner {
+            gap: 5px !important;
+          }
+          .zp-wa-topic-emoji {
+            font-size: 12px !important;
+          }
+          .zp-wa-topic-title {
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            white-space: nowrap !important;
+          }
+          .zp-wa-topic-tag,
+          .zp-wa-topic-chevron {
+            display: none !important;
+          }
           .zp-wa-chat-composer {
             padding: 10px 12px !important;
-            gap: 8px !important;
+            gap: 7px !important;
           }
           .zp-wa-chat-composer textarea {
-            height: 54px !important;
+            height: 50px !important;
             padding: 7px 10px !important;
             font-size: 12px !important;
           }
           .zp-wa-chat-composer button[type="submit"] {
-            padding: 9px 12px !important;
+            padding: 10px 12px !important;
             font-size: 12.5px !important;
+            border-radius: 12px !important;
+          }
+          .zp-wa-helpline-footer {
+            font-size: 10px !important;
           }
         }
         @keyframes slideUpFade {

@@ -9,4 +9,5 @@ export * from './VisualAidSafety';
 export * from './VisualAidRegulatory';
 export * from './VisualAidFooter';
 export * from './VisualAidDocument';
+export * from './VisualAidStudioViewer';
 export * from './VisualAidModal';

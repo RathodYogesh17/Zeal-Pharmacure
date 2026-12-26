@@ -3,26 +3,245 @@
    Clean, Professional Clinical Dossier Design System
    ========================================================================== */
 
+/* 0. Studio Responsive Toolbar & Mobile Auto-Fit Canvas */
+.zp-va-toolbar {
+  background: #0F172A;
+  border-bottom: 1px solid #334155;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  color: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.zp-va-toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.zp-va-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #1E293B;
+  color: #F8FAFC;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #334155;
+  flex-shrink: 0;
+}
+
+.zp-va-toolbar-badge {
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.zp-va-toolbar-titles {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.zp-va-toolbar-name {
+  font-size: 14.5px;
+  font-weight: 900;
+  margin: 0;
+  color: #F8FAFC;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zp-va-toolbar-sub {
+  display: block;
+  font-size: 11px;
+  color: #94A3B8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zp-va-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.zp-va-palette-box,
+.zp-va-zoom-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #1E293B;
+  padding: 3px 7px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.zp-va-palette-icon {
+  color: #94A3B8;
+  margin-right: 2px;
+}
+
+.zp-va-theme-dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.zp-va-theme-dot.is-selected {
+  border: 2px solid #FFFFFF;
+  transform: scale(1.15);
+}
+
+.zp-va-zoom-btn {
+  background: none;
+  border: none;
+  color: #CBD5E1;
+  cursor: pointer;
+  padding: 3px 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zp-va-zoom-val {
+  font-size: 11px;
+  font-weight: 700;
+  color: #E2E8F0;
+  min-width: 34px;
+  text-align: center;
+}
+
+.zp-va-print-btn {
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.zp-va-close-btn {
+  background: #334155;
+  color: #F8FAFC;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.zp-va-close-mobile {
+  display: none;
+}
+
 /* 1. Preview Container in Studio */
 .zp-va-preview-viewport {
+  flex: 1;
   background: #0B0F17;
   background-image:
     radial-gradient(circle at 50% 0%, rgba(104, 40, 220, 0.12) 0%, transparent 60%),
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 32px 32px, 32px 32px;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 32px 20px 80px;
-  overflow-y: auto;
+  min-height: 0;
+  width: 100%;
+  padding: 24px 16px 60px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
 }
 
+.zp-va-scale-box {
+  margin: 0 auto;
+  position: relative;
+}
+
 .zp-va-zoom-stage {
-  transform-origin: top center;
+  transform-origin: top left;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 768px) {
+  .zp-va-toolbar {
+    padding: 8px 10px;
+    gap: 7px;
+  }
+  .zp-va-back-text {
+    display: none;
+  }
+  .zp-va-toolbar-sub,
+  .zp-va-palette-icon,
+  .zp-va-close-desktop {
+    display: none;
+  }
+  .zp-va-close-mobile {
+    display: inline-flex;
+  }
+  .zp-va-toolbar-name {
+    font-size: 13px;
+  }
+  .zp-va-toolbar-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .zp-va-theme-dot {
+    width: 15px;
+    height: 15px;
+  }
+  .zp-va-zoom-val {
+    min-width: 30px;
+    font-size: 10.5px;
+  }
+  .zp-va-print-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .zp-va-preview-viewport {
+    padding: 12px 10px 44px;
+  }
+  .zp-a4-page {
+    min-height: auto !important;
+    justify-content: flex-start !important;
+    gap: 16px;
+    margin-bottom: 16px !important;
+  }
 }
 
 /* 2. Standard A4 Page Dimensions (210mm x 297mm) */
@@ -192,6 +411,7 @@
   .zp-va-modal-root,
   .zp-va-page-shell,
   .zp-va-preview-viewport,
+  .zp-va-scale-box,
   .zp-va-zoom-stage,
   .zp-va-document-wrapper {
     position: static !important;

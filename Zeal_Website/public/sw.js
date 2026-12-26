@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zp-pwa-v1';
+const CACHE_NAME = 'zp-pwa-v2';
 const CORE_SHELL_URLS = [
   '/',
   '/manifest.webmanifest',

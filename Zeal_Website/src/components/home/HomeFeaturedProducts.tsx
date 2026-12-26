@@ -109,6 +109,7 @@ export const HomeFeaturedProducts: React.FC<HomeFeaturedProductsProps> = ({
           products={displayProducts}
           loading={loading}
           skeletonCount={4}
+          className="zp-grid-products zp-mobile-hscroll"
           onEnquire={onEnquire}
           onViewDossier={onViewDossier}
           emptyMessage="No products found in database."

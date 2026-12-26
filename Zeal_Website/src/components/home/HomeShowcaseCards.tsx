@@ -14,7 +14,7 @@ export const HomeShowcaseCards: React.FC<HomeShowcaseCardsProps> = ({ onOpenFran
   const monopolyImg = getMediaUrl((settings as any)?.promoBanners?.cardMonopoly, '/banners/card_stockist_medical_green.jpg');
   const depotImg = getMediaUrl((settings as any)?.promoBanners?.warehouseDepot, '/banners/card_depot_herbal_leaf.jpg');
   return (
-    <section className="zp-home-showcase-section">
+    <section className="zp-home-showcase-section zp-hide-mobile-app">
       <div className="container">
         {/* Executive Section Header with Right-Side Logistics Scorecard */}
         <div className="zp-home-testimonials-header-row">

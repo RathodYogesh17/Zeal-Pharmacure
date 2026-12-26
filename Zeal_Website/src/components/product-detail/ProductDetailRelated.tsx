@@ -105,6 +105,7 @@ export const ProductDetailRelated: React.FC<ProductDetailRelatedProps> = ({
         products={relatedProducts}
         loading={loading}
         skeletonCount={4}
+        className="zp-grid-products zp-mobile-hscroll"
         onViewDossier={handleViewDossier}
         onEnquire={onEnquireProduct}
         bulkSelectedIds={bulkSelectedIds}

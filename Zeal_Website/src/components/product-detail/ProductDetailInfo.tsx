@@ -287,9 +287,9 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         </div>
       )}
 
-      {/* 3. Key Bullet Highlights (as seen in photo) */}
+      {/* 3. Key Bullet Highlights (hidden on <=768px mobile app view to prioritize product specs & pricing) */}
       <div
-        className="zp-pd-highlights-box"
+        className="zp-pd-highlights-box zp-hide-mobile-app"
         style={{
           background: '#F8FAFC',
           borderRadius: '12px',
@@ -426,9 +426,9 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         </div>
       </div>
 
-      {/* 6. Commercial Action Buttons (Wholesale Primary + Stockist & Individual Options + WhatsApp Secondary) */}
+      {/* 6. Commercial Action Buttons (Primary CTAs shown inline on desktop; pinned sticky bar covers them on <=768px) */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <div className="zp-product-action-buttons">
+        <div className="zp-product-action-buttons zp-hide-mobile-app">
           {/* Primary Prominent CTA: Wholesale / Bulk Purchase Enquiry */}
           <button
             type="button"
@@ -621,8 +621,8 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
         </div>
       </div>
 
-      {/* 7. Trust Badges Strip (matching photo under buttons) */}
-      <div className="zp-trust-badges-strip">
+      {/* 7. Trust Badges Strip (desktop only; keeps mobile product card ultra-clean) */}
+      <div className="zp-trust-badges-strip zp-hide-mobile-app">
         {[
           { icon: <Truck size={16} color="var(--zp-primary)" />, label: 'Surat Distribution Hub' },
           { icon: <Award size={16} color="#059669" />, label: 'Stockist & Wholesale', border: true },

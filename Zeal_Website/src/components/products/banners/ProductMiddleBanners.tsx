@@ -3,6 +3,7 @@ import { useSiteSettings } from '../../../context/SiteSettingsContext';
 import { resolveProductBanners } from '../../../utils/productBannerMatcher';
 import type { IProduct } from '../../../types';
 import { PromoBannerCard } from './PromoBannerCard';
+import { AutoSnapCarousel } from '../../common/AutoSnapCarousel';
 import './ProductBanners.css';
 
 export interface ProductMiddleBannersProps {
@@ -34,8 +35,12 @@ export const ProductMiddleBanners: React.FC<ProductMiddleBannersProps> = ({
   };
 
   return (
-    <section className="zp-container" style={{ marginTop: '52px' }}>
-      <div className="zp-middle-banners-grid">
+    <section className="zp-container zp-section-compact zp-products-promo-section" style={{ marginTop: '40px' }}>
+      <AutoSnapCarousel
+        itemCount={middleList.length}
+        intervalMs={5000}
+        trackClassName="zp-middle-banners-grid"
+      >
         {middleList.map((banner, idx) => (
           <PromoBannerCard
             key={banner.product?._id || banner.title || idx}
@@ -44,7 +49,7 @@ export const ProductMiddleBanners: React.FC<ProductMiddleBannersProps> = ({
             onAction={handleBannerAction}
           />
         ))}
-      </div>
+      </AutoSnapCarousel>
     </section>
   );
 };

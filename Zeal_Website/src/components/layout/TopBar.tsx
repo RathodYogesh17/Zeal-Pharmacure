@@ -54,7 +54,7 @@ export const TopBar: React.FC = () => {
         </div>
       </div>
       <style>{`
-        @media (max-width: 450px) {
+        @media (max-width: 768px) {
           .zp-site-topbar { display: none !important; }
         }
       `}</style>

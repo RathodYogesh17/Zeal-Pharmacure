@@ -164,6 +164,15 @@ export const ProductsPage: React.FC = () => {
     }
   }, [urlSearchParam]);
 
+  // Trigger Price List PDF modal/download cleanly if launched from Home Quick Launcher
+  const openActionParam = searchParams.get('open');
+  useEffect(() => {
+    if (openActionParam === 'catalog-pdf') {
+      void handleDownloadCatalogPdf();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openActionParam]);
+
   // Reset to page 1 whenever any filter changes
   useEffect(() => {
     setCurrentPage(1);
@@ -631,12 +640,12 @@ export const ProductsPage: React.FC = () => {
             style={{ marginBottom: 0, flex: '1 1 min(100%, 540px)', minWidth: 0, maxWidth: '720px' }}
           />
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <div className="zp-products-catalog-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             {bulkEnquiryList.length > 0 && (
               <button
                 type="button"
                 onClick={() => setIsBulkModalOpen(true)}
-                className="zp-btn-primary"
+                className="zp-btn-primary zp-products-bulk-review-btn"
                 style={{ padding: '10px 20px', fontSize: '13px' }}
               >
                 <ShoppingBag size={15} />
@@ -648,6 +657,7 @@ export const ProductsPage: React.FC = () => {
               type="button"
               onClick={handleDownloadCatalogPdf}
               disabled={isDownloadingPdf}
+              className="zp-products-pdf-btn"
               title="Download official formulation & MRP catalog PDF"
               style={{
                 padding: '10px 18px',
@@ -670,13 +680,14 @@ export const ProductsPage: React.FC = () => {
               ) : (
                 <FileDown size={15} />
               )}
-              <span>{isDownloadingPdf ? 'Generating PDF...' : 'Download Price List (PDF)'}</span>
+              <span className="zp-desktop-label">{isDownloadingPdf ? 'Generating PDF...' : 'Download Price List (PDF)'}</span>
+              <span className="zp-mobile-label">{isDownloadingPdf ? 'Generating...' : 'Price List PDF'}</span>
             </button>
 
             <button
               type="button"
               onClick={openFranchiseModal}
-              className="zp-btn-primary"
+              className="zp-btn-primary zp-products-stockist-btn"
               style={{
                 padding: '10px 18px',
                 fontSize: '13px',
@@ -694,7 +705,8 @@ export const ProductsPage: React.FC = () => {
               }}
             >
               <Send size={14} color="#FFFFFF" />
-              <span>Become a Stockist / Distributor</span>
+              <span className="zp-desktop-label">Become a Stockist / Distributor</span>
+              <span className="zp-mobile-label">Become Stockist</span>
             </button>
           </div>
         </div>
@@ -847,7 +859,7 @@ export const ProductsPage: React.FC = () => {
       />
 
       {/* 5. POPULAR PHARMACEUTICAL FORMULATIONS */}
-      <section className="zp-container" style={{ marginTop: '56px', marginBottom: '72px' }}>
+      <section className="zp-container zp-section-compact zp-products-popular-section" style={{ marginTop: '48px', marginBottom: '64px' }}>
         <SectionHeader
           title="Popular Pharmaceutical Formulations"
           subtitle="Explore Zeal Pharmacure's branded pharmaceutical formulations, manufactured through trusted third-party manufacturing partners and available for wholesale enquiries from stockists and distributors across India."
@@ -872,6 +884,7 @@ export const ProductsPage: React.FC = () => {
           products={bestSellingProducts}
           loading={loading}
           skeletonCount={4}
+          className="zp-grid-products zp-mobile-hscroll"
           onEnquire={handleOpenSingleEnquiry}
           onViewDossier={handleOpenDossier}
           onViewDetails={handleViewDetails}

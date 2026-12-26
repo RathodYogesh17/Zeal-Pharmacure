@@ -53,8 +53,26 @@
     display: none !important;
   }
   .zp-products-catalog-section {
-    margin-top: 16px !important;
-    margin-bottom: 36px !important;
+    margin-top: 12px !important;
+    margin-bottom: 14px !important;
+  }
+  .zp-products-promo-section {
+    margin-top: 10px !important;
+    margin-bottom: 6px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .zp-products-popular-section {
+    margin-top: 14px !important;
+    margin-bottom: 18px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  .zp-wholesale-strip {
+    margin-top: 14px !important;
+    padding: 14px !important;
+    gap: 10px !important;
+    border-radius: 16px !important;
   }
   .zp-products-catalog-header-row {
     margin-bottom: 12px !important;
@@ -481,6 +499,74 @@
     width: 130px;
     align-self: center;
     margin-bottom: 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .zp-middle-promo-card,
+  .zp-bottom-promo-card {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 14px 13px !important;
+    gap: 12px !important;
+    border-radius: 16px !important;
+    min-height: 130px !important;
+  }
+  .zp-middle-promo-img-wrap,
+  .zp-bottom-promo-img-wrap {
+    width: clamp(86px, 26vw, 108px) !important;
+    height: clamp(86px, 26vw, 108px) !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 14px !important;
+    flex-shrink: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .zp-middle-promo-img,
+  .zp-bottom-promo-img {
+    border-radius: 14px !important;
+  }
+  .zp-middle-promo-content,
+  .zp-bottom-promo-content {
+    max-width: 100% !important;
+    width: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 7px !important;
+  }
+  .zp-middle-promo-tag,
+  .zp-bottom-promo-tag {
+    font-size: 9.5px !important;
+    padding: 2.5px 7px !important;
+    margin-bottom: 5px !important;
+  }
+  .zp-middle-promo-title,
+  .zp-bottom-promo-title {
+    font-size: 14.5px !important;
+    line-height: 1.22 !important;
+    margin-bottom: 4px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zp-middle-promo-desc,
+  .zp-bottom-promo-desc {
+    font-size: 11px !important;
+    line-height: 1.38 !important;
+    margin-bottom: 8px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  .zp-middle-promo-btn,
+  .zp-bottom-promo-btn {
+    width: auto !important;
+    align-self: flex-start !important;
+    min-height: 32px !important;
+    padding: 6px 14px !important;
+    font-size: 11px !important;
   }
 }
 

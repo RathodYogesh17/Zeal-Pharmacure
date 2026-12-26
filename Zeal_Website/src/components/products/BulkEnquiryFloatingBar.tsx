@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Send, ChevronUp, ChevronDown, X } from "lucide-react";
 import type { IProduct } from "../../types";
 
@@ -21,8 +21,18 @@ export const BulkEnquiryFloatingBar: React.FC<BulkEnquiryFloatingBarProps> = ({
   onOpenModal,
   onClearAll,
 }) => {
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth > 768 : true
+  );
   const count = selectedProducts.length > 0 ? selectedProducts.length : selectedCount || 0;
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.body.classList.toggle("zp-bulk-dock-active", count > 0);
+    return () => {
+      document.body.classList.remove("zp-bulk-dock-active");
+    };
+  }, [count]);
 
   if (count === 0) return null;
 
@@ -88,7 +98,8 @@ export const BulkEnquiryFloatingBar: React.FC<BulkEnquiryFloatingBarProps> = ({
         <div className="zp-feb-left">
           <div className="zp-feb-count-badge">{count}</div>
           <span className="zp-feb-count-label">
-            {count === 1 ? "Product Selected" : "Products Selected"}
+            <span className="zp-desktop-label">{count === 1 ? "Product Selected" : "Products Selected"}</span>
+            <span className="zp-mobile-label">{count === 1 ? "Selected" : "Items"}</span>
           </span>
           {selectedProducts.length > 0 && (
             <button
@@ -97,17 +108,26 @@ export const BulkEnquiryFloatingBar: React.FC<BulkEnquiryFloatingBarProps> = ({
               className="zp-feb-toggle-btn"
             >
               {expanded ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
-              <span>{expanded ? "Hide List" : "Edit Qty"}</span>
+              <span className="zp-desktop-label">{expanded ? "Hide List" : "Edit Qty"}</span>
+              <span className="zp-mobile-label">{expanded ? "Hide" : "Qty"}</span>
             </button>
           )}
         </div>
         <div className="zp-feb-right">
           <button type="button" onClick={onOpenModal} className="zp-feb-enquire-btn">
             <Send size={12} />
-            <span>Proceed to Bulk Enquiry</span>
+            <span className="zp-desktop-label">Proceed to Bulk Enquiry</span>
+            <span className="zp-mobile-label">Bulk Enquire</span>
           </button>
-          <button type="button" onClick={onClearAll} className="zp-feb-clear-btn">
-            Clear All
+          <button
+            type="button"
+            onClick={onClearAll}
+            className="zp-feb-clear-btn"
+            aria-label="Clear selected products"
+            title="Clear selected products"
+          >
+            <X size={13} className="zp-mobile-label" />
+            <span className="zp-desktop-label">Clear All</span>
           </button>
         </div>
       </div>

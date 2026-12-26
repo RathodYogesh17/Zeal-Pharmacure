@@ -103,7 +103,7 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
         </div>
       </div>
 
-      {/* Mobile Compact Filter Toggle Bar (<= 450px only) */}
+      {/* Mobile Compact Filter + View Mode Toolbar (<= 768px) */}
       <div className="zp-pfb-mobile-bar">
         <button
           type="button"
@@ -124,9 +124,31 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
           />
         </button>
 
-        <span className="zp-pfb-mobile-count">
-          {totalResults} items
-        </span>
+        <div className="zp-pfb-mobile-right">
+          <span className="zp-pfb-mobile-count">
+            {totalResults} items
+          </span>
+          <div className="zp-pfb-toggle-wrap zp-pfb-mobile-toggle" role="group" aria-label="Product Layout Toggle">
+            <button
+              type="button"
+              onClick={() => onViewModeChange("grid")}
+              className={`zp-pfb-view-btn${viewMode === "grid" ? " active" : ""}`}
+              aria-label="Grid View"
+              title="Grid View"
+            >
+              <LayoutGrid size={14} />
+            </button>
+            <button
+              type="button"
+              onClick={() => onViewModeChange("list")}
+              className={`zp-pfb-view-btn${viewMode === "list" ? " active" : ""}`}
+              aria-label="List View"
+              title="List View"
+            >
+              <List size={14} />
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Collapsible Filter Selectors & A–Z Index on <= 450px */}
@@ -159,7 +181,7 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
       </div>
 
       {/* Row 4: Summary & View Toggle */}
-      <div className="zp-pfb-bottom-row">
+      <div className={`zp-pfb-bottom-row ${activeFiltersCount > 0 ? "has-active-filters" : "no-active-filters"}`}>
         <div className="zp-pfb-summary">
           <span className="zp-pfb-summary-text">
             Showing <strong style={{ color: "#0F172A" }}>

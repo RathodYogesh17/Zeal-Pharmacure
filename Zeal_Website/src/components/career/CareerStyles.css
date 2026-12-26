@@ -399,7 +399,7 @@
   }
 }
 
-@media (max-width: 450px) {
+@media (max-width: 768px) {
   .zp-career-hero-wrapper {
     padding: 16px 0 20px !important;
   }

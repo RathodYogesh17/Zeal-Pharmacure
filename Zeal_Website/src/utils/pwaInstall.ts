@@ -5,27 +5,34 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
-const DISMISS_KEY = 'zeal_pwa_install_dismissed_at';
-const DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+declare global {
+  interface Window {
+    __zpDeferredPrompt?: BeforeInstallPromptEvent | null;
+  }
+}
 
-let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
-let sharedInstallHelpOpen = false;
 const listeners = new Set<() => void>();
 
 const notifyListeners = () => {
   listeners.forEach((cb) => cb());
 };
 
+const getActivePrompt = (): BeforeInstallPromptEvent | null => {
+  if (typeof window === 'undefined') return null;
+  return window.__zpDeferredPrompt || null;
+};
+
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
-    deferredInstallPrompt = event as BeforeInstallPromptEvent;
+    window.__zpDeferredPrompt = event as BeforeInstallPromptEvent;
     notifyListeners();
   });
 
+  window.addEventListener('zp-pwa-prompt-ready', notifyListeners);
+
   window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    sharedInstallHelpOpen = false;
+    window.__zpDeferredPrompt = null;
     notifyListeners();
   });
 }
@@ -33,10 +40,7 @@ if (typeof window !== 'undefined') {
 export const registerPwaServiceWorker = (): void => {
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
   if (!import.meta.env.PROD) return;
-
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => undefined);
-  });
+  navigator.serviceWorker.register('/sw.js').catch(() => undefined);
 };
 
 const isStandaloneMode = (): boolean => {
@@ -47,90 +51,52 @@ const isStandaloneMode = (): boolean => {
   );
 };
 
-export const detectIosSafari = (): boolean => {
-  if (typeof navigator === 'undefined') return false;
-  const ua = navigator.userAgent || '';
-  const isIos = /iphone|ipad|ipod/i.test(ua);
-  const isSafari = /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua);
-  return isIos && isSafari;
-};
-
-const readDismissedRecently = (): boolean => {
-  try {
-    const raw = localStorage.getItem(DISMISS_KEY);
-    if (!raw) return false;
-    return Date.now() - Number(raw) < DISMISS_TTL_MS;
-  } catch {
-    return false;
-  }
-};
-
-export const openInstallHelpModal = () => {
-  sharedInstallHelpOpen = true;
-  notifyListeners();
-};
-
-export const closeInstallHelpModal = () => {
-  sharedInstallHelpOpen = false;
-  notifyListeners();
-};
-
 export const usePwaInstall = () => {
-  const [hasPrompt, setHasPrompt] = useState<boolean>(() => Boolean(deferredInstallPrompt));
+  const [hasPrompt, setHasPrompt] = useState<boolean>(() => Boolean(getActivePrompt()));
   const [isInstalled, setIsInstalled] = useState<boolean>(() => isStandaloneMode());
-  const [dismissed, setDismissed] = useState<boolean>(() => readDismissedRecently());
-  const [isInstallHelpOpen, setIsInstallHelpOpen] = useState<boolean>(() => sharedInstallHelpOpen);
 
   useEffect(() => {
     const sync = () => {
-      setHasPrompt(Boolean(deferredInstallPrompt));
+      setHasPrompt(Boolean(getActivePrompt()));
       setIsInstalled(isStandaloneMode());
-      setIsInstallHelpOpen(sharedInstallHelpOpen);
     };
+    sync();
     listeners.add(sync);
     return () => {
       listeners.delete(sync);
     };
   }, []);
 
-  const promptInstall = async (): Promise<boolean> => {
-    if (!deferredInstallPrompt) {
-      openInstallHelpModal();
-      return false;
+  const promptInstall = async (): Promise<'installed' | 'dismissed' | 'unavailable'> => {
+    let promptEvent = getActivePrompt();
+
+    // If SW just finished activating, give Chrome a brief tick for beforeinstallprompt
+    if (!promptEvent && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      await Promise.race([
+        navigator.serviceWorker.ready.then(() => undefined).catch(() => undefined),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 450)),
+      ]);
+      promptEvent = getActivePrompt();
     }
+
+    if (!promptEvent) {
+      return 'unavailable';
+    }
+
     try {
-      await deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
+      await promptEvent.prompt();
+      const { outcome } = await promptEvent.userChoice;
+      window.__zpDeferredPrompt = null;
       notifyListeners();
-      return outcome === 'accepted';
+      return outcome === 'accepted' ? 'installed' : 'dismissed';
     } catch {
-      openInstallHelpModal();
-      return false;
+      return 'unavailable';
     }
   };
-
-  const dismissFloatingPrompt = () => {
-    setDismissed(true);
-    try {
-      localStorage.setItem(DISMISS_KEY, String(Date.now()));
-    } catch {
-      // Ignore storage failures
-    }
-  };
-
-  const isIosSafari = detectIosSafari();
-  const canPromptNative = hasPrompt && !isInstalled;
-  const showFloatingPrompt = !isInstalled && !dismissed;
 
   return {
-    canPromptNative,
-    isIosSafari: isIosSafari && !isInstalled,
+    canPromptNative: hasPrompt && !isInstalled,
     isInstalled,
-    showFloatingPrompt,
-    isInstallHelpOpen,
     promptInstall,
-    dismissFloatingPrompt,
-    closeInstallHelpModal,
   };
 };
