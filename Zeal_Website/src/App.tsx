@@ -7,7 +7,6 @@ import { TopBar } from './components/layout/TopBar';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { MobileAppBottomNav } from './components/layout/MobileAppBottomNav';
-import { GlobalProductSearchBar } from './components/common/GlobalProductSearchBar';
 import { PageLoader } from './components/common';
 import { useGlobalScrollReveal } from './utils/scrollReveal';
 import { initAnalytics, trackPageView } from './utils/analytics';
@@ -95,7 +94,6 @@ const PublicLayout: React.FC = () => {
       <div key={location.pathname} className="zp-route-progress" aria-hidden="true" />
       <TopBar />
       <Navbar />
-      <GlobalProductSearchBar />
       <div ref={mainContentRef} className="main-content">
         <div key={transitionKey} className="zp-page-stage">
           <Suspense fallback={<PageLoader title="Loading page..." minHeight="65vh" />}>

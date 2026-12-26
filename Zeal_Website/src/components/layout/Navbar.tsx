@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Menu, X, User as UserIcon, LogOut, ChevronDown, ShieldCheck, ExternalLink, ChevronRight, Building2, MessageSquare, Phone } from 'lucide-react';
+import { ArrowRight, Menu, X, User as UserIcon, LogOut, ChevronDown, ShieldCheck, ExternalLink, ChevronRight, Building2, MessageSquare, Phone, Home, Info, Pill, Briefcase, Send } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { useAuth } from '../../context/AuthContext';
 import { UserAvatar } from '../common';
+import { GlobalProductSearchBar } from '../common/GlobalProductSearchBar';
 
 export const Navbar: React.FC = () => {
   const { settings, openFranchiseModal, productCount } = useSiteSettings();
@@ -556,6 +557,9 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
+      {/* Sticky Mobile/Tablet Product Search + 1-Tap Call Bar (<= 768px) */}
+      <GlobalProductSearchBar />
+
       {/* Mobile Menu Half-Screen Shutter Dropdown */}
       <div
         className={`zp-mobile-drawer-backdrop ${mobileMenuOpen ? 'is-open' : ''}`}
@@ -563,172 +567,114 @@ export const Navbar: React.FC = () => {
         aria-hidden="true"
       />
       <div
-        className={`zp-mobile-drawer-shell ${mobileMenuOpen ? 'is-open' : ''}`}
+        className={`zp-mobile-drawer-shell ${mobileMenuOpen ? 'is-open' : ''} ${isAuthenticated && user ? 'has-auth-logout' : ''}`}
         aria-hidden={!mobileMenuOpen}
+        onClick={() => setMobileMenuOpen(false)}
       >
         <div className="zp-mobile-drawer-clip">
-          <div className="zp-mobile-drawer">
-            {/* Quick Contact Strip */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              gap: '8px',
-            }}>
-              <a
-                href={`tel:${(settings.phone || '+919909160190').replace(/[^\d+]/g, '')}`}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '5px',
-                  padding: '7px 8px',
-                  borderRadius: '9px',
-                  background: '#F5F3FF',
-                  border: '1px solid #DDD6FE',
-                  color: '#6D28D9',
-                  fontSize: '11.5px',
-                  fontWeight: 700,
-                  textDecoration: 'none',
-                }}
-              >
-                <Phone size={12} />
-                <span>Call Helpline</span>
-              </a>
-              <a
-                href={`mailto:${settings.email || 'zealpharmacure@gmail.com'}`}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '5px',
-                  padding: '7px 8px',
-                  borderRadius: '9px',
-                  background: '#ECFDF5',
-                  border: '1px solid #A7F3D0',
-                  color: '#047857',
-                  fontSize: '11.5px',
-                  fontWeight: 700,
-                  textDecoration: 'none',
-                }}
-              >
-                <span>Email Us</span>
-              </a>
-            </div>
-
-            {/* User status in mobile */}
+          <nav
+            aria-label="Mobile Quick Menu"
+            className="zp-mobile-drawer zp-mobile-fab-menu"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* 1. Profile / Account Circular Item (Avatar if available, else email first letter) */}
             {isAuthenticated && user ? (
-              <div style={{
-                background: '#FAF5FF',
-                padding: '8px 10px',
-                borderRadius: '10px',
-                border: '1px solid #DDD6FE',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '8px',
-              }}>
-                <Link
-                  to="/profile"
-                  onClick={() => setMobileMenuOpen(false)}
-                  style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', minWidth: 0 }}
-                >
+              <Link
+                to="/profile"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`zp-fab-menu-row zp-fab-row-profile ${isActive('/profile') ? 'is-active' : ''}`}
+                aria-label="Profile"
+                title={user.name || user.email || 'Profile'}
+              >
+                <span className="zp-fab-menu-circle is-avatar">
                   <UserAvatar
                     image={user.profileImage}
-                    name={user.name}
-                    size={34}
+                    name={user.email || user.name}
+                    size={36}
                     fontSize={14}
                     showBadge={true}
+                    style={{ width: '100%', height: '100%' }}
                   />
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: '13px', fontWeight: 700, color: '#4C1D95', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.name}</div>
-                    <div style={{ fontSize: '11px', color: '#6B21A8' }}>View Profile</div>
-                  </div>
-                </Link>
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    logout();
-                  }}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#DC2626',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    padding: '4px 8px',
-                    flexShrink: 0,
-                  }}
-                >
-                  Log Out
-                </button>
-              </div>
+                </span>
+              </Link>
             ) : (
               <Link
                 to="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '7px',
-                  padding: '8px 10px',
-                  borderRadius: '9px',
-                  border: '1.5px solid #7C3AED',
-                  color: '#7C3AED',
-                  fontSize: '13px',
-                  fontWeight: 700,
-                  textDecoration: 'none',
-                }}
+                className={`zp-fab-menu-row zp-fab-row-profile ${isActive('/login') ? 'is-active' : ''}`}
+                aria-label="Sign In"
+                title="Sign In / Register"
               >
-                <UserIcon size={14} />
-                <span>Sign In / Register</span>
+                <span className="zp-fab-menu-circle is-accent">
+                  <UserIcon size={16} strokeWidth={2.2} />
+                </span>
               </Link>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              {navLinks.map((link, idx) => (
+            {/* 2. One-by-One Navigation Column (Items already in <=768px Bottom Nav auto-hide on <=768px) */}
+            {navLinks.map((link) => {
+              const active = isActive(link.path);
+              const isInBottomNav = link.path !== '/career';
+              const NavIcon =
+                link.path === '/'
+                  ? Home
+                  : link.path === '/about'
+                    ? Info
+                    : link.path === '/products'
+                      ? Pill
+                      : link.path === '/career'
+                        ? Briefcase
+                        : Phone;
+              return (
                 <Link
                   key={link.path}
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  style={{
-                    fontSize: '14px',
-                    fontWeight: isActive(link.path) ? 700 : 500,
-                    color: isActive(link.path) ? '#7C3AED' : '#1E293B',
-                    padding: '8px 2px',
-                    borderBottom: idx === navLinks.length - 1 ? 'none' : '1px solid #F1F5F9',
-                    textDecoration: 'none',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                  }}
+                  className={`zp-fab-menu-row ${isInBottomNav ? 'zp-fab-hide-when-bottom-nav' : 'zp-fab-row-career'} ${active ? 'is-active' : ''}`}
+                  aria-label={link.name}
+                  title={link.name}
                 >
-                  <span>{link.name}</span>
-                  <ChevronRight size={14} color={isActive(link.path) ? '#7C3AED' : '#CBD5E1'} />
+                  <span className={`zp-fab-menu-circle ${active ? 'is-active' : ''}`}>
+                    <NavIcon size={16} strokeWidth={active ? 2.4 : 2} />
+                  </span>
                 </Link>
-              ))}
-            </div>
+              );
+            })}
 
+            {/* 3. Enquire Floating Icon (visible on 769px-900px; <=768px already has Enquire in Bottom Nav) */}
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 setEnquiryChooserOpen(true);
               }}
-              className="btn btn-primary"
-              style={{
-                marginTop: '2px',
-                width: '100%',
-                borderRadius: '9px',
-                padding: '9px 14px',
-                fontSize: '13.5px',
-              }}
+              className="zp-fab-menu-row zp-fab-hide-when-bottom-nav"
+              aria-label="Enquire Now"
+              title="Enquire Now"
             >
-              <span>Enquire Now</span>
-              <ArrowRight size={15} />
+              <span className="zp-fab-menu-circle is-accent">
+                <Send size={15} strokeWidth={2.2} />
+              </span>
             </button>
-          </div>
+
+            {/* 4. Sign Out Icon (when signed in) */}
+            {isAuthenticated && user && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  logout();
+                }}
+                className="zp-fab-menu-row zp-fab-row-logout is-danger"
+                aria-label="Log Out"
+                title="Log Out"
+              >
+                <span className="zp-fab-menu-circle is-danger">
+                  <LogOut size={15} strokeWidth={2.2} />
+                </span>
+              </button>
+            )}
+          </nav>
         </div>
       </div>
 
@@ -954,13 +900,11 @@ export const Navbar: React.FC = () => {
           left: 0;
           right: 0;
           height: 100vh;
-          background: rgba(15, 23, 42, 0.34);
-          backdrop-filter: blur(2px);
+          background: transparent;
           z-index: 998;
           opacity: 0;
           visibility: hidden;
           pointer-events: none;
-          transition: opacity 0.3s ease, visibility 0.3s ease;
         }
         .zp-mobile-drawer-backdrop.is-open {
           opacity: 1;
@@ -970,45 +914,100 @@ export const Navbar: React.FC = () => {
 
         .zp-mobile-drawer-shell {
           position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          z-index: 1001;
-          display: grid;
-          grid-template-rows: 0fr;
-          opacity: 0;
+          top: calc(100% + 8px);
+          right: 12px;
+          left: auto;
+          z-index: 1003;
           visibility: hidden;
           pointer-events: none;
-          transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0.34s ease;
+          transition: visibility 0s linear 0.45s;
         }
         .zp-mobile-drawer-shell.is-open {
-          grid-template-rows: 1fr;
-          opacity: 1;
           visibility: visible;
           pointer-events: auto;
+          transition: visibility 0s linear 0s;
         }
         .zp-mobile-drawer-clip {
-          overflow: hidden;
-          min-height: 0;
+          overflow: visible;
         }
-        .zp-mobile-drawer {
-          background: #FFFFFF;
-          border-top: 1px solid #E2E8F0;
-          border-bottom-left-radius: 20px;
-          border-bottom-right-radius: 20px;
-          box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
-          max-height: 50dvh;
-          overflow-y: auto;
-          overscroll-behavior: contain;
+        .zp-mobile-drawer.zp-mobile-fab-menu {
           display: flex;
           flex-direction: column;
+          align-items: center;
           gap: 8px;
-          padding: 12px 18px 16px;
-          transform: translateY(-10px);
-          transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+          padding: 2px;
         }
-        .zp-mobile-drawer-shell.is-open .zp-mobile-drawer {
-          transform: translateY(0);
+        .zp-fab-menu-row {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: none;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          text-decoration: none;
+          opacity: 0;
+          transform: translateX(34px) scale(0.72);
+          transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+        }
+        /* Smooth reverse cascade (bottom-to-top) when closing */
+        .zp-mobile-drawer-shell:not(.is-open) .zp-fab-menu-row:nth-last-child(1) { transition-delay: 0ms; }
+        .zp-mobile-drawer-shell:not(.is-open) .zp-fab-menu-row:nth-last-child(2) { transition-delay: 35ms; }
+        .zp-mobile-drawer-shell:not(.is-open) .zp-fab-menu-row:nth-last-child(3) { transition-delay: 70ms; }
+        .zp-mobile-drawer-shell:not(.is-open) .zp-fab-menu-row:nth-last-child(4) { transition-delay: 105ms; }
+        .zp-mobile-drawer-shell:not(.is-open) .zp-fab-menu-row:nth-last-child(5) { transition-delay: 140ms; }
+        .zp-mobile-drawer-shell:not(.is-open) .zp-fab-menu-row:nth-last-child(6) { transition-delay: 175ms; }
+        .zp-mobile-drawer-shell:not(.is-open) .zp-fab-menu-row:nth-last-child(7) { transition-delay: 210ms; }
+        .zp-mobile-drawer-shell:not(.is-open) .zp-fab-menu-row:nth-last-child(8) { transition-delay: 245ms; }
+
+        .zp-mobile-drawer-shell.is-open .zp-fab-menu-row {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+        /* Smooth forward cascade (top-to-bottom) when opening */
+        .zp-mobile-drawer-shell.is-open .zp-fab-menu-row:nth-child(1) { transition-delay: 0ms; }
+        .zp-mobile-drawer-shell.is-open .zp-fab-menu-row:nth-child(2) { transition-delay: 40ms; }
+        .zp-mobile-drawer-shell.is-open .zp-fab-menu-row:nth-child(3) { transition-delay: 80ms; }
+        .zp-mobile-drawer-shell.is-open .zp-fab-menu-row:nth-child(4) { transition-delay: 120ms; }
+        .zp-mobile-drawer-shell.is-open .zp-fab-menu-row:nth-child(5) { transition-delay: 160ms; }
+        .zp-mobile-drawer-shell.is-open .zp-fab-menu-row:nth-child(6) { transition-delay: 200ms; }
+        .zp-mobile-drawer-shell.is-open .zp-fab-menu-row:nth-child(7) { transition-delay: 240ms; }
+        .zp-mobile-drawer-shell.is-open .zp-fab-menu-row:nth-child(8) { transition-delay: 280ms; }
+        .zp-fab-menu-circle {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: #FFFFFF;
+          color: #475569;
+          border: 1.5px solid #E2E8F0;
+          box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .zp-fab-menu-row:active .zp-fab-menu-circle {
+          transform: scale(0.93);
+        }
+        .zp-fab-menu-circle.is-active,
+        .zp-fab-menu-circle.is-accent {
+          background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+          color: #FFFFFF;
+          border-color: #FFFFFF;
+          box-shadow: 0 6px 18px rgba(124, 58, 237, 0.42);
+        }
+        .zp-fab-menu-circle.is-avatar {
+          padding: 0;
+          border: 2px solid #FFFFFF;
+          overflow: visible;
+          background: transparent;
+        }
+        .zp-fab-menu-circle.is-danger {
+          background: #EF4444;
+          color: #FFFFFF;
+          border-color: #FFFFFF;
+          box-shadow: 0 6px 16px rgba(239, 68, 68, 0.36);
         }
 
         @media (max-width: 900px) {
@@ -1032,6 +1031,21 @@ export const Navbar: React.FC = () => {
           .zp-mobile-drawer-shell,
           .zp-mobile-drawer-backdrop { display: none !important; }
         }
+        @media (max-width: 768px) {
+          .zp-fab-hide-when-bottom-nav {
+            display: none !important;
+          }
+          .zp-mobile-drawer-shell.is-open .zp-fab-row-profile { transition-delay: 0ms !important; }
+          .zp-mobile-drawer-shell.is-open .zp-fab-row-career { transition-delay: 45ms !important; }
+          .zp-mobile-drawer-shell.is-open .zp-fab-row-logout { transition-delay: 90ms !important; }
+
+          .zp-mobile-drawer-shell:not(.is-open) .zp-fab-row-career { transition-delay: 0ms !important; }
+          .zp-mobile-drawer-shell:not(.is-open) .zp-fab-row-profile { transition-delay: 45ms !important; }
+
+          .zp-mobile-drawer-shell.has-auth-logout:not(.is-open) .zp-fab-row-logout { transition-delay: 0ms !important; }
+          .zp-mobile-drawer-shell.has-auth-logout:not(.is-open) .zp-fab-row-career { transition-delay: 45ms !important; }
+          .zp-mobile-drawer-shell.has-auth-logout:not(.is-open) .zp-fab-row-profile { transition-delay: 90ms !important; }
+        }
         @media (max-width: 480px) {
           .zp-navbar-inner { height: 68px; gap: 8px !important; }
           .zp-navbar-brand { gap: 8px; }
@@ -1047,7 +1061,8 @@ export const Navbar: React.FC = () => {
           .zp-navbar-actions { gap: 8px; }
           .zp-navbar-enquire-btn { padding: 7px 11px !important; font-size: 12px !important; gap: 4px !important; }
           .zp-mobile-menu-btn { width: 38px !important; height: 38px !important; }
-          .zp-mobile-drawer { padding: 10px 14px 14px; gap: 6px; max-height: 50dvh; }
+          .zp-mobile-drawer-shell { right: 10px; top: calc(100% + 7px); }
+          .zp-fab-menu-circle { width: 34px; height: 34px; }
         }
         @media (max-width: 390px) {
           .zp-navbar-enquire-btn { display: none !important; }
@@ -1058,7 +1073,7 @@ export const Navbar: React.FC = () => {
           .zp-navbar-brand-title { font-size: 14px; }
           .zp-navbar-brand-tagline { font-size: 7.5px; letter-spacing: 0.25px; }
           .zp-mobile-menu-btn { width: 36px !important; height: 36px !important; }
-          .zp-mobile-drawer { padding: 10px 12px 14px; gap: 6px; max-height: 50dvh; }
+          .zp-fab-menu-circle { width: 32px; height: 32px; }
         }
       `}</style>
     </header>
