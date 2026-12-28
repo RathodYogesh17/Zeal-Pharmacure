@@ -5,6 +5,7 @@ import type { IProduct } from '../../types';
 import { productService } from '../../api/productService';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { buildWhatsAppBusinessUrl, readTimedCache, writeTimedCache } from '../../utils/pharmaUtils';
+import { matchesProductSearchQuery, resolveProductIndicationMeta } from '../../utils/productSeoRules.js';
 import { getOptimizedProductImageUrl } from '../../utils/mediaUtils';
 
 const PRODUCT_CACHE_KEY = 'zeal_products_cache_v2';
@@ -103,11 +104,9 @@ export const GlobalProductSearchBar: React.FC = () => {
 
   const matches = useMemo(() => {
     if (trimmedQuery.length < 2) return [];
-    const q = trimmedQuery.toLowerCase();
     const list: IProduct[] = [];
     for (const p of products) {
-      const haystack = `${p.name || ''} ${p.genericName || ''} ${p.composition || ''} ${p.dosageForm || ''} ${getCategoryLabel(p.category)}`.toLowerCase();
-      if (haystack.includes(q)) {
+      if (matchesProductSearchQuery(p, trimmedQuery, getCategoryLabel(p.category))) {
         list.push(p);
         if (list.length >= 6) break;
       }
@@ -224,7 +223,10 @@ export const GlobalProductSearchBar: React.FC = () => {
                   const categoryName = getCategoryLabel(item.category);
                   const mrpLabel =
                     typeof item.mrp === 'number' && item.mrp > 0 ? `MRP ₹${item.mrp}` : '';
-                  const subText = item.composition || item.genericName || categoryName;
+                  const subText =
+                    item.composition ||
+                    item.genericName ||
+                    resolveProductIndicationMeta(item, categoryName).primaryUse;
                   return (
                     <button
                       key={item._id || item.slug}

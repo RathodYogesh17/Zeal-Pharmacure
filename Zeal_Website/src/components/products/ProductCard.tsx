@@ -10,6 +10,7 @@ import {
   hasProductDossier,
   shareProductCatalogLink,
 } from '../../utils/pharmaUtils';
+import { buildProductImageAltText } from '../../utils/productSeoRules.js';
 
 export interface ProductCardProps {
   product: IProduct;
@@ -110,7 +111,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {hasValidImage ? (
             <img
               src={getOptimizedProductImageUrl(product.featuredImage, 'card')}
-              alt={product.name}
+              alt={buildProductImageAltText(product, categoryLabel)}
               onError={() => setImageError(true)}
               loading="lazy"
               decoding="async"

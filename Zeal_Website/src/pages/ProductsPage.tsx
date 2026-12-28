@@ -21,6 +21,7 @@ import {
   toggleBulkSelectionItem,
   writeTimedCache,
 } from '../utils/pharmaUtils';
+import { matchesProductSearchQuery } from '../utils/productSeoRules.js';
 import {
   ProductListItem,
   BulkEnquiryFloatingBar,
@@ -318,20 +319,17 @@ export const ProductsPage: React.FC = () => {
       result = result.filter(p => (p.name || '').trim().toUpperCase().startsWith(targetChar));
     }
 
-    // 2. Search query filter
+    // 2. Search query filter (matches brand, composition/salt, category & therapeutic uses)
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      result = result.filter(
-        p =>
-          (p.name && p.name.toLowerCase().includes(q)) ||
-          (p.genericName && p.genericName.toLowerCase().includes(q)) ||
-          (p.composition && p.composition.toLowerCase().includes(q)) ||
-          (p.dosageForm && p.dosageForm.toLowerCase().includes(q)) ||
-          (p.subCategoryName && p.subCategoryName.toLowerCase().includes(q)) ||
-          (p.packaging && p.packaging.toLowerCase().includes(q)) ||
-          (p.brandName && p.brandName.toLowerCase().includes(q)) ||
-          (p.indicationTags && p.indicationTags.some(ind => ind.toLowerCase().includes(q)))
-      );
+      result = result.filter(p => {
+        const catLabel =
+          typeof p.category === 'object' && p.category
+            ? (p.category as any).name || ''
+            : typeof p.category === 'string'
+              ? p.category
+              : '';
+        return matchesProductSearchQuery(p, searchQuery, catLabel);
+      });
     }
 
     // 3. Category / Division Filter

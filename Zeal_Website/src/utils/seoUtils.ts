@@ -2,6 +2,11 @@ import { useEffect } from 'react';
 import type { IProduct, IFaqItem } from '../types';
 import { getProductPackDisplay, getProductStockDisplay } from './pharmaUtils';
 import { getOptimizedProductImageUrl } from './mediaUtils';
+import {
+  buildProductImageAltText,
+  buildProductSeoMeta,
+  resolveProductIndicationMeta,
+} from './productSeoRules.js';
 
 export const SITE_ORIGIN = 'https://zealpharmacure.com';
 export const DEFAULT_SITE_LOGO = `${SITE_ORIGIN}/favicon-192x192.png`;
@@ -129,12 +134,17 @@ export const buildProductFaqItems = (product: IProduct, categoryName: string): P
   const packDisplay = getProductPackDisplay(product.packaging, product.packSize);
   const stockInfo = getProductStockDisplay(product.availabilityStatus);
   const compositionText = product.composition || product.genericName || 'Verified pharmaceutical composition';
+  const { usesSummary } = resolveProductIndicationMeta(product, categoryName);
   const mrpText =
     product.mrp && Number(product.mrp) > 0
       ? `Rs. ${Number(product.mrp).toLocaleString('en-IN')}`
       : 'Shared on trade enquiry';
 
   const items: ProductFaqItem[] = [
+    {
+      question: `What is ${product.name} used for?`,
+      answer: `${product.name} (${compositionText}) is indicated for ${usesSummary} under Zeal Pharmacure's ${categoryName} portfolio.`,
+    },
     {
       question: `What is the composition of ${product.name}?`,
       answer: `${product.name} is formulated with ${compositionText}${
@@ -204,38 +214,7 @@ export const buildProductSeoPayload = (
   const canonicalUrl = normalizeCanonicalUrl(canonicalPath);
   const packDisplay = getProductPackDisplay(product.packaging, product.packSize);
   const composition = product.composition || product.genericName || '';
-  const mrpSuffix =
-    product.mrp && Number(product.mrp) > 0 ? ` MRP: Rs. ${Number(product.mrp).toLocaleString('en-IN')}.` : '';
-
-  const title = `${product.name}${composition ? ` (${composition.slice(0, 46)})` : ''} | Official Brand — Zeal Pharmacure`;
-  const customShortDesc = product.shortDescription?.trim();
-  const description = (
-    customShortDesc ||
-    [
-      product.name,
-      composition ? `Composition: ${composition}.` : '',
-      categoryName ? `Category: ${categoryName}.` : '',
-      `Pack: ${packDisplay}.${mrpSuffix}`,
-      'Official brand marketed by Zeal Pharmacure, Surat for authorized stockists and wholesale enquiries.',
-    ]
-      .filter(Boolean)
-      .join(' ')
-  ).slice(0, 300);
-
-  const keywords = [
-    product.name,
-    product.brandName,
-    product.genericName,
-    composition,
-    product.dosageForm,
-    categoryName,
-    'Zeal Pharmacure',
-    'Zeal Pharmacure Surat',
-    'Pharmaceutical Wholesale India',
-    'Stockist Enquiry',
-  ]
-    .filter(Boolean)
-    .join(', ');
+  const { title, description, keywords, usesSummary } = buildProductSeoMeta(product, categoryName);
 
   const availabilitySchema =
     product.availabilityStatus === 'OUT_OF_STOCK'
@@ -248,6 +227,7 @@ export const buildProductSeoPayload = (
 
   const additionalProperty = [
     composition ? { '@type': 'PropertyValue', name: 'Composition', value: composition } : null,
+    usesSummary ? { '@type': 'PropertyValue', name: 'Therapeutic Uses', value: usesSummary } : null,
     product.dosageForm ? { '@type': 'PropertyValue', name: 'Dosage Form', value: product.dosageForm } : null,
     packDisplay ? { '@type': 'PropertyValue', name: 'Pack Size', value: packDisplay } : null,
     categoryName ? { '@type': 'PropertyValue', name: 'Therapeutic Category', value: categoryName } : null,
@@ -331,7 +311,7 @@ export const buildProductSeoPayload = (
     canonicalPath,
     ogType: 'product',
     imageUrl,
-    imageAlt: `${product.name} Packshot - Zeal Pharmacure`,
+    imageAlt: buildProductImageAltText(product, categoryName, 'packshot'),
     structuredData: {
       '@context': 'https://schema.org',
       '@graph': [productSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])],
@@ -363,9 +343,11 @@ export const buildProductListSchema = (
       const imgUrl = p.featuredImage
         ? getOptimizedProductImageUrl(p.featuredImage, 'detail', DEFAULT_SITE_LOGO)
         : DEFAULT_SITE_LOGO;
+      const { usesSummary } = resolveProductIndicationMeta(p);
       const desc = [
         p.name,
         p.composition || p.genericName ? `Composition: ${p.composition || p.genericName}` : '',
+        usesSummary ? `Uses: ${usesSummary}` : '',
         'Zeal Pharmacure, Surat',
       ]
         .filter(Boolean)

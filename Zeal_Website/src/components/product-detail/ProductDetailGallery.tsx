@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react'
 import { Pill, ShieldCheck, Sparkles, ZoomIn, X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { getOptimizedProductImageUrl } from '../../utils/mediaUtils';
+import { buildProductImageAltText } from '../../utils/productSeoRules.js';
 import { BodyPortal } from '../common/BodyPortal';
 import './ProductDetailStyles.css';
 
@@ -153,7 +154,11 @@ export const ProductDetailGallery: React.FC<ProductDetailGalleryProps> = ({
           <img
             key={currentDisplayImage}
             src={currentDisplayImage}
-            alt={`${product.name} view ${currentIndex + 1}`}
+            alt={buildProductImageAltText(
+              product,
+              '',
+              currentIndex > 0 ? `view ${currentIndex + 1}` : 'packshot'
+            )}
             onError={() => markImageFailed(currentDisplayImage)}
             style={{
               maxHeight: '100%',

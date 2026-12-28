@@ -7,8 +7,10 @@ import {
   escapeHtml,
   extractProductImages,
   fetchJson,
+  resolveCategoryName,
   SITE_ORIGIN,
 } from './_seoData.js';
+import { resolveProductIndicationMeta } from '../src/utils/productSeoRules.js';
 
 const CURRENT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
@@ -73,13 +75,14 @@ export default async function handler(_req, res) {
     const rawDate = prod.updatedAt || prod.createdAt;
     const lastmod = rawDate ? new Date(rawDate).toISOString().split('T')[0] : today;
     const prodImages = extractProductImages(prod, false, 5).filter((u) => !u.endsWith('/favicon-192x192.png'));
+    const { primaryUse, usesSummary } = resolveProductIndicationMeta(prod, resolveCategoryName(prod));
     const imageTag = prodImages
       .map(
         (imgLoc, imgIdx) =>
           `\n    <image:image>\n      <image:loc>${escapeHtml(imgLoc)}</image:loc>\n      <image:title>${escapeHtml(
-            `${prod.name || 'Pharmaceutical Formulation'}${imgIdx > 0 ? ` (View ${imgIdx + 1})` : ''} - Zeal Pharmacure`
+            `${prod.name || 'Pharmaceutical Formulation'} (${primaryUse})${imgIdx > 0 ? ` — Angle ${imgIdx + 1}` : ''} | Zeal Pharmacure`
           )}</image:title>\n      <image:caption>${escapeHtml(
-            `${prod.name || 'Pharmaceutical Formulation'}${prod.composition ? ` (${prod.composition})` : ''} - Official Packshot by Zeal Pharmacure, Surat`
+            `${prod.name || 'Pharmaceutical Formulation'}${prod.composition ? ` (${prod.composition})` : ''} — ${usesSummary} — Official Packshot by Zeal Pharmacure, Surat`
           )}</image:caption>\n    </image:image>`
       )
       .join('');

@@ -1,3 +1,10 @@
+import {
+  buildProductImageAltText,
+  buildProductSeoMeta,
+  resolvePackDisplayText,
+  resolveProductIndicationMeta,
+} from '../src/utils/productSeoRules.js';
+
 export const SITE_ORIGIN = 'https://zealpharmacure.com';
 export const SITE_LOGO = `${SITE_ORIGIN}/favicon-192x192.png`;
 export const API_BASE = 'https://zeal-pharmacure-backend.vercel.app/api';
@@ -195,19 +202,6 @@ export function isSocialPreviewBot(userAgent = '') {
   );
 }
 
-export function resolvePackDisplay(product) {
-  if (product?.packaging && String(product.packaging).trim()) {
-    return String(product.packaging).trim();
-  }
-  if (product?.packSize?.value && product?.packSize?.unit) {
-    return `${product.packSize.value} ${product.packSize.unit}`;
-  }
-  if (product?.packSize?.unit) {
-    return String(product.packSize.unit);
-  }
-  return 'Standard Pharmaceutical Pack';
-}
-
 export function resolveCategoryName(product) {
   if (product?.category && typeof product.category === 'object' && product.category.name) {
     return String(product.category.name);
@@ -274,43 +268,19 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
   const composition = product?.composition || product?.genericName || '';
   const dosage = product?.dosageForm || 'Pharmaceutical Formulation';
   const categoryName = resolveCategoryName(product);
-  const packDisplay = resolvePackDisplay(product);
+  const packDisplay = resolvePackDisplayText(product);
   const mrpNum = product?.mrp && Number(product.mrp) > 0 ? Number(product.mrp) : 0;
   const mrpText = mrpNum ? `Rs. ${mrpNum.toLocaleString('en-IN')}` : 'On Trade Enquiry';
 
   const productImages = extractProductImages(product, isSocialBot, 5);
   const imageUrl = productImages[0];
 
-  const pageTitle = `${name}${composition ? ` (${composition.slice(0, 46)})` : ''} | Official Brand — Zeal Pharmacure`;
-  const customShortDesc = typeof product?.shortDescription === 'string' ? product.shortDescription.trim() : '';
-  const pageDesc = (
-    customShortDesc ||
-    [
-      name,
-      composition ? `Composition: ${composition}.` : '',
-      categoryName ? `Category: ${categoryName}.` : '',
-      `Pack Size: ${packDisplay}.`,
-      mrpNum ? `MRP: ${mrpText}.` : '',
-      'Official brand marketed by Zeal Pharmacure, Surat, Gujarat for authorized stockists and wholesale buyers.',
-    ]
-      .filter(Boolean)
-      .join(' ')
-  ).slice(0, 300);
-
-  const keywords = [
-    name,
-    product?.brandName,
-    product?.genericName,
-    composition,
-    dosage,
-    categoryName,
-    'Zeal Pharmacure',
-    'Surat Gujarat',
-    'Stockist Enquiry',
-    'Wholesale Pharmaceutical Distribution',
-  ]
-    .filter(Boolean)
-    .join(', ');
+  const {
+    title: pageTitle,
+    description: pageDesc,
+    keywords,
+    usesSummary,
+  } = buildProductSeoMeta(product, categoryName);
 
   const availabilitySchema =
     product?.availabilityStatus === 'OUT_OF_STOCK'
@@ -320,6 +290,10 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
         : 'https://schema.org/InStock';
 
   const faqItems = [
+    {
+      question: `What is ${name} used for?`,
+      answer: `${name} (${composition || 'pharmaceutical formulation'}) is indicated for ${usesSummary} under Zeal Pharmacure's ${categoryName} portfolio.`,
+    },
     {
       question: `What is the composition of ${name}?`,
       answer: `${name} is formulated with ${composition || 'verified active pharmaceutical ingredients'} in ${dosage} form under Zeal Pharmacure's ${categoryName} portfolio.`,
@@ -351,6 +325,7 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
         manufacturer: { '@type': 'Organization', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
         additionalProperty: [
           composition ? { '@type': 'PropertyValue', name: 'Composition', value: composition } : null,
+          usesSummary ? { '@type': 'PropertyValue', name: 'Therapeutic Uses', value: usesSummary } : null,
           { '@type': 'PropertyValue', name: 'Dosage Form', value: dosage },
           { '@type': 'PropertyValue', name: 'Pack Size', value: packDisplay },
           product?.storage ? { '@type': 'PropertyValue', name: 'Storage', value: product.storage } : null,
@@ -434,7 +409,7 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
     canonicalUrl,
     ogType: 'product',
     imageUrl,
-    imageAlt: `${name} Packshot - Zeal Pharmacure`,
+    imageAlt: buildProductImageAltText(product, categoryName, 'packshot'),
     schemaGraph,
   });
 
@@ -459,18 +434,20 @@ ${headHtml}
       ${productImages
         .map(
           (img, idx) =>
-            `<img src="${escapeHtml(img)}" alt="${escapeHtml(name)} packaging${idx > 0 ? ` angle ${idx + 1}` : ''} by Zeal Pharmacure" width="400" height="400" />`
+            `<img src="${escapeHtml(img)}" alt="${escapeHtml(
+              buildProductImageAltText(product, categoryName, idx > 0 ? `angle ${idx + 1}` : 'packshot')
+            )}" title="${escapeHtml(`${name} — ${usesSummary}`)}" width="400" height="400" />`
         )
         .join('\n      ')}
     </div>
     <dl>
       <dt>Composition</dt><dd>${escapeHtml(composition || 'Verified pharmaceutical composition')}</dd>
+      <dt>Therapeutic Uses</dt><dd>${escapeHtml(indications || usesSummary)}</dd>
       <dt>Therapeutic Category</dt><dd>${escapeHtml(categoryName)}</dd>
       <dt>Dosage Form</dt><dd>${escapeHtml(dosage)}</dd>
       <dt>Pack Size</dt><dd>${escapeHtml(packDisplay)}</dd>
       <dt>MRP</dt><dd>${escapeHtml(mrpText)}</dd>
       ${product?.storage ? `<dt>Storage</dt><dd>${escapeHtml(product.storage)}</dd>` : ''}
-      ${indications ? `<dt>Therapeutic Profile</dt><dd>${escapeHtml(indications)}</dd>` : ''}
     </dl>
     ${product?.shortDescription ? `<section><h2>Overview</h2><p>${escapeHtml(product.shortDescription)}</p></section>` : ''}
     ${product?.description ? `<section><h2>Product Details</h2><p>${escapeHtml(product.description)}</p></section>` : ''}
@@ -533,7 +510,13 @@ function buildCatalogShellHtml({
       itemListElement: featuredList.map((p, idx) => {
         const pUrl = `${SITE_ORIGIN}/products/${p.slug}`;
         const pImg = normalizeImageUrl(extractProductImageRaw(p), false);
-        const pDesc = [p.name, p.composition ? `Composition: ${p.composition}` : '', 'Zeal Pharmacure, Surat']
+        const { usesSummary } = resolveProductIndicationMeta(p, resolveCategoryName(p));
+        const pDesc = [
+          p.name,
+          p.composition ? `Composition: ${p.composition}` : '',
+          usesSummary ? `Uses: ${usesSummary}` : '',
+          'Zeal Pharmacure, Surat',
+        ]
           .filter(Boolean)
           .join(' — ');
         return {
@@ -594,24 +577,29 @@ function buildCatalogShellHtml({
     .map((p) => {
       const pUrl = `${SITE_ORIGIN}/products/${escapeHtml(p.slug)}`;
       const pImg = normalizeImageUrl(extractProductImageRaw(p), false);
+      const catLabel = resolveCategoryName(p);
+      const { usesSummary } = resolveProductIndicationMeta(p, catLabel);
       return `<article>
         <a href="${pUrl}">
-          <img src="${escapeHtml(pImg)}" alt="${escapeHtml(p.name)} — Zeal Pharmacure" width="320" height="320" loading="lazy" />
+          <img src="${escapeHtml(pImg)}" alt="${escapeHtml(buildProductImageAltText(p, catLabel))}" width="320" height="320" loading="lazy" />
           <h3>${escapeHtml(p.name)}</h3>
         </a>
         ${p.composition ? `<p>Composition: ${escapeHtml(p.composition)}</p>` : ''}
+        ${usesSummary ? `<p>Uses: ${escapeHtml(usesSummary)}</p>` : ''}
         ${p.mrp ? `<p>MRP: Rs. ${Number(p.mrp).toLocaleString('en-IN')}</p>` : ''}
       </article>`;
     })
     .join('');
 
   const productListHtml = validProducts
-    .map(
-      (p) =>
-        `<li><a href="${SITE_ORIGIN}/products/${escapeHtml(p.slug)}">${escapeHtml(p.name)}</a>${
-          p.composition ? ` — ${escapeHtml(p.composition)}` : ''
-        }${p.mrp ? ` (MRP: Rs. ${Number(p.mrp).toLocaleString('en-IN')})` : ''}</li>`
-    )
+    .map((p) => {
+      const { primaryUse } = resolveProductIndicationMeta(p, resolveCategoryName(p));
+      return `<li><a href="${SITE_ORIGIN}/products/${escapeHtml(p.slug)}">${escapeHtml(p.name)}</a>${
+        p.composition ? ` — ${escapeHtml(p.composition)}` : ''
+      }${primaryUse ? ` (${escapeHtml(primaryUse)})` : ''}${
+        p.mrp ? ` — MRP: Rs. ${Number(p.mrp).toLocaleString('en-IN')}` : ''
+      }</li>`;
+    })
     .join('');
 
   return `<!DOCTYPE html>
