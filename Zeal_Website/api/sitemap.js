@@ -11,6 +11,7 @@ import {
   SITE_ORIGIN,
 } from './_seoData.js';
 import { resolveProductIndicationMeta } from '../src/utils/productSeoRules.js';
+import { SEO_LANDING_PAGES } from '../src/utils/seoLandingCatalog.js';
 
 const CURRENT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SEO_BASELINE_DATE = '2026-12-28';
@@ -75,6 +76,16 @@ export default async function handler(_req, res) {
     <lastmod>${today}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
+  </url>`;
+  });
+
+  const landingEntries = SEO_LANDING_PAGES.map((landing) => {
+    const loc = `${SITE_ORIGIN}${landing.routePath}`;
+    return `  <url>
+    <loc>${escapeHtml(loc)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${landing.kind === 'stockist' ? '0.88' : '0.86'}</priority>
   </url>`;
   });
 
@@ -147,7 +158,7 @@ export default async function handler(_req, res) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${[...staticEntries, ...categoryEntries, ...productEntries].join('\n')}
+${[...staticEntries, ...landingEntries, ...categoryEntries, ...productEntries].join('\n')}
 </urlset>`;
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');

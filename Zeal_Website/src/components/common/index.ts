@@ -22,6 +22,7 @@ export * from './StatsBar';
 export * from './PageLoader';
 export * from './WhatsAppIcon';
 export * from './QuickCallbackStrip';
+export * from './HighIntentComparisonNudge';
 export * from './BodyPortal';
 
 export * from './auth';

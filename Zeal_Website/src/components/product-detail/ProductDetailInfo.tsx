@@ -42,7 +42,23 @@ interface ProductDetailInfoProps {
   onToggleBulk?: () => void;
 }
 
-const VOLUME_OPTIONS = ['10 Packs', '50 Packs', '100 Packs', '250 Packs', '500 Packs', '1000+ Packs'];
+interface IWholesaleLotTier {
+  label: string;
+  count: number;
+  tierName: string;
+  perk: string;
+  badgeColor: string;
+  badgeBg: string;
+}
+
+const WHOLESALE_LOT_TIERS: IWholesaleLotTier[] = [
+  { label: '10 Packs', count: 10, tierName: 'Sample Trial', perk: 'Chemist Sampling', badgeColor: '#475569', badgeBg: '#F1F5F9' },
+  { label: '50 Packs', count: 50, tierName: 'Retail Chemist Lot', perk: 'Standard Chemist Margin', badgeColor: '#1D4ED8', badgeBg: '#EFF6FF' },
+  { label: '100 Packs', count: 100, tierName: 'Wholesale Lot', perk: 'Priority Dispatch + Scheme', badgeColor: '#6D28D9', badgeBg: '#F5F3FF' },
+  { label: '250 Packs', count: 250, tierName: 'Stockist Lot', perk: 'Volume Scheme + Visual Aid', badgeColor: '#047857', badgeBg: '#ECFDF5' },
+  { label: '500 Packs', count: 500, tierName: 'District Depot Lot', perk: 'Distributor Slab + Promo Kit', badgeColor: '#B45309', badgeBg: '#FEF3C7' },
+  { label: '1000+ Packs', count: 1000, tierName: 'Super Stockist Lot', perk: 'Institutional & State Slab', badgeColor: '#991B1B', badgeBg: '#FEE2E2' },
+];
 
 export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
   product,
@@ -66,6 +82,14 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
     () => extractSaltTokens(product.composition || product.genericName),
     [product.composition, product.genericName]
   );
+  const activeTier = useMemo(
+    () => WHOLESALE_LOT_TIERS.find((t) => t.label === selectedVolume) || WHOLESALE_LOT_TIERS[2],
+    [selectedVolume]
+  );
+  const estimatedLotMrpValue =
+    product.mrp && Number(product.mrp) > 0
+      ? Math.round(Number(product.mrp) * activeTier.count).toLocaleString('en-IN')
+      : null;
 
   // 1-Click Direct WhatsApp Enquiry (Bina Login Ke)
   const handleDirectWhatsApp = () => {
@@ -395,7 +419,8 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           </span>
         </div>
         <div className="zp-pd-volume-grid" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {VOLUME_OPTIONS.map((vol) => {
+          {WHOLESALE_LOT_TIERS.map((tier) => {
+            const vol = tier.label;
             const isSelected = selectedVolume === vol;
             return (
               <button
@@ -423,6 +448,41 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
               </button>
             );
           })}
+        </div>
+
+        {/* Trade Lot & Margin Slab Summary Card */}
+        <div className="zp-lot-estimator-card">
+          <div className="zp-lot-estimator-meta">
+            <div className="zp-lot-estimator-badges">
+              <span
+                className="zp-lot-tier-badge"
+                style={{ color: activeTier.badgeColor, background: activeTier.badgeBg }}
+              >
+                <Tag size={11} />
+                {activeTier.tierName}
+              </span>
+              <span className="zp-lot-perk-pill">
+                <Sparkles size={11} />
+                {activeTier.perk}
+              </span>
+            </div>
+            <div className="zp-lot-estimator-val">
+              {estimatedLotMrpValue ? (
+                <>
+                  Est. MRP Value: <strong>₹{estimatedLotMrpValue}</strong> &middot;{' '}
+                </>
+              ) : null}
+              <span>Confidential PTR / PTS slab shared on enquiry</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onWholesaleEnquiry(selectedVolume)}
+            className="zp-lot-unlock-btn"
+          >
+            <IndianRupee size={12.5} />
+            <span>Unlock {selectedVolume} Rate</span>
+          </button>
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, Truck, PhoneCall, ShieldCheck } from 'lucide-react';
 import { FranchiseEnquiryModal } from '../components/modals/FranchiseEnquiryModal';
 import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
@@ -8,12 +8,12 @@ import { buildWhatsAppBusinessUrl } from '../utils/pharmaUtils';
 import { usePageSeo, SITE_ORIGIN } from '../utils/seoUtils';
 
 const SUPPLY_REGIONS = [
-  'Gujarat (Surat, Ahmedabad, Vadodara, Rajkot)',
-  'Maharashtra (Mumbai, Pune, Nashik, Nagpur)',
-  'Rajasthan (Jaipur, Udaipur, Jodhpur)',
-  'Madhya Pradesh (Indore, Bhopal)',
-  'Uttar Pradesh & Delhi NCR',
-  'Karnataka & Pan-India Dispatch',
+  { label: 'Gujarat (Surat, Ahmedabad, Vadodara, Rajkot)', to: '/stockist/gujarat' },
+  { label: 'Maharashtra (Mumbai, Pune, Nashik, Nagpur)', to: '/stockist/maharashtra' },
+  { label: 'Rajasthan (Jaipur, Udaipur, Jodhpur)', to: '/stockist/rajasthan' },
+  { label: 'Madhya Pradesh (Indore, Bhopal)', to: '/stockist/madhya-pradesh' },
+  { label: 'Uttar Pradesh & Delhi NCR', to: '/stockist/india' },
+  { label: 'Karnataka & Pan-India Dispatch', to: '/stockist/india' },
 ];
 
 /** Dedicated public landing page for stockist campaign traffic. */
@@ -159,8 +159,9 @@ export const StockistEnquiryPage: React.FC = () => {
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {SUPPLY_REGIONS.map((region) => (
-              <span
-                key={region}
+              <Link
+                key={region.label}
+                to={region.to}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -172,11 +173,12 @@ export const StockistEnquiryPage: React.FC = () => {
                   fontWeight: 700,
                   padding: '5px 11px',
                   borderRadius: '999px',
+                  textDecoration: 'none',
                 }}
               >
                 <MapPin size={12} color="#7C3AED" />
-                <span>{region}</span>
-              </span>
+                <span>{region.label}</span>
+              </Link>
             ))}
           </div>
         </div>

@@ -7,7 +7,7 @@ import { TopBar } from './components/layout/TopBar';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { MobileAppBottomNav } from './components/layout/MobileAppBottomNav';
-import { PageLoader } from './components/common';
+import { PageLoader, HighIntentComparisonNudge } from './components/common';
 import { useGlobalScrollReveal } from './utils/scrollReveal';
 import { initAnalytics, trackPageView } from './utils/analytics';
 
@@ -38,6 +38,7 @@ const JobDetailPage = lazy(() => import('./pages/JobDetailPage').then((m) => ({ 
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const ProductVisualAidPage = lazy(() => import('./pages/ProductVisualAidPage').then((m) => ({ default: m.ProductVisualAidPage })));
 const StockistEnquiryPage = lazy(() => import('./pages/StockistEnquiryPage'));
+const SeoLandingPage = lazy(() => import('./pages/SeoLandingPage').then((m) => ({ default: m.SeoLandingPage })));
 const LegalPolicyPage = lazy(() => import('./pages/LegalPolicyPage').then((m) => ({ default: m.LegalPolicyPage })));
 
 // Customer Auth & Profile Pages (lazy)
@@ -103,6 +104,7 @@ const PublicLayout: React.FC = () => {
       </div>
       <Footer />
       <MobileAppBottomNav />
+      <HighIntentComparisonNudge />
       <LazyFranchiseModalHost />
       <Suspense fallback={null}>
         <FloatingWhatsAppWidget />
@@ -134,6 +136,8 @@ export const App: React.FC = () => {
               <Route path="career" element={<CareerPage />} />
               <Route path="career/:slug" element={<JobDetailPage />} />
               <Route path="contact" element={<ContactPage />} />
+              <Route path="stockist/:regionSlug" element={<SeoLandingPage kind="stockist" />} />
+              <Route path="medicines/:therapySlug" element={<SeoLandingPage kind="therapy" />} />
 
               {/* Legal, Compliance & Policy Pages (shared persistent layout for instant smooth transitions) */}
               <Route element={<LegalPolicyPage />}>

@@ -4,6 +4,7 @@ import {
   resolvePackDisplayText,
   resolveProductIndicationMeta,
 } from '../src/utils/productSeoRules.js';
+import { filterProductsForLanding, SEO_LANDING_PAGES } from '../src/utils/seoLandingCatalog.js';
 
 export const SITE_ORIGIN = 'https://zealpharmacure.com';
 export const SITE_LOGO = `${SITE_ORIGIN}/favicon-192x192.png`;
@@ -699,8 +700,8 @@ export function buildStaticOrCatalogBotHtml(routeKey, products = []) {
         ]
       : [];
   const extraBodyHtml =
-    routeKey === 'stockist-enquiry'
-      ? `<section><h2>Pan-India Wholesale &amp; Stockist Supply Coverage</h2><p>Central dispatch from Surat serving authorized stockists and wholesale buyers across Gujarat (Surat, Ahmedabad, Vadodara, Rajkot), Maharashtra, Rajasthan, Madhya Pradesh, Uttar Pradesh, Karnataka, Delhi NCR, and Pan-India.</p></section>`
+    routeKey === 'stockist-enquiry' || routeKey === 'home' || routeKey === 'products'
+      ? `<section><h2>Pan-India Wholesale &amp; Therapy Hubs</h2><p>Central dispatch from Surat serving authorized stockists across Gujarat, Maharashtra, Rajasthan, Madhya Pradesh, and Pan-India.</p><nav aria-label="State and Therapy Directories">${SEO_LANDING_PAGES.map((entry) => `<a href="${SITE_ORIGIN}${entry.routePath}">${escapeHtml(entry.badge)}</a>`).join(' | ')}</nav></section>`
       : '';
 
   return buildCatalogShellHtml({
@@ -715,6 +716,63 @@ export function buildStaticOrCatalogBotHtml(routeKey, products = []) {
         : 'Featured Formulations by Zeal Pharmacure',
     products,
     showAllCards: routeKey === 'products',
+    extraSchema,
+    extraBodyHtml,
+  });
+}
+
+export function buildSeoLandingBotHtml(landing, allProducts = []) {
+  const matchedProducts = filterProductsForLanding(allProducts, landing);
+  const canonicalUrl = `${SITE_ORIGIN}${landing.routePath}`;
+  const siblingLinksHtml = SEO_LANDING_PAGES.filter((entry) => entry.slug !== landing.slug)
+    .map((entry) => `<a href="${SITE_ORIGIN}${entry.routePath}">${escapeHtml(entry.badge)}</a>`)
+    .join(' | ');
+
+  const faqSchema =
+    Array.isArray(landing.faqs) && landing.faqs.length > 0
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: landing.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: { '@type': 'Answer', text: faq.a },
+          })),
+        }
+      : null;
+
+  const extraSchema = [
+    ...(faqSchema ? [faqSchema] : []),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: landing.badge, item: canonicalUrl },
+      ],
+    },
+  ];
+
+  const faqHtml =
+    Array.isArray(landing.faqs) && landing.faqs.length > 0
+      ? `<section><h2>Frequently Asked Questions</h2>${landing.faqs
+          .map((faq) => `<div><h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p></div>`)
+          .join('')}</section>`
+      : '';
+
+  const extraBodyHtml = `<section><p>${escapeHtml(landing.intro)}</p><ul>${landing.highlights
+    .map((h) => `<li>${escapeHtml(h)}</li>`)
+    .join('')}</ul>${
+    landing.cities?.length ? `<p>Key Dispatch Cities: ${escapeHtml(landing.cities.join(', '))}</p>` : ''
+  }</section>${faqHtml}<nav aria-label="Related Regions and Therapies">${siblingLinksHtml}</nav>`;
+
+  return buildCatalogShellHtml({
+    title: landing.title,
+    description: landing.description,
+    keywords: landing.keywords,
+    canonicalUrl,
+    heading: landing.h1,
+    listName: `${landing.badge} — Zeal Pharmacure`,
+    products: matchedProducts,
+    showAllCards: true,
     extraSchema,
     extraBodyHtml,
   });

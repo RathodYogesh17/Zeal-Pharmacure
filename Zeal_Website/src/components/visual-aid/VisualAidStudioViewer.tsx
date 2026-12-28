@@ -9,8 +9,16 @@ import {
   ZoomIn,
   ZoomOut,
   Maximize2,
+  Send,
+  CheckCircle2,
 } from 'lucide-react';
 import type { IProduct } from '../../types';
+import { useAuth } from '../../context/AuthContext';
+import { useSiteSettings } from '../../context/SiteSettingsContext';
+import { enquiryService } from '../../api/enquiryService';
+import { validateB2BCustomerFields } from '../../utils/pharmaUtils';
+import { buildDirect1ClickWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
 import { VisualAidDocument } from './VisualAidDocument';
 import { VISUAL_AID_THEMES, type IVisualAidConfig, type VisualAidTheme } from './types';
 
@@ -54,6 +62,88 @@ export const VisualAidStudioViewer: React.FC<VisualAidStudioViewerProps> = ({
     targetAudience: 'HCP',
     pageLayout: 'auto',
   });
+
+  const { user } = useAuth();
+  const { settings } = useSiteSettings();
+  const [leadPhone, setLeadPhone] = useState(() => user?.phone || '');
+  const [leadCity, setLeadCity] = useState('');
+  const [leadLoading, setLeadLoading] = useState(false);
+  const [leadError, setLeadError] = useState('');
+  const [leadSuccess, setLeadSuccess] = useState('');
+  const submittingLeadRef = useRef(false);
+
+  useEffect(() => {
+    if (user?.phone) setLeadPhone((prev) => prev || user.phone || '');
+  }, [user]);
+
+  const handleVisualAidRateSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submittingLeadRef.current) return;
+
+    const { errors, sanitized } = validateB2BCustomerFields(
+      {
+        fullName: user?.name || 'Visual Aid Trade Partner',
+        phone: leadPhone,
+        email: user?.email || 'visualaid@zealpharmacure.com',
+        city: leadCity || 'Surat',
+        state: 'Gujarat',
+      },
+      user
+    );
+
+    if (errors.phone) {
+      setLeadError(errors.phone);
+      return;
+    }
+
+    submittingLeadRef.current = true;
+    setLeadLoading(true);
+    setLeadError('');
+    setLeadSuccess('');
+
+    try {
+      const cityLabel = leadCity.trim() || 'India';
+      await enquiryService.submitProductEnquiry({
+        enquiryType: 'SINGLE_PRODUCT',
+        productId: product._id,
+        name: sanitized.effectiveName,
+        phone: sanitized.cleanPhone,
+        ...(user?.email ? { email: user.email } : {}),
+        city: cityLabel,
+        state: 'Gujarat',
+        message: `PTR/PTS rate & stockist enquiry from Visual Aid Studio for ${product.name} (${cityLabel})`,
+        source: 'PRODUCT_PAGE',
+        isConfirmed: true,
+      });
+      try {
+        sessionStorage.setItem('zp_enquiry_submitted', '1');
+      } catch {
+        // ignore storage restrictions
+      }
+      setLeadSuccess(`Confirmed! PTR/PTS rate sheet for ${product.name} will be shared on +91 ${sanitized.cleanPhone}.`);
+    } catch (err: unknown) {
+      const eObj = err as { response?: { data?: { message?: string } }; message?: string };
+      setLeadError(eObj?.response?.data?.message || eObj?.message || 'Unable to submit right now.');
+    } finally {
+      setLeadLoading(false);
+      submittingLeadRef.current = false;
+    }
+  };
+
+  const handleVisualAidWhatsApp = () => {
+    const waText = buildDirect1ClickWhatsAppMessage({
+      productName: product.name,
+      genericName: product.genericName || product.composition,
+      dosageForm: product.dosageForm,
+      packaging: product.packaging,
+      mrp: product.mrp,
+      quantity: '100 Packs (Visual Aid Enquiry)',
+      productUrl: `https://zealpharmacure.com/products/${product.slug || product._id}`,
+      authUser: user ? { name: user.name, phone: user.phone, email: user.email } : undefined,
+    });
+    const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
+    window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(waText)}`, '_blank');
+  };
 
   const [zoomScale, setZoomScale] = useState<number>(() =>
     typeof window !== 'undefined'
@@ -260,6 +350,73 @@ export const VisualAidStudioViewer: React.FC<VisualAidStudioViewerProps> = ({
             />
           </div>
         </div>
+      </div>
+
+      {/* 3. SLEEK TRADE LEAD CAPTURE BAR (.no-print keeps Save PDF pure A4) */}
+      <div className="zp-va-lead-bar no-print">
+        <div className="zp-va-lead-info">
+          <span className="zp-va-lead-tag" style={{ background: currentTheme.primary }}>
+            PTR / PTS Rate
+          </span>
+          <div className="zp-va-lead-copy">
+            <strong>Need trade pricing or stockist supply for {product.name}?</strong>
+            <span>Get wholesale scheme &amp; dispatch margin directly on WhatsApp or call.</span>
+          </div>
+        </div>
+
+        {leadSuccess ? (
+          <div className="zp-va-lead-feedback is-success">
+            <CheckCircle2 size={15} />
+            <span>{leadSuccess}</span>
+          </div>
+        ) : (
+          <form onSubmit={handleVisualAidRateSubmit} className="zp-va-lead-form">
+            <input
+              type="tel"
+              value={leadPhone}
+              onChange={(e) => {
+                setLeadPhone(e.target.value);
+                if (leadError) setLeadError('');
+              }}
+              placeholder="Mobile / WhatsApp *"
+              aria-label="Mobile number for PTR PTS rate"
+              className="zp-va-lead-input"
+              required
+            />
+            <input
+              type="text"
+              value={leadCity}
+              onChange={(e) => {
+                setLeadCity(e.target.value);
+                if (leadError) setLeadError('');
+              }}
+              placeholder="City / District"
+              aria-label="City or District"
+              className="zp-va-lead-input zp-va-lead-input-city"
+            />
+            <button
+              type="submit"
+              disabled={leadLoading}
+              className="zp-va-lead-submit"
+              style={{
+                background: `linear-gradient(135deg, ${currentTheme.primary} 0%, ${currentTheme.accent} 100%)`,
+              }}
+            >
+              <Send size={13} />
+              <span>{leadLoading ? 'Sending...' : 'Get Rate'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleVisualAidWhatsApp}
+              className="zp-va-lead-wa"
+              title="Get rate on WhatsApp immediately"
+            >
+              <WhatsAppIcon size={15} />
+              <span>WhatsApp</span>
+            </button>
+          </form>
+        )}
+        {leadError && <div className="zp-va-lead-feedback is-error">{leadError}</div>}
       </div>
     </>
   );

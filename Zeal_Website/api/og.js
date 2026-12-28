@@ -2,13 +2,15 @@ import {
   API_BASE,
   buildCategoryBotHtml,
   buildProductSeoHtml,
+  buildSeoLandingBotHtml,
   buildStaticOrCatalogBotHtml,
   fetchJson,
   isSocialPreviewBot,
 } from './_seoData.js';
+import { findSeoLandingPage } from '../src/utils/seoLandingCatalog.js';
 
 export default async function handler(req, res) {
-  const { slug, route, category } = req.query || {};
+  const { slug, route, category, landingKind, landingSlug } = req.query || {};
   const userAgent = String(req.headers?.['user-agent'] || '');
   const socialBot = isSocialPreviewBot(userAgent);
 
@@ -53,6 +55,20 @@ export default async function handler(req, res) {
       prodListRes?.products ||
       (Array.isArray(prodListRes?.data) ? prodListRes.data : []);
     return res.status(200).send(buildCategoryBotHtml(catSlug, matchedCat, catProducts));
+  }
+
+  if (landingKind && landingSlug) {
+    const landing = findSeoLandingPage(landingKind, landingSlug);
+    if (!landing) {
+      res.status(404);
+      return res.send(buildStaticOrCatalogBotHtml('products', []));
+    }
+    const listRes = await fetchJson(`${API_BASE}/products?limit=250&page=1`);
+    const allProducts =
+      listRes?.data?.products ||
+      listRes?.products ||
+      (Array.isArray(listRes?.data) ? listRes.data : []);
+    return res.status(200).send(buildSeoLandingBotHtml(landing, allProducts));
   }
 
   const routeKey = String(route || 'home').replace(/^\/+/, '').toLowerCase() || 'home';
