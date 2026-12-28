@@ -13,6 +13,16 @@ import {
 import { resolveProductIndicationMeta } from '../src/utils/productSeoRules.js';
 
 const CURRENT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const SEO_BASELINE_DATE = '2026-12-28';
+
+function resolveLatestLastmod(rawDate, today) {
+  const baseline = SEO_BASELINE_DATE > today ? today : SEO_BASELINE_DATE;
+  if (!rawDate) return today;
+  const parsed = new Date(rawDate);
+  if (Number.isNaN(parsed.getTime())) return today;
+  const isoDate = parsed.toISOString().split('T')[0];
+  return isoDate > baseline ? isoDate : baseline;
+}
 
 function loadFallbackProductLocs() {
   try {
@@ -53,7 +63,12 @@ export default async function handler(_req, res) {
 
   const staticEntries = Object.values(STATIC_ROUTES).map((route) => {
     const loc = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`;
-    const priority = route.path === '/' ? '1.0' : route.path === '/products' ? '0.9' : '0.7';
+    const priority =
+      route.path === '/'
+        ? '1.0'
+        : route.path === '/products' || route.path === '/stockist-enquiry'
+          ? '0.9'
+          : '0.7';
     const changefreq = route.path === '/' || route.path === '/products' ? 'daily' : 'weekly';
     return `  <url>
     <loc>${escapeHtml(loc)}</loc>
@@ -73,16 +88,19 @@ export default async function handler(_req, res) {
     if (seenUrls.has(loc)) continue;
     seenUrls.add(loc);
     const rawDate = prod.updatedAt || prod.createdAt;
-    const lastmod = rawDate ? new Date(rawDate).toISOString().split('T')[0] : today;
+    const lastmod = resolveLatestLastmod(rawDate, today);
     const prodImages = extractProductImages(prod, false, 5).filter((u) => !u.endsWith('/favicon-192x192.png'));
-    const { primaryUse, usesSummary } = resolveProductIndicationMeta(prod, resolveCategoryName(prod));
+    const { primaryUse, usesSummary, hinglishSummary } = resolveProductIndicationMeta(prod, resolveCategoryName(prod));
+    const captionDetail = [usesSummary, hinglishSummary ? `Also searched: ${hinglishSummary}` : '']
+      .filter(Boolean)
+      .join(' | ');
     const imageTag = prodImages
       .map(
         (imgLoc, imgIdx) =>
           `\n    <image:image>\n      <image:loc>${escapeHtml(imgLoc)}</image:loc>\n      <image:title>${escapeHtml(
             `${prod.name || 'Pharmaceutical Formulation'} (${primaryUse})${imgIdx > 0 ? ` — Angle ${imgIdx + 1}` : ''} | Zeal Pharmacure`
           )}</image:title>\n      <image:caption>${escapeHtml(
-            `${prod.name || 'Pharmaceutical Formulation'}${prod.composition ? ` (${prod.composition})` : ''} — ${usesSummary} — Official Packshot by Zeal Pharmacure, Surat`
+            `${prod.name || 'Pharmaceutical Formulation'}${prod.composition ? ` (${prod.composition})` : ''} — ${captionDetail} — Official Packshot by Zeal Pharmacure, Surat`
           )}</image:caption>\n    </image:image>`
       )
       .join('');

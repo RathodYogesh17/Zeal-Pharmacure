@@ -1,849 +1,1525 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zealpharmacure.com/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/about</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zealpharmacure.com/career</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zealpharmacure.com/contact</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://zealpharmacure.com/career</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/contact</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/stockist-enquiry</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://zealpharmacure.com/terms-and-conditions</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/privacy-policy</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/disclaimer</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/shipping-delivery-policy</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/return-replacement-policy</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/pharmacovigilance</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/allergy-and-sinus-care</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/anti-infectives</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/cardiology-and-blood-pressure</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/dermatology-and-anorectal-care</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/dermatology-and-skin-care</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/diabetes-and-blood-sugar</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/digestive-and-gut-health</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/endocrinology-and-thyroid-care</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/gastroenterology-and-digestive-health</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/gout-and-uric-acid-management</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/mental-health</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/neurology-and-brain-health</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/neurology-and-nerve-pain</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/orthopedics-and-joint-care</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/orthopedics-and-pain-management</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/respiratory-and-ent-care</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/rheumatology-and-immunology</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/urology-and-prostate-health</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://zealpharmacure.com/products/category/vitamins-minerals-and-supplements</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zeals-foot-cure-75-gm-cream</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946518/zeal-pharma/products/yfnk69mxxhzuxr8hi75v.png</image:loc>
+      <image:title>ZEAL&#039;S FOOT CURE 75 GM CREAM (Cracked Heels &amp; Foot Care) | Zeal Pharmacure</image:title>
+      <image:caption>ZEAL&#039;S FOOT CURE 75 GM CREAM (Urea 10% w/w + Lactic Acid 10% w/w + Propylene Glycol 10% w/w + Light Liquid Paraffin 10% w/w Cream) — Dry, Rough &amp; Cracked Foot Care, Cracked Heels &amp; Foot Care, Cracked Heel Cream, Foot Care &amp; Softening | Also searched: fati edi, edi, pair, ediyo, crack heel, cracked heels — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zeals-piles-cure-30-gm-cream</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793949806/zeal-pharma/products/onjtyayqukkaz0i5qdpf.png</image:loc>
+      <image:title>ZEAL&#039;S PILES CURE 30 GM CREAM (Piles &amp; Fissure Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ZEAL&#039;S PILES CURE 30 GM CREAM (Calcium Dobesilate 0.25% w/w + Lignocaine Hydrochloride 3% w/w + Hydrocortisone Acetate 0.25% w/w + Zinc Oxide 5% w/w Cream) — Piles &amp; Hemorrhoid Creams, Piles &amp; Fissure Relief, Bone Strength &amp; Vitamin D3 Support, Immunity, Nutrition &amp; Energy Support | Also searched: bawasir, bawaseer, piles, fissure, massa, masso — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zepenta-40-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946526/zeal-pharma/products/hvy3lltvqq8bo4frvpbd.png</image:loc>
+      <image:title>ZEPENTA 40 TAB (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ZEPENTA 40 TAB (Pantoprazole 40 Mg Tablet) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zepanta-ls-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1794030937/zeal-pharma/products/hflqvlygj9tex5zfq8wd.webp</image:loc>
+      <image:title>ZEPANTA-LS CAP (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ZEPANTA-LS CAP (Pantoprazole 40 mg + Levosulpiride 75 mg Capsule) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zepanta-it-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1794030933/zeal-pharma/products/wgfzmw1qonbqwmd8ucgn.webp</image:loc>
+      <image:title>ZEPANTA-IT CAP (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ZEPANTA-IT CAP (Pantoprazole 40 mg + Itopride hydrochloride 150 mg Capsule) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zepanta-dsr-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793949818/zeal-pharma/products/tgpjgpvm2q0ffi01e5zy.png</image:loc>
+      <image:title>ZEPANTA-DSR CAP (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ZEPANTA-DSR CAP (Pantoprazole 40 mg + domperidone 30 mg Capsule) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zepanta-d-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946535/zeal-pharma/products/cfxz8scnhpvlnv2h9gul.png</image:loc>
+      <image:title>ZEPANTA-D TAB (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ZEPANTA-D TAB (Pantoprazole 40 Mg + Domperidone 10 Mg Tablet) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zemet-500-sr-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793949810/zeal-pharma/products/fdyd2donb2uo1ziythfv.png</image:loc>
+      <image:title>ZEMET 500 SR TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>ZEMET 500 SR TAB (Metformin 500 Mg (SR) Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zealmoist-plus-lotion</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686117/zeal-pharma/products/afhbhwj8vwwwqxpdgipf.png</image:loc>
+      <image:title>ZEALMOIST PLUS LOTION (Dry Skin &amp; Moisturizer Care) | Zeal Pharmacure</image:title>
+      <image:caption>ZEALMOIST PLUS LOTION (Alovera + Honey + Vitamin E + Tea tree Oil Lotion) — Moisturizers &amp; Skin Barrier Care, Dry Skin &amp; Moisturizer Care, Immunity, Nutrition &amp; Energy Support, Moisturizing Lotion | Also searched: sukhi chamdi, dry skin, khushk skin, rukhapan, moisturizer, kamzori — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zealcovit-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793949802/zeal-pharma/products/y31go9j25xhughtj9mtk.png</image:loc>
+      <image:title>ZEALCOVIT TAB (Multivitamins, Minerals &amp; Antioxidants) | Zeal Pharmacure</image:title>
+      <image:caption>ZEALCOVIT TAB (Multivitamine + Multiminerals + Grape Seed + Antioxidants Tablet) — Multivitamins, Minerals &amp; Antioxidants — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/zeacold-plus-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946522/zeal-pharma/products/nukculg22zhco2x87ktw.png</image:loc>
+      <image:title>ZEACOLD-PLUS TAB (Fever &amp; Body Ache Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ZEACOLD-PLUS TAB (Paracetamol 500 Mg + Phenylephrine Hydrochloride 10 Mg + Chlorpheniramine Maleate 4 Mg + Caffeine 30 Mg Tablet) — Cold, Flu &amp; Nasal Symptom Relief, Fever &amp; Body Ache Relief, Cold, Cough &amp; Allergy Relief, Fever Relief | Also searched: bukhar, bukhaar, bhukar, taav, tav, jwar — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/voglitic-m-03500-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946518/zeal-pharma/products/whnpez7rheesnlotfv1i.png</image:loc>
+      <image:title>VOGLITIC-M 0.3/500 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>VOGLITIC-M 0.3/500 TAB (Voglibose 0.3 Mg Tablet + Metformin Hydrochloride 500 mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/voglitic-gm-303-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946505/zeal-pharma/products/b3w0usfpxcd55v7v0imc.png</image:loc>
+      <image:title>VOGLITIC-GM 3/0.3 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>VOGLITIC-GM 3/0.3 TAB (Glimepiride 3 Mg + Metformin Hydrochloride 500 Mg + Voglibose 0.3 Mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/voglitic-gm-103-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946501/zeal-pharma/products/yvz7ayma1piiebsvqefq.png</image:loc>
+      <image:title>VOGLITIC-GM 1/0.3 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>VOGLITIC-GM 1/0.3 TAB (Glimepiride 1 Mg + Metformin Hydrochloride 500 Mg + Voglibose 0.3 Mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/voglitic-03-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/vildacure-m-50500-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946497/zeal-pharma/products/uvxfgbhzspexopazcgev.png</image:loc>
+      <image:title>VILDACURE-M 50/500 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>VILDACURE-M 50/500 TAB (Vildagliptin 50 mg + Metformin Hydrochloride 500 mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/vildacure-forte-501000-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/vildacure-50-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/vildacure-100-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946492/zeal-pharma/products/bdigw6wibdab69xsrjeu.png</image:loc>
+      <image:title>VILDACURE 100  TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>VILDACURE 100  TAB (Vildagliptin 100 mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/ursozeal-300-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793946487/zeal-pharma/products/ptdgy8lxaqp1uqid7wjg.png</image:loc>
+      <image:title>URSOZEAL 300  TAB (Liver &amp; Cellular Health Support) | Zeal Pharmacure</image:title>
+      <image:caption>URSOZEAL 300  TAB (Ursodeoxycholic Acid 300 mg Tablet) — Liver &amp; Biliary Conditions, Liver &amp; Cellular Health Support, Liver Care &amp; Bile Support, Fatty Liver Wellness | Also searched: liver, jigar, piliya, jaundice, fatty liver — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/urizeal-04-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860683/zeal-pharma/products/uhlpgdquehjgieciaivv.png</image:loc>
+      <image:title>URIZEAL 0.4 TAB (Prostate &amp; Urinary Flow Care) | Zeal Pharmacure</image:title>
+      <image:caption>URIZEAL 0.4 TAB (Tamsulosin Hydrochloride 0.4 Mg Tablet) — Prostate Enlargement &amp; Urinary Flow, Prostate &amp; Urinary Flow Care, Prostate Health Management, Urinary Flow Support | Also searched: peshab, pesab, urine, prostate, peshab me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/urizeal-d-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860686/zeal-pharma/products/vnmxajclc06qrn6nluqg.png</image:loc>
+      <image:title>URIZEAL-D TAB (Prostate &amp; Urinary Flow Care) | Zeal Pharmacure</image:title>
+      <image:caption>URIZEAL-D TAB (Tamsulosin Hcl 0.4 Mg + Dutasteride 0.5 Mg Tablet) — Prostate Enlargement &amp; Urinary Flow, Prostate &amp; Urinary Flow Care, Prostate Health Management, Urinary Flow Support | Also searched: peshab, pesab, urine, prostate, peshab me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/trimez-35-mr-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793947108/zeal-pharma/products/yd9lra6ghunsqn0vveh6.png</image:loc>
+      <image:title>TRIMEZ 35 MR TAB (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>TRIMEZ 35 MR TAB (Trimetazidine Hydrochloride 35 Mg Tablet) — Angina &amp; Chest Pain Medicines, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/tofazeal-5-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860675/zeal-pharma/products/thkkxlsqbcls5vx721wp.png</image:loc>
+      <image:title>TOFAZEAL 5 TAB (JAK Inhibitors &amp; Immune-Mediated Conditions) | Zeal Pharmacure</image:title>
+      <image:caption>TOFAZEAL 5 TAB (Tofacitinib citrate 5 mg Tablet) — JAK Inhibitors &amp; Immune-Mediated Conditions — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/ticazeal-90-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860899/zeal-pharma/products/wbwe1d6y5jhuwfh0aaqx.png</image:loc>
+      <image:title>TICAZEAL 90 TAB (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>TICAZEAL 90 TAB (Ticagrelor 90 mg Tablet) — Blood Clot Prevention (Antiplatelets), Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/thyrozeal-75-mcg-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860671/zeal-pharma/products/dvd8nqpmqas0qrdhpfua.png</image:loc>
+      <image:title>THYROZEAL 75 MCG TAB (Thyroid Hormone Management) | Zeal Pharmacure</image:title>
+      <image:caption>THYROZEAL 75 MCG TAB (Thyroxine Sodium 75 mcg Tablet) — Thyroid Hormone Replacement, Thyroid Hormone Management, Hypothyroidism Care, Thyroid Balance | Also searched: thyroid, thayroid — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/thyrozeal-50-mcg-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860668/zeal-pharma/products/pyp4iuttedllweruibn2.png</image:loc>
+      <image:title>THYROZEAL 50 MCG TAB (Thyroid Hormone Management) | Zeal Pharmacure</image:title>
+      <image:caption>THYROZEAL 50 MCG TAB (Thyroxine Sodium 50 mcg Tablet) — Thyroid Hormone Replacement, Thyroid Hormone Management, Hypothyroidism Care, Thyroid Balance | Also searched: thyroid, thayroid — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/thyrozeal-25-mcg-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860667/zeal-pharma/products/bkgbm6xvdzupuvspxjfi.png</image:loc>
+      <image:title>THYROZEAL 25 MCG TAB (Thyroid Hormone Management) | Zeal Pharmacure</image:title>
+      <image:caption>THYROZEAL 25 MCG TAB (Thyroxine Sodium 25 mcg Tablet) — Thyroid Hormone Replacement, Thyroid Hormone Management, Hypothyroidism Care, Thyroid Balance | Also searched: thyroid, thayroid — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/thyrozeal-100-mcg-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860671/zeal-pharma/products/zvsygycobof2h5qii9we.png</image:loc>
+      <image:title>THYROZEAL 100 MCG TAB (Thyroid Hormone Management) | Zeal Pharmacure</image:title>
+      <image:caption>THYROZEAL 100 MCG TAB (Thyroxine Sodium 100 mcg Tablet) — Thyroid Hormone Replacement, Thyroid Hormone Management, Hypothyroidism Care, Thyroid Balance | Also searched: thyroid, thayroid — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/tenzeal-m-500-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860664/zeal-pharma/products/phtqg1hnx4wl2yt7skir.png</image:loc>
+      <image:title>TENZEAL-M 500 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>TENZEAL-M 500 TAB (Teneligliptin 20 Mg + Metformin 500 Mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/tenzeal-20-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793794711/zeal-pharma/products/jaz2qrh3bwwhzowoljmv.png</image:loc>
+      <image:title>TENZEAL 20 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>TENZEAL 20 TAB (Teneligliptin 20 Mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-trio-4012510-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793794729/zeal-pharma/products/hrqlndfmj7jidrqbge2z.png</image:loc>
+      <image:title>TELTAZ-TRIO 40/12.5/10 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>TELTAZ-TRIO 40/12.5/10 TAB (Telmisartan 40 Mg + Chlorthalidone 12.5 Mg Cilnidipine 10 mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-m-50-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-m-25-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-ct-40625-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-ct-40125-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793794729/zeal-pharma/products/hrqlndfmj7jidrqbge2z.png</image:loc>
+      <image:title>TELTAZ-CT 40/12.5 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>TELTAZ-CT 40/12.5 TAB (Telmisartan 40 Mg + Chlorthalidone 12.5 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-am-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793794718/zeal-pharma/products/lw8tziw3foirnzb1cc32.png</image:loc>
+      <image:title>TELTAZ-AM TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>TELTAZ-AM TAB (Telmisartan 40 mg + Amlodipine 5 mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-trio-40-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793794726/zeal-pharma/products/dswmf4iqknlf3qrxjyzt.png</image:loc>
+      <image:title>TELTAZ-TRIO 40 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>TELTAZ-TRIO 40 TAB (Telmisartan 40 Mg + Hydrochlorthiazide 12.5 Mg + Amlodipine 5 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-40-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793794717/zeal-pharma/products/vxcduyduynrnwvkbfpgx.png</image:loc>
+      <image:title>TELTAZ 40 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>TELTAZ 40 TAB (Telmisartan 40 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-h-40-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793794721/zeal-pharma/products/w3domyfmf0ztnoowbift.png</image:loc>
+      <image:title>TELTAZ-H 40 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>TELTAZ-H 40 TAB (Telmisartan 40 Mg + Hydrochlorthiazide 12.5 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/teltaz-20-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793794714/zeal-pharma/products/tcqwvo6ywjjkqfhkbvgp.png</image:loc>
+      <image:title>TELTAZ 20 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>TELTAZ 20 TAB (Telmisartan 20 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/sodicure-500-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775646/zeal-pharma/products/keluf36efjejorfb0c68.png</image:loc>
+      <image:title>SODICURE 500 TAB (Antacid &amp; Alkalinizing Medicines) | Zeal Pharmacure</image:title>
+      <image:caption>SODICURE 500 TAB (Sodium Bicarbonate 500 Mg Tablet) — Antacid &amp; Alkalinizing Medicines — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/sitaz-m-50500-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/silyzyme-q-10-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775637/zeal-pharma/products/ojhs5sr5kxdrnfyjchb0.png</image:loc>
+      <image:title>SILYZYME-Q 10 TAB (Bone Strength &amp; Vitamin D3 Support) | Zeal Pharmacure</image:title>
+      <image:caption>SILYZYME-Q 10 TAB (Silymarin Extract, Vitamin C+ L-Carnitine L-Tartrate+Choline Bitartrate, Inositol+ N-Acetyl L-Cystine + L-Ornithine Hydrochloride+ L-Glutathione+ Vitamin E+ Calcium Pantothenate + Zinc + Vitamin B Complex + Iron + Co Enzyme Q10 + Folic Acid + Selenium + vitamin D3 Tablet) — Liver &amp; Antioxidant Supplements, Bone Strength &amp; Vitamin D3 Support, Liver &amp; Cellular Health Support, Immunity, Nutrition &amp; Energy Support | Also searched: haddi, haddiyo, calcium, vitamin d, vitamin d3, ghutna — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/siloride-8-d-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775632/zeal-pharma/products/cxkorut4vmp8tkljrwi9.png</image:loc>
+      <image:title>SILORIDE 8 D CAP (Prostate &amp; Urinary Flow Care) | Zeal Pharmacure</image:title>
+      <image:caption>SILORIDE 8 D CAP (Dutasteride 0.5 Mg + Silodosin 8 Mg Capsule) — Prostate Enlargement &amp; Urinary Flow, Prostate &amp; Urinary Flow Care, Prostate Health Management, Urinary Flow Support | Also searched: peshab, pesab, urine, prostate, peshab me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/sitaz-100-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775640/zeal-pharma/products/bvpavbqhkrvo0rv3chri.png</image:loc>
+      <image:title>SITAZ 100 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>SITAZ 100 TAB (Sitagliptin 100 Mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/sacvil-50-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793860654/zeal-pharma/products/mnyeytejfxbkechldl1h.png</image:loc>
+      <image:title>SACVIL 50 TAB (Heart Failure Medicines) | Zeal Pharmacure</image:title>
+      <image:caption>SACVIL 50 TAB (Sacubitril 24 Mg + Valsatan 26 Mg Tablet) — Heart Failure Medicines — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/rosucure-gold-20-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775627/zeal-pharma/products/clyrtzsyggnyzvy0qtzx.png</image:loc>
+      <image:title>ROSUCURE-GOLD 20 CAP (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>ROSUCURE-GOLD 20 CAP (Rosuvastatin 20 Mg + Clopidogrel 75 Mg + Aspirin 75 Mg Capsule) — Cholesterol &amp; Heart Protection, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/rosucure-gold-10-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/rosucure-f-10160-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/rosucure-a-2075-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775623/zeal-pharma/products/ketyigng97pvbvzulzlq.png</image:loc>
+      <image:title>ROSUCURE-A 20/75 CAP (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>ROSUCURE-A 20/75 CAP (Rosuvastatin 20 Mg + Aspirin 75 Mg Capsule) — Cholesterol &amp; Heart Protection, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/rosucure-a-1075-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775616/zeal-pharma/products/xlz4ixfx6abmcgka9nre.png</image:loc>
+      <image:title>ROSUCURE-A 10/75 CAP (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>ROSUCURE-A 10/75 CAP (Rosuvastatin 10 Mg + Aspirin 75 Mg Capsule) — Cholesterol &amp; Heart Protection, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/rosucure-20-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775613/zeal-pharma/products/nypibo014htzgzgy0o4w.png</image:loc>
+      <image:title>ROSUCURE 20 TAB (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>ROSUCURE 20 TAB (Rosuvastatin 20 Mg Tablet) — Cholesterol &amp; Heart Protection, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/rosucure-10-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775604/zeal-pharma/products/badsw1kye1m5qsk5k2mr.png</image:loc>
+      <image:title>ROSUCURE 10 TAB (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>ROSUCURE 10 TAB (Rosuvastatin 10 Mg Tablet) — Cholesterol &amp; Heart Protection, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/renozac-500-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793775603/zeal-pharma/products/beh1etpq6jvka7do9ekx.png</image:loc>
+      <image:title>RENOZAC 500 TAB (Angina &amp; Chest Pain Medicines) | Zeal Pharmacure</image:title>
+      <image:caption>RENOZAC 500 TAB (Ranolazine 500 mg Tablet) — Angina &amp; Chest Pain Medicines — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/ramez-5-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/rabezeal-ls-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703083/zeal-pharma/products/kknsp4wqn9lmexecuhwl.png</image:loc>
+      <image:title>RABEZEAL-LS CAP (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>RABEZEAL-LS CAP (Rabeprazole 20 Mg + Levosulpiride 75 Mg Capsule) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/rabezeal-dsr-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703083/zeal-pharma/products/xlr860eirlk78h2offnp.png</image:loc>
+      <image:title>RABEZEAL-DSR CAP (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>RABEZEAL-DSR CAP (Rabeprazole Sodium 20 Mg + Domeperidone 10 Mg Capsule) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/pregacure-ntm-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703077/zeal-pharma/products/ozqibewp4qaqxa0hnr3c.png</image:loc>
+      <image:title>PREGACURE-NTM TAB (Nerve Pain &amp; Neuropathy Care) | Zeal Pharmacure</image:title>
+      <image:caption>PREGACURE-NTM TAB (Nortriptyline Hydrochloride 10 Mg + Pregabalin 75 Mg + Methylcobalamin 1500 Mcg Tablet) — Neuropathic Pain Medicines, Nerve Pain &amp; Neuropathy Care, Nerve Pain Relief, Neuropathy &amp; Vitamin B12 Support | Also searched: naso ka dard, nas, naso, jhunjhuni, jhanjhanahat, sunn — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/pregacure-nt-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/preboz-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703078/zeal-pharma/products/oqepes8ytqj5ioy6oxgj.png</image:loc>
+      <image:title>PREBOZ CAP (Prebiotics &amp; Probiotics) | Zeal Pharmacure</image:title>
+      <image:caption>PREBOZ CAP (Pre-biotic &amp; Pro-biotic Capsule) — Prebiotics &amp; Probiotics — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/prazocure-xl-5-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686114/zeal-pharma/products/b7bwrpz2xglc5nyorgoi.jpg</image:loc>
+      <image:title>PRAZOCURE-XL 5 TAB (High Blood Pressure (Hypertension)) | Zeal Pharmacure</image:title>
+      <image:caption>PRAZOCURE-XL 5 TAB (Prazosin Hydrochloride 5 mg Tablet) — High Blood Pressure (Hypertension) — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/omezeal-d-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703074/zeal-pharma/products/muqzwzqaiws6y5ybj5hf.png</image:loc>
+      <image:title>OMEZEAL-D CAP (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>OMEZEAL-D CAP (Omeprazole 20 Mg + Domeperidone 10 Mg Capsule) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/omezeal-20-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703069/zeal-pharma/products/c0ucrswtyxrfc3rtblg5.png</image:loc>
+      <image:title>OMEZEAL 20 CAP (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>OMEZEAL 20 CAP (Omeprazole 20 Mg Capsule) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/omeglo-4g-mix-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/olmiz-40-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686111/zeal-pharma/products/i09lc8wkkkepxkyjyjku.jpg</image:loc>
+      <image:title>OLMIZ 40 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>OLMIZ 40 TAB (Olmesartan Medoxomil 40 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/olmiz-20-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686111/zeal-pharma/products/i09lc8wkkkepxkyjyjku.jpg</image:loc>
+      <image:title>OLMIZ 20 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>OLMIZ 20 TAB (Olmesartan Medoxomil 20 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/nitrol-26-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703065/zeal-pharma/products/dgor2wtgxbmpja5nfcv0.png</image:loc>
+      <image:title>NITROL 2.6 TAB (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>NITROL 2.6 TAB (Nitroglycerin Controlled Release 2.6 Mg Tablet) — Angina &amp; Chest Pain Medicines, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/neurozeal-lc-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/neurozeal-d3-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/napron-d-500-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703062/zeal-pharma/products/opcjsbb7b0iqh5yot6fv.png</image:loc>
+      <image:title>NAPRON-D 500 TAB (Pain &amp; Inflammation Relief) | Zeal Pharmacure</image:title>
+      <image:caption>NAPRON-D 500 TAB (Naproxen 500 mg + Domperidone 10 mg Tablet) — Migraine &amp; Headache Relief, Pain &amp; Inflammation Relief, Acidity, Gas &amp; GERD Relief, Pain &amp; Swelling Relief | Also searched: dard, jodo ka dard, ghutne ka dard, ghutne dard, kamar dard, sar dard — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/multivitaz-softgel-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/multivitaz-knee-relief-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686109/zeal-pharma/products/naiwhd21mzfzk1lsd4pg.png</image:loc>
+      <image:title>MULTIVITAZ KNEE RELIEF TAB (Bone Strength &amp; Vitamin D3 Support) | Zeal Pharmacure</image:title>
+      <image:caption>MULTIVITAZ KNEE RELIEF TAB (Collagen Peptides Type-II + Glucosamine Sulphate, Rose Hip Ext. + Ginseng, Cissus Quadrangularis + Sodium Hyaluronate + Boswellia Ext. &amp; Multivitamin Tablets) — Joint Pain &amp; Cartilage Support, Bone Strength &amp; Vitamin D3 Support, Immunity, Nutrition &amp; Energy Support, Calcium &amp; Vitamin D3 Supplement | Also searched: haddi, haddiyo, calcium, vitamin d, vitamin d3, ghutna — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/multivtaz-hair-grow-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597114/zeal-pharma/products/tgqjdemzbvsbbnne2xm1.jpg</image:loc>
+      <image:title>MULTIVTAZ HAIR GROW+ TAB (Bone Strength &amp; Vitamin D3 Support) | Zeal Pharmacure</image:title>
+      <image:caption>MULTIVTAZ HAIR GROW+ TAB (Essential Amino Acids + Vitamin C 40mg + Niacinamide 12mg + Vitamin E 5mg + Calcium Pantothenate 5mg + Folic Acid 100mcg + Biotin(vit.b7) 5mg + Minerals &amp; Trace Elements + Soya Isoflavones 50mg + Grape Seed Extract 20mg Tablets) — Hair Health Supplements, Bone Strength &amp; Vitamin D3 Support, Immunity, Nutrition &amp; Energy Support, Calcium &amp; Vitamin D3 Supplement | Also searched: haddi, haddiyo, calcium, vitamin d, vitamin d3, ghutna — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/montezeal-l-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686109/zeal-pharma/products/naiwhd21mzfzk1lsd4pg.png</image:loc>
+      <image:title>MONTEZEAL-L TAB (Cold, Cough &amp; Allergy Relief) | Zeal Pharmacure</image:title>
+      <image:caption>MONTEZEAL-L TAB (Levocetrizine 5 Mg + Montelukast 10 Mg Tablet) — Allergic Rhinitis &amp; Allergy Combinations, Cold, Cough &amp; Allergy Relief, Common Cold &amp; Flu Relief, Allergy &amp; Sinus Care | Also searched: sardi, sardi jukam, jukam, zukam, jukham, khansi — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/metozeal-xl-50-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686109/zeal-pharma/products/arc6zj00s8zvmaeuf2kd.png</image:loc>
+      <image:title>METOZEAL-XL 50 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>METOZEAL-XL 50 TAB (Metoprolol Succinate 50 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/metozeal-xl-25-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686103/zeal-pharma/products/komldznr255nluqxaqwu.png</image:loc>
+      <image:title>METOZEAL-XL 25 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>METOZEAL-XL 25 TAB (Metoprolol Succinate 25 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/lulizeal-50-gm-cream</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686099/zeal-pharma/products/eo657zmqvnr6ef0vtwek.png</image:loc>
+      <image:title>LULIZEAL 50 GM CREAM (Antifungal Skin Infection Care) | Zeal Pharmacure</image:title>
+      <image:caption>LULIZEAL 50 GM CREAM (Luliconazole 1.0 % Cream) — Topical Antifungal Creams, Antifungal Skin Infection Care, Antifungal Medicine, Ringworm &amp; Itching Relief | Also searched: khujli, khaj, daad, dad, dinay, chamdi — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/lulizeal-30-gm-cream</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703053/zeal-pharma/products/viq7wg3hehjrqs7fk2fe.png</image:loc>
+      <image:title>LULIZEAL 30 GM CREAM (Antifungal Skin Infection Care) | Zeal Pharmacure</image:title>
+      <image:caption>LULIZEAL 30 GM CREAM (Luliconazole 1.0 % Cream) — Topical Antifungal Creams, Antifungal Skin Infection Care, Antifungal Medicine, Ringworm &amp; Itching Relief | Also searched: khujli, khaj, daad, dad, dinay, chamdi — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/linezoc-600-mg-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597123/zeal-pharma/products/b7sh8lexi1lsrbepw2t1.jpg</image:loc>
+      <image:title>LINEZOC 600 MG TAB (Bacterial Infection Treatment) | Zeal Pharmacure</image:title>
+      <image:caption>LINEZOC 600 MG TAB (Linezolid 600 Mg Tablet) — Antibiotics, Bacterial Infection Treatment, Antibacterial Treatment, Antibiotic Formulation | Also searched: infection, antibiotic, zakhm, ghav — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/linaz-5-mg-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686091/zeal-pharma/products/a4gxixn4yxtl1v4rlhjm.png</image:loc>
+      <image:title>LINAZ 5 MG TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>LINAZ 5 MG TAB (Linagliptin 5 Mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/leveral-500-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793686086/zeal-pharma/products/p91rnjfdhxlsg2y5oejf.png</image:loc>
+      <image:title>LEVERAL 500 TAB (Nerve Pain &amp; Neuropathy Care) | Zeal Pharmacure</image:title>
+      <image:caption>LEVERAL 500 TAB (Levetiracetam 500 Mg Tablet) — Epilepsy &amp; Seizure Medicines, Nerve Pain &amp; Neuropathy Care, Nerve Pain Relief, Neuropathy &amp; Vitamin B12 Support | Also searched: naso ka dard, nas, naso, jhunjhuni, jhanjhanahat, sunn — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/itrazoal-200-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1795432117/zeal-pharma/products/d7i4gpwmlvh9e35szuex.webp</image:loc>
+      <image:title>ITRAZOAL 200 CAP (Antifungal Skin Infection Care) | Zeal Pharmacure</image:title>
+      <image:caption>ITRAZOAL 200 CAP (Itraconazole 200 Mg Capsule) — Oral Antifungal Medicines, Antifungal Skin Infection Care, Antifungal Medicine, Ringworm &amp; Itching Relief | Also searched: khujli, khaj, daad, dad, dinay, chamdi — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/itrazoal-100-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703053/zeal-pharma/products/hsk7utnhzevrrhkyztp2.png</image:loc>
+      <image:title>ITRAZOAL 100 CAP (Antifungal Skin Infection Care) | Zeal Pharmacure</image:title>
+      <image:caption>ITRAZOAL 100 CAP (Itraconazole 100 Mg Capsule) — Oral Antifungal Medicines, Antifungal Skin Infection Care, Antifungal Medicine, Ringworm &amp; Itching Relief | Also searched: khujli, khaj, daad, dad, dinay, chamdi — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/glimil-pm2-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597100/zeal-pharma/products/lg8lqdwhnnrsf0mmoyf2.jpg</image:loc>
+      <image:title>GLIMIL-PM2 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>GLIMIL-PM2 TAB (Glimepiride 2 Mg + Pioglitazone 15 Mg + Metformin 500 Mg (SR) Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/glimil-pm1-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597097/zeal-pharma/products/kts5vq5w8krt23aqiigj.jpg</image:loc>
+      <image:title>GLIMIL-PM1 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>GLIMIL-PM1 TAB (Glimepiride 1 Mg + Pioglitazone 15 Mg + Metformin 500 Mg (SR) Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/glimil-mv2-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/glimil-mv1-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597111/zeal-pharma/products/cege1k2qlh7damykxnga.jpg</image:loc>
+      <image:title>GLIMIL-MV1 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>GLIMIL-MV1 TAB (Glimepiride 1 mg + Metformin Hydrochloride 500 mg + Voglibose 0.2 mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/glimil-m-4-forte-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597111/zeal-pharma/products/ziouqf84jquw804prvwz.jpg</image:loc>
+      <image:title>GLIMIL-M 4 FORTE TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>GLIMIL-M 4 FORTE TAB (Glimepiride 4 mg + Metformin Hydrochloride 1000 mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/glimil-m-2-forte-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597106/zeal-pharma/products/aiuytqtbrgxmvz39lptu.jpg</image:loc>
+      <image:title>GLIMIL-M 2 FORTE TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>GLIMIL-M 2 FORTE TAB (Glimepiride 2 Mg + Metformin 1000 Mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/glimil-m-2-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597103/zeal-pharma/products/dvq35h4wxaptl553ydfy.jpg</image:loc>
+      <image:title>GLIMIL-M 2 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>GLIMIL-M 2 TAB (Glimepiride 2 Mg + Metformin 500 Mg (SR) Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/glimil-m-1-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597100/zeal-pharma/products/z58tqf2aqzp0vhaa5iid.jpg</image:loc>
+      <image:title>GLIMIL-M 1 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>GLIMIL-M 1 TAB (Glimepiride 1 Mg + Metformin 500 Mg (SR) Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/glimil-m-05-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/gliczeal-m-80-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597069/zeal-pharma/products/kgwjz04xu53seeqkbn9v.jpg</image:loc>
+      <image:title>GLICZEAL-M 80 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>GLICZEAL-M 80 TAB (Gliclazide 80 Mg + Metformin 500 Mg Tablet) — Oral Diabetes Medicines &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/gabazac-nt-40010-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793703046/zeal-pharma/products/pq9ha0waogxafdvf6xvr.png</image:loc>
+      <image:title>GABAZAC-NT 400/10 TAB (Nerve Pain &amp; Neuropathy Care) | Zeal Pharmacure</image:title>
+      <image:caption>GABAZAC-NT 400/10 TAB (Gabapentin 400 mg + Nortriptlyline hydrochloride 10 mg Tablet) — Neuropathic Pain Medicines, Nerve Pain &amp; Neuropathy Care, Nerve Pain Relief, Neuropathy &amp; Vitamin B12 Support | Also searched: naso ka dard, nas, naso, jhunjhuni, jhanjhanahat, sunn — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/gabazac-m-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597094/zeal-pharma/products/h4l8bexrtlq8oaexhjgh.jpg</image:loc>
+      <image:title>GABAZAC-M TAB (Nerve Pain &amp; Neuropathy Care) | Zeal Pharmacure</image:title>
+      <image:caption>GABAZAC-M TAB (Gabapentin 300 mg + Methylcobalamin 500 mcg Tablet) — Neuropathic Pain Medicines, Nerve Pain &amp; Neuropathy Care, Nerve Pain Relief, Neuropathy &amp; Vitamin B12 Support | Also searched: naso ka dard, nas, naso, jhunjhuni, jhanjhanahat, sunn — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/flupez-m-0510-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/ferzeal-xt-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793602754/zeal-pharma/products/hohc0qnarapqhrium7rj.png</image:loc>
+      <image:title>FERZEAL-XT TAB (Immunity, Nutrition &amp; Energy Support) | Zeal Pharmacure</image:title>
+      <image:caption>FERZEAL-XT TAB (Ferrous Ascorbate 100 Mg + Folic 1.5 Mg Tablet) — Iron &amp; Folic Acid Supplements, Immunity, Nutrition &amp; Energy Support, Daily Immunity &amp; Energy, Vitamin &amp; Iron Deficiency | Also searched: kamzori, kamjori, thakan, takat, taqat, khoon ki kami — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/febuzeal-40-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1793597080/zeal-pharma/products/mdyswvfhtott1nuv4ao1.jpg</image:loc>
+      <image:title>FEBUZEAL 40  TAB (Uric Acid &amp; Gout Control) | Zeal Pharmacure</image:title>
+      <image:caption>FEBUZEAL 40  TAB (Febuxostat 40 mg Tablet) — Uric Acid Lowering Medicines, Uric Acid &amp; Gout Control, Gout &amp; Uric Acid Management | Also searched: uric acid, gathiya, gout — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/etoriz-th4-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792495984/zeal-pharma/products/vj78qvmc7d2buvfo5zar.png</image:loc>
+      <image:title>ETORIZ-TH4  TAB (Pain &amp; Inflammation Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ETORIZ-TH4  TAB (Etoricoxib 60 mg + Thiocolchicoside 4 mg Tablet) — Pain Relief &amp; Anti-inflammatory Medicines, Pain &amp; Inflammation Relief, Pain &amp; Swelling Relief, Muscle &amp; Joint Pain | Also searched: dard, jodo ka dard, ghutne ka dard, ghutne dard, kamar dard, sar dard — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/etoriz-90-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792495977/zeal-pharma/products/jftwniy5afsugkdlxk1w.png</image:loc>
+      <image:title>ETORIZ 90 TAB (Pain &amp; Inflammation Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ETORIZ 90 TAB (Etoricoxib 90 Mg Tablet) — Pain Relief &amp; Anti-inflammatory Medicines, Pain &amp; Inflammation Relief, Pain &amp; Swelling Relief, Muscle &amp; Joint Pain | Also searched: dard, jodo ka dard, ghutne ka dard, ghutne dard, kamar dard, sar dard — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/esozeal-dsr-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792495969/zeal-pharma/products/dowogncmnbobrvpbkp97.png</image:loc>
+      <image:title>ESOZEAL-DSR CAP (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ESOZEAL-DSR CAP (Esomeprazole 40 Mg + Domperidone 30 Mg Capsule) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/esozeal-40-mg-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792495963/zeal-pharma/products/gfojknr2icftitm1v8ed.png</image:loc>
+      <image:title>ESOZEAL 40 MG TAB (Acidity, Gas &amp; GERD Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ESOZEAL 40 MG TAB (Esomeprazole 40 Mg (Gestro-Resistant) Tablet) — Acidity, GERD &amp; Acid Reflux, Acidity, Gas &amp; GERD Relief, Acidity &amp; Heartburn Relief, Gas &amp; Indigestion | Also searched: gas, acidity, acid, pet me gas, pet me jalan, seene me jalan — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/e-vitaz-400-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792495992/zeal-pharma/products/le1urcxjnnrstaiupypx.png</image:loc>
+      <image:title>E-VITAZ 400 CAP (Immunity, Nutrition &amp; Energy Support) | Zeal Pharmacure</image:title>
+      <image:caption>E-VITAZ 400 CAP (Vitamin E 400 MG Capsule (SG)) — Multivitamins, Minerals &amp; Antioxidants, Immunity, Nutrition &amp; Energy Support, Daily Immunity &amp; Energy, Vitamin &amp; Iron Deficiency | Also searched: kamzori, kamjori, thakan, takat, taqat, khoon ki kami — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/diclozeal-50-mg-gel</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792470960/zeal-pharma/products/r87dcdqkgr1hmt4bya9h.png</image:loc>
+      <image:title>DICLOZEAL 50 MG GEL (Pain &amp; Inflammation Relief) | Zeal Pharmacure</image:title>
+      <image:caption>DICLOZEAL 50 MG GEL (Diclofenac 1.16 % + Linseed Oil 3 % + Methyl Salicylate 10% + Menthol 5% Gel) — Pain Relief &amp; Anti-inflammatory Medicines, Pain &amp; Inflammation Relief, Pain &amp; Swelling Relief, Muscle &amp; Joint Pain | Also searched: dard, jodo ka dard, ghutne ka dard, ghutne dard, kamar dard, sar dard — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/defaz-6-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792495942/zeal-pharma/products/awku6rq1gazrlpoghxwk.png</image:loc>
+      <image:title>DEFAZ 6 TAB (Inflammation &amp; Immune Relief) | Zeal Pharmacure</image:title>
+      <image:caption>DEFAZ 6 TAB (Deflazacort 6 Mg Tablet) — Corticosteroids &amp; Inflammation, Inflammation &amp; Immune Relief, Anti-inflammatory Care | Also searched: sujan, allergy — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/dapazeal-vg-10100-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792495933/zeal-pharma/products/aniduc6gjxramws7hzxk.png</image:loc>
+      <image:title>DAPAZEAL-VG 10/100 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>DAPAZEAL-VG 10/100 TAB (Dapagliflozin 10 Mg + Vildagliptin 100 Mg Tablet) — SGLT2 Inhibitors &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/dapazeal-m-10500-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792495923/zeal-pharma/products/hkmzmbfvi989no4lqqzg.png</image:loc>
+      <image:title>DAPAZEAL-M 10/500 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>DAPAZEAL-M 10/500 TAB (Dapagliflozin 10 Mg + Metformin 500 Mg Tablet) — SGLT2 Inhibitors &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/dapazeal-10-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792495917/zeal-pharma/products/dt58h1vyp0efsv0izip6.png</image:loc>
+      <image:title>DAPAZEAL 10 TAB (Diabetes &amp; Blood Sugar Control) | Zeal Pharmacure</image:title>
+      <image:caption>DAPAZEAL 10 TAB (Dapagliflozin 10 Mg Tablet) — SGLT2 Inhibitors &amp; Combinations, Diabetes &amp; Blood Sugar Control, Type 2 Diabetes Management, Blood Sugar Control | Also searched: sugar, suger, madhumeh, diabetes, diabetic, meetha — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/citizeal-p-800-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792398592/zeal-pharma/products/kqroevtdul12thkusv63.png</image:loc>
+      <image:title>CITIZEAL-P 800 TAB (Nerve Pain &amp; Neuropathy Care) | Zeal Pharmacure</image:title>
+      <image:caption>CITIZEAL-P 800 TAB (Citicoline 500 Mg + piracetam 800 Mg Tablet) — Cognitive &amp; Neuro-support Medicines, Nerve Pain &amp; Neuropathy Care, Nerve Pain Relief, Neuropathy &amp; Vitamin B12 Support | Also searched: naso ka dard, nas, naso, jhunjhuni, jhanjhanahat, sunn — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/cilniz-t-40-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792401773/zeal-pharma/products/zt6i4b89oidhznpoenk4.png</image:loc>
+      <image:title>CILNIZ-T 40 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>CILNIZ-T 40 TAB (Telmisartan 40 Mg + Cilnidipine 10 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/cilniz-20-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792469216/zeal-pharma/products/ywod3dojbqnbftheiqrk.png</image:loc>
+      <image:title>CILNIZ 20 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>CILNIZ 20 TAB (Cilnidipine 20 mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/calcizeal-super-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792398213/zeal-pharma/products/jzc1t7r2kl47pe3v28gn.png</image:loc>
+      <image:title>CALCIZEAL-SUPER TAB (Bone Strength &amp; Vitamin D3 Support) | Zeal Pharmacure</image:title>
+      <image:caption>CALCIZEAL-SUPER TAB (Calcium Citrate 1000 Mg + Vitamin D3 200 Iu + Magnesium 100 Mg + Zinc 4 Mg Tablet) — Calcium &amp; Bone Health, Bone Strength &amp; Vitamin D3 Support, Immunity, Nutrition &amp; Energy Support, Calcium &amp; Vitamin D3 Supplement | Also searched: haddi, haddiyo, calcium, vitamin d, vitamin d3, ghutna — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/calcizeal-rose-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792401768/zeal-pharma/products/mayryz6d6yvf9g4qxfha.png</image:loc>
+      <image:title>CALCIZEAL-ROSE TAB (Bone Strength &amp; Vitamin D3 Support) | Zeal Pharmacure</image:title>
+      <image:caption>CALCIZEAL-ROSE TAB (Glucosamine Sulphate 500 Mg + Collagen Peptide Type-II 200 Mg + Chondroitin Sulphate Sodium 100 Mg + Rosehip Extract 10 Mg + Ginger Extract 10 Mg + Boswellia Extract 2 Mg + Vitamin D3 200 IU + Vitamin B12- 1 Mcg + Zinc 5 Mg + Copper 1 Mcg + Sodium Hyaluronate 30 Mg Tablet) — Joint Pain &amp; Cartilage Support, Bone Strength &amp; Vitamin D3 Support, Immunity, Nutrition &amp; Energy Support, Calcium &amp; Vitamin D3 Supplement | Also searched: haddi, haddiyo, calcium, vitamin d, vitamin d3, ghutna — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/calcizeal-k2-7m-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792470245/zeal-pharma/products/lguyee8bmhfxbx4sve7q.png</image:loc>
+      <image:title>CALCIZEAL-K2 7M TAB (Bone Strength &amp; Vitamin D3 Support) | Zeal Pharmacure</image:title>
+      <image:caption>CALCIZEAL-K2 7M TAB (Calcium Citrate 1000 Mg + Calcitriol 0.25Mcg + Vitamin K2-7 45 Mcg + Magnesium 50Mg + Zinc 7.5 Mg + Methylcobalamin 1000 Mg + L- Methylfolate Calcium Tablet) — Calcium, Vitamin D &amp; Bone Health, Bone Strength &amp; Vitamin D3 Support, Nerve Pain &amp; Neuropathy Care, Immunity, Nutrition &amp; Energy Support | Also searched: haddi, haddiyo, calcium, vitamin d, vitamin d3, ghutna — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/calcizeal-d3-60k-sachet</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792402840/zeal-pharma/products/phetx7yqmptd4v6ivhjg.png</image:loc>
+      <image:title>CALCIZEAL-D3 60K SACHET (Bone Strength &amp; Vitamin D3 Support) | Zeal Pharmacure</image:title>
+      <image:caption>CALCIZEAL-D3 60K SACHET (Cholecalciferol (Vitamin D3) 60000 IU Sachet) — Calcium, Vitamin D &amp; Bone Health, Bone Strength &amp; Vitamin D3 Support, Calcium &amp; Vitamin D3 Supplement, Bone &amp; Joint Strength | Also searched: haddi, haddiyo, calcium, vitamin d, vitamin d3, ghutna — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/calcizeal-d3-60k-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792401762/zeal-pharma/products/im4svvbbo9lxu3ynfydx.png</image:loc>
+      <image:title>CALCIZEAL-D3 60K CAP (Bone Strength &amp; Vitamin D3 Support) | Zeal Pharmacure</image:title>
+      <image:caption>CALCIZEAL-D3 60K CAP (Cholecalciferol (Vitamin D3) 60000 IU Capsule) — Calcium, Vitamin D &amp; Bone Health, Bone Strength &amp; Vitamin D3 Support, Calcium &amp; Vitamin D3 Supplement, Bone &amp; Joint Strength | Also searched: haddi, haddiyo, calcium, vitamin d, vitamin d3, ghutna — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/calcizeal-ct-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792402284/zeal-pharma/products/j1hzosl9okrxslxrwk6l.png</image:loc>
+      <image:title>CALCIZEAL-CT CAP (Bone Strength &amp; Vitamin D3 Support) | Zeal Pharmacure</image:title>
+      <image:caption>CALCIZEAL-CT CAP (Calcium Carbonate 500 Mg + Calcitriol 0.25 Mcg + Zinc 7.5 Mg Capsule) — Calcium, Vitamin D &amp; Bone Health, Bone Strength &amp; Vitamin D3 Support, Immunity, Nutrition &amp; Energy Support, Calcium &amp; Vitamin D3 Supplement | Also searched: haddi, haddiyo, calcium, vitamin d, vitamin d3, ghutna — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/bilazeal-m-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792401757/zeal-pharma/products/tzlmhnqqigsgiiremzjz.png</image:loc>
+      <image:title>BILAZEAL-M TAB (Cold, Cough &amp; Allergy Relief) | Zeal Pharmacure</image:title>
+      <image:caption>BILAZEAL-M TAB (Bilastine 20 mg + Montelukast 10 mg Tablet) — Allergic Rhinitis &amp; Allergy Combinations, Cold, Cough &amp; Allergy Relief, Common Cold &amp; Flu Relief, Allergy &amp; Sinus Care | Also searched: sardi, sardi jukam, jukam, zukam, jukham, khansi — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/becozeal-plus-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792393089/zeal-pharma/products/fz3fowvgecpaxdzv1q3z.png</image:loc>
+      <image:title>BECOZEAL-PLUS CAP (Immunity, Nutrition &amp; Energy Support) | Zeal Pharmacure</image:title>
+      <image:caption>BECOZEAL-PLUS CAP (Vitamin B-Complex + Mineral + Trace Elements Capsule) — Multivitamins, Minerals &amp; Antioxidants, Immunity, Nutrition &amp; Energy Support, Daily Immunity &amp; Energy, Vitamin &amp; Iron Deficiency | Also searched: kamzori, kamjori, thakan, takat, taqat, khoon ki kami — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/atoriz-gold-20-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792392852/zeal-pharma/products/j7p5xxrwhd0kr7flolpk.png</image:loc>
+      <image:title>ATORIZ-GOLD 20 CAP (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>ATORIZ-GOLD 20 CAP (Atorvastatin 20 mg + Aspirin 75 mg + Clopidogrel 75 mg Capsule) — Cholesterol &amp; Heart Protection, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/atoriz-gold-10-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/atoriz-a-2075-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792382426/zeal-pharma/products/wosmvxw3qe5e51nozi6c.png</image:loc>
+      <image:title>ATORIZ-A 20/75 CAP (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>ATORIZ-A 20/75 CAP (Atorvastatin 20 mg + Aspirin 75 mg Capsule) — Cholesterol &amp; Heart Protection, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/atoriz-a-1075-cap</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792393774/zeal-pharma/products/jrgmobbthqmpn7pryldu.png</image:loc>
+      <image:title>ATORIZ-A 10/75 CAP (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>ATORIZ-A 10/75 CAP (Atorvastatin 10 mg + Aspirin 75 mg Capsule) — Cholesterol &amp; Heart Protection, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/atoriz-10-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792393078/zeal-pharma/products/nwj8ms9bgsgg0x1ypsr8.png</image:loc>
+      <image:title>ATORIZ 10 TAB (Cholesterol &amp; Cardiac Protection) | Zeal Pharmacure</image:title>
+      <image:caption>ATORIZ 10 TAB (Atorvastatin 10 Mg Tablet) — Cholesterol &amp; Heart Protection, Cholesterol &amp; Cardiac Protection, Cholesterol Management, Heart &amp; Lipid Protection | Also searched: cholesterol, cholestrol, heart, dil, seene me dard, chest pain — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/amloaz-5-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792057609/zeal-pharma/products/yp2ekusvg3ylonf3odyl.png</image:loc>
+      <image:title>AMLOAZ 5 TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>AMLOAZ 5 TAB (Amlodipine 5 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/amloal-at-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792057602/zeal-pharma/products/gwwzl7kzrpmgedrsjzvd.png</image:loc>
+      <image:title>AMLOAL-AT TAB (Blood Pressure &amp; Hypertension Care) | Zeal Pharmacure</image:title>
+      <image:caption>AMLOAL-AT TAB (Amlodipine 5 Mg + Atenolol 50 Mg Tablet) — High Blood Pressure (Hypertension), Blood Pressure &amp; Hypertension Care, High Blood Pressure Control, Hypertension Care | Also searched: bp, high bp, blood pressure, rakta chap — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/acloz-sp-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792392987/zeal-pharma/products/zaon1c3vfrdeoayqu03b.png</image:loc>
+      <image:title>ACLOZ-SP TAB (Fever &amp; Body Ache Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ACLOZ-SP TAB (Aceclofenac 100 mg + Paracetamol 325 Mg + Serratiopeptidase 15 Mg Tablet) — Pain Relief &amp; Anti-inflammatory Medicines, Fever &amp; Body Ache Relief, Pain &amp; Inflammation Relief, Fever Relief | Also searched: bukhar, bukhaar, bhukar, taav, tav, jwar — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/acloz-mr-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1792045316/zeal-pharma/products/wq514ondmmip9diheeug.png</image:loc>
+      <image:title>ACLOZ-MR TAB (Fever &amp; Body Ache Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ACLOZ-MR TAB (Aceclofenac 100 mg + Paracetamol 325 Mg + Chlorzoxazone 15 Mg Tablet) — Pain Relief &amp; Anti-inflammatory Medicines, Fever &amp; Body Ache Relief, Pain &amp; Inflammation Relief, Fever Relief | Also searched: bukhar, bukhaar, bhukar, taav, tav, jwar — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://zealpharmacure.com/products/acebroz-ac-tab</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dll2ppcmu/image/upload/v1795432108/zeal-pharma/products/n3fsdqx27ufjpqjtjd4r.webp</image:loc>
+      <image:title>ACEBROZ-AC TAB (Cold, Cough &amp; Allergy Relief) | Zeal Pharmacure</image:title>
+      <image:caption>ACEBROZ-AC TAB (N-acetylcysteine 600 mg + acebrophylline 100 mg Tablet) — Bronchitis, Mucus &amp; Airway Clearance, Cold, Cough &amp; Allergy Relief, Common Cold &amp; Flu Relief, Allergy &amp; Sinus Care | Also searched: sardi, sardi jukam, jukam, zukam, jukham, khansi — Official Packshot by Zeal Pharmacure, Surat</image:caption>
+    </image:image>
   </url>
 </urlset>
