@@ -89,7 +89,7 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
           <Search size={18} className="zp-pfb-search-icon" />
           <input
             type="text"
-            placeholder="Search brand, generic salt, or composition..."
+            placeholder="Search brand, salt, fever, bukhar, acidity..."
             value={searchQuery}
             onChange={e => onSearchChange(e.target.value)}
             className="zp-input"

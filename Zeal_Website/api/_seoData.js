@@ -280,6 +280,7 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
     description: pageDesc,
     keywords,
     usesSummary,
+    hinglishSummary,
   } = buildProductSeoMeta(product, categoryName);
 
   const availabilitySchema =
@@ -326,6 +327,9 @@ export function buildProductSeoHtml(product, slug, relatedProducts = [], isSocia
         additionalProperty: [
           composition ? { '@type': 'PropertyValue', name: 'Composition', value: composition } : null,
           usesSummary ? { '@type': 'PropertyValue', name: 'Therapeutic Uses', value: usesSummary } : null,
+          hinglishSummary
+            ? { '@type': 'PropertyValue', name: 'Common Patient Search Terms', value: hinglishSummary }
+            : null,
           { '@type': 'PropertyValue', name: 'Dosage Form', value: dosage },
           { '@type': 'PropertyValue', name: 'Pack Size', value: packDisplay },
           product?.storage ? { '@type': 'PropertyValue', name: 'Storage', value: product.storage } : null,
@@ -443,6 +447,7 @@ ${headHtml}
     <dl>
       <dt>Composition</dt><dd>${escapeHtml(composition || 'Verified pharmaceutical composition')}</dd>
       <dt>Therapeutic Uses</dt><dd>${escapeHtml(indications || usesSummary)}</dd>
+      ${hinglishSummary ? `<dt>Common Search Terms</dt><dd>${escapeHtml(hinglishSummary)}</dd>` : ''}
       <dt>Therapeutic Category</dt><dd>${escapeHtml(categoryName)}</dd>
       <dt>Dosage Form</dt><dd>${escapeHtml(dosage)}</dd>
       <dt>Pack Size</dt><dd>${escapeHtml(packDisplay)}</dd>

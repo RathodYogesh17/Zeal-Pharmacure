@@ -21,7 +21,7 @@ import {
   toggleBulkSelectionItem,
   writeTimedCache,
 } from '../utils/pharmaUtils';
-import { matchesProductSearchQuery } from '../utils/productSeoRules.js';
+import { matchesProductSearchQuery, scoreProductSearchMatch } from '../utils/productSeoRules.js';
 import {
   ProductListItem,
   BulkEnquiryFloatingBar,
@@ -492,8 +492,14 @@ export const ProductsPage: React.FC = () => {
       result = result.filter(p => (p.createdAt ? new Date(p.createdAt).getTime() <= endTime : true));
     }
 
-    // 7. Sorting
-    if (sortBy === 'newest') {
+    // 7. Sorting (relevance-ranked first when actively searching on default sort)
+    if (searchQuery.trim() && sortBy === 'newest') {
+      result.sort((a, b) => {
+        const catA = typeof a.category === 'object' && a.category ? (a.category as any).name || '' : String(a.category || '');
+        const catB = typeof b.category === 'object' && b.category ? (b.category as any).name || '' : String(b.category || '');
+        return scoreProductSearchMatch(b, searchQuery, catB) - scoreProductSearchMatch(a, searchQuery, catA);
+      });
+    } else if (sortBy === 'newest') {
       result.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
     } else if (sortBy === 'oldest') {
       result.sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));

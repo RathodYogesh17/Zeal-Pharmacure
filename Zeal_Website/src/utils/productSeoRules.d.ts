@@ -4,6 +4,9 @@ export interface ProductIndicationMeta {
   primaryUse: string;
   usesSummary: string;
   keywordsList: string[];
+  hinglishTags: string[];
+  hinglishSummary: string;
+  allKeywords: string[];
 }
 
 export interface ProductSeoMetaResult {
@@ -13,6 +16,8 @@ export interface ProductSeoMetaResult {
   primaryUse: string;
   usesSummary: string;
   keywordsList: string[];
+  hinglishSummary: string;
+  allKeywords: string[];
   packDisplay: string;
 }
 
@@ -33,6 +38,12 @@ export function buildProductSeoMeta(
   product: Partial<IProduct> | null | undefined,
   categoryName?: string
 ): ProductSeoMetaResult;
+
+export function scoreProductSearchMatch(
+  product: Partial<IProduct> | null | undefined,
+  rawQuery: string,
+  categoryName?: string
+): number;
 
 export function matchesProductSearchQuery(
   product: Partial<IProduct> | null | undefined,

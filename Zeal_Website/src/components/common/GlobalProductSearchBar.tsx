@@ -5,7 +5,7 @@ import type { IProduct } from '../../types';
 import { productService } from '../../api/productService';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { buildWhatsAppBusinessUrl, readTimedCache, writeTimedCache } from '../../utils/pharmaUtils';
-import { matchesProductSearchQuery, resolveProductIndicationMeta } from '../../utils/productSeoRules.js';
+import { resolveProductIndicationMeta, scoreProductSearchMatch } from '../../utils/productSeoRules.js';
 import { getOptimizedProductImageUrl } from '../../utils/mediaUtils';
 
 const PRODUCT_CACHE_KEY = 'zeal_products_cache_v2';
@@ -104,14 +104,15 @@ export const GlobalProductSearchBar: React.FC = () => {
 
   const matches = useMemo(() => {
     if (trimmedQuery.length < 2) return [];
-    const list: IProduct[] = [];
+    const scored: Array<{ item: IProduct; score: number }> = [];
     for (const p of products) {
-      if (matchesProductSearchQuery(p, trimmedQuery, getCategoryLabel(p.category))) {
-        list.push(p);
-        if (list.length >= 6) break;
+      const s = scoreProductSearchMatch(p, trimmedQuery, getCategoryLabel(p.category));
+      if (s > 0) {
+        scored.push({ item: p, score: s });
       }
     }
-    return list;
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 6).map((entry) => entry.item);
   }, [products, trimmedQuery]);
 
   const handleSubmit = (event: React.FormEvent) => {
@@ -157,7 +158,7 @@ export const GlobalProductSearchBar: React.FC = () => {
               setIsOpen(true);
               if (products.length === 0) void ensureProductsLoaded();
             }}
-            placeholder="Search medicine, salt, or tablet..."
+            placeholder="Search medicine, salt, fever, bukhar..."
             className="zp-global-search-input"
             aria-label="Search medicines, salts, or dosage forms"
             autoComplete="off"
