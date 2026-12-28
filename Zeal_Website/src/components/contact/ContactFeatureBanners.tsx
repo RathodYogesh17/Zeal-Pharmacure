@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { getMediaUrl } from '../../utils/mediaUtils';
+import { AutoSnapCarousel } from '../common/AutoSnapCarousel';
 import './ContactStyles.css';
 
 export interface ContactFeatureBannersProps {
@@ -74,7 +75,12 @@ export const ContactFeatureBanners: React.FC<ContactFeatureBannersProps> = ({
   }));
   return (
     <section className="container zp-contact-features-section" style={{ marginTop: '48px', marginBottom: '16px' }}>
-      <div className="zp-contact-features-grid zp-mobile-hscroll">
+      <AutoSnapCarousel
+        itemCount={SEAMLESS_FEATURES.length}
+        intervalMs={5000}
+        trackClassName="zp-contact-features-grid"
+        dotColor="#059669"
+      >
         {SEAMLESS_FEATURES.map((feat, idx) => (
           <div
             key={idx}
@@ -124,7 +130,7 @@ export const ContactFeatureBanners: React.FC<ContactFeatureBannersProps> = ({
             </div>
           </div>
         ))}
-      </div>
+      </AutoSnapCarousel>
     </section>
   );
 };

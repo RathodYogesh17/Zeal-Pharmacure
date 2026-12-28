@@ -1,7 +1,10 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MapPin, Truck } from 'lucide-react';
+import { MapPin, Truck, PhoneCall, ShieldCheck } from 'lucide-react';
 import { FranchiseEnquiryModal } from '../components/modals/FranchiseEnquiryModal';
+import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
+import { useSiteSettings } from '../context/SiteSettingsContext';
+import { buildWhatsAppBusinessUrl } from '../utils/pharmaUtils';
 import { usePageSeo, SITE_ORIGIN } from '../utils/seoUtils';
 
 const SUPPLY_REGIONS = [
@@ -16,6 +19,13 @@ const SUPPLY_REGIONS = [
 /** Dedicated public landing page for stockist campaign traffic. */
 export const StockistEnquiryPage: React.FC = () => {
   const navigate = useNavigate();
+  const { settings } = useSiteSettings();
+  const phoneDisplay = settings.salesHelpline || settings.phone || '+91 9909160190';
+  const telHref = `tel:${phoneDisplay.replace(/[^\d+]/g, '') || '+919909160190'}`;
+  const waHref = buildWhatsAppBusinessUrl(
+    settings.whatsappNumber || phoneDisplay,
+    'Hello Zeal Pharmacure team! I want to apply for Authorized Stockist / Wholesale Distributorship.'
+  );
 
   usePageSeo({
     title: 'Authorized Pharmaceutical Stockist & Wholesale Distributor Enquiry | Zeal Pharmacure, Surat',
@@ -40,6 +50,81 @@ export const StockistEnquiryPage: React.FC = () => {
 
   return (
     <main style={{ minHeight: '100vh', background: '#F8FAFC', paddingBottom: '48px' }}>
+      <section
+        aria-label="Direct Stockist Desk Connect"
+        style={{
+          maxWidth: '920px',
+          margin: '14px auto 12px',
+          padding: '0 14px',
+          boxSizing: 'border-box',
+        }}
+      >
+        <div
+          style={{
+            background: 'linear-gradient(135deg, #13092D 0%, #2E1065 100%)',
+            borderRadius: '16px',
+            padding: '12px 14px',
+            color: '#FFFFFF',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '10px',
+            boxShadow: '0 8px 22px rgba(46, 16, 101, 0.2)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+            <ShieldCheck size={16} color="#34D399" style={{ flexShrink: 0 }} />
+            <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#F8FAFC' }}>
+              Surat HQ Stockist Desk &bull; WHO-GMP &amp; ISO 9001:2015
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <a
+              href={telHref}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '6px 12px',
+                borderRadius: '10px',
+                background: 'rgba(255, 255, 255, 0.12)',
+                border: '1px solid rgba(255, 255, 255, 0.22)',
+                color: '#FFFFFF',
+                fontSize: '12px',
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
+            >
+              <PhoneCall size={13} color="#34D399" />
+              <span>Call Desk</span>
+            </a>
+
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '6px 12px',
+                borderRadius: '10px',
+                background: '#25D366',
+                color: '#FFFFFF',
+                fontSize: '12px',
+                fontWeight: 800,
+                textDecoration: 'none',
+              }}
+            >
+              <WhatsAppIcon size={13} color="#FFFFFF" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <FranchiseEnquiryModal
         forceOpen
         standalone

@@ -587,20 +587,81 @@
     box-sizing: border-box !important;
     white-space: nowrap !important;
   }
+  .zp-contact-channels-wrap {
+    margin-top: -12px !important;
+  }
+  .zp-contact-channels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .zp-contact-channel-card {
+    padding: 11px 10px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+  }
+  .zp-contact-channel-top {
+    margin-bottom: 8px !important;
+  }
+  .zp-contact-channel-icon {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 9px !important;
+  }
+  .zp-contact-channel-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  .zp-contact-channel-badge {
+    font-size: 8px !important;
+    padding: 2px 6px !important;
+  }
+  .zp-contact-channel-title {
+    font-size: 12.5px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 6px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .zp-contact-channel-desc {
+    display: none !important;
+  }
+  .zp-contact-channel-detail {
+    padding: 6px 8px !important;
+    border-radius: 9px !important;
+    margin-bottom: 9px !important;
+  }
+  .zp-contact-channel-detail-label {
+    font-size: 8.5px !important;
+  }
+  .zp-contact-channel-detail-val {
+    font-size: 11px !important;
+  }
+  .zp-contact-channel-cta {
+    padding: 7px 8px !important;
+    font-size: 11px !important;
+    border-radius: 10px !important;
+  }
   .zp-contact-seamless-card {
-    flex-direction: column-reverse !important;
-    align-items: stretch !important;
-    justify-content: flex-end !important;
-    min-height: 295px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    padding: 12px !important;
     border-radius: 16px !important;
   }
   .zp-contact-seamless-img-wrap {
     position: static !important;
-    width: 100% !important;
-    height: 118px !important;
+    width: 86px !important;
+    height: 92px !important;
+    border-radius: 12px !important;
     opacity: 1 !important;
     flex-shrink: 0;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
   }
   .zp-contact-seamless-img {
     -webkit-mask-image: none !important;
@@ -608,59 +669,57 @@
     object-position: center !important;
   }
   .zp-contact-seamless-content {
-    width: 100% !important;
-    padding: 12px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
     flex: 1 1 auto !important;
-    align-items: stretch !important;
+    align-items: flex-start !important;
     box-sizing: border-box;
   }
   .zp-contact-seamless-badge {
     align-self: flex-start !important;
     width: fit-content;
     max-width: 100%;
-    height: 22px;
+    height: 19px;
     padding: 0 8px !important;
     gap: 4px !important;
-    font-size: 7.5px !important;
+    font-size: 8px !important;
     letter-spacing: 0.02em !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 5px !important;
     white-space: nowrap !important;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .zp-contact-seamless-badge svg {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     flex-shrink: 0;
   }
   .zp-contact-seamless-title {
-    font-size: 15px !important;
-    line-height: 1.24 !important;
-    min-height: 37px !important;
-    margin-bottom: 5px !important;
+    font-size: 14px !important;
+    line-height: 1.22 !important;
+    min-height: 0 !important;
+    margin-bottom: 4px !important;
   }
   .zp-contact-seamless-desc {
-    font-size: 11.5px !important;
-    line-height: 1.44 !important;
-    margin-bottom: 12px !important;
-    display: block !important;
-    overflow: visible !important;
-    -webkit-line-clamp: unset !important;
-    line-clamp: unset !important;
+    font-size: 11px !important;
+    line-height: 1.38 !important;
+    margin-bottom: 9px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
+    -webkit-box-orient: vertical;
+    overflow: hidden !important;
   }
   .zp-contact-seamless-btn {
-    margin-top: auto !important;
-    width: 100% !important;
+    margin-top: 0 !important;
+    width: fit-content !important;
     justify-content: center !important;
-    min-height: 38px !important;
-    padding: 8px 12px !important;
-    font-size: 11.5px !important;
+    min-height: 31px !important;
+    padding: 6px 12px !important;
+    font-size: 11px !important;
     white-space: nowrap !important;
     box-sizing: border-box;
-  }
-  .zp-contact-channel-card {
-    padding: 14px 12px !important;
-    border-radius: 16px !important;
   }
   .zp-contact-features-section {
     margin-top: 20px !important;

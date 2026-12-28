@@ -16,7 +16,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
 
   return (
     <section
-      className="zp-section-compact"
+      className="zp-section-compact zp-prefooter-section"
       style={{
         position: 'relative',
         background: 'linear-gradient(135deg, #0F172A 0%, #1E1B4B 38%, #2E1065 72%, #1A0D33 100%)',
@@ -58,7 +58,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
       />
 
       <div
-        className="container"
+        className="container zp-prefooter-container"
         style={{
           position: 'relative',
           zIndex: 2,
@@ -73,6 +73,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
         <div style={{ maxWidth: '640px', flex: '1 1 min(100%, 500px)', minWidth: 0 }}>
           {/* Badge */}
           <div
+            className="zp-prefooter-badge"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -96,6 +97,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
           </div>
 
           <h2
+            className="zp-prefooter-title"
             style={{
               fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
               fontSize: 'clamp(30px, 4vw, 42px)',
@@ -124,6 +126,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
           </h2>
 
           <p
+            className="zp-prefooter-desc"
             style={{
               fontFamily: 'var(--font-body, "Plus Jakarta Sans", sans-serif)',
               fontSize: '15.5px',
@@ -220,8 +223,9 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
             boxShadow: '0 20px 45px -10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15)',
           }}
         >
-          <div style={{ marginBottom: '18px' }}>
+          <div className="zp-prefooter-card-hdr" style={{ marginBottom: '18px' }}>
             <div
+              className="zp-prefooter-card-title"
               style={{
                 fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
                 fontSize: '18px',
@@ -233,14 +237,15 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
             >
               Become a Zeal Pharmacure Partner
             </div>
-            <div style={{ fontSize: '13px', color: '#94A3B8' }}>
+            <div className="zp-prefooter-card-sub" style={{ fontSize: '13px', color: '#94A3B8' }}>
               Connect with our business development team to explore stockist and distributor opportunities in your area.
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div className="zp-prefooter-actions" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <button
               onClick={openFranchiseModal}
+              className="zp-prefooter-btn-primary"
               style={{
                 width: '100%',
                 padding: '14px 24px',
@@ -274,6 +279,7 @@ export const PreFooterBanner: React.FC<PreFooterBannerProps> = ({ heading, descr
 
             <a
               href={`tel:${helplineClean}`}
+              className="zp-prefooter-btn-call"
               style={{
                 width: '100%',
                 padding: 'clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 24px)',

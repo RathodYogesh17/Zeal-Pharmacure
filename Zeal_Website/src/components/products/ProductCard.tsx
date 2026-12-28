@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, Send, CheckSquare, Square, ArrowRight } from 'lucide-react';
+import { FileText, Send, CheckSquare, Square, ArrowRight, Share2 } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { getOptimizedProductImageUrl } from '../../utils/mediaUtils';
 import {
@@ -8,6 +8,7 @@ import {
   getProductStockDisplay,
   getProductTherapeuticCategoryLabel,
   hasProductDossier,
+  shareProductCatalogLink,
 } from '../../utils/pharmaUtils';
 
 export interface ProductCardProps {
@@ -94,6 +95,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           className="zp-product-img-box"
           title={`View details for ${product.name}`}
         >
+          <button
+            type="button"
+            className="zp-product-share-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              void shareProductCatalogLink(product);
+            }}
+            aria-label={`Share ${product.name} on WhatsApp`}
+            title="Share product details & link"
+          >
+            <Share2 size={13} strokeWidth={2.2} />
+          </button>
           {hasValidImage ? (
             <img
               src={getOptimizedProductImageUrl(product.featuredImage, 'card')}

@@ -602,3 +602,46 @@ export const extractSaltTokens = (composition?: string | null): ISaltToken[] => 
 
   return tokens;
 };
+
+/**
+ * Shares a product dossier link using the native mobile Web Share sheet when available,
+ * falling back to opening WhatsApp share with prefilled composition & canonical URL.
+ */
+export const shareProductCatalogLink = async (product: {
+  name: string;
+  slug?: string;
+  _id?: string;
+  composition?: string;
+  genericName?: string;
+  dosageForm?: string;
+}): Promise<void> => {
+  const pathSegment = product.slug || product._id || '';
+  const origin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : 'https://zealpharmacure.com';
+  const shareUrl = `${origin}/products/${encodeURIComponent(pathSegment)}`;
+  const compositionLine = product.composition || product.genericName || product.dosageForm || '';
+  const shareText = compositionLine
+    ? `*${product.name}* (${compositionLine}) — Zeal Pharmacure`
+    : `*${product.name}* — Zeal Pharmacure`;
+
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share({
+        title: `${product.name} | Zeal Pharmacure`,
+        text: shareText,
+        url: shareUrl,
+      });
+      return;
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+
+  window.open(
+    `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`,
+    '_blank',
+    'noopener,noreferrer'
+  );
+};

@@ -100,8 +100,8 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
   ];
 
   return (
-    <div className="container" style={{ marginTop: '-48px', position: 'relative', zIndex: 10 }}>
-      <div className="zp-contact-channels-grid zp-mobile-hscroll">
+    <div className="container zp-contact-channels-wrap" style={{ marginTop: '-48px', position: 'relative', zIndex: 10 }}>
+      <div className="zp-contact-channels-grid">
         {channels.map((ch, idx) => (
           <div
             key={idx}
@@ -119,6 +119,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
           >
             {/* Top Header: Icon on Left, Status Badge on Right */}
             <div
+              className="zp-contact-channel-top"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -128,6 +129,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
               }}
             >
               <div
+                className="zp-contact-channel-icon"
                 style={{
                   width: '50px',
                   height: '50px',
@@ -145,6 +147,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
               </div>
 
               <span
+                className="zp-contact-channel-badge"
                 style={{
                   fontSize: '11px',
                   fontWeight: 800,
@@ -162,6 +165,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
 
             {/* Title & Description */}
             <h3
+              className="zp-contact-channel-title"
               style={{
                 fontSize: '19px',
                 fontWeight: 800,
@@ -175,6 +179,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
             </h3>
 
             <p
+              className="zp-contact-channel-desc"
               style={{
                 fontSize: '13px',
                 color: '#64748B',
@@ -189,6 +194,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
 
             {/* Clean Detail Box */}
             <div
+              className="zp-contact-channel-detail"
               style={{
                 background: ch.valueBg,
                 border: `1.5px solid ${ch.valueBorder}`,
@@ -201,6 +207,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
               }}
             >
               <div
+                className="zp-contact-channel-detail-label"
                 style={{
                   fontSize: '10.5px',
                   fontWeight: 800,
@@ -213,6 +220,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
                 {ch.detailLabel}
               </div>
               <div
+                className="zp-contact-channel-detail-val"
                 style={{
                   fontSize: '14.5px',
                   fontWeight: 800,
@@ -229,6 +237,7 @@ export const ContactInfoCards: React.FC<ContactInfoCardsProps> = ({ settings }) 
 
             {/* Full-width CTA Button */}
             <a
+              className="zp-contact-channel-cta"
               href={ch.btnHref}
               target={ch.targetBlank ? '_blank' : undefined}
               rel={ch.targetBlank ? 'noopener noreferrer' : undefined}
