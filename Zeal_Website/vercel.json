@@ -11,6 +11,13 @@
       "headers": [
         { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
       ]
+    },
+    {
+      "source": "/app.html",
+      "headers": [
+        { "key": "Vary", "value": "User-Agent" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
     }
   ],
   "rewrites": [
@@ -93,8 +100,12 @@
       "destination": "/api/og?route=:route"
     },
     {
+      "source": "/index.html",
+      "destination": "/app.html"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ]
 }
