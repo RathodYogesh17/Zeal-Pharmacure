@@ -296,7 +296,7 @@ export const buildProductSeoPayload = (
         '@type': 'ListItem',
         position: 3,
         name: categoryName,
-        item: categorySlug ? `${SITE_ORIGIN}/products?category=${categorySlug}` : `${SITE_ORIGIN}/products`,
+        item: categorySlug ? `${SITE_ORIGIN}/products/category/${categorySlug}` : `${SITE_ORIGIN}/products`,
       },
       { '@type': 'ListItem', position: 4, name: product.name, item: canonicalUrl },
     ],

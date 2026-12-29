@@ -501,12 +501,64 @@ function buildCatalogShellHtml({
   const siteNavItems = [
     { name: 'Pharmaceutical Products', url: `${SITE_ORIGIN}/products` },
     { name: 'Become a Stockist', url: `${SITE_ORIGIN}/stockist-enquiry` },
+    { name: 'Gujarat Wholesale Stockists', url: `${SITE_ORIGIN}/stockist/gujarat` },
+    { name: 'Fever & Cold Formulations', url: `${SITE_ORIGIN}/medicines/fever-and-cold` },
     { name: 'About Zeal Pharmacure', url: `${SITE_ORIGIN}/about` },
     { name: 'Careers', url: `${SITE_ORIGIN}/career` },
     { name: 'Contact Us', url: `${SITE_ORIGIN}/contact` },
   ];
 
-  const graphNodes = [...extraSchema];
+  const organizationNode = {
+    '@type': ['Organization', 'MedicalOrganization', 'LocalBusiness'],
+    '@id': `${SITE_ORIGIN}/#organization`,
+    name: 'Zeal Pharmacure',
+    legalName: 'Zeal Pharmacure',
+    alternateName: ['Zeal Pharma', 'Zeal Pharmacure Surat', 'Zeal Pharma Gujarat'],
+    url: SITE_ORIGIN,
+    logo: SITE_LOGO,
+    image: SITE_LOGO,
+    telephone: '+91-9909160190',
+    email: 'zealpharmacure@gmail.com',
+    priceRange: 'INR',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam',
+      addressLocality: 'Surat',
+      addressRegion: 'Gujarat',
+      postalCode: '395010',
+      addressCountry: 'IN',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 21.1702,
+      longitude: 72.8311,
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+91-9909160190',
+      contactType: 'sales',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi', 'Gujarati'],
+    },
+  };
+
+  const websiteNode = {
+    '@type': 'WebSite',
+    '@id': `${SITE_ORIGIN}/#website`,
+    url: `${SITE_ORIGIN}/`,
+    name: 'Zeal Pharmacure',
+    publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${SITE_ORIGIN}/products?search={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  };
+
+  const graphNodes = [organizationNode, websiteNode, ...extraSchema];
   if (featuredList.length > 0) {
     graphNodes.push({
       '@type': 'ItemList',

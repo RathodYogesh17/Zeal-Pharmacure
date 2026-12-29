@@ -338,6 +338,8 @@ export const Footer: React.FC = () => {
                 { to: '/about', label: 'About Us' },
                 { to: '/products', label: 'Our Products' },
                 { to: '/stockist-enquiry', label: 'Stockist / Distribution' },
+                { to: '/stockist/gujarat', label: 'Gujarat Stockist Hub' },
+                { to: '/stockist/india', label: 'Pan-India Stockists' },
                 { to: '/career', label: 'Careers' },
                 { to: '/contact', label: 'Contact Us' },
               ].map((link) => (
@@ -381,13 +383,13 @@ export const Footer: React.FC = () => {
             </h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '11px', padding: 0, margin: 0 }}>
               {[
-                { to: '/products?category=cardiology-and-blood-pressure', label: 'Cardiology & Blood Pressure' },
-                { to: '/products?category=diabetes-and-blood-sugar', label: 'Diabetes & Blood Sugar' },
-                { to: '/products?category=vitamins-minerals-and-supplements', label: 'Vitamins & Supplements' },
-                { to: '/products?category=orthopedics-and-pain-management', label: 'Orthopedics & Pain Management' },
-                { to: '/products?category=dermatology-and-skin-care', label: 'Dermatology & Skin Care' },
-                { to: '/products?category=gastroenterology-and-digestive-health', label: 'Gastroenterology' },
-                { to: '/products', label: 'General Medicine' },
+                { to: '/medicines/fever-and-cold', label: 'Fever, Cold & Cough Range' },
+                { to: '/medicines/cardiac-and-bp', label: 'Cardiology & Blood Pressure' },
+                { to: '/medicines/diabetes-care', label: 'Diabetes & Blood Sugar' },
+                { to: '/medicines/pain-and-orthopedics', label: 'Orthopedics & Pain Relief' },
+                { to: '/medicines/skin-and-antifungal', label: 'Dermatology & Antifungal' },
+                { to: '/medicines/acidity-and-gastro', label: 'Gastro & Acidity Care' },
+                { to: '/products/category/vitamins-minerals-and-supplements', label: 'Vitamins & Supplements' },
               ].map((cat) => (
                 <li key={cat.to}>
                   <Link
