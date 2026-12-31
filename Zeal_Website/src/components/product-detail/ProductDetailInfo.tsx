@@ -13,6 +13,7 @@ import {
   FileText,
   IndianRupee,
   Tag,
+  BellRing,
 } from 'lucide-react';
 import type { IProduct } from '../../types';
 import { RatingStars } from '../common/RatingStars';
@@ -407,6 +408,39 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           </div>
         )}
       </div>
+
+      {/* 4B. Upcoming Stock / Packshot Updating Lead Capture */}
+      {(product.availabilityStatus === 'OUT_OF_STOCK' || !product.featuredImage) && (
+        <div className="zp-stock-alert-strip">
+          <div className="zp-stock-alert-copy">
+            <div className="zp-stock-alert-title">
+              <BellRing size={13} />
+              <span>
+                {product.availabilityStatus === 'OUT_OF_STOCK'
+                  ? 'Upcoming Stock — Pre-Book / Restock Alert'
+                  : 'New Packshot Updating — Trade Supply Active'}
+              </span>
+            </div>
+            <p className="zp-stock-alert-desc">
+              {product.availabilityStatus === 'OUT_OF_STOCK'
+                ? 'This formulation is scheduled for upcoming batch arrival. Reserve priority stock or get a WhatsApp alert once dispatched.'
+                : 'Live pack photo is being updated as new cartons arrive. Formulations and wholesale PTR/PTS trade slabs are available on enquiry.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
+              const text = `Hello Zeal Pharmacure! Please notify me once ${product.name} (${product.composition || 'formulation'}) batch & packshot arrive, and share the wholesale PTR/PTS rate.`;
+              window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(text)}`, '_blank');
+            }}
+            className="zp-stock-alert-btn"
+          >
+            <WhatsAppIcon size={14} />
+            <span>Notify on Arrival</span>
+          </button>
+        </div>
+      )}
 
       {/* 5. Pack Size & Bulk Quantity Selector */}
       <div>

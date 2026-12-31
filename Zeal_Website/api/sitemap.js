@@ -6,6 +6,7 @@ import {
   STATIC_ROUTES,
   escapeHtml,
   extractProductImages,
+  fetchAllPublicProducts,
   fetchJson,
   resolveCategoryName,
   SITE_ORIGIN,
@@ -14,7 +15,7 @@ import { resolveProductIndicationMeta } from '../src/utils/productSeoRules.js';
 import { SEO_LANDING_PAGES } from '../src/utils/seoLandingCatalog.js';
 
 const CURRENT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const SEO_BASELINE_DATE = '2026-12-28';
+const SEO_BASELINE_DATE = '2026-12-31';
 
 function resolveLatestLastmod(rawDate, today) {
   const baseline = SEO_BASELINE_DATE > today ? today : SEO_BASELINE_DATE;
@@ -44,23 +45,11 @@ function loadFallbackProductLocs() {
 export default async function handler(_req, res) {
   const today = new Date().toISOString().split('T')[0];
 
-  const [allCategoriesRes] = await Promise.all([fetchJson(`${API_BASE}/categories`, 5000)]);
+  const [allCategoriesRes, allProducts] = await Promise.all([
+    fetchJson(`${API_BASE}/categories`, 5000),
+    fetchAllPublicProducts('', 6, 7000),
+  ]);
   const liveCategories = allCategoriesRes?.data?.categories || (Array.isArray(allCategoriesRes?.data) ? allCategoriesRes.data : []);
-
-  const allProducts = [];
-  let page = 1;
-  let totalPages = 1;
-
-  // Fetch all published products cleanly up to 5 pages (up to 1250 products)
-  while (page <= totalPages && page <= 5) {
-    const json = await fetchJson(`${API_BASE}/products?limit=250&page=${page}`, 7000);
-    const data = json?.data || json;
-    const batch = Array.isArray(data?.products) ? data.products : [];
-    if (batch.length === 0) break;
-    allProducts.push(...batch);
-    totalPages = Number(data?.totalPages || 1);
-    page += 1;
-  }
 
   const staticEntries = Object.values(STATIC_ROUTES).map((route) => {
     const loc = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`;

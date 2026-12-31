@@ -4,6 +4,7 @@ import {
   buildProductSeoHtml,
   buildSeoLandingBotHtml,
   buildStaticOrCatalogBotHtml,
+  fetchAllPublicProducts,
   fetchJson,
   isSocialPreviewBot,
 } from './_seoData.js';
@@ -42,18 +43,14 @@ export default async function handler(req, res) {
 
   if (category) {
     const catSlug = String(category).trim().toLowerCase();
-    const [catListRes, prodListRes] = await Promise.all([
+    const [catListRes, catProducts] = await Promise.all([
       fetchJson(`${API_BASE}/categories`),
-      fetchJson(`${API_BASE}/products?category=${encodeURIComponent(catSlug)}&limit=250&page=1`),
+      fetchAllPublicProducts(`category=${encodeURIComponent(catSlug)}`, 5, 5000),
     ]);
     const catList = catListRes?.data?.categories || (Array.isArray(catListRes?.data) ? catListRes.data : []);
     const matchedCat = Array.isArray(catList)
       ? catList.find((c) => String(c?.slug || '').toLowerCase() === catSlug)
       : null;
-    const catProducts =
-      prodListRes?.data?.products ||
-      prodListRes?.products ||
-      (Array.isArray(prodListRes?.data) ? prodListRes.data : []);
     return res.status(200).send(buildCategoryBotHtml(catSlug, matchedCat, catProducts));
   }
 
@@ -63,11 +60,7 @@ export default async function handler(req, res) {
       res.status(404);
       return res.send(buildStaticOrCatalogBotHtml('products', []));
     }
-    const listRes = await fetchJson(`${API_BASE}/products?limit=250&page=1`);
-    const allProducts =
-      listRes?.data?.products ||
-      listRes?.products ||
-      (Array.isArray(listRes?.data) ? listRes.data : []);
+    const allProducts = await fetchAllPublicProducts('', 6, 6000);
     return res.status(200).send(buildSeoLandingBotHtml(landing, allProducts));
   }
 
@@ -75,11 +68,7 @@ export default async function handler(req, res) {
   let products = [];
 
   if (routeKey === 'home' || routeKey === 'products') {
-    const listRes = await fetchJson(`${API_BASE}/products?limit=250&page=1`);
-    products =
-      listRes?.data?.products ||
-      listRes?.products ||
-      (Array.isArray(listRes?.data) ? listRes.data : []);
+    products = await fetchAllPublicProducts('', 6, 6000);
   }
 
   return res.status(200).send(buildStaticOrCatalogBotHtml(routeKey, products));

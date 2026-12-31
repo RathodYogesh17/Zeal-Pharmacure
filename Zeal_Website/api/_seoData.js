@@ -197,6 +197,38 @@ export async function fetchJson(url, timeoutMs = 4500) {
   }
 }
 
+/**
+ * Fetches all published products across pages cleanly (shared across og, sitemap & indexnow).
+ */
+export async function fetchAllPublicProducts(extraQuery = '', maxPages = 6, timeoutMs = 6000) {
+  const allProducts = [];
+  let page = 1;
+  let totalPages = 1;
+  const suffix = extraQuery ? `&${extraQuery.replace(/^&+/, '')}` : '';
+
+  while (page <= totalPages && page <= maxPages) {
+    const json = await fetchJson(
+      `${API_BASE}/products?limit=250&page=${page}${suffix}`,
+      timeoutMs
+    );
+    const data = json?.data || json;
+    const batch = Array.isArray(data?.products)
+      ? data.products
+      : Array.isArray(json?.products)
+        ? json.products
+        : Array.isArray(json?.data)
+          ? json.data
+          : [];
+    if (batch.length === 0) break;
+    allProducts.push(...batch);
+    totalPages = Number(data?.totalPages || 1);
+    if (!data?.totalPages && batch.length < 250) break;
+    page += 1;
+  }
+
+  return allProducts;
+}
+
 export function isSocialPreviewBot(userAgent = '') {
   return /(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|SkypeUriPreview|Slackbot)/i.test(
     userAgent
@@ -493,7 +525,15 @@ function buildCatalogShellHtml({
   extraBodyHtml = '',
 }) {
   const validProducts = products.filter((p) => p?.slug && p?.name);
-  const featuredList = validProducts.slice(0, 16);
+  const featuredList = [...validProducts]
+    .sort((a, b) => {
+      const aImg = a?.featuredImage ? 2 : 0;
+      const bImg = b?.featuredImage ? 2 : 0;
+      const aStock = a?.availabilityStatus !== 'OUT_OF_STOCK' ? 1 : 0;
+      const bStock = b?.availabilityStatus !== 'OUT_OF_STOCK' ? 1 : 0;
+      return bImg + bStock - (aImg + aStock);
+    })
+    .slice(0, 16);
 
   const firstFeaturedImgRaw = featuredList.length > 0 ? extractProductImageRaw(featuredList[0]) : '';
   const primaryImage = firstFeaturedImgRaw ? normalizeImageUrl(firstFeaturedImgRaw, false) : SITE_LOGO;

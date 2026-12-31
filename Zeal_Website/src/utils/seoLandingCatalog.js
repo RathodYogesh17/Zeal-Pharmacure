@@ -332,19 +332,27 @@ export function findSeoLandingPage(kind, slug) {
 
 /**
  * Filter & relevance-rank products for any landing page using the unified
- * bilingual English + Hinglish scoring rules from `productSeoRules.js`.
+ * bilingual English + Hinglish scoring rules from `productSeoRules.js`,
+ * always prioritizing in-stock formulations with packshot images at the top.
  */
 export function filterProductsForLanding(products = [], landing) {
   if (!Array.isArray(products) || products.length === 0) return [];
+  const sortMediaFirst = (list) =>
+    [...list].sort((a, b) => {
+      const aWeight = (a?.featuredImage ? 20 : 0) + (a?.availabilityStatus !== 'OUT_OF_STOCK' ? 10 : 0);
+      const bWeight = (b?.featuredImage ? 20 : 0) + (b?.availabilityStatus !== 'OUT_OF_STOCK' ? 10 : 0);
+      return bWeight - aWeight;
+    });
+
   if (!landing || !Array.isArray(landing.searchTerms) || landing.searchTerms.length === 0) {
-    return products.slice(0, 24);
+    return sortMediaFirst(products).slice(0, 24);
   }
 
-  // Regional stockist pages display popular & diverse portfolio picks
+  // Regional stockist pages display popular & pictured portfolio picks first
   if (landing.kind === 'stockist') {
     const curated = products.filter((p) => p?.isBestSeller || p?.isFeatured || p?.isPopular);
     const base = curated.length >= 8 ? curated : products;
-    return base.slice(0, 16);
+    return sortMediaFirst(base).slice(0, 16);
   }
 
   const scored = [];
@@ -357,11 +365,12 @@ export function filterProductsForLanding(products = [], landing) {
       }
     }
     if (bestScore > 0) {
-      scored.push({ prod, score: bestScore });
+      const mediaBonus = (prod?.featuredImage ? 15 : 0) + (prod?.availabilityStatus !== 'OUT_OF_STOCK' ? 10 : 0);
+      scored.push({ prod, score: bestScore + mediaBonus });
     }
   }
 
   scored.sort((a, b) => b.score - a.score);
   const matched = scored.map((entry) => entry.prod);
-  return matched.length > 0 ? matched.slice(0, 24) : products.slice(0, 12);
+  return matched.length > 0 ? matched.slice(0, 24) : sortMediaFirst(products).slice(0, 12);
 }

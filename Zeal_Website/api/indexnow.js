@@ -1,4 +1,4 @@
-import { API_BASE, fetchJson, SITE_ORIGIN, STATIC_ROUTES } from './_seoData.js';
+import { API_BASE, fetchAllPublicProducts, fetchJson, SITE_ORIGIN, STATIC_ROUTES } from './_seoData.js';
 import { SEO_LANDING_PAGES } from '../src/utils/seoLandingCatalog.js';
 
 const INDEXNOW_KEY = 'zeal9f3c7a21e4b84d91a5e2c8f7b0d6a3e1';
@@ -8,17 +8,13 @@ const INDEXNOW_KEY = 'zeal9f3c7a21e4b84d91a5e2c8f7b0d6a3e1';
  * (Bing, DuckDuckGo, Yandex, and AI search indexes powered by Bing).
  */
 export default async function handler(_req, res) {
-  const [catRes, prodRes] = await Promise.all([
+  const [catRes, products] = await Promise.all([
     fetchJson(`${API_BASE}/categories`, 5000),
-    fetchJson(`${API_BASE}/products?limit=250&page=1`, 7000),
+    fetchAllPublicProducts('', 6, 7000),
   ]);
 
   const categories =
     catRes?.data?.categories || (Array.isArray(catRes?.data) ? catRes.data : []);
-  const products =
-    prodRes?.data?.products ||
-    prodRes?.products ||
-    (Array.isArray(prodRes?.data) ? prodRes.data : []);
 
   const urlSet = new Set();
 

@@ -138,7 +138,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               >
                 {product.dosageForm || dosageConfig.name}
               </span>
-              <span className="zp-product-placeholder-sub">ZEAL PHARMACURE</span>
+              <span className="zp-product-placeholder-sub">
+                {product.availabilityStatus === 'OUT_OF_STOCK'
+                  ? 'STOCK ARRIVING SOON'
+                  : 'PACKSHOT UPDATING'}
+              </span>
             </div>
           )}
         </div>

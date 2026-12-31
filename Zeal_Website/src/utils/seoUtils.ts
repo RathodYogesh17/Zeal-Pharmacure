@@ -328,7 +328,16 @@ export const buildProductListSchema = (
   listName: string,
   canonicalPath: string
 ): Record<string, unknown> | null => {
-  const valid = (products || []).filter((p) => p?.name && (p.slug || p._id)).slice(0, 12);
+  const valid = [...(products || [])]
+    .filter((p) => p?.name && (p.slug || p._id))
+    .sort((a, b) => {
+      const aImg = a?.featuredImage ? 2 : 0;
+      const bImg = b?.featuredImage ? 2 : 0;
+      const aStock = a?.availabilityStatus !== 'OUT_OF_STOCK' ? 1 : 0;
+      const bStock = b?.availabilityStatus !== 'OUT_OF_STOCK' ? 1 : 0;
+      return bImg + bStock - (aImg + aStock);
+    })
+    .slice(0, 12);
   if (valid.length === 0) return null;
 
   const listUrl = normalizeCanonicalUrl(canonicalPath);

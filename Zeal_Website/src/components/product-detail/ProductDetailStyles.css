@@ -1489,3 +1489,77 @@
     font-size: 11.5px;
   }
 }
+
+/* Upcoming Batch / Packshot Updating Alert Strip */
+.zp-stock-alert-strip {
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+  border: 1px solid #FDE68A;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.zp-stock-alert-copy {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.zp-stock-alert-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #92400E;
+  margin-bottom: 2px;
+}
+
+.zp-stock-alert-desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: #78350F;
+  line-height: 1.4;
+}
+
+.zp-stock-alert-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid #D97706;
+  background: #FFFFFF;
+  color: #92400E;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.zp-stock-alert-btn:hover {
+  background: #D97706;
+  color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+  .zp-stock-alert-strip {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+  .zp-stock-alert-title {
+    font-size: 11.5px;
+  }
+  .zp-stock-alert-desc {
+    font-size: 11px;
+  }
+  .zp-stock-alert-btn {
+    width: 100%;
+    padding: 8px 10px;
+  }
+}
