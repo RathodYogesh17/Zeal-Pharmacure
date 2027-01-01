@@ -148,6 +148,16 @@ export const {
 // Selectors
 export const selectCurrentUser = (state: RootState) => state.auth.user;
 export const selectIsAuthenticated = (state: RootState) => !!state.auth.token && !!state.auth.user;
+export const selectRealRole = (state: RootState): string => {
+  const role = state.auth.user?.role || '';
+  if (typeof role === 'object' && role !== null) {
+    const code = (role as any).code || (role as any).name || '';
+    if (code && !/^[0-9a-fA-F]{24}$/.test(code)) return String(code).toUpperCase();
+    return 'USER';
+  }
+  const str = String(role);
+  return /^[0-9a-fA-F]{24}$/.test(str) ? 'USER' : str.toUpperCase();
+};
 export const selectCurrentRole = (state: RootState): string => {
   if (!state.auth.user) return '';
   const role = state.auth.simulatedRole || state.auth.user?.role || '';

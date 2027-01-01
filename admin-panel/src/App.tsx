@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SiteSettingsProvider } from './context/SiteSettingsContext';
+import { RealtimeNotificationsProvider } from './context/RealtimeNotificationsContext';
 import { AdminLayout } from './pages/AdminLayout';
 import { ZealLoader } from './components/common';
 
@@ -29,6 +30,7 @@ const AdminCareersPage = lazy(() => import('./pages/AdminCareersPage').then(m =>
 const AdminCmsPage = lazy(() => import('./pages/AdminCmsPage').then(m => ({ default: m.AdminCmsPage })));
 const AdminGalleryPage = lazy(() => import('./pages/AdminGalleryPage').then(m => ({ default: m.AdminGalleryPage })));
 const AdminSettingsPage = lazy(() => import('./pages/AdminSettingsPage').then(m => ({ default: m.AdminSettingsPage })));
+const AdminNotFoundPage = lazy(() => import('./pages/AdminNotFoundPage').then(m => ({ default: m.AdminNotFoundPage })));
 
 const SuspenseLoader: React.FC = () => (
   <div style={{ padding: '32px 20px', minHeight: '350px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -44,7 +46,8 @@ export const App: React.FC = () => {
   return (
     <AuthProvider>
       <SiteSettingsProvider>
-        <BrowserRouter>
+        <RealtimeNotificationsProvider>
+          <BrowserRouter>
           <Suspense fallback={<SuspenseLoader />}>
             <Routes>
               {/* Login Routes */}
@@ -76,6 +79,7 @@ export const App: React.FC = () => {
                 <Route path="users" element={<AdminUsersPage />} />
                 <Route path="cms" element={<AdminCmsPage />} />
                 <Route path="settings" element={<AdminSettingsPage />} />
+                <Route path="*" element={<AdminNotFoundPage />} />
               </Route>
 
               {/* Direct convenience routes (e.g. /products -> /admin/products) */}
@@ -98,6 +102,7 @@ export const App: React.FC = () => {
             </Routes>
           </Suspense>
         </BrowserRouter>
+        </RealtimeNotificationsProvider>
       </SiteSettingsProvider>
     </AuthProvider>
   );

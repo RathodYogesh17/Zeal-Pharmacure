@@ -152,7 +152,7 @@ export const DashboardTerritoryCatalog: React.FC<DashboardTerritoryCatalogProps>
             </div>
             <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '8px 10px', textAlign: 'center' }}>
               <div style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 600 }}>HQ Dispatch Hub</div>
-              <div style={{ fontSize: '12px', fontWeight: 800, color: '#0F172A', marginTop: '2px' }}>Ahmedabad, GJ</div>
+              <div style={{ fontSize: '12px', fontWeight: 800, color: '#0F172A', marginTop: '2px' }}>Surat, GJ</div>
             </div>
           </div>
         </div>
@@ -269,10 +269,10 @@ export const DashboardTerritoryCatalog: React.FC<DashboardTerritoryCatalogProps>
               </div>
               <div>
                 <div style={{ fontSize: '13px', fontWeight: 800, color: '#065F46' }}>
-                  Catalog Integrity: 100% Verified
+                  Active Portfolio: {stats.totalProducts > 0 ? Math.round((stats.activeProducts / stats.totalProducts) * 100) : 0}% Active
                 </div>
                 <div style={{ fontSize: '11.5px', color: '#047857', marginTop: '2px' }}>
-                  {stats.activeProducts} of {stats.totalProducts} Verified Lines • WHO-GMP & CDSCO Standard
+                  {stats.activeProducts} of {stats.totalProducts} Active Lines • WHO-GMP & CDSCO Standard
                 </div>
               </div>
             </div>

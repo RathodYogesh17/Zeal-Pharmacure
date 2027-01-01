@@ -8,7 +8,7 @@ import AuditLog from "../models/auditLog.model";
 import AppError from "../utils/appError";
 import HTTP_STATUS from "../constants/httpStatus";
 import { buildPagination } from "../utils/pagination";
-import { getEffectivePermissions } from "./permission.service";
+import { clearPermissionsCache, getEffectivePermissions } from "./permission.service";
 import type {
   ICreateRoleRequest,
   IUpdateRoleRequest,
@@ -258,6 +258,7 @@ const assignRolePermissions = async (
     await RolePermission.insertMany(mappings, { ordered: false });
   }
 
+  clearPermissionsCache();
   return getRoleById(roleId);
 };
 
@@ -339,6 +340,7 @@ const assignUserPermissions = async (
     await UserPermission.insertMany(documents, { ordered: false });
   }
 
+  clearPermissionsCache(userId);
   return getUserPermissions(userId);
 };
 
@@ -433,6 +435,7 @@ const saveRolePermissionsMatrix = async (
     { $set: { permissions: permissionKeys } }
   );
 
+  clearPermissionsCache();
   return { role: normalizedCode, permissions: permissionKeys };
 };
 

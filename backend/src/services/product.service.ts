@@ -9,6 +9,7 @@ import AppError from "../utils/appError";
 import HTTP_STATUS from "../constants/httpStatus";
 import MESSAGES from "../constants/messages";
 import { buildPagination } from "../utils/pagination";
+import { escapeRegex } from "../config/security";
 import type {
   ICreateProductRequest,
   IUpdateProductRequest,
@@ -39,6 +40,98 @@ const validateProductId = (id: string): void => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
     throw new AppError(MESSAGES.INVALID_PRODUCT_ID, HTTP_STATUS.BAD_REQUEST);
   }
+};
+
+const resolveSubCategoryRef = async (
+  rawSubCategory: unknown,
+  parentCategoryId: mongoose.Types.ObjectId | string,
+  userId?: unknown
+): Promise<{ subCategoryId: mongoose.Types.ObjectId | null; subCategoryName: string }> => {
+  if (!rawSubCategory || !String(rawSubCategory).trim()) {
+    return { subCategoryId: null, subCategoryName: "" };
+  }
+  const subCatInput = String(rawSubCategory).trim();
+  if (mongoose.Types.ObjectId.isValid(subCatInput)) {
+    const foundSubCat = await SubCategory.findOne({ _id: subCatInput, isDeleted: false });
+    if (foundSubCat) {
+      return {
+        subCategoryId: new mongoose.Types.ObjectId(String(foundSubCat._id)),
+        subCategoryName: foundSubCat.name,
+      };
+    }
+    return { subCategoryId: null, subCategoryName: "" };
+  }
+
+  let foundSubCat = await SubCategory.findOne({
+    name: { $regex: new RegExp(`^${escapeRegex(subCatInput)}$`, "i") },
+    category: parentCategoryId,
+    isDeleted: false,
+  });
+  if (!foundSubCat) {
+    const slugCandidate = await generateUniqueSlug(subCatInput, async (cand) => {
+      const exists = await SubCategory.findOne({ slug: cand, isDeleted: false });
+      return Boolean(exists);
+    });
+    foundSubCat = await SubCategory.create({
+      name: subCatInput,
+      slug: slugCandidate,
+      category: new mongoose.Types.ObjectId(String(parentCategoryId)),
+      createdBy: userId ? new mongoose.Types.ObjectId(String(userId)) : null,
+    });
+  }
+  return {
+    subCategoryId: new mongoose.Types.ObjectId(String(foundSubCat._id)),
+    subCategoryName: subCatInput,
+  };
+};
+
+const resolveIndicationsRefs = async (
+  rawIndicationsInput: unknown,
+  parentCategoryId: mongoose.Types.ObjectId | string,
+  subCategoryId: mongoose.Types.ObjectId | null,
+  userId?: unknown
+): Promise<{ indicationIds: mongoose.Types.ObjectId[]; indicationTags: string[] }> => {
+  const indicationIds: mongoose.Types.ObjectId[] = [];
+  const indicationTags: string[] = [];
+
+  let rawIndications: string[] = [];
+  if (Array.isArray(rawIndicationsInput)) {
+    rawIndications = rawIndicationsInput.map((i) => String(i).trim()).filter(Boolean);
+  } else if (typeof rawIndicationsInput === "string" && rawIndicationsInput.trim()) {
+    rawIndications = rawIndicationsInput.split(/[,;\n]+/).map((i) => i.trim()).filter(Boolean);
+  }
+
+  for (const item of rawIndications) {
+    if (mongoose.Types.ObjectId.isValid(item)) {
+      const found = await Indication.findOne({ _id: item, isDeleted: false });
+      if (found) {
+        indicationIds.push(new mongoose.Types.ObjectId(String(found._id)));
+        indicationTags.push(found.name);
+      }
+    } else {
+      indicationTags.push(item);
+      let found = await Indication.findOne({
+        name: { $regex: new RegExp(`^${escapeRegex(item)}$`, "i") },
+        isDeleted: false,
+      });
+      if (!found) {
+        const indSlug = await generateUniqueSlug(item, async (cand) => {
+          const exists = await Indication.findOne({ slug: cand, isDeleted: false });
+          return Boolean(exists);
+        });
+        found = await Indication.create({
+          name: item,
+          slug: indSlug,
+          category: new mongoose.Types.ObjectId(String(parentCategoryId)),
+          subCategory: subCategoryId,
+          createdBy: userId ? new mongoose.Types.ObjectId(String(userId)) : null,
+        });
+      }
+      indicationIds.push(new mongoose.Types.ObjectId(String(found._id)));
+    }
+  }
+
+  return { indicationIds, indicationTags };
 };
 
 const normalizeMediaGallery = (items?: any[]): Array<{ url: string; imageId: mongoose.Types.ObjectId | null; title: string }> => {
@@ -84,7 +177,7 @@ const createProduct = async (body: ICreateProductRequest, user?: IAuthenticatedU
 
   // 2. Prevent exact duplicate active product
   const existingProduct = await Product.findOne({
-    name: { $regex: new RegExp(`^${trimmedName}$`, "i") },
+    name: { $regex: new RegExp(`^${escapeRegex(trimmedName)}$`, "i") },
     isDeleted: false,
   });
   if (existingProduct) {
@@ -101,80 +194,18 @@ const createProduct = async (body: ICreateProductRequest, user?: IAuthenticatedU
   // 4. Resolve Featured Media Image
   const media = await resolveMediaReference(body.featuredImageId, body.featuredImage);
 
-  // 5. Resolve SubCategory (Supports ObjectId reference OR string name)
-  let resolvedSubCategoryId: mongoose.Types.ObjectId | null = null;
-  let subCategoryName = "";
-  if (body.subCategory && String(body.subCategory).trim()) {
-    const subCatInput = String(body.subCategory).trim();
-    if (mongoose.Types.ObjectId.isValid(subCatInput)) {
-      const foundSubCat = await SubCategory.findOne({ _id: subCatInput, isDeleted: false });
-      if (foundSubCat) {
-        resolvedSubCategoryId = new mongoose.Types.ObjectId(String(foundSubCat._id));
-        subCategoryName = foundSubCat.name;
-      }
-    } else {
-      subCategoryName = subCatInput;
-      let foundSubCat = await SubCategory.findOne({
-        name: { $regex: new RegExp(`^${subCatInput}$`, "i") },
-        category: body.category,
-        isDeleted: false,
-      });
-      if (!foundSubCat) {
-        const slugCandidate = await generateUniqueSlug(subCatInput, async (cand) => {
-          const exists = await SubCategory.findOne({ slug: cand, isDeleted: false });
-          return Boolean(exists);
-        });
-        foundSubCat = await SubCategory.create({
-          name: subCatInput,
-          slug: slugCandidate,
-          category: new mongoose.Types.ObjectId(body.category),
-          createdBy: user?._id || null,
-        });
-      }
-      resolvedSubCategoryId = new mongoose.Types.ObjectId(String(foundSubCat._id));
-    }
-  }
-
-  // 6. Resolve Indications / Extra Categories (Supports ObjectIds OR text tags)
-  const resolvedIndicationIds: mongoose.Types.ObjectId[] = [];
-  const indicationTags: string[] = [];
-
-  let rawIndications: string[] = [];
-  if (Array.isArray(body.indications)) {
-    rawIndications = body.indications.map((i) => String(i).trim()).filter(Boolean);
-  } else if (typeof body.indications === "string" && body.indications.trim()) {
-    rawIndications = body.indications.split(/[,;\n]+/).map((i) => i.trim()).filter(Boolean);
-  }
-
-  for (const item of rawIndications) {
-    if (mongoose.Types.ObjectId.isValid(item)) {
-      const found = await Indication.findOne({ _id: item, isDeleted: false });
-      if (found) {
-        resolvedIndicationIds.push(new mongoose.Types.ObjectId(String(found._id)));
-        indicationTags.push(found.name);
-      }
-    } else {
-      indicationTags.push(item);
-      let found = await Indication.findOne({
-        name: { $regex: new RegExp(`^${item}$`, "i") },
-        isDeleted: false,
-      });
-      if (!found) {
-        const indSlug = await generateUniqueSlug(item, async (cand) => {
-          const exists = await Indication.findOne({ slug: cand, isDeleted: false });
-          return Boolean(exists);
-        });
-        found = await Indication.create({
-          name: item,
-          slug: indSlug,
-          category: new mongoose.Types.ObjectId(body.category),
-          subCategory: resolvedSubCategoryId,
-          createdBy: user?._id || null,
-        });
-      }
-      resolvedIndicationIds.push(new mongoose.Types.ObjectId(String(found._id)));
-    }
-  }
+  // 5. Resolve SubCategory & Indications cleanly via shared helpers
+  const { subCategoryId: resolvedSubCategoryId, subCategoryName } = await resolveSubCategoryRef(
+    body.subCategory,
+    body.category,
+    user?._id
+  );
+  const { indicationIds: resolvedIndicationIds, indicationTags } = await resolveIndicationsRefs(
+    body.indications,
+    body.category,
+    resolvedSubCategoryId,
+    user?._id
+  );
 
   // 6.5 Check Product Code uniqueness if provided
   const productCodeValue = body.productCode?.trim() ? body.productCode.trim().toUpperCase() : undefined;
@@ -269,6 +300,7 @@ const getAllProducts = async (query: IProductQuery = {}, isPublic: boolean = fal
 
   if (isPublic) {
     filter.isActive = true;
+    filter.status = { $nin: ["DRAFT", "ARCHIVED"] };
   } else if (query.isActive !== undefined) {
     filter.isActive = query.isActive === "true";
   }
@@ -299,17 +331,18 @@ const getAllProducts = async (query: IProductQuery = {}, isPublic: boolean = fal
   let divisionOrCondition: Array<Record<string, unknown>> | null = null;
   const divisionQuery = (query.division || query.subCategory)?.trim();
   if (divisionQuery) {
+    const safeDivision = escapeRegex(divisionQuery);
     if (mongoose.Types.ObjectId.isValid(divisionQuery)) {
       filter.subCategory = new mongoose.Types.ObjectId(divisionQuery);
     } else {
       const foundSub = await SubCategory.findOne({
-        $or: [{ slug: divisionQuery.toLowerCase() }, { name: { $regex: new RegExp(`^${divisionQuery}$`, "i") } }],
+        $or: [{ slug: divisionQuery.toLowerCase() }, { name: { $regex: new RegExp(`^${safeDivision}$`, "i") } }],
         isDeleted: false,
       });
       if (foundSub) {
-        divisionOrCondition = [{ subCategory: foundSub._id }, { subCategoryName: { $regex: new RegExp(`^${divisionQuery}$`, "i") } }];
+        divisionOrCondition = [{ subCategory: foundSub._id }, { subCategoryName: { $regex: new RegExp(`^${safeDivision}$`, "i") } }];
       } else {
-        filter.subCategoryName = { $regex: new RegExp(`^${divisionQuery}$`, "i") };
+        filter.subCategoryName = { $regex: new RegExp(`^${safeDivision}$`, "i") };
       }
     }
   }
@@ -320,14 +353,14 @@ const getAllProducts = async (query: IProductQuery = {}, isPublic: boolean = fal
     if (mongoose.Types.ObjectId.isValid(indQuery)) {
       filter.indications = new mongoose.Types.ObjectId(indQuery);
     } else {
-      filter.indicationTags = { $regex: new RegExp(indQuery, "i") };
+      filter.indicationTags = { $regex: new RegExp(escapeRegex(indQuery), "i") };
     }
   }
 
   // Dosage Form filter (e.g. Tablet, Tablets, Capsule, Capsules, Syrup, Cream, etc.)
   if (query.dosageForm && query.dosageForm.trim()) {
     const rawDosage = query.dosageForm.trim();
-    const baseDosage = rawDosage.replace(/s$/i, "");
+    const baseDosage = escapeRegex(rawDosage.replace(/s$/i, ""));
     filter.dosageForm = { $regex: new RegExp(`^${baseDosage}s?$`, "i") };
   }
 
@@ -338,7 +371,7 @@ const getAllProducts = async (query: IProductQuery = {}, isPublic: boolean = fal
 
   // Therapeutic Class filter
   if (query.therapeuticClass && query.therapeuticClass.trim()) {
-    filter.therapeuticClass = { $regex: new RegExp(query.therapeuticClass.trim(), "i") };
+    filter.therapeuticClass = { $regex: new RegExp(escapeRegex(query.therapeuticClass.trim()), "i") };
   }
 
   // Availability Status filter
@@ -362,7 +395,7 @@ const getAllProducts = async (query: IProductQuery = {}, isPublic: boolean = fal
   // Search filter across name, brandName, productCode, genericName, composition, indications, subCategory
   let searchOrCondition: Array<Record<string, unknown>> | null = null;
   if (query.search && query.search.trim()) {
-    const searchRegex = { $regex: query.search.trim(), $options: "i" };
+    const searchRegex = { $regex: escapeRegex(query.search.trim()), $options: "i" };
     searchOrCondition = [
       { name: searchRegex },
       { brandName: searchRegex },
@@ -392,7 +425,7 @@ const getAllProducts = async (query: IProductQuery = {}, isPublic: boolean = fal
 
   // Letter filter (A-Z alphabet index)
   if (query.letter && query.letter.trim() && query.letter.trim().toUpperCase() !== "ALL") {
-    filter.name = { $regex: new RegExp(`^${query.letter.trim()}`, "i") };
+    filter.name = { $regex: new RegExp(`^${escapeRegex(query.letter.trim())}`, "i") };
   }
 
   // Date Range filter (createdAt)
@@ -458,6 +491,7 @@ const getProductBySlugOrId = async (slugOrId: string, isPublic: boolean = false)
   const filter: Record<string, unknown> = { isDeleted: false };
   if (isPublic) {
     filter.isActive = true;
+    filter.status = { $nin: ["DRAFT", "ARCHIVED"] };
   }
 
   if (mongoose.Types.ObjectId.isValid(slugOrId)) {
@@ -471,6 +505,10 @@ const getProductBySlugOrId = async (slugOrId: string, isPublic: boolean = false)
     throw new AppError(MESSAGES.PRODUCT_NOT_FOUND, HTTP_STATUS.NOT_FOUND);
   }
 
+  if (isPublic) {
+    void Product.updateOne({ _id: product._id }, { $inc: { viewCount: 1 } }).catch(() => undefined);
+  }
+
   return product;
 };
 
@@ -478,7 +516,11 @@ const getProductBySlugOrId = async (slugOrId: string, isPublic: boolean = false)
 // GET RELATED PRODUCTS
 // =====================================================
 const getRelatedProducts = async (slugOrId: string, limitCount: number = 4) => {
-  const currentFilter: Record<string, unknown> = { isDeleted: false, isActive: true };
+  const currentFilter: Record<string, unknown> = {
+    isDeleted: false,
+    isActive: true,
+    status: { $nin: ["DRAFT", "ARCHIVED"] },
+  };
   if (mongoose.Types.ObjectId.isValid(slugOrId)) {
     currentFilter.$or = [{ _id: slugOrId }, { slug: slugOrId.toLowerCase() }];
   } else {
@@ -497,6 +539,7 @@ const getRelatedProducts = async (slugOrId: string, limitCount: number = 4) => {
     _id: { $ne: currentProduct._id },
     isActive: true,
     isDeleted: false,
+    status: { $nin: ["DRAFT", "ARCHIVED"] },
     $or: [
       { category: currentProduct.category },
       ...(currentProduct.subCategory ? [{ subCategory: currentProduct.subCategory }] : []),
@@ -552,7 +595,7 @@ const updateProduct = async (
   if (body.name && body.name.trim() !== existingProduct.name) {
     const trimmedName = body.name.trim();
     const duplicate = await Product.findOne({
-      name: { $regex: new RegExp(`^${trimmedName}$`, "i") },
+      name: { $regex: new RegExp(`^${escapeRegex(trimmedName)}$`, "i") },
       _id: { $ne: id },
       isDeleted: false,
     });
@@ -592,83 +635,26 @@ const updateProduct = async (
   if (body.composition !== undefined) updatePayload.composition = body.composition.trim();
   if (body.dosageForm !== undefined) updatePayload.dosageForm = body.dosageForm.trim();
   if (body.subCategory !== undefined) {
-    if (!body.subCategory) {
-      updatePayload.subCategory = null;
-      updatePayload.subCategoryName = "";
-    } else {
-      const subCatInput = String(body.subCategory).trim();
-      if (mongoose.Types.ObjectId.isValid(subCatInput)) {
-        const found = await SubCategory.findOne({ _id: subCatInput, isDeleted: false });
-        if (found) {
-          updatePayload.subCategory = new mongoose.Types.ObjectId(String(found._id));
-          updatePayload.subCategoryName = found.name;
-        }
-      } else {
-        updatePayload.subCategoryName = subCatInput;
-        const parentCategory = body.category || existingProduct.category;
-        let found = await SubCategory.findOne({
-          name: { $regex: new RegExp(`^${subCatInput}$`, "i") },
-          category: parentCategory,
-          isDeleted: false,
-        });
-        if (!found) {
-          const candSlug = await generateUniqueSlug(subCatInput, async (cand) => {
-            const exists = await SubCategory.findOne({ slug: cand, isDeleted: false });
-            return Boolean(exists);
-          });
-          found = await SubCategory.create({
-            name: subCatInput,
-            slug: candSlug,
-            category: parentCategory,
-            createdBy: user?._id || null,
-          });
-        }
-        updatePayload.subCategory = new mongoose.Types.ObjectId(String(found._id));
-      }
-    }
+    const parentCategory = (body.category || existingProduct.category) as mongoose.Types.ObjectId | string;
+    const { subCategoryId, subCategoryName } = await resolveSubCategoryRef(
+      body.subCategory,
+      parentCategory,
+      user?._id
+    );
+    updatePayload.subCategory = subCategoryId;
+    updatePayload.subCategoryName = subCategoryName;
   }
 
   if (body.indications !== undefined) {
-    const resolvedIndicationIds: mongoose.Types.ObjectId[] = [];
-    const indicationTags: string[] = [];
-
-    let rawIndications: string[] = [];
-    if (Array.isArray(body.indications)) {
-      rawIndications = body.indications.map((i) => String(i).trim()).filter(Boolean);
-    } else if (typeof body.indications === "string" && body.indications.trim()) {
-      rawIndications = body.indications.split(/[,;\n]+/).map((i) => i.trim()).filter(Boolean);
-    }
-
-    for (const item of rawIndications) {
-      if (mongoose.Types.ObjectId.isValid(item)) {
-        const found = await Indication.findOne({ _id: item, isDeleted: false });
-        if (found) {
-          resolvedIndicationIds.push(new mongoose.Types.ObjectId(String(found._id)));
-          indicationTags.push(found.name);
-        }
-      } else {
-        indicationTags.push(item);
-        let found = await Indication.findOne({
-          name: { $regex: new RegExp(`^${item}$`, "i") },
-          isDeleted: false,
-        });
-        if (!found) {
-          const indSlug = await generateUniqueSlug(item, async (cand) => {
-            const exists = await Indication.findOne({ slug: cand, isDeleted: false });
-            return Boolean(exists);
-          });
-          found = await Indication.create({
-            name: item,
-            slug: indSlug,
-            category: (body.category ? new mongoose.Types.ObjectId(body.category) : existingProduct.category) as mongoose.Types.ObjectId,
-            subCategory: (updatePayload.subCategory || existingProduct.subCategory || null) as mongoose.Types.ObjectId | null,
-            createdBy: user?._id ? new mongoose.Types.ObjectId(String(user._id)) : null,
-          });
-        }
-        resolvedIndicationIds.push(new mongoose.Types.ObjectId(String(found._id)));
-      }
-    }
-    updatePayload.indications = resolvedIndicationIds;
+    const parentCategory = (body.category || existingProduct.category) as mongoose.Types.ObjectId | string;
+    const activeSubCatId = (updatePayload.subCategory ?? existingProduct.subCategory ?? null) as mongoose.Types.ObjectId | null;
+    const { indicationIds, indicationTags } = await resolveIndicationsRefs(
+      body.indications,
+      parentCategory,
+      activeSubCatId,
+      user?._id
+    );
+    updatePayload.indications = indicationIds;
     updatePayload.indicationTags = indicationTags;
   }
   const unsetPayload: Record<string, 1> = {};
@@ -830,29 +816,71 @@ const deleteProduct = async (id: string, user?: IAuthenticatedUser) => {
 // GET PRODUCT FILTERS / TAXONOMY
 // =====================================================
 const getProductFilters = async (division?: string): Promise<IFiltersResponse> => {
-  const matchStage: Record<string, unknown> = { isActive: true, isDeleted: false };
+  const baseMatch: Record<string, unknown> = {
+    isActive: true,
+    isDeleted: false,
+    status: { $nin: ["DRAFT", "ARCHIVED"] },
+  };
+  const matchStage: Record<string, unknown> = { ...baseMatch };
+
   if (division && division.trim()) {
-    matchStage.subCategory = { $regex: new RegExp(`^${division.trim()}$`, "i") };
+    const cleanDiv = division.trim();
+    if (mongoose.Types.ObjectId.isValid(cleanDiv)) {
+      matchStage.subCategory = new mongoose.Types.ObjectId(cleanDiv);
+    } else {
+      const safeDiv = escapeRegex(cleanDiv);
+      const foundSub = await SubCategory.findOne({
+        $or: [{ slug: cleanDiv.toLowerCase() }, { name: { $regex: new RegExp(`^${safeDiv}$`, "i") } }],
+        isDeleted: false,
+      })
+        .select("_id")
+        .lean();
+      if (foundSub) {
+        matchStage.$or = [{ subCategory: foundSub._id }, { subCategoryName: { $regex: new RegExp(`^${safeDiv}$`, "i") } }];
+      } else {
+        matchStage.subCategoryName = { $regex: new RegExp(`^${safeDiv}$`, "i") };
+      }
+    }
   }
 
   const [divisionsAgg, dosageFormsAgg, indicationsAgg, totalProducts] = await Promise.all([
     Product.aggregate([
-      { $match: { isActive: true, isDeleted: false } },
+      { $match: baseMatch },
+      { $match: { subCategory: { $ne: null } } },
       { $group: { _id: "$subCategory", count: { $sum: 1 } } },
-      { $match: { _id: { $ne: "" } } },
+      {
+        $lookup: {
+          from: "subcategories",
+          localField: "_id",
+          foreignField: "_id",
+          as: "subCat",
+        },
+      },
+      { $unwind: { path: "$subCat", preserveNullAndEmptyArrays: false } },
+      { $project: { _id: "$subCat.name", count: 1 } },
       { $sort: { count: -1, _id: 1 } },
     ]),
     Product.aggregate([
       { $match: matchStage },
+      { $match: { dosageForm: { $nin: ["", null] } } },
       { $group: { _id: "$dosageForm", count: { $sum: 1 } } },
-      { $match: { _id: { $ne: "" } } },
       { $sort: { count: -1, _id: 1 } },
     ]),
     Product.aggregate([
       { $match: matchStage },
       { $unwind: "$indications" },
+      { $match: { indications: { $ne: null } } },
       { $group: { _id: "$indications", count: { $sum: 1 } } },
-      { $match: { _id: { $ne: "" } } },
+      {
+        $lookup: {
+          from: "indications",
+          localField: "_id",
+          foreignField: "_id",
+          as: "ind",
+        },
+      },
+      { $unwind: { path: "$ind", preserveNullAndEmptyArrays: false } },
+      { $project: { _id: "$ind.name", count: 1 } },
       { $sort: { count: -1, _id: 1 } },
     ]),
     Product.countDocuments(matchStage),

@@ -7,11 +7,12 @@ import PERMISSIONS from "../constants/permissions";
 
 const whatsappBotRouter = Router();
 
-// HTML page for live QR scanning
+// HTML page for live QR scanning (Admin only)
 whatsappBotRouter.get(
   "/qr",
+  authMiddleware,
+  requirePermissions(PERMISSIONS.SETTINGS_VIEW),
   asyncHandler(async (_req: Request, res: Response): Promise<void> => {
-    // Ensure bot is initialized
     if (whatsAppBotService.getStatus().status === "DISCONNECTED") {
       void whatsAppBotService.initWhatsAppBot();
     }
@@ -21,9 +22,11 @@ whatsappBotRouter.get(
   })
 );
 
-// JSON Status API
+// JSON Status API (Admin only)
 whatsappBotRouter.get(
   "/status",
+  authMiddleware,
+  requirePermissions(PERMISSIONS.SETTINGS_VIEW),
   asyncHandler(async (_req: Request, res: Response): Promise<void> => {
     const status = whatsAppBotService.getStatus();
     res.json({

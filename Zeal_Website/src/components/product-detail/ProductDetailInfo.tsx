@@ -29,6 +29,7 @@ import {
   hasProductDossier,
 } from '../../utils/pharmaUtils';
 import { getMediaUrl } from '../../utils/mediaUtils';
+import { trackConversionEvent } from '../../utils/analytics';
 import { VisualAidModal } from '../visual-aid';
 
 interface ProductDetailInfoProps {
@@ -109,6 +110,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
       } : undefined,
     });
     const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
+    trackConversionEvent('whatsapp_product_enquiry', { label: product.slug || product.name, volume: selectedVolume });
     window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(waText)}`, '_blank');
   };
 
@@ -128,6 +130,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
 
     const phone = settings?.whatsappNumber || '+91 9909160190';
     const shareText = buildProductShareLines(shareUrl, phone).join('\n');
+    trackConversionEvent('share_product_link', { label: product.slug || product.name });
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
   };
 
@@ -432,6 +435,7 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
             onClick={() => {
               const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
               const text = `Hello Zeal Pharmacure! Please notify me once ${product.name} (${product.composition || 'formulation'}) batch & packshot arrive, and share the wholesale PTR/PTS rate.`;
+              trackConversionEvent('notify_restock_whatsapp', { label: product.slug || product.name });
               window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(text)}`, '_blank');
             }}
             className="zp-stock-alert-btn"
@@ -511,7 +515,10 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           </div>
           <button
             type="button"
-            onClick={() => onWholesaleEnquiry(selectedVolume)}
+            onClick={() => {
+              trackConversionEvent('open_wholesale_enquiry', { label: product.slug || product.name, volume: selectedVolume });
+              onWholesaleEnquiry(selectedVolume);
+            }}
             className="zp-lot-unlock-btn"
           >
             <IndianRupee size={12.5} />
@@ -623,7 +630,10 @@ export const ProductDetailInfo: React.FC<ProductDetailInfoProps> = ({
           {/* Product Visual Aid Studio Modal (A4 Monograph) */}
           <button
             type="button"
-            onClick={() => setIsVisualAidOpen(true)}
+            onClick={() => {
+              trackConversionEvent('open_visual_aid', { label: product.slug || product.name });
+              setIsVisualAidOpen(true);
+            }}
             className="btn btn-secondary zp-visual-aid-btn"
             style={{
               flex: '1 1 200px',

@@ -1,7 +1,6 @@
 import PDFDocument from "pdfkit";
-import fs from "fs";
-import path from "path";
 import { generateQrCodeBuffer } from "../utils/qrCodeHelper";
+import { getPdfLogoBuffer } from "../utils/pdfBrandHelper";
 
 export interface ICatalogProduct {
   name: string;
@@ -24,31 +23,7 @@ export interface ICatalogPdfOptions {
   userName?: string | undefined;
 }
 
-/**
- * Retrieve Zeal logo buffer from disk with multi-path resolution
- */
-const getLogoBuffer = (): Buffer | null => {
-  const possiblePaths = [
-    path.join(__dirname, "../assets/logo.png"),
-    path.join(__dirname, "../../assets/logo.png"),
-    path.join(__dirname, "../../../backend/assets/logo.png"),
-    path.join(process.cwd(), "backend/assets/logo.png"),
-    path.join(process.cwd(), "assets/logo.png"),
-    path.join(process.cwd(), "Zeal_Website/public/images/logo.png"),
-    path.join(__dirname, "../../../Zeal_Website/public/images/logo.png"),
-  ];
-
-  for (const candidate of possiblePaths) {
-    try {
-      if (fs.existsSync(candidate)) {
-        return fs.readFileSync(candidate);
-      }
-    } catch {
-      // Continue search
-    }
-  }
-  return null;
-};
+const getLogoBuffer = () => getPdfLogoBuffer("catalog-logo");
 
 /**
  * Generate a multi-page, executive A4 Product Price List & Formulation Directory PDF.

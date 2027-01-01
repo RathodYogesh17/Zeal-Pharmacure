@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ShieldCheck, ChevronDown, Check } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '../../store';
-import { selectCurrentRole, setSimulatedRole } from '../../store/slices/authSlice';
+import { selectCurrentRole, selectRealRole, setSimulatedRole } from '../../store/slices/authSlice';
 
 interface RoleOption {
   value: string;
@@ -21,9 +21,14 @@ const ROLES: RoleOption[] = [
 
 export const CustomRoleDropdown: React.FC = () => {
   const dispatch = useAppDispatch();
+  const realRole = useAppSelector(selectRealRole);
   const activeRole = useAppSelector(selectCurrentRole);
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  if (realRole !== 'SUPER_ADMIN') {
+    return null;
+  }
 
   const currentOption = ROLES.find((r) => r.value === activeRole) || ROLES[0];
 

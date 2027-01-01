@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
+import { requireAnyPermission } from "../middleware/role.middleware";
 import { uploadGalleryImages } from "../middleware/galleryUpload.middleware";
+import PERMISSIONS from "../constants/permissions";
 import {
   uploadGalleryImages as uploadImages,
   getGalleryImages,
@@ -14,31 +16,55 @@ import asyncHandler from "../utils/asyncHandler";
 
 const galleryRouter = Router();
 
-// Allow browsing gallery images for modal picker & admin gallery
-galleryRouter.get("/", asyncHandler(getGalleryImages));
+// Gallery management requires authenticated staff permissions
+galleryRouter.use(authMiddleware);
 
-// Auto-organize all old & unassigned media into correct folders (PROFILE, PRODUCT, LOGO, BANNER)
-galleryRouter.post("/auto-organize", authMiddleware, asyncHandler(autoOrganizeGallery));
+galleryRouter.get(
+  "/",
+  requireAnyPermission(PERMISSIONS.GALLERY_VIEW, PERMISSIONS.MEDIA_VIEW),
+  asyncHandler(getGalleryImages)
+);
 
-// Batch move media assets into a folder
-galleryRouter.post("/batch-move", authMiddleware, asyncHandler(batchMoveGalleryImages));
+galleryRouter.post(
+  "/auto-organize",
+  requireAnyPermission(PERMISSIONS.GALLERY_UPDATE, PERMISSIONS.MEDIA_UPLOAD),
+  asyncHandler(autoOrganizeGallery)
+);
 
-// Batch delete media assets
-galleryRouter.post("/batch-delete", authMiddleware, asyncHandler(batchDeleteGalleryImages));
+galleryRouter.post(
+  "/batch-move",
+  requireAnyPermission(PERMISSIONS.GALLERY_UPDATE, PERMISSIONS.MEDIA_UPLOAD),
+  asyncHandler(batchMoveGalleryImages)
+);
 
-// Upload requires authenticated staff
+galleryRouter.post(
+  "/batch-delete",
+  requireAnyPermission(PERMISSIONS.GALLERY_DELETE, PERMISSIONS.MEDIA_DELETE),
+  asyncHandler(batchDeleteGalleryImages)
+);
+
 galleryRouter.post(
   "/upload",
-  authMiddleware,
+  requireAnyPermission(PERMISSIONS.GALLERY_CREATE, PERMISSIONS.MEDIA_UPLOAD),
   uploadGalleryImages,
   asyncHandler(uploadImages)
 );
 
-// Update media details (title, altText, caption, folder, tags, isPublic)
-galleryRouter.patch("/:id", authMiddleware, asyncHandler(updateGalleryImage));
-galleryRouter.put("/:id", authMiddleware, asyncHandler(updateGalleryImage));
+galleryRouter.patch(
+  "/:id",
+  requireAnyPermission(PERMISSIONS.GALLERY_UPDATE, PERMISSIONS.MEDIA_UPLOAD),
+  asyncHandler(updateGalleryImage)
+);
+galleryRouter.put(
+  "/:id",
+  requireAnyPermission(PERMISSIONS.GALLERY_UPDATE, PERMISSIONS.MEDIA_UPLOAD),
+  asyncHandler(updateGalleryImage)
+);
 
-// Delete requires authenticated staff
-galleryRouter.delete("/:id", authMiddleware, asyncHandler(deleteGalleryImage));
+galleryRouter.delete(
+  "/:id",
+  requireAnyPermission(PERMISSIONS.GALLERY_DELETE, PERMISSIONS.MEDIA_DELETE),
+  asyncHandler(deleteGalleryImage)
+);
 
 export { galleryRouter };

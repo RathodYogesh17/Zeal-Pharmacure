@@ -9,6 +9,7 @@ import HTTP_STATUS from "../constants/httpStatus";
 import MESSAGES from "../constants/messages";
 import { buildPagination } from "../utils/pagination";
 import { sendCareerWhatsAppNotification, sendStatusUpdateWhatsAppNotification } from "./notification.service";
+import { publishEnquiryRealtimeEvent, REALTIME_EVENTS } from "./realtime.service";
 import { resolveMediaReference } from "./media.service";
 import type {
   ICreateJobRequest,
@@ -448,6 +449,18 @@ const submitApplication = async (body: any) => {
     noticePeriod: application.noticePeriod,
     resumeUrl: application.resumeUrl,
     coverNote: application.coverNote,
+  });
+
+  void publishEnquiryRealtimeEvent(REALTIME_EVENTS.NEW_ENQUIRY, {
+    enquiryId: String(application._id),
+    enquiryCategory: "CAREER",
+    enquiryType: "CAREER",
+    senderName: application.fullName || "Candidate",
+    city: application.currentCity || "India",
+    state: application.currentState || "",
+    productName: application.positionAppliedFor || application.department || "Career Application",
+    source: "CAREER_PAGE",
+    createdAt: (application.createdAt || new Date()).toISOString(),
   });
 
   return {

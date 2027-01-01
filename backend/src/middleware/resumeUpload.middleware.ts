@@ -54,15 +54,14 @@ const fileFilter = (
     "application/pdf",
     "application/msword",
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "application/octet-stream", // Some browsers send binary stream for docs
   ];
 
-  if (allowedExtensions.includes(ext) || allowedMimeTypes.includes(file.mimetype)) {
+  if (allowedExtensions.includes(ext) && allowedMimeTypes.includes(file.mimetype)) {
     cb(null, true);
     return;
   }
 
-  cb(new Error("Only PDF, DOC, and DOCX files are allowed for resumes."));
+  cb(new Error("Only valid PDF, DOC, and DOCX files are allowed for resumes."));
 };
 
 const upload = multer({
@@ -73,7 +72,20 @@ const upload = multer({
   },
 });
 
-const uploadResume = upload.single("resume");
+const multerSingleResume = upload.single("resume");
+
+const uploadResume = (req: Request, res: Response, next: NextFunction): void => {
+  multerSingleResume(req, res, (err: any) => {
+    if (err) {
+      res.status(400).json({
+        success: false,
+        message: err.message || "Invalid resume upload.",
+      });
+      return;
+    }
+    next();
+  });
+};
 
 /**
  * Helper middleware that formats uploaded resume metadata into req.body
@@ -95,6 +107,14 @@ const attachResumeMetadata = async (
         });
         finalUrl = cld.url;
         console.log(`[CLOUDINARY] Resume uploaded to cloud: ${finalUrl}`);
+        // Remove local temp file after successful cloud upload
+        try {
+          if (req.file.path && fs.existsSync(req.file.path)) {
+            fs.unlinkSync(req.file.path);
+          }
+        } catch {
+          // ignore cleanup failures
+        }
       } catch (err) {
         console.warn("[CLOUDINARY] Resume upload to cloud failed, using local fallback:", err);
       }

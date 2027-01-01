@@ -44,6 +44,7 @@ import {
 } from "../middleware/upload.middleware";
 import { authMiddleware } from "../middleware/auth.middleware";
 import { requirePermissions } from "../middleware/role.middleware";
+import { enquiryRateLimiter } from "../middleware/rateLimit.middleware";
 import PERMISSIONS from "../constants/permissions";
 import asyncHandler from "../utils/asyncHandler";
 
@@ -60,6 +61,7 @@ productRouter.get("/related/:slugOrId", asyncHandler(getRelatedProducts));
 productRouter.post(
   "/:productId/reviews",
   authMiddleware,
+  enquiryRateLimiter,
   validate(createReviewSchema),
   asyncHandler(createReview)
 );

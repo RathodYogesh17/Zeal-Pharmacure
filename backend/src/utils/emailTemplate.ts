@@ -1,3 +1,5 @@
+import { escapeHtml } from "../config/security";
+
 export interface IEmailOtpTemplateProps {
   otp: string;
   purpose: string;
@@ -11,7 +13,8 @@ export const generateOtpEmailHtml = ({
   userName = "User",
 }: IEmailOtpTemplateProps): string => {
   const currentYear = new Date().getFullYear();
-  const cleanOtp = otp.trim();
+  const cleanOtp = escapeHtml(otp.trim());
+  const safeUserName = escapeHtml(userName);
   const expiryText = expiryMinutes === 1 ? "1 minute" : `${expiryMinutes} minutes`;
 
   return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -53,7 +56,7 @@ export const generateOtpEmailHtml = ({
           <tr>
             <td style="padding: 22px 20px 16px 20px;">
               <p style="margin: 0 0 12px 0; font-size: 15px; color: #1E293B; line-height: 1.4;">
-                Hello <strong>${userName}</strong>,
+                Hello <strong>${safeUserName}</strong>,
               </p>
 
               <p style="margin: 0 0 18px 0; font-size: 14px; line-height: 1.5; color: #475569;">
@@ -125,7 +128,19 @@ export const generateEnquiryAlertEmailHtml = (props: IEnquiryEmailAlertProps): s
   const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
   const isFranchise = props.enquiryType === "FRANCHISE";
   const typeBadge = isFranchise ? "Stockists Distribution Network" : (props.enquiryType === "BULK_PRODUCT" ? "Bulk Formulation Order" : "Product Inquiry");
-  const topic = props.productName || (isFranchise ? `Territory: ${props.territoryDistrict || props.city}` : "General B2B Inquiry");
+  const topicRaw = props.productName || (isFranchise ? `Territory: ${props.territoryDistrict || props.city}` : "General B2B Inquiry");
+  const safeTopic = escapeHtml(topicRaw);
+  const safeName = escapeHtml(props.name);
+  const safePhone = escapeHtml(props.phone);
+  const safeEmail = escapeHtml(props.email);
+  const safeCompany = escapeHtml(props.companyName);
+  const safeCity = escapeHtml(props.city);
+  const safeState = escapeHtml(props.state);
+  const safeQty = escapeHtml(props.quantity);
+  const safeQtyUnit = escapeHtml(props.quantityUnit || "units");
+  const safeDl = escapeHtml(props.drugLicenseNumber);
+  const safeGst = escapeHtml(props.gstNumber);
+  const safeMsg = escapeHtml(props.message);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -152,7 +167,7 @@ export const generateEnquiryAlertEmailHtml = (props: IEnquiryEmailAlertProps): s
                       ${typeBadge}
                     </h2>
                     <p style="margin: 0; font-size: 13px; color: #E9D5FF;">
-                      Target: <strong>${topic}</strong>
+                      Target: <strong>${safeTopic}</strong>
                     </p>
                   </td>
                 </tr>
@@ -166,37 +181,37 @@ export const generateEnquiryAlertEmailHtml = (props: IEnquiryEmailAlertProps): s
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 20px; border-collapse: collapse;">
                 <tr>
                   <td style="padding: 8px 0; font-size: 13px; color: #64748B; width: 38%;">👤 Client Name:</td>
-                  <td style="padding: 8px 0; font-size: 14px; font-weight: 700; color: #0F172A;">${props.name}</td>
+                  <td style="padding: 8px 0; font-size: 14px; font-weight: 700; color: #0F172A;">${safeName}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; font-size: 13px; color: #64748B;">📱 Mobile / WhatsApp:</td>
-                  <td style="padding: 8px 0; font-size: 14px; font-weight: 600; color: #0F172A;">${props.phone}</td>
+                  <td style="padding: 8px 0; font-size: 14px; font-weight: 600; color: #0F172A;">${safePhone}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; font-size: 13px; color: #64748B;">✉️ Email:</td>
-                  <td style="padding: 8px 0; font-size: 14px; color: #2563EB;">${props.email}</td>
+                  <td style="padding: 8px 0; font-size: 14px; color: #2563EB;">${safeEmail}</td>
                 </tr>
-                ${props.companyName ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B;">🏢 Firm / Clinic:</td><td style="padding: 8px 0; font-size: 14px; color: #0F172A;">${props.companyName}</td></tr>` : ''}
+                ${props.companyName ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B;">🏢 Firm / Clinic:</td><td style="padding: 8px 0; font-size: 14px; color: #0F172A;">${safeCompany}</td></tr>` : ''}
                 <tr>
                   <td style="padding: 8px 0; font-size: 13px; color: #64748B;">📍 Location:</td>
-                  <td style="padding: 8px 0; font-size: 14px; color: #0F172A;">${props.city}, ${props.state}</td>
+                  <td style="padding: 8px 0; font-size: 14px; color: #0F172A;">${safeCity}, ${safeState}</td>
                 </tr>
-                ${props.quantity ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B;">📦 Requirement:</td><td style="padding: 8px 0; font-size: 14px; font-weight: 600; color: #059669;">${props.quantity} ${props.quantityUnit || 'units'}</td></tr>` : ''}
-                ${props.drugLicenseNumber ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B;">📜 Drug License (DL):</td><td style="padding: 8px 0; font-size: 13px; font-family: monospace; color: #475569;">${props.drugLicenseNumber}</td></tr>` : ''}
-                ${props.gstNumber ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B;">📑 GST No.:</td><td style="padding: 8px 0; font-size: 13px; font-family: monospace; color: #475569;">${props.gstNumber}</td></tr>` : ''}
-                ${props.message ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B; vertical-align: top;">💬 Client Message:</td><td style="padding: 8px 0; font-size: 13px; color: #334155; line-height: 1.4; font-style: italic;">"${props.message}"</td></tr>` : ''}
+                ${props.quantity ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B;">📦 Requirement:</td><td style="padding: 8px 0; font-size: 14px; font-weight: 600; color: #059669;">${safeQty} ${safeQtyUnit}</td></tr>` : ''}
+                ${props.drugLicenseNumber ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B;">📜 Drug License (DL):</td><td style="padding: 8px 0; font-size: 13px; font-family: monospace; color: #475569;">${safeDl}</td></tr>` : ''}
+                ${props.gstNumber ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B;">📑 GST No.:</td><td style="padding: 8px 0; font-size: 13px; font-family: monospace; color: #475569;">${safeGst}</td></tr>` : ''}
+                ${props.message ? `<tr><td style="padding: 8px 0; font-size: 13px; color: #64748B; vertical-align: top;">💬 Client Message:</td><td style="padding: 8px 0; font-size: 13px; color: #334155; line-height: 1.4; font-style: italic;">"${safeMsg}"</td></tr>` : ''}
               </table>
 
               <!-- 1-Click Action Buttons -->
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top: 10px;">
                 <tr>
                   <td style="padding-right: 8px; width: 50%;">
-                    <a href="https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello ${props.name}, greetings from Zeal Pharmaceuticals! Regarding your inquiry for "${topic}":`)}" style="display: block; background-color: #25D366; color: #FFFFFF; text-align: center; padding: 12px 14px; border-radius: 8px; text-decoration: none; font-size: 13.5px; font-weight: 700;">
+                    <a href="https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello ${props.name}, greetings from Zeal Pharmaceuticals! Regarding your inquiry for "${topicRaw}":`)}" style="display: block; background-color: #25D366; color: #FFFFFF; text-align: center; padding: 12px 14px; border-radius: 8px; text-decoration: none; font-size: 13.5px; font-weight: 700;">
                       💬 Reply on WhatsApp
                     </a>
                   </td>
                   <td style="padding-left: 8px; width: 50%;">
-                    <a href="mailto:${props.email}?subject=${encodeURIComponent(`Re: Your Inquiry for ${topic} - Zeal Pharmaceuticals`)}" style="display: block; background-color: #0F172A; color: #FFFFFF; text-align: center; padding: 12px 14px; border-radius: 8px; text-decoration: none; font-size: 13.5px; font-weight: 700;">
+                    <a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: Your Inquiry for ${topicRaw} - Zeal Pharmaceuticals`)}" style="display: block; background-color: #0F172A; color: #FFFFFF; text-align: center; padding: 12px 14px; border-radius: 8px; text-decoration: none; font-size: 13.5px; font-weight: 700;">
                       ✉️ Reply by Email
                     </a>
                   </td>
@@ -226,7 +241,8 @@ export const generateClientEnquiryConfirmationHtml = (props: {
   enquiryId?: string | undefined;
 }): string => {
   const currentYear = new Date().getFullYear();
-  const subjectText = props.productName || "Pharmaceutical Products & Distribution";
+  const safeSubjectText = escapeHtml(props.productName || "Pharmaceutical Products & Distribution");
+  const safeClientName = escapeHtml(props.name);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -251,10 +267,10 @@ export const generateClientEnquiryConfirmationHtml = (props: {
           <tr>
             <td style="padding: 24px;">
               <p style="margin: 0 0 14px 0; font-size: 15px; color: #1E293B;">
-                Dear <strong>${props.name}</strong>,
+                Dear <strong>${safeClientName}</strong>,
               </p>
               <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.5; color: #475569;">
-                Thank you for your interest in <strong>Zeal Pharmaceuticals</strong>. We have received your inquiry regarding <strong>${subjectText}</strong>.
+                Thank you for your interest in <strong>Zeal Pharmaceuticals</strong>. We have received your inquiry regarding <strong>${safeSubjectText}</strong>.
               </p>
               <div style="background-color: #F5F3FF; border-left: 4px solid #6828DC; padding: 14px 16px; border-radius: 6px; margin-bottom: 18px;">
                 <p style="margin: 0; font-size: 13.5px; color: #4C1D95; line-height: 1.4;">
@@ -293,8 +309,11 @@ export const generateAdminReplyEmailHtml = (props: {
   enquirySubject?: string | undefined;
 }): string => {
   const currentYear = new Date().getFullYear();
-  const sender = props.senderName || "Zeal Pharma Sales Desk";
-  const designation = props.senderDesignation || "Zeal Pharmacure Pvt. Ltd.";
+  const sender = escapeHtml(props.senderName || "Zeal Pharma Sales Desk");
+  const designation = escapeHtml(props.senderDesignation || "Zeal Pharmacure Pvt. Ltd.");
+  const safeClientName = escapeHtml(props.clientName);
+  const safeReplyMessage = escapeHtml(props.replyMessage);
+  const safeEnquirySubject = escapeHtml(props.enquirySubject || "Your Inquiry");
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -313,16 +332,16 @@ export const generateAdminReplyEmailHtml = (props: {
               <span style="font-size: 18px; font-weight: 800; color: #FFFFFF;">
                 Zeal <span style="color: #A78BFA;">Pharmacure</span>
               </span>
-              <div style="font-size: 12px; color: #94A3B8; margin-top: 2px;">Official Response regarding: ${props.enquirySubject || 'Your Inquiry'}</div>
+              <div style="font-size: 12px; color: #94A3B8; margin-top: 2px;">Official Response regarding: ${safeEnquirySubject}</div>
             </td>
           </tr>
           <tr>
             <td style="padding: 24px;">
               <p style="margin: 0 0 14px 0; font-size: 14.5px; color: #1E293B;">
-                Dear <strong>${props.clientName}</strong>,
+                Dear <strong>${safeClientName}</strong>,
               </p>
               <div style="font-size: 14px; line-height: 1.6; color: #334155; white-space: pre-wrap; margin-bottom: 24px; background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 18px; border-radius: 8px;">
-${props.replyMessage}
+${safeReplyMessage}
               </div>
               <p style="margin: 0 0 4px 0; font-size: 13.5px; font-weight: 700; color: #0F172A;">
                 ${sender}

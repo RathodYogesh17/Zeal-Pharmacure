@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useRef } from 'react';
-import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import { SiteSettingsProvider, useSiteSettings } from './context/SiteSettingsContext';
 import { AuthProvider } from './context/AuthContext';
 import { EnquiryAuthProvider } from './context/EnquiryAuthContext';
@@ -39,6 +39,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ defa
 const ProductVisualAidPage = lazy(() => import('./pages/ProductVisualAidPage').then((m) => ({ default: m.ProductVisualAidPage })));
 const StockistEnquiryPage = lazy(() => import('./pages/StockistEnquiryPage'));
 const SeoLandingPage = lazy(() => import('./pages/SeoLandingPage').then((m) => ({ default: m.SeoLandingPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 const LegalPolicyPage = lazy(() => import('./pages/LegalPolicyPage').then((m) => ({ default: m.LegalPolicyPage })));
 
 // Customer Auth & Profile Pages (lazy)
@@ -155,14 +156,14 @@ export const App: React.FC = () => {
               <Route path="register" element={<RegisterPage />} />
               <Route path="forgot-password" element={<ForgotPasswordPage />} />
               <Route path="profile" element={<UserProfilePage />} />
+
+              {/* Branded 404 Page inside PublicLayout */}
+              <Route path="*" element={<NotFoundPage />} />
             </Route>
 
             {/* Admin Portal Redirects */}
             <Route path="/admin" element={<AdminPortalRedirect />} />
             <Route path="/admin/*" element={<AdminPortalRedirect />} />
-
-            {/* Fallback */}
-            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
             </Suspense>
           </EnquiryAuthProvider>

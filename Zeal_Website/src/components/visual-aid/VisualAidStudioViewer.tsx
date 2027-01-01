@@ -18,6 +18,7 @@ import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { enquiryService } from '../../api/enquiryService';
 import { validateB2BCustomerFields } from '../../utils/pharmaUtils';
 import { buildDirect1ClickWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
+import { trackConversionEvent } from '../../utils/analytics';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
 import { VisualAidDocument } from './VisualAidDocument';
 import { VISUAL_AID_THEMES, type IVisualAidConfig, type VisualAidTheme } from './types';
@@ -120,6 +121,7 @@ export const VisualAidStudioViewer: React.FC<VisualAidStudioViewerProps> = ({
       } catch {
         // ignore storage restrictions
       }
+      trackConversionEvent('visual_aid_lead_submit', { label: product.slug || product.name, city: cityLabel });
       setLeadSuccess(`Confirmed! PTR/PTS rate sheet for ${product.name} will be shared on +91 ${sanitized.cleanPhone}.`);
     } catch (err: unknown) {
       const eObj = err as { response?: { data?: { message?: string } }; message?: string };
@@ -142,6 +144,7 @@ export const VisualAidStudioViewer: React.FC<VisualAidStudioViewerProps> = ({
       authUser: user ? { name: user.name, phone: user.phone, email: user.email } : undefined,
     });
     const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
+    trackConversionEvent('visual_aid_whatsapp', { label: product.slug || product.name });
     window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(waText)}`, '_blank');
   };
 

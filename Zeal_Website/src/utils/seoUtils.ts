@@ -22,6 +22,7 @@ export interface PageSeoConfig {
   ogType?: 'website' | 'product' | 'article';
   imageUrl?: string;
   imageAlt?: string;
+  noIndex?: boolean;
   structuredData?: Record<string, unknown> | null;
 }
 
@@ -88,6 +89,13 @@ export const applyPageSeo = (config: PageSeoConfig) => {
 
   document.title = title;
   upsertCanonicalLink(canonicalUrl);
+  upsertMetaTag(
+    'name',
+    'robots',
+    config.noIndex
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1'
+  );
 
   upsertMetaTag('name', 'description', description);
   if (config.keywords) {

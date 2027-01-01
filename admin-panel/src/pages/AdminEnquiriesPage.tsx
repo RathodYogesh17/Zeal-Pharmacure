@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Inbox, RefreshCw, Download, CheckCircle2, Building2, Briefcase, Layers, Pill, Phone, MapPin, Eye, Trash2 } from 'lucide-react';
 import { enquiryService } from '../api/enquiryService';
 import { careerService } from '../api/careerService';
@@ -17,10 +18,11 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
   const { data: cachedEnquiries, isLoading: loadingEnquiries, isFetching, refetch } = useAdminEnquiriesQuery(pageMode);
   const updateStatusMutation = useUpdateEnquiryStatusMutation();
 
+  const [urlSearchParams] = useSearchParams();
   const [enquiries, setEnquiries] = useState<IEnquiry[]>(() => cachedEnquiries || []);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(() => urlSearchParams.get('search') || '');
   const [activeCategoryTab, setActiveCategoryTab] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const [statusFilter, setStatusFilter] = useState<string>(() => urlSearchParams.get('status') || 'ALL');
   const [stateFilter, setStateFilter] = useState<string>('ALL');
   const [dateFilter, setDateFilter] = useState<DateFilterType>('ALL');
   const [currentPage, setCurrentPage] = useState(1);
@@ -72,7 +74,8 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
     id: string,
     newStatus: EnquiryStatus,
     note?: string,
-    customMessage?: string
+    customMessage?: string,
+    nextFollowUpAt?: string
   ) => {
     setUpdatingId(id);
     try {
@@ -98,7 +101,7 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
           id,
           newStatus,
           note,
-          undefined,
+          nextFollowUpAt,
           true,
           customMessage
         );
@@ -107,11 +110,12 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
       }
 
       setEnquiries((prev) =>
-        prev.map((e) => (e._id === id ? { ...e, status: newStatus, internalNotes: updatedNotes } : e))
+        prev.map((e) => (e._id === id ? { ...e, status: newStatus, internalNotes: updatedNotes, ...(nextFollowUpAt ? { nextFollowUpAt } : {}) } : e))
       );
       if (selectedEnquiry && selectedEnquiry._id === id) {
         setSelectedEnquiry((prev) => (prev ? { ...prev, status: newStatus, internalNotes: updatedNotes } : null));
       }
+      refetch();
 
       const clientName = target?.name || target?.fullName || 'Client';
 

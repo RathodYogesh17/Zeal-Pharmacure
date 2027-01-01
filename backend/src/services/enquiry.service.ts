@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import "../models/role.model";
 import ProductEnquiry from "../models/productEnquiry.model";
 import FranchiseEnquiry from "../models/franchiseEnquiry.model";
+import CareerApplication from "../models/careerApplication.model";
 import Product from "../models/product.model";
 import User from "../models/user.model";
 import AppError from "../utils/appError";
@@ -9,9 +10,11 @@ import HTTP_STATUS from "../constants/httpStatus";
 import MESSAGES from "../constants/messages";
 import PERMISSIONS from "../constants/permissions";
 import { buildPagination } from "../utils/pagination";
+import { escapeRegex } from "../config/security";
 import { validateDrugLicenseNumber } from "../utils/dlValidator";
 import { sendLeadWhatsAppNotification, sendStatusUpdateWhatsAppNotification } from "./notification.service";
 import { sendLeadAlertEmail, sendLeadConfirmationEmail, sendAdminReplyEmail } from "./mail.service";
+import { publishEnquiryRealtimeEvent, REALTIME_EVENTS } from "./realtime.service";
 import type {
   ICreateEnquiryRequest,
   ICreateProductEnquiryRequest,
@@ -207,6 +210,20 @@ const createProductEnquiry = async (body: ICreateProductEnquiryRequest) => {
     .populate(productEnquiryPopulate)
     .lean();
 
+  // Increment real product enquiry engagement counters non-blockingly
+  const enquiredProductIds = Array.from(
+    new Set([
+      ...(resolvedProductId ? [resolvedProductId] : []),
+      ...bulkItems.map((b) => b.product),
+    ].map(String))
+  );
+  if (enquiredProductIds.length > 0) {
+    void Product.updateMany(
+      { _id: { $in: enquiredProductIds } },
+      { $inc: { enquiryCount: 1 } }
+    ).catch(() => undefined);
+  }
+
   if (body.isConfirmed !== false) {
     const whatsAppDispatch = await sendLeadWhatsAppNotification({
       enquiryId: String(enquiry._id),
@@ -253,6 +270,28 @@ const createProductEnquiry = async (body: ICreateProductEnquiryRequest) => {
         enquiryId: String(enquiry._id),
       });
     }
+
+    const bulkFirstName =
+      Array.isArray((populated as any)?.products) && (populated as any).products.length > 0
+        ? (populated as any).products[0]?.product?.name || "Multiple Products"
+        : undefined;
+    const realtimeProductName =
+      resolvedProductName ||
+      (bulkFirstName && (populated as any).products.length > 1
+        ? `${bulkFirstName} +${(populated as any).products.length - 1} more`
+        : bulkFirstName);
+
+    void publishEnquiryRealtimeEvent(REALTIME_EVENTS.NEW_ENQUIRY, {
+      enquiryId: String(enquiry._id),
+      enquiryCategory: "PRODUCT",
+      enquiryType: enquiry.enquiryType || "GENERAL",
+      senderName: enquiry.companyName || enquiry.name || "Website Visitor",
+      city: enquiry.city || "India",
+      state: enquiry.state || "",
+      productName: realtimeProductName,
+      source: enquiry.source,
+      createdAt: (enquiry.createdAt || new Date()).toISOString(),
+    });
 
     return {
       ...populated,
@@ -416,6 +455,17 @@ const createFranchiseEnquiry = async (body: ICreateFranchiseEnquiryRequest) => {
       enquiryId: String(enquiry._id),
     });
 
+    void publishEnquiryRealtimeEvent(REALTIME_EVENTS.NEW_ENQUIRY, {
+      enquiryId: String(enquiry._id),
+      enquiryCategory: "FRANCHISE",
+      enquiryType: "FRANCHISE",
+      senderName: enquiry.companyName || enquiry.name || "Stockist Applicant",
+      city: enquiry.city || enquiry.district || "India",
+      state: enquiry.state || "",
+      source: enquiry.source,
+      createdAt: (enquiry.createdAt || new Date()).toISOString(),
+    });
+
     return {
       ...populated,
       enquiryCategory: "FRANCHISE",
@@ -481,6 +531,18 @@ const confirmEnquiry = async (id: string) => {
       isConfirmed: true,
     });
 
+    void publishEnquiryRealtimeEvent(REALTIME_EVENTS.ENQUIRY_CONFIRMED, {
+      enquiryId: String(productEnq._id),
+      enquiryCategory: "PRODUCT",
+      enquiryType: productEnq.enquiryType || "GENERAL",
+      senderName: productEnq.companyName || productEnq.name || "Website Visitor",
+      city: productEnq.city || "India",
+      state: productEnq.state || "",
+      productName: resolvedProductName,
+      source: productEnq.source,
+      createdAt: (productEnq.confirmedAt || productEnq.createdAt || new Date()).toISOString(),
+    });
+
     return {
       ...populated,
       enquiryCategory: "PRODUCT",
@@ -527,6 +589,17 @@ const confirmEnquiry = async (id: string) => {
       isConfirmed: true,
     });
 
+    void publishEnquiryRealtimeEvent(REALTIME_EVENTS.ENQUIRY_CONFIRMED, {
+      enquiryId: String(franchiseEnq._id),
+      enquiryCategory: "FRANCHISE",
+      enquiryType: "FRANCHISE",
+      senderName: franchiseEnq.companyName || franchiseEnq.name || "Stockist Applicant",
+      city: franchiseEnq.city || franchiseEnq.district || "India",
+      state: franchiseEnq.state || "",
+      source: franchiseEnq.source,
+      createdAt: (franchiseEnq.confirmedAt || franchiseEnq.createdAt || new Date()).toISOString(),
+    });
+
     return {
       ...populated,
       enquiryCategory: "FRANCHISE",
@@ -558,10 +631,10 @@ const getAllProductEnquiries = async (query: IEnquiryQuery = {}) => {
     filter.assignedTo = new mongoose.Types.ObjectId(query.assignedTo);
   }
   if (query.city) {
-    filter.city = { $regex: new RegExp(query.city.trim(), "i") };
+    filter.city = { $regex: new RegExp(escapeRegex(query.city.trim()), "i") };
   }
   if (query.state) {
-    filter.state = { $regex: new RegExp(query.state.trim(), "i") };
+    filter.state = { $regex: new RegExp(escapeRegex(query.state.trim()), "i") };
   }
 
   if (query.startDate || query.endDate) {
@@ -572,7 +645,7 @@ const getAllProductEnquiries = async (query: IEnquiryQuery = {}) => {
   }
 
   if (query.search && query.search.trim()) {
-    const searchRegex = { $regex: query.search.trim(), $options: "i" };
+    const searchRegex = { $regex: escapeRegex(query.search.trim()), $options: "i" };
     filter.$or = [
       { name: searchRegex },
       { email: searchRegex },
@@ -618,13 +691,13 @@ const getAllFranchiseEnquiries = async (query: IEnquiryQuery = {}) => {
     filter.assignedTo = new mongoose.Types.ObjectId(query.assignedTo);
   }
   if (query.city) {
-    filter.city = { $regex: new RegExp(query.city.trim(), "i") };
+    filter.city = { $regex: new RegExp(escapeRegex(query.city.trim()), "i") };
   }
   if (query.state) {
-    filter.state = { $regex: new RegExp(query.state.trim(), "i") };
+    filter.state = { $regex: new RegExp(escapeRegex(query.state.trim()), "i") };
   }
   if (query.district) {
-    filter.district = { $regex: new RegExp(query.district.trim(), "i") };
+    filter.district = { $regex: new RegExp(escapeRegex(query.district.trim()), "i") };
   }
 
   if (query.startDate || query.endDate) {
@@ -635,7 +708,7 @@ const getAllFranchiseEnquiries = async (query: IEnquiryQuery = {}) => {
   }
 
   if (query.search && query.search.trim()) {
-    const searchRegex = { $regex: query.search.trim(), $options: "i" };
+    const searchRegex = { $regex: escapeRegex(query.search.trim()), $options: "i" };
     filter.$or = [
       { name: searchRegex },
       { email: searchRegex },
@@ -702,10 +775,13 @@ const getAllEnquiries = async (query: IEnquiryQuery = {}, user?: IAuthenticatedU
     }
   }
 
-  // Combined overview (runs both)
+  // Combined overview (runs both with exact cross-collection pagination)
+  const { page, limit, skip } = buildPagination(Number(query.page ?? 1), Number(query.limit ?? 20));
+  const combinedFetchLimit = Math.min(page * limit, 1000);
+
   const [productRes, franchiseRes] = await Promise.all([
-    getAllProductEnquiries(query),
-    getAllFranchiseEnquiries(query),
+    getAllProductEnquiries({ ...query, page: "1", limit: String(combinedFetchLimit) }),
+    getAllFranchiseEnquiries({ ...query, page: "1", limit: String(combinedFetchLimit) }),
   ]);
 
   const merged = [
@@ -718,13 +794,12 @@ const getAllEnquiries = async (query: IEnquiryQuery = {}, user?: IAuthenticatedU
   ].sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
   const total = productRes.total + franchiseRes.total;
-  const limit = Number(query.limit ?? 20);
   const totalPages = Math.ceil(total / limit);
 
   return {
-    enquiries: merged.slice(0, limit),
+    enquiries: merged.slice(skip, skip + limit),
     total,
-    page: Number(query.page ?? 1),
+    page,
     limit,
     totalPages,
     productTotal: productRes.total,
@@ -1134,6 +1209,115 @@ const replyEnquiryEmail = async (
   };
 };
 
+// =====================================================
+// 13. GET RECENT UNREAD / NEW ENQUIRY NOTIFICATIONS (RBAC SCOPED)
+// =====================================================
+const getRecentEnquiryNotifications = async (user?: IAuthenticatedUser, limit = 15) => {
+  const safeLimit = Math.min(Math.max(Number(limit) || 15, 1), 30);
+
+  let allowProduct = true;
+  let allowFranchise = true;
+  let allowCareer = true;
+  if (user && user.role !== "SUPER_ADMIN") {
+    const granted = user.permissions || [];
+    const hasWildcard = granted.includes("*");
+    allowProduct = hasWildcard || granted.includes(PERMISSIONS.PRODUCT_ENQUIRY_VIEW);
+    allowFranchise =
+      hasWildcard ||
+      granted.includes(PERMISSIONS.STOCKIST_ENQUIRY_VIEW) ||
+      granted.includes(PERMISSIONS.SALES_ENQUIRY_VIEW) ||
+      granted.includes(PERMISSIONS.FRANCHISE_ENQUIRY_VIEW);
+    allowCareer =
+      hasWildcard ||
+      granted.includes(PERMISSIONS.APPLICATION_VIEW) ||
+      granted.includes(PERMISSIONS.JOB_VIEW);
+  }
+
+  const baseFilter = { isDeleted: false, status: "NEW" as const };
+
+  const [productRows, productCount, franchiseRows, franchiseCount, careerRows, careerCount] =
+    await Promise.all([
+      allowProduct
+        ? ProductEnquiry.find(baseFilter)
+            .select("name companyName city state enquiryType source product products createdAt status")
+            .populate("product", "name")
+            .populate("products.product", "name")
+            .sort({ createdAt: -1 })
+            .limit(safeLimit)
+            .lean()
+        : Promise.resolve([]),
+      allowProduct ? ProductEnquiry.countDocuments(baseFilter) : Promise.resolve(0),
+      allowFranchise
+        ? FranchiseEnquiry.find(baseFilter)
+            .select("name companyName city district state source createdAt status")
+            .sort({ createdAt: -1 })
+            .limit(safeLimit)
+            .lean()
+        : Promise.resolve([]),
+      allowFranchise ? FranchiseEnquiry.countDocuments(baseFilter) : Promise.resolve(0),
+      allowCareer
+        ? CareerApplication.find(baseFilter)
+            .select("fullName positionAppliedFor department currentCity currentState createdAt status")
+            .sort({ createdAt: -1 })
+            .limit(safeLimit)
+            .lean()
+        : Promise.resolve([]),
+      allowCareer ? CareerApplication.countDocuments(baseFilter) : Promise.resolve(0),
+    ]);
+
+  const notifications = [
+    ...(productRows as any[]).map((row) => {
+      const bulkFirst = Array.isArray(row.products) && row.products.length > 0
+        ? row.products[0]?.product?.name || "Multiple Products"
+        : undefined;
+      const bulkLabel =
+        bulkFirst && row.products.length > 1
+          ? `${bulkFirst} +${row.products.length - 1} more`
+          : bulkFirst;
+
+      return {
+        enquiryId: String(row._id),
+        enquiryCategory: "PRODUCT" as const,
+        enquiryType: row.enquiryType || "GENERAL",
+        senderName: row.companyName || row.name || "Website Visitor",
+        city: row.city || "India",
+        state: row.state || "",
+        productName: row.product?.name || bulkLabel || undefined,
+        source: row.source || undefined,
+        createdAt: (row.createdAt ? new Date(row.createdAt) : new Date()).toISOString(),
+      };
+    }),
+    ...(franchiseRows as any[]).map((row) => ({
+      enquiryId: String(row._id),
+      enquiryCategory: "FRANCHISE" as const,
+      enquiryType: "FRANCHISE",
+      senderName: row.companyName || row.name || "Stockist Applicant",
+      city: row.city || row.district || "India",
+      state: row.state || "",
+      source: row.source || undefined,
+      createdAt: (row.createdAt ? new Date(row.createdAt) : new Date()).toISOString(),
+    })),
+    ...(careerRows as any[]).map((row) => ({
+      enquiryId: String(row._id),
+      enquiryCategory: "CAREER" as const,
+      enquiryType: "CAREER",
+      senderName: row.fullName || "Candidate",
+      city: row.currentCity || "India",
+      state: row.currentState || "",
+      productName: row.positionAppliedFor || row.department || "Career Application",
+      source: "CAREER_PAGE",
+      createdAt: (row.createdAt ? new Date(row.createdAt) : new Date()).toISOString(),
+    })),
+  ]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, safeLimit);
+
+  return {
+    unreadCount: productCount + franchiseCount + careerCount,
+    notifications,
+  };
+};
+
 export {
   createProductEnquiry,
   createFranchiseEnquiry,
@@ -1148,5 +1332,6 @@ export {
   addEnquiryNote,
   deleteEnquiry,
   replyEnquiryEmail,
+  getRecentEnquiryNotifications,
 };
 

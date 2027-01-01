@@ -24,6 +24,24 @@ export interface IEnquiriesListResponse {
   franchiseTotal?: number;
 }
 
+export interface IRealtimeNotificationItem {
+  enquiryId: string;
+  enquiryCategory: 'PRODUCT' | 'FRANCHISE' | 'CAREER';
+  enquiryType: string;
+  senderName: string;
+  city: string;
+  state: string;
+  productName?: string;
+  source?: string;
+  createdAt: string;
+}
+
+export interface IRecentNotificationsResponse {
+  unreadCount: number;
+  notifications: IRealtimeNotificationItem[];
+  realtimeEnabled?: boolean;
+}
+
 export const enquiryService = {
   async submitFranchiseEnquiry(payload: IFranchiseEnquiryPayload): Promise<any> {
     const res = await request('/enquiries/franchise', {
@@ -152,6 +170,11 @@ export const enquiryService = {
       method: 'POST',
       body: JSON.stringify({ message, subject }),
     });
+    return res.data;
+  },
+
+  async adminGetRecentNotifications(limit = 15): Promise<IRecentNotificationsResponse> {
+    const res = await request<IRecentNotificationsResponse>(`/enquiries/notifications/recent?limit=${limit}`);
     return res.data;
   },
 };

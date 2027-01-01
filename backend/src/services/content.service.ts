@@ -6,6 +6,7 @@ import AppError from "../utils/appError";
 import HTTP_STATUS from "../constants/httpStatus";
 import MESSAGES from "../constants/messages";
 import { buildPagination } from "../utils/pagination";
+import { escapeRegex } from "../config/security";
 import type {
   ICreateContentRequest,
   IUpdateContentRequest,
@@ -271,10 +272,29 @@ const defaultCmsSeeds: Array<{
     },
   ];
 
+let cmsSeedCompleted = false;
+let cmsSeedPromise: Promise<void> | null = null;
+
 /**
  * Ensures default CMS content exists in database and normalizes existing documents
+ * once per server cold start (eliminates 8 redundant DB writes/queries per HTTP call).
  */
 const ensureCmsSeeded = async (): Promise<void> => {
+  if (cmsSeedCompleted) return;
+  if (!cmsSeedPromise) {
+    cmsSeedPromise = runCmsSeedOnce()
+      .then(() => {
+        cmsSeedCompleted = true;
+      })
+      .catch((err) => {
+        cmsSeedPromise = null;
+        throw err;
+      });
+  }
+  await cmsSeedPromise;
+};
+
+const runCmsSeedOnce = async (): Promise<void> => {
   // Normalize any existing documents that were created without isDeleted or status
   await Content.updateMany(
     { isDeleted: { $exists: false } },
@@ -515,7 +535,7 @@ const getAllContentAdmin = async (query: IContentQuery = {}) => {
   }
 
   if (query.search && query.search.trim()) {
-    const searchRegex = { $regex: query.search.trim(), $options: "i" };
+    const searchRegex = { $regex: escapeRegex(query.search.trim()), $options: "i" };
     filter.$or = [
       { key: searchRegex },
       { slug: searchRegex },

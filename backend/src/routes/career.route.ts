@@ -34,6 +34,7 @@ import {
 import { validate, validateQuery } from "../middleware/validation.middleware";
 import { authMiddleware } from "../middleware/auth.middleware";
 import { requirePermissions } from "../middleware/role.middleware";
+import { enquiryRateLimiter } from "../middleware/rateLimit.middleware";
 import PERMISSIONS from "../constants/permissions";
 import asyncHandler from "../utils/asyncHandler";
 
@@ -52,6 +53,7 @@ careerRouter.get("/jobs/:slugOrId", asyncHandler(getJob));
 // 3. Submit job application (with PDF/DOCX resume upload)
 careerRouter.post(
   "/apply",
+  enquiryRateLimiter,
   uploadResume,
   attachResumeMetadata,
   validate(createApplicationSchema),

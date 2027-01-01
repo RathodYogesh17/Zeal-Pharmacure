@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Sparkles, X, ArrowRight } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { readRecentlyViewedProducts, type IRecentlyViewedItem } from '../../utils/pharmaUtils';
+import { trackConversionEvent } from '../../utils/analytics';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 const DISMISS_KEY = 'zp_intent_nudge_dismissed';
@@ -72,6 +73,7 @@ export const HighIntentComparisonNudge: React.FC = () => {
   };
 
   const handleOpenRateSheet = () => {
+    trackConversionEvent('comparison_nudge_rate_sheet', { count: recentItems.length });
     dismiss();
     openFranchiseModal();
   };
@@ -84,6 +86,7 @@ export const HighIntentComparisonNudge: React.FC = () => {
       .join(', ');
     const text = `Hello Zeal Pharmacure! I was comparing ${names} (${recentItems.length} products viewed). Please share your complete wholesale PTR/PTS price list & stockist terms.`;
     const waTarget = (settings?.whatsappNumber || '919909160190').replace(/[^0-9]/g, '');
+    trackConversionEvent('comparison_nudge_whatsapp', { count: recentItems.length });
     dismiss();
     window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(text)}`, '_blank');
   };

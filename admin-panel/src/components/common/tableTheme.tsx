@@ -14,6 +14,7 @@ import {
   Check,
   Search,
 } from 'lucide-react';
+import { formatUserDisplayName } from '../../utils/formatters';
 
 // ============================================================================
 // 1. THEME SELECT COMPONENT (Standardized Dropdown)
@@ -1154,18 +1155,8 @@ export const formatTableCellDate = (dateStr?: string | null): string => {
   });
 };
 
-export const formatTableCellUser = (user: unknown): string => {
-  if (!user) return 'System Admin';
-  if (typeof user === 'object' && user !== null) {
-    const u = user as { name?: string; email?: string; fullName?: string };
-    return u.name || u.fullName || u.email || 'System Admin';
-  }
-  const str = String(user).trim();
-  if (/^[0-9a-fA-F]{24}$/.test(str)) {
-    return 'System Admin';
-  }
-  return str || 'System Admin';
-};
+export const formatTableCellUser = (user: unknown): string =>
+  formatUserDisplayName(user, 'System Admin');
 
 export interface CombinedDateCellProps {
   createdAt?: string | null;

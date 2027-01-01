@@ -1,6 +1,7 @@
 import {
   API_BASE,
   buildCategoryBotHtml,
+  buildJobPostingBotHtml,
   buildProductSeoHtml,
   buildSeoLandingBotHtml,
   buildStaticOrCatalogBotHtml,
@@ -11,7 +12,7 @@ import {
 import { findSeoLandingPage } from '../src/utils/seoLandingCatalog.js';
 
 export default async function handler(req, res) {
-  const { slug, route, category, landingKind, landingSlug } = req.query || {};
+  const { slug, route, category, landingKind, landingSlug, jobSlug } = req.query || {};
   const userAgent = String(req.headers?.['user-agent'] || '');
   const socialBot = isSocialPreviewBot(userAgent);
 
@@ -62,6 +63,16 @@ export default async function handler(req, res) {
     }
     const allProducts = await fetchAllPublicProducts('', 6, 6000);
     return res.status(200).send(buildSeoLandingBotHtml(landing, allProducts));
+  }
+
+  if (jobSlug) {
+    const jobRes = await fetchJson(`${API_BASE}/careers/jobs/${encodeURIComponent(String(jobSlug))}`);
+    const job = jobRes?.data || jobRes;
+    if (!job || !job.title) {
+      res.status(404);
+      return res.send(buildStaticOrCatalogBotHtml('career', []));
+    }
+    return res.status(200).send(buildJobPostingBotHtml(job, String(jobSlug)));
   }
 
   const routeKey = String(route || 'home').replace(/^\/+/, '').toLowerCase() || 'home';

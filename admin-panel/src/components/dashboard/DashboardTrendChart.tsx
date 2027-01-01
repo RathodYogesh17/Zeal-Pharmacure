@@ -20,7 +20,7 @@ export const DashboardTrendChart: React.FC<DashboardTrendChartProps> = ({ stats 
     d.setDate(d.getDate() - (daysCount - 1 - i));
     const dateStr = d.toISOString().slice(0, 10);
     const inq = inquiryList.find((item) => item.date === dateStr)?.count || 0;
-    const vis = visitorList.find((item) => item.date === dateStr)?.count || (38 + ((i * 7 + 13) % 45) + inq * 16);
+    const vis = visitorList.find((item) => item.date === dateStr)?.count || 0;
 
     return {
       index: i,

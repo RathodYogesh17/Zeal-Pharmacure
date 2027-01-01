@@ -229,6 +229,12 @@ export async function fetchAllPublicProducts(extraQuery = '', maxPages = 6, time
   return allProducts;
 }
 
+export async function fetchAllPublicJobs(timeoutMs = 5000) {
+  const json = await fetchJson(`${API_BASE}/careers/jobs`, timeoutMs);
+  const jobs = json?.data?.jobs || json?.jobs || (Array.isArray(json?.data) ? json.data : []);
+  return Array.isArray(jobs) ? jobs : [];
+}
+
 export function isSocialPreviewBot(userAgent = '') {
   return /(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|SkypeUriPreview|Slackbot)/i.test(
     userAgent
@@ -868,4 +874,90 @@ export function buildSeoLandingBotHtml(landing, allProducts = []) {
     extraSchema,
     extraBodyHtml,
   });
+}
+
+export function buildJobPostingBotHtml(job, jobSlug) {
+  const safeSlug = job?.slug || jobSlug || '';
+  const canonicalUrl = safeSlug ? `${SITE_ORIGIN}/career/${safeSlug}` : `${SITE_ORIGIN}/career`;
+  const titleText = job?.title || 'Pharmaceutical Career Opportunity';
+  const department = job?.department || 'Pharmaceutical Operations';
+  const locationText = job?.location || 'Surat, Gujarat, India';
+  const description =
+    (typeof job?.shortDescription === 'string' && job.shortDescription.trim()) ||
+    (typeof job?.description === 'string' && job.description.replace(/<[^>]+>/g, ' ').trim().slice(0, 260)) ||
+    `Apply for ${titleText} (${department}) at Zeal Pharmacure in ${locationText}.`;
+
+  const postedDate = job?.createdAt
+    ? new Date(job.createdAt).toISOString().split('T')[0]
+    : '2026-12-28';
+
+  const schemaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'JobPosting',
+        title: titleText,
+        description,
+        datePosted: postedDate,
+        employmentType: job?.jobType || 'FULL_TIME',
+        hiringOrganization: {
+          '@type': 'Organization',
+          name: 'Zeal Pharmacure',
+          sameAs: SITE_ORIGIN,
+          logo: SITE_LOGO,
+        },
+        jobLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '7015-A, 7th Floor, BTM, Near Sitanagar Chowk, Punagam',
+            addressLocality: 'Surat',
+            addressRegion: 'Gujarat',
+            postalCode: '395010',
+            addressCountry: 'IN',
+          },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Careers', item: `${SITE_ORIGIN}/career` },
+          { '@type': 'ListItem', position: 3, name: titleText, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+
+  const headHtml = renderHeadHtml({
+    title: `${titleText} Job in ${locationText} | Careers — Zeal Pharmacure`,
+    description,
+    keywords: `${titleText}, Pharma Jobs Surat, ${department} Vacancy, Zeal Pharmacure Careers`,
+    canonicalUrl,
+    ogType: 'website',
+    imageUrl: SITE_LOGO,
+    imageAlt: `${titleText} — Zeal Pharmacure`,
+    schemaGraph,
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en">
+${headHtml}
+<body style="font-family:system-ui,-apple-system,sans-serif;max-width:900px;margin:0 auto;padding:24px;line-height:1.6;color:#0F172A;">
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="${SITE_ORIGIN}/">Home</a> |
+      <a href="${SITE_ORIGIN}/career">All Careers</a> |
+      <a href="${SITE_ORIGIN}/products">Products</a> |
+      <a href="${SITE_ORIGIN}/contact">Contact Us</a>
+    </nav>
+  </header>
+  <main>
+    <h1>${escapeHtml(titleText)} — Zeal Pharmacure</h1>
+    <p><strong>Department:</strong> ${escapeHtml(department)} | <strong>Location:</strong> ${escapeHtml(locationText)}</p>
+    <p>${escapeHtml(description)}</p>
+    <p><a href="${escapeHtml(canonicalUrl)}">Apply Online at Zeal Pharmacure Careers</a></p>
+  </main>
+</body>
+</html>`;
 }

@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { VerifiedUserBadge } from '../common/VerifiedUserBadge';
 import { buildQuickWhatsAppMessage } from '../../utils/whatsappMessageBuilder';
 import { VERIFIED_CORPORATE_ADDRESS } from '../../utils/pharmaUtils';
+import { trackConversionEvent } from '../../utils/analytics';
 
 /** Official WhatsApp SVG Icon */
 const WhatsAppIcon: React.FC<{ size?: number; color?: string; style?: React.CSSProperties; className?: string }> = ({
@@ -120,6 +121,7 @@ export const FloatingWhatsAppWidget: React.FC = () => {
         email: user.email,
       } : undefined,
     });
+    trackConversionEvent('floating_whatsapp_send', { label: selectedTopic });
     window.open(`https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`, '_blank');
     setIsOpen(false);
   };

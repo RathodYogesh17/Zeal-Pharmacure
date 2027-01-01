@@ -14,6 +14,8 @@ import {
   addEnquiryNote,
   deleteEnquiry,
   replyEnquiryEmail,
+  getRecentNotifications,
+  authorizeRealtime,
 } from "../controllers/enquiry.controller";
 import {
   createProductEnquirySchema,
@@ -41,7 +43,7 @@ const enquiryRouter = Router();
 enquiryRouter.post("/", enquiryRateLimiter, validate(createEnquirySchema), asyncHandler(createEnquiry));
 enquiryRouter.post("/product", enquiryRateLimiter, validate(createProductEnquirySchema), asyncHandler(createProductEnquiry));
 enquiryRouter.post("/franchise", enquiryRateLimiter, validate(createFranchiseEnquirySchema), asyncHandler(createFranchiseEnquiry));
-enquiryRouter.post("/:id/confirm", asyncHandler(confirmEnquiry));
+enquiryRouter.post("/:id/confirm", enquiryRateLimiter, asyncHandler(confirmEnquiry));
 enquiryRouter.post("/validate-dl", validate(validateDlSchema), asyncHandler(validateDrugLicense));
 enquiryRouter.get("/validate-dl", asyncHandler(validateDrugLicense));
 
@@ -80,6 +82,34 @@ enquiryRouter.get(
   ),
   validateQuery(enquiryQuerySchema),
   asyncHandler(getAllEnquiries)
+);
+
+enquiryRouter.get(
+  "/notifications/recent",
+  authMiddleware,
+  requireAnyPermission(
+    PERMISSIONS.PRODUCT_ENQUIRY_VIEW,
+    PERMISSIONS.STOCKIST_ENQUIRY_VIEW,
+    PERMISSIONS.SALES_ENQUIRY_VIEW,
+    PERMISSIONS.FRANCHISE_ENQUIRY_VIEW,
+    PERMISSIONS.APPLICATION_VIEW,
+    PERMISSIONS.JOB_VIEW
+  ),
+  asyncHandler(getRecentNotifications)
+);
+
+enquiryRouter.post(
+  "/realtime/auth",
+  authMiddleware,
+  requireAnyPermission(
+    PERMISSIONS.PRODUCT_ENQUIRY_VIEW,
+    PERMISSIONS.STOCKIST_ENQUIRY_VIEW,
+    PERMISSIONS.SALES_ENQUIRY_VIEW,
+    PERMISSIONS.FRANCHISE_ENQUIRY_VIEW,
+    PERMISSIONS.APPLICATION_VIEW,
+    PERMISSIONS.JOB_VIEW
+  ),
+  asyncHandler(authorizeRealtime)
 );
 
 enquiryRouter.get(

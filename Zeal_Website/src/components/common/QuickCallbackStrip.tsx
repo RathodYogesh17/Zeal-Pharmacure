@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { enquiryService } from '../../api/enquiryService';
 import { validateB2BCustomerFields } from '../../utils/pharmaUtils';
+import { trackConversionEvent } from '../../utils/analytics';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface QuickCallbackStripProps {
@@ -93,6 +94,7 @@ export const QuickCallbackStrip: React.FC<QuickCallbackStripProps> = ({
         isConfirmed: true,
       });
 
+      trackConversionEvent('quick_callback_submit', { label: product ? (product.slug || product.name) : 'general_rate_list' });
       setSuccessMsg(
         product
           ? `Callback confirmed for ${product.name}! Our Surat wholesale team will call/WhatsApp +91 ${sanitized.cleanPhone} shortly.`
@@ -116,6 +118,7 @@ export const QuickCallbackStrip: React.FC<QuickCallbackStripProps> = ({
     const text = product
       ? `Hello Zeal Pharmacure! Please share wholesale rate & stockist details for ${product.name}${selectedQuantity ? ` (${selectedQuantity})` : ''}${city ? ` - City: ${city}` : ''}.`
       : `Hello Zeal Pharmacure! Please share your latest wholesale product price list & stockist terms${city ? ` for ${city}` : ''}.`;
+    trackConversionEvent('quick_callback_whatsapp', { label: product ? (product.slug || product.name) : 'general_rate_list' });
     window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(text)}`, '_blank');
   };
 

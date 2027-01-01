@@ -9,7 +9,6 @@ import {
   Palette,
   LogOut,
   Search,
-  Bell,
   ChevronDown,
   Layers,
   Sparkles,
@@ -29,6 +28,8 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { galleryService } from '../api/galleryService';
 import { CustomRoleDropdown } from '../components/common/CustomRoleDropdown';
+import { AdminNotificationBell } from '../components/common/AdminNotificationBell';
+import { LiveEnquiryToastStack } from '../components/common/LiveEnquiryToastStack';
 import { useAppDispatch, useAppSelector } from '../store';
 import {
   toggleSidebar,
@@ -60,6 +61,15 @@ export const AdminLayout: React.FC = () => {
   const isMobileSidebarOpen = useAppSelector((state) => state.ui.isMobileSidebarOpen);
   const activeRole = useAppSelector(selectCurrentRole);
   const effectivePermissions = useAppSelector(selectEffectivePermissions);
+  const [headerSearch, setHeaderSearch] = useState('');
+
+  const handleHeaderSearchSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter') return;
+    const q = headerSearch.trim();
+    if (!q) return;
+    const targetRoute = location.pathname.includes('/enquir') ? '/admin/enquiries' : '/admin/products';
+    navigate(`${targetRoute}?search=${encodeURIComponent(q)}`);
+  };
 
   const [productsSubmenuOpen, setProductsSubmenuOpen] = useState(
     location.pathname.startsWith('/admin/products')
@@ -399,7 +409,6 @@ export const AdminLayout: React.FC = () => {
               { to: '/admin/careers', title: 'Career Applications & Recruitment', label: 'Career Applications', icon: Briefcase, perm: ['job:view', 'application:view', 'career:view', 'hr:view'] },
               { to: '/admin/gallery', title: 'Media Gallery & Assets', label: 'Gallery', icon: GalleryIcon, perm: ['gallery:view', 'media:view'] },
               { to: '/admin/cms', title: 'Website Content', label: 'Website Content', icon: Palette, perm: 'cms:view' },
-              { to: '/admin/categories', title: 'Categories & Divisions', label: 'Categories & Divisions', icon: Layers, perm: 'category:view' },
               { to: '/admin/users', title: 'Users & Roles', label: 'Users & Roles', icon: Users, perm: ['user:view', 'permission:assign'] },
               { to: '/admin/settings', title: 'Account Settings', label: 'Settings', icon: SettingsIcon, perm: null },
             ].map((item) => {
@@ -663,7 +672,10 @@ export const AdminLayout: React.FC = () => {
               />
               <input
                 type="text"
-                placeholder="Search..."
+                value={headerSearch}
+                onChange={(e) => setHeaderSearch(e.target.value)}
+                onKeyDown={handleHeaderSearchSubmit}
+                placeholder="Search products or leads (Enter)..."
                 className="header-search-input"
               />
             </div>
@@ -674,42 +686,8 @@ export const AdminLayout: React.FC = () => {
             {/* Super Admin Role Simulator Dropdown */}
             <CustomRoleDropdown />
 
-            {/* Notification Bell */}
-            <div
-              className="header-notif-btn"
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '9px',
-                border: '1.5px solid #E2E8F0',
-                background: '#FFFFFF',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#64748B',
-                cursor: 'pointer',
-                position: 'relative',
-                flexShrink: 0,
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#CBD5E1')}
-              onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#E2E8F0')}
-              title="Notifications"
-            >
-              <Bell size={17} />
-              <span
-                style={{
-                  position: 'absolute',
-                  top: '-2px',
-                  right: '-2px',
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  backgroundColor: '#EF4444',
-                  boxShadow: '0 0 0 2px #FFFFFF',
-                }}
-              />
-            </div>
+            {/* Live Realtime Notification Bell */}
+            <AdminNotificationBell />
 
             {/* Profile Avatar & Info Stack */}
             <Link
@@ -871,7 +849,7 @@ export const AdminLayout: React.FC = () => {
         </nav>
       </div>
 
-
+      <LiveEnquiryToastStack />
     </div>
   );
 };

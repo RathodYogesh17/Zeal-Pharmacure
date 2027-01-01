@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import * as enquiryService from "../services/enquiry.service";
+import { authorizeAdminEnquiryChannel, isRealtimeConfigured } from "../services/realtime.service";
 import { validateDrugLicenseNumber } from "../utils/dlValidator";
 import HTTP_STATUS from "../constants/httpStatus";
 import MESSAGES from "../constants/messages";
@@ -196,6 +197,23 @@ const replyEnquiryEmail = async (req: IEnquiryRequest, res: Response): Promise<v
   sendSuccess(res, HTTP_STATUS.OK, result.message, result);
 };
 
+const getRecentNotifications = async (req: IEnquiryRequest, res: Response): Promise<void> => {
+  const user = req.user ? (req.user as unknown as IAuthenticatedUser) : undefined;
+  const limit = Number(req.query?.limit) || 15;
+  const result = await enquiryService.getRecentEnquiryNotifications(user, limit);
+  sendSuccess(res, HTTP_STATUS.OK, "Recent notifications fetched successfully", {
+    ...result,
+    realtimeEnabled: isRealtimeConfigured(),
+  });
+};
+
+const authorizeRealtime = async (req: IEnquiryRequest, res: Response): Promise<void> => {
+  const socketId = String(req.body?.socket_id || "");
+  const channelName = String(req.body?.channel_name || "");
+  const authResponse = authorizeAdminEnquiryChannel(socketId, channelName);
+  res.status(HTTP_STATUS.OK).json(authResponse);
+};
+
 export {
   createProductEnquiry,
   createFranchiseEnquiry,
@@ -211,4 +229,6 @@ export {
   addEnquiryNote,
   deleteEnquiry,
   replyEnquiryEmail,
+  getRecentNotifications,
+  authorizeRealtime,
 };

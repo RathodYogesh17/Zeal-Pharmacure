@@ -1,6 +1,7 @@
 import PDFDocument from "pdfkit";
 import fs from "fs";
 import path from "path";
+import { getPdfLogoBuffer } from "../utils/pdfBrandHelper";
 import { generateQrCodeBuffer } from "../utils/qrCodeHelper";
 
 export interface IVisualAidProduct {
@@ -60,29 +61,7 @@ const THEME = {
   WHITE: "#FFFFFF",
 };
 
-/**
- * Retrieve Zeal logo buffer from disk (prefers real zeal-logo.png)
- */
-const getLogoBuffer = (): Buffer | null => {
-  const possiblePaths = [
-    path.join(process.cwd(), "Zeal_Website/public/images/zeal-logo.png"),
-    path.join(process.cwd(), "admin-panel/public/images/zeal-logo.png"),
-    path.join(__dirname, "../../../Zeal_Website/public/images/zeal-logo.png"),
-    path.join(__dirname, "../../../admin-panel/public/images/zeal-logo.png"),
-    path.join(process.cwd(), "backend/assets/logo.png"),
-    path.join(process.cwd(), "assets/logo.png"),
-    path.join(process.cwd(), "Zeal_Website/public/images/logo.png"),
-  ];
-
-  for (const candidate of possiblePaths) {
-    try {
-      if (fs.existsSync(candidate)) {
-        return fs.readFileSync(candidate);
-      }
-    } catch {}
-  }
-  return null;
-};
+const getLogoBuffer = () => getPdfLogoBuffer("zeal-logo");
 
 /**
  * Load single image from local disk or remote URL with timeout
@@ -299,7 +278,13 @@ export const generateVisualAidPdf = async (
         const mrpStr = `MRP ₹${Number(product.mrp).toLocaleString("en-IN")}`;
         const mrpW = Math.max(68, mrpStr.length * 5.5 + 14);
         const mrpX = margin + contentWidth - mrpW - 12;
-        doc.roundedRect(mrpX, curY + 31, mrpW, 16, 4).fillAndStroke("rgba(255,255,255,0.22)", "rgba(255,255,255,0.4)");
+        doc
+          .save()
+          .fillOpacity(0.22)
+          .strokeOpacity(0.4)
+          .roundedRect(mrpX, curY + 31, mrpW, 16, 4)
+          .fillAndStroke(THEME.WHITE, THEME.WHITE)
+          .restore();
         doc.font("Helvetica-Bold").fontSize(7.5).fillColor(THEME.WHITE).text(mrpStr, mrpX, curY + 35, { width: mrpW, align: "center" });
       }
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Plus,
   Search,
@@ -14,10 +14,10 @@ import {
   Pill,
   Copy,
   Download,
+  FileSpreadsheet,
 } from 'lucide-react';
 import { productService } from '../api/productService';
 import { galleryService } from '../api/galleryService';
-import { EditProductModal } from '../components/products/EditProductModal';
 import { useAppSelector } from '../store';
 import { selectEffectivePermissions, selectCurrentRole } from '../store/slices/authSlice';
 import {
@@ -77,7 +77,8 @@ export const AdminProductsPage: React.FC = () => {
   const loading = loadingProducts && products.length === 0;
 
   // Filters & View State
-  const [search, setSearch] = useState('');
+  const [urlSearchParams] = useSearchParams();
+  const [search, setSearch] = useState(() => urlSearchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [selectedDosage, setSelectedDosage] = useState('ALL');
   const [selectedStatus, setSelectedStatus] = useState('ALL');
@@ -107,7 +108,6 @@ export const AdminProductsPage: React.FC = () => {
   const [pageSize, setPageSize] = useState(10);
 
   // Modals & Feedback
-  const [editingProduct, setEditingProduct] = useState<IProduct | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [isExportingPdf, setIsExportingPdf] = useState(false);
@@ -132,7 +132,7 @@ export const AdminProductsPage: React.FC = () => {
 
   const handleToggleStatus = async (id: string, currentStatus?: boolean) => {
     try {
-      await productService.adminToggleStatus(id, currentStatus).catch(() => null);
+      await toggleStatusMutation.mutateAsync({ id, currentStatus });
       setProducts((prev) =>
         prev.map((p) => (p._id === id ? { ...p, isActive: !currentStatus } : p))
       );
@@ -140,6 +140,7 @@ export const AdminProductsPage: React.FC = () => {
       setTimeout(() => setFeedbackMsg(''), 3000);
     } catch (err: any) {
       setErrorMsg(err.message || 'Failed to toggle status.');
+      setTimeout(() => setErrorMsg(''), 4000);
     }
   };
 
@@ -158,13 +159,45 @@ export const AdminProductsPage: React.FC = () => {
   const handleDelete = async (id: string, name: string) => {
     if (!window.confirm(`Are you sure you want to delete "${name}" from the WHO-GMP catalog?`)) return;
     try {
-      await productService.adminDeleteProduct(id);
+      await deleteMutation.mutateAsync(id);
       setProducts((prev) => prev.filter((p) => p._id !== id));
       setFeedbackMsg(`Product "${name}" deleted from database.`);
       setTimeout(() => setFeedbackMsg(''), 3000);
     } catch (err: any) {
       setErrorMsg(err.message || 'Failed to delete product.');
+      setTimeout(() => setErrorMsg(''), 4000);
     }
+  };
+
+  const handleExportProductsCsv = () => {
+    const csvEscape = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const headers = ['Name', 'Slug', 'Code', 'Category', 'Dosage Form', 'Composition', 'Packaging', 'MRP', 'Availability', 'Has Image', 'Active'];
+    const rows = filteredProducts.map((p) => {
+      const cat = typeof p.category === 'object' ? p.category?.name : p.category;
+      return [
+        p.name,
+        p.slug || '',
+        p.productCode || '',
+        cat || '',
+        p.dosageForm || '',
+        p.composition || p.genericName || '',
+        p.packaging || '',
+        p.mrp ?? '',
+        p.availabilityStatus || '',
+        p.featuredImage ? 'Yes' : 'No',
+        p.isActive ? 'Active' : 'Inactive',
+      ].map(csvEscape).join(',');
+    });
+    const csv = `\uFEFF${headers.map(csvEscape).join(',')}\n${rows.join('\n')}`;
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `zeal-products-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setFeedbackMsg(`Exported ${filteredProducts.length} products to CSV.`);
+    setTimeout(() => setFeedbackMsg(''), 3000);
   };
 
   const dosageCounts = React.useMemo(() => {
@@ -227,7 +260,11 @@ export const AdminProductsPage: React.FC = () => {
       const target = selectedDosage.toLowerCase().trim().replace(/s$/, '');
       if (pDosage !== target) return false;
     }
-    if (selectedStatus !== 'ALL') {
+    if (selectedStatus === 'missing_image') {
+      if (p.featuredImage) return false;
+    } else if (selectedStatus === 'missing_mrp') {
+      if (p.mrp && Number(p.mrp) > 0) return false;
+    } else if (selectedStatus !== 'ALL') {
       const active = selectedStatus === 'active';
       if (p.isActive !== active) return false;
     }
@@ -319,6 +356,29 @@ export const AdminProductsPage: React.FC = () => {
               <span>Cards</span>
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={handleExportProductsCsv}
+            className="btn btn-outline"
+            style={{
+              padding: '9px 14px',
+              borderRadius: '8px',
+              fontSize: '13px',
+              fontWeight: 600,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: '#FFFFFF',
+              border: '1px solid #CBD5E1',
+              color: '#0F172A',
+              cursor: 'pointer',
+            }}
+            title="Export currently filtered products to Excel/CSV"
+          >
+            <FileSpreadsheet size={15} style={{ color: '#059669' }} />
+            <span>Export CSV</span>
+          </button>
 
           <button
             type="button"
@@ -422,7 +482,7 @@ export const AdminProductsPage: React.FC = () => {
             ))}
           </ThemeSelect>
 
-          {/* Status Filter */}
+          {/* Status & Completeness Filter */}
           <ThemeSelect
             value={selectedStatus}
             onChange={(e) => { setSelectedStatus(e.target.value); setCurrentPage(1); }}
@@ -430,6 +490,8 @@ export const AdminProductsPage: React.FC = () => {
             <option value="ALL">All Status</option>
             <option value="active">Active Products</option>
             <option value="inactive">Inactive Products</option>
+            <option value="missing_image">Missing Photo Only</option>
+            <option value="missing_mrp">Missing MRP Only</option>
           </ThemeSelect>
 
           {/* Sort By */}
@@ -880,24 +942,6 @@ export const AdminProductsPage: React.FC = () => {
             </>
           )}
         </div>
-      )}
-
-      {/* Edit Product Modal */}
-      {editingProduct && (
-        <EditProductModal
-          isOpen={!!editingProduct}
-          product={editingProduct}
-          categories={categories}
-          onClose={() => setEditingProduct(null)}
-          onSuccess={(updated: IProduct) => {
-            setProducts((prev) =>
-              prev.map((p) => (p._id === updated._id ? updated : p))
-            );
-            setEditingProduct(null);
-            setFeedbackMsg(`Product "${updated.name}" updated successfully!`);
-            setTimeout(() => setFeedbackMsg(''), 3000);
-          }}
-        />
       )}
     </div>
   );

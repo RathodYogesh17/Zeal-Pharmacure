@@ -2,6 +2,7 @@ import type { ErrorRequestHandler } from "express";
 import HTTP_STATUS from "../constants/httpStatus";
 import MESSAGES from "../constants/messages";
 import AppError from "../utils/appError";
+import { applyCorsHeaders } from "../config/security";
 
 
 const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) => {
@@ -26,11 +27,7 @@ const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) => {
 		console.error("Unhandled error:", error);
 	}
 
-	const origin = _req.headers?.origin;
-	if (origin) {
-		res.setHeader("Access-Control-Allow-Origin", origin);
-		res.setHeader("Access-Control-Allow-Credentials", "true");
-	}
+	applyCorsHeaders(_req, res);
 
 	res.status(statusCode).json({ success: false, message });
 };

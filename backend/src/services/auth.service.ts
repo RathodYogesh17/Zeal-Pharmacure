@@ -180,6 +180,7 @@ const changePassword = async (userId: string, body: IChangePasswordRequest) => {
   const hashedPassword = await hashPassword(body.newPassword);
   await User.findByIdAndUpdate(user._id, {
     password: hashedPassword,
+    passwordChangedAt: new Date(),
     otpCode: null,
     otpExpiresAt: null,
     otpPurpose: null,
@@ -319,12 +320,14 @@ const resetPassword = async (body: IResetPasswordRequest) => {
   }
 
   const otp = String(body.otp ?? "").trim();
+  if (user.otpPurpose !== "passwordReset") { throwServiceError(MESSAGES.INVALID_OTP, HTTP_STATUS.BAD_REQUEST); }
   if (user.otpCode !== otp) { throwServiceError(MESSAGES.INVALID_OTP, HTTP_STATUS.BAD_REQUEST); }
   if (body.newPassword !== body.confirmPassword) { throwServiceError(MESSAGES.PASSWORD_CONFIRM_MISMATCH, HTTP_STATUS.BAD_REQUEST); }
 
   const hashedPassword = await hashPassword(body.newPassword);
   await User.findByIdAndUpdate(user._id, {
     password: hashedPassword,
+    passwordChangedAt: new Date(),
     otpCode: null,
     otpExpiresAt: null,
     otpPurpose: null,

@@ -42,7 +42,7 @@ const getAdminProducts = async (req: IProductRequest, res: Response): Promise<vo
 };
 
 const getProduct = async (req: Request, res: Response): Promise<void> => {
-  const result = await productService.getProductBySlugOrId(String(req.params.slugOrId));
+  const result = await productService.getProductBySlugOrId(String(req.params.slugOrId), true);
   res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
   sendSuccess(res, HTTP_STATUS.OK, MESSAGES.PRODUCT_FETCHED, result);
 };
@@ -112,7 +112,7 @@ const getProductFilters = async (req: Request, res: Response): Promise<void> => 
 
 const downloadVisualAidPdf = async (req: Request, res: Response): Promise<void> => {
   const slugOrId = String(req.params.slugOrId);
-  const product = await productService.getProductBySlugOrId(slugOrId, false);
+  const product = await productService.getProductBySlugOrId(slugOrId, true);
   if (!product) {
     throw new AppError("Product not found", HTTP_STATUS.NOT_FOUND);
   }

@@ -113,6 +113,7 @@ settingsRouter.put(
 // ==========================================
 settingsRouter.get(
   "/matrix",
+  requirePermissions(PERMISSIONS.PERMISSION_VIEW),
   asyncHandler(getRolePermissionsMatrix)
 );
 
@@ -122,4 +123,4 @@ settingsRouter.put(
   asyncHandler(saveRolePermissionsMatrix)
 );
 
-export { settingsRouter };
+export { settingsRouter };

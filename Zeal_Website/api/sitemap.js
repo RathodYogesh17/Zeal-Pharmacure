@@ -6,6 +6,7 @@ import {
   STATIC_ROUTES,
   escapeHtml,
   extractProductImages,
+  fetchAllPublicJobs,
   fetchAllPublicProducts,
   fetchJson,
   resolveCategoryName,
@@ -45,9 +46,10 @@ function loadFallbackProductLocs() {
 export default async function handler(_req, res) {
   const today = new Date().toISOString().split('T')[0];
 
-  const [allCategoriesRes, allProducts] = await Promise.all([
+  const [allCategoriesRes, allProducts, allJobs] = await Promise.all([
     fetchJson(`${API_BASE}/categories`, 5000),
     fetchAllPublicProducts('', 6, 7000),
+    fetchAllPublicJobs(5000),
   ]);
   const liveCategories = allCategoriesRes?.data?.categories || (Array.isArray(allCategoriesRes?.data) ? allCategoriesRes.data : []);
 
@@ -144,10 +146,27 @@ export default async function handler(_req, res) {
     }
   }
 
+  const jobEntries = [];
+  const seenJobUrls = new Set();
+  if (Array.isArray(allJobs)) {
+    for (const job of allJobs) {
+      if (!job?.slug) continue;
+      const loc = `${SITE_ORIGIN}/career/${job.slug}`;
+      if (seenJobUrls.has(loc)) continue;
+      seenJobUrls.add(loc);
+      jobEntries.push(`  <url>
+    <loc>${escapeHtml(loc)}</loc>
+    <lastmod>${resolveLatestLastmod(job.updatedAt || job.createdAt, today)}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>`);
+    }
+  }
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${[...staticEntries, ...landingEntries, ...categoryEntries, ...productEntries].join('\n')}
+${[...staticEntries, ...landingEntries, ...categoryEntries, ...productEntries, ...jobEntries].join('\n')}
 </urlset>`;
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');

@@ -1,4 +1,5 @@
 import { request, API_BASE } from './apiClient';
+import { getMediaUrl } from '../utils/mediaUtils';
 
 export interface IMediaItem {
   _id: string;
@@ -42,14 +43,9 @@ export interface IGalleryResponse {
 }
 
 export const galleryService = {
-  // Format URL to ensure it points to backend server if relative
+  // Format URL cleanly via shared media utility
   formatUrl(url: string | null | undefined): string {
-    if (!url) return '';
-    if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
-      return url;
-    }
-    const backendHost = API_BASE.replace(/\/api$/, '');
-    return `${backendHost}${url.startsWith('/') ? url : `/${url}`}`;
+    return getMediaUrl(url);
   },
 
   async getImages(params: {

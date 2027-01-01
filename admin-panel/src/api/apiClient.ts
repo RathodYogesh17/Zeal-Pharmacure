@@ -32,6 +32,9 @@ export async function request<T = any>(
         localStorage.removeItem('zeal_token');
         localStorage.removeItem('zeal_admin_user');
         localStorage.removeItem('zeal_user');
+        if (typeof window !== 'undefined' && !window.location.pathname.includes('/login')) {
+          window.location.assign('/admin/login');
+        }
       }
       const apiErr: any = new Error(errorMsg);
       apiErr.status = response.status;

@@ -2,6 +2,7 @@ import path from "path";
 import os from "os";
 import multer, { type FileFilterCallback } from "multer";
 import type { Request, Response, NextFunction } from "express";
+import { applyCorsHeaders } from "../config/security";
 
 const galleryDir = path.join(os.tmpdir(), "uploads", "gallery");
 
@@ -38,11 +39,7 @@ const uploadGalleryImages = (req: Request, res: Response, next: NextFunction) =>
   multerArrayUpload(req, res, (err: any) => {
     if (err) {
       console.error("[GALLERY UPLOAD] Multer processing error:", err);
-      const origin = req.headers?.origin;
-      if (origin) {
-        res.setHeader("Access-Control-Allow-Origin", origin);
-        res.setHeader("Access-Control-Allow-Credentials", "true");
-      }
+      applyCorsHeaders(req, res);
       return res.status(400).json({
         success: false,
         message: err.message || "File upload processing failed",

@@ -33,6 +33,7 @@ import {
 } from '../components/common';
 import type { ICategory, ISubCategory } from '../types';
 import { useAdminCategoriesQuery, useCategoryMutations } from '../hooks/queries/useCategoriesQuery';
+import { formatUserDisplayName } from '../utils/formatters';
 
 interface MobileCategoryCardProps {
   indexNum: number;
@@ -464,26 +465,7 @@ export const AdminCategoriesPage: React.FC = () => {
     });
   };
 
-  const getUserName = (user: unknown) => {
-    if (!user) return 'Admin';
-    if (typeof user === 'object' && user !== null) {
-      const u = user as { _id?: string; name?: string; fullName?: string; email?: string };
-      if (u.name) return u.name;
-      if (u.fullName) return u.fullName;
-      if (u.email) return u.email;
-      if (u._id && usersMap[u._id]) return usersMap[u._id];
-      return 'Admin';
-    }
-    const idStr = String(user).trim();
-    if (usersMap[idStr]) {
-      return usersMap[idStr];
-    }
-    // If it is an unpopulated 24-char hex ObjectId, show 'Super Admin' instead of raw hex hash
-    if (/^[0-9a-fA-F]{24}$/.test(idStr)) {
-      return 'Super Admin';
-    }
-    return idStr || 'Admin';
-  };
+  const getUserName = (user: unknown) => formatUserDisplayName(user, 'Admin', usersMap);
 
   const getCategoryName = (cat: unknown): string => {
     if (!cat) return '-';

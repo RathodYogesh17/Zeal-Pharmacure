@@ -1,16 +1,17 @@
-import { API_BASE, fetchAllPublicProducts, fetchJson, SITE_ORIGIN, STATIC_ROUTES } from './_seoData.js';
+import { API_BASE, fetchAllPublicJobs, fetchAllPublicProducts, fetchJson, SITE_ORIGIN, STATIC_ROUTES } from './_seoData.js';
 import { SEO_LANDING_PAGES } from '../src/utils/seoLandingCatalog.js';
 
 const INDEXNOW_KEY = 'zeal9f3c7a21e4b84d91a5e2c8f7b0d6a3e1';
 
 /**
- * Submits all core static, landing, category, and product URLs to IndexNow
+ * Submits all core static, landing, category, product, and active job URLs to IndexNow
  * (Bing, DuckDuckGo, Yandex, and AI search indexes powered by Bing).
  */
 export default async function handler(_req, res) {
-  const [catRes, products] = await Promise.all([
+  const [catRes, products, jobs] = await Promise.all([
     fetchJson(`${API_BASE}/categories`, 5000),
     fetchAllPublicProducts('', 6, 7000),
+    fetchAllPublicJobs(5000),
   ]);
 
   const categories =
@@ -32,6 +33,11 @@ export default async function handler(_req, res) {
   if (Array.isArray(products)) {
     for (const p of products) {
       if (p?.slug) urlSet.add(`${SITE_ORIGIN}/products/${p.slug}`);
+    }
+  }
+  if (Array.isArray(jobs)) {
+    for (const j of jobs) {
+      if (j?.slug) urlSet.add(`${SITE_ORIGIN}/career/${j.slug}`);
     }
   }
 
