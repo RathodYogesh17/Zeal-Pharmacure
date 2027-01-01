@@ -442,12 +442,12 @@ export const CareerPage: React.FC = () => {
               alignItems: 'center',
               justifyContent: 'space-between',
               flexWrap: 'wrap',
-              gap: '16px',
-              marginBottom: '16px',
+              gap: '12px',
+              marginBottom: '14px',
             }}
           >
             {/* Search Input Box */}
-            <div style={{ position: 'relative', flex: '1 1 280px', maxWidth: '420px' }}>
+            <div className="zp-career-search-wrap" style={{ position: 'relative', flex: '0 1 320px', minWidth: '240px', width: '100%' }}>
               <Search
                 size={18}
                 color="#7C3AED"
@@ -509,7 +509,7 @@ export const CareerPage: React.FC = () => {
             </div>
 
             {/* Responsive Multi-Filter Row */}
-            <div className="zp-career-filter-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 175px), 1fr))', gap: '10px', flex: '1 1 min(100%, 520px)', minWidth: 0, alignItems: 'center' }}>
+            <div className="zp-career-filter-grid" style={{ flex: '1 1 560px', minWidth: 0, alignItems: 'center' }}>
               <ThemedSelect
                 value={selectedDept}
                 onChange={(val) => setSelectedDept(val)}
@@ -538,32 +538,6 @@ export const CareerPage: React.FC = () => {
                 placeholder="Location"
               />
             </div>
-
-            {/* Clear All Filters Button */}
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                style={{
-                  background: '#FEF2F2',
-                  border: '1px solid #FECACA',
-                  borderRadius: '10px',
-                  padding: '9px 14px',
-                  fontSize: '12.5px',
-                  fontWeight: 700,
-                  color: '#DC2626',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  transition: 'all 0.2s ease',
-                }}
-              >
-                <RefreshCw size={13} />
-                <span>Clear All Filters</span>
-              </button>
-            )}
           </div>
 
           {/* Active Department Quick Pills (when departments exist) */}
@@ -617,24 +591,52 @@ export const CareerPage: React.FC = () => {
               })}
             </div>
 
-            <div
-              className="zp-career-location-pill"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: '#F1F5F9',
-                border: '1px solid #E2E8F0',
-                borderRadius: '10px',
-                padding: '7px 12px',
-                fontSize: '12px',
-                fontWeight: 700,
-                color: '#334155',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <MapPin size={14} style={{ color: '#7C3AED', flexShrink: 0 }} />
-              <span>Surat, Gujarat, India</span>
+            <div className="zp-career-row2-right" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexShrink: 0, marginLeft: 'auto' }}>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={clearAllFilters}
+                  className="zp-career-clear-btn"
+                  style={{
+                    background: '#FEF2F2',
+                    border: '1px solid #FECACA',
+                    borderRadius: '999px',
+                    padding: '7px 14px',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    color: '#DC2626',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  <RefreshCw size={12} />
+                  <span>Clear All Filters</span>
+                </button>
+              )}
+
+              <div
+                className="zp-career-location-pill"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  background: '#F1F5F9',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: '10px',
+                  padding: '7px 12px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  color: '#334155',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <MapPin size={14} style={{ color: '#7C3AED', flexShrink: 0 }} />
+                <span>Surat, Gujarat, India</span>
+              </div>
             </div>
           </div>
         </div>

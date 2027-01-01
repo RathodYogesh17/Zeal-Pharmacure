@@ -5115,3 +5115,251 @@
   }
 }
 
+/* ==========================================================================
+   PHARMA GUIDES & KNOWLEDGE HUB (/guides & /guides/:guideSlug)
+   ========================================================================== */
+.zp-guide-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #CBD5E1;
+}
+
+.zp-guide-meta-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zp-guide-body-sec {
+  padding: 30px 0 42px;
+}
+
+.zp-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.zp-guide-hub-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.2px solid #E2E8F0;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.zp-guide-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: #C4B5FD;
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.1);
+}
+
+.zp-guide-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.zp-guide-hub-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: #6D28D9;
+  background: #F5F3FF;
+  border: 1px solid #DDD6FE;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.zp-guide-hub-time {
+  font-size: 11.5px;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.zp-guide-hub-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: #0F172A;
+}
+
+.zp-guide-hub-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #64748B;
+  flex: 1 1 auto;
+}
+
+.zp-guide-hub-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--zp-primary);
+}
+
+.zp-guide-article-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.zp-guide-article-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+}
+
+.zp-guide-block + .zp-guide-block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.zp-guide-block h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.zp-guide-block p {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #334155;
+}
+
+.zp-guide-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zp-guide-block li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1E293B;
+  font-weight: 600;
+}
+
+.zp-guide-check {
+  color: #7C3AED;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.zp-guide-related-box {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #FAF5FF;
+  border: 1px solid #EDE9FE;
+}
+
+.zp-guide-related-box h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #4C1D95;
+}
+
+.zp-guide-related-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zp-guide-related-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #DDD6FE;
+  color: #6D28D9;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.zp-guide-back-row {
+  margin-top: 18px;
+}
+
+.zp-guide-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  text-decoration: none;
+}
+
+.zp-guide-faq-wrap {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid #E2E8F0;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .zp-guide-body-sec {
+    padding: 18px 0 28px;
+  }
+  .zp-guides-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .zp-guide-hub-card {
+    padding: 15px;
+    border-radius: 14px;
+  }
+  .zp-guide-hub-title {
+    font-size: 15.5px !important;
+  }
+  .zp-guide-hub-desc {
+    font-size: 12px !important;
+  }
+  .zp-guide-article-card {
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+  .zp-guide-block h2 {
+    font-size: 16.5px !important;
+  }
+  .zp-guide-block p,
+  .zp-guide-block li {
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+  }
+  .zp-guide-faq-wrap {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+}
+

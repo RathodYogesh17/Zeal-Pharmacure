@@ -677,3 +677,31 @@
     border-radius: 14px !important;
   }
 }
+
+/* Desktop & Tablet Clean Single-Row Career Filter Grid */
+.zp-career-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1120px) {
+  .zp-career-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .zp-career-search-wrap {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .zp-career-row2-right {
+    width: 100%;
+  }
+  .zp-career-clear-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

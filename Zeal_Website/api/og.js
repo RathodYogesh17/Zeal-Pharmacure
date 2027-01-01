@@ -1,6 +1,8 @@
 import {
   API_BASE,
   buildCategoryBotHtml,
+  buildGuideArticleBotHtml,
+  buildGuidesHubBotHtml,
   buildJobPostingBotHtml,
   buildProductSeoHtml,
   buildSeoLandingBotHtml,
@@ -10,12 +12,13 @@ import {
   isSocialPreviewBot,
 } from './_seoData.js';
 import { findSeoLandingPage } from '../src/utils/seoLandingCatalog.js';
+import { findPharmaGuide } from '../src/utils/pharmaGuidesCatalog.js';
 
 const CACHE_PUBLIC_OK = 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400';
 const CACHE_NO_STORE = 'no-store, max-age=0';
 
 export default async function handler(req, res) {
-  const { slug, route, category, landingKind, landingSlug, jobSlug } = req.query || {};
+  const { slug, route, category, landingKind, landingSlug, jobSlug, guidesHub, guideSlug } = req.query || {};
   const userAgent = String(req.headers?.['user-agent'] || '');
   const socialBot = isSocialPreviewBot(userAgent);
 
@@ -71,6 +74,22 @@ export default async function handler(req, res) {
     const allProducts = await fetchAllPublicProducts('', 6, 6000);
     if (allProducts.length > 0) res.setHeader('Cache-Control', CACHE_PUBLIC_OK);
     return res.status(200).send(buildSeoLandingBotHtml(landing, allProducts));
+  }
+
+  if (guideSlug) {
+    const guide = findPharmaGuide(guideSlug);
+    if (!guide) {
+      res.setHeader('Cache-Control', CACHE_NO_STORE);
+      res.status(404);
+      return res.send(buildGuidesHubBotHtml());
+    }
+    res.setHeader('Cache-Control', CACHE_PUBLIC_OK);
+    return res.status(200).send(buildGuideArticleBotHtml(guide));
+  }
+
+  if (guidesHub) {
+    res.setHeader('Cache-Control', CACHE_PUBLIC_OK);
+    return res.status(200).send(buildGuidesHubBotHtml());
   }
 
   if (jobSlug) {

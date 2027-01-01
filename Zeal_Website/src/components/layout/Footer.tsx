@@ -340,6 +340,7 @@ export const Footer: React.FC = () => {
                 { to: '/stockist-enquiry', label: 'Stockist / Distribution' },
                 { to: '/stockist/gujarat', label: 'Gujarat Stockist Hub' },
                 { to: '/stockist/india', label: 'Pan-India Stockists' },
+                { to: '/guides', label: 'Pharma Guides & Insights' },
                 { to: '/career', label: 'Careers' },
                 { to: '/contact', label: 'Contact Us' },
               ].map((link) => (

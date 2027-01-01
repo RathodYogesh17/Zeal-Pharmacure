@@ -39,6 +39,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ defa
 const ProductVisualAidPage = lazy(() => import('./pages/ProductVisualAidPage').then((m) => ({ default: m.ProductVisualAidPage })));
 const StockistEnquiryPage = lazy(() => import('./pages/StockistEnquiryPage'));
 const SeoLandingPage = lazy(() => import('./pages/SeoLandingPage').then((m) => ({ default: m.SeoLandingPage })));
+const GuidesPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 const LegalPolicyPage = lazy(() => import('./pages/LegalPolicyPage').then((m) => ({ default: m.LegalPolicyPage })));
 
@@ -139,6 +140,8 @@ export const App: React.FC = () => {
               <Route path="contact" element={<ContactPage />} />
               <Route path="stockist/:regionSlug" element={<SeoLandingPage kind="stockist" />} />
               <Route path="medicines/:therapySlug" element={<SeoLandingPage kind="therapy" />} />
+              <Route path="guides" element={<GuidesPage />} />
+              <Route path="guides/:guideSlug" element={<GuidesPage />} />
 
               {/* Legal, Compliance & Policy Pages (shared persistent layout for instant smooth transitions) */}
               <Route element={<LegalPolicyPage />}>

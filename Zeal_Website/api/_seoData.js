@@ -5,6 +5,7 @@ import {
   resolveProductIndicationMeta,
 } from '../src/utils/productSeoRules.js';
 import { filterProductsForLanding, SEO_LANDING_PAGES } from '../src/utils/seoLandingCatalog.js';
+import { PHARMA_GUIDES } from '../src/utils/pharmaGuidesCatalog.js';
 
 export const SITE_ORIGIN = 'https://zealpharmacure.com';
 export const SITE_LOGO = `${SITE_ORIGIN}/favicon-192x192.png`;
@@ -807,7 +808,7 @@ export function buildStaticOrCatalogBotHtml(routeKey, products = []) {
       : [];
   const extraBodyHtml =
     routeKey === 'stockist-enquiry' || routeKey === 'home' || routeKey === 'products'
-      ? `<section><h2>Pan-India Wholesale &amp; Therapy Hubs</h2><p>Central dispatch from Surat serving authorized stockists across Gujarat, Maharashtra, Rajasthan, Madhya Pradesh, and Pan-India.</p><nav aria-label="State and Therapy Directories">${SEO_LANDING_PAGES.map((entry) => `<a href="${SITE_ORIGIN}${entry.routePath}">${escapeHtml(entry.badge)}</a>`).join(' | ')}</nav></section>`
+      ? `<section><h2>Pan-India Wholesale &amp; Therapy Hubs</h2><p>Central dispatch from Surat serving authorized stockists across Gujarat, Maharashtra, Rajasthan, Madhya Pradesh, and Pan-India.</p><nav aria-label="State and Therapy Directories">${SEO_LANDING_PAGES.map((entry) => `<a href="${SITE_ORIGIN}${entry.routePath}">${escapeHtml(entry.badge)}</a>`).join(' | ')}</nav><nav aria-label="Pharma Guides"><a href="${SITE_ORIGIN}/guides">Pharma Guides Hub</a> | ${PHARMA_GUIDES.map((g) => `<a href="${SITE_ORIGIN}${g.routePath}">${escapeHtml(g.h1)}</a>`).join(' | ')}</nav></section>`
       : '';
 
   return buildCatalogShellHtml({
@@ -965,6 +966,168 @@ ${headHtml}
     <p><strong>Department:</strong> ${escapeHtml(department)} | <strong>Location:</strong> ${escapeHtml(locationText)}</p>
     <p>${escapeHtml(description)}</p>
     <p><a href="${escapeHtml(canonicalUrl)}">Apply Online at Zeal Pharmacure Careers</a></p>
+  </main>
+</body>
+</html>`;
+}
+
+export function buildGuidesHubBotHtml() {
+  const canonicalUrl = `${SITE_ORIGIN}/guides`;
+  const schemaGraph = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Pharmaceutical Product & Stockist Distribution Guides | Zeal Pharmacure',
+    url: canonicalUrl,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: PHARMA_GUIDES.map((g, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: g.h1,
+        url: `${SITE_ORIGIN}${g.routePath}`,
+      })),
+    },
+  };
+
+  const headHtml = renderHeadHtml({
+    title: 'Pharma Guides & Wholesale Stockist Insights | Zeal Pharmacure',
+    description:
+      'Explore official pharmaceutical formulation guides, Drug License checklists, FEFO quality practices, and wholesale distribution insights from Zeal Pharmacure, Surat.',
+    keywords:
+      'Zeal Pharmacure Guides, Zealcovit Tablet Guide, Acebroz AC Guide, Pharma Stockist Gujarat License Guide',
+    canonicalUrl,
+    ogType: 'website',
+    imageUrl: SITE_LOGO,
+    imageAlt: 'Zeal Pharmacure Pharma Guides Hub',
+    schemaGraph,
+  });
+
+  const listHtml = PHARMA_GUIDES.map(
+    (g) => `<article>
+      <h2><a href="${SITE_ORIGIN}${g.routePath}">${escapeHtml(g.h1)}</a></h2>
+      <p>${escapeHtml(g.description)}</p>
+    </article>`
+  ).join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+${headHtml}
+<body style="font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:0 auto;padding:24px;line-height:1.6;color:#0F172A;">
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="${SITE_ORIGIN}/">Home</a> |
+      <a href="${SITE_ORIGIN}/products">Products</a> |
+      <a href="${SITE_ORIGIN}/stockist-enquiry">Stockist Enquiry</a> |
+      <a href="${SITE_ORIGIN}/guides">Pharma Guides</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Pharmaceutical Formulation &amp; Stockist Guides — Zeal Pharmacure</h1>
+    ${listHtml}
+  </main>
+</body>
+</html>`;
+}
+
+export function buildGuideArticleBotHtml(guide) {
+  const canonicalUrl = `${SITE_ORIGIN}${guide.routePath}`;
+  const faqSchema =
+    Array.isArray(guide.faqs) && guide.faqs.length > 0
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: guide.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        }
+      : null;
+
+  const schemaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: guide.h1,
+        description: guide.description,
+        datePublished: guide.publishedAt,
+        dateModified: guide.updatedAt,
+        mainEntityOfPage: canonicalUrl,
+        image: [SITE_LOGO],
+        author: { '@type': 'Organization', name: 'Zeal Pharmacure', url: SITE_ORIGIN },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Zeal Pharmacure',
+          logo: { '@type': 'ImageObject', url: SITE_LOGO },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Pharma Guides', item: `${SITE_ORIGIN}/guides` },
+          { '@type': 'ListItem', position: 3, name: guide.badge, item: canonicalUrl },
+        ],
+      },
+      ...(faqSchema ? [faqSchema] : []),
+    ],
+  };
+
+  const headHtml = renderHeadHtml({
+    title: `${guide.title} | Zeal Pharmacure`,
+    description: guide.description,
+    keywords: guide.keywords,
+    canonicalUrl,
+    ogType: 'article',
+    imageUrl: SITE_LOGO,
+    imageAlt: guide.h1,
+    schemaGraph,
+  });
+
+  const sectionsHtml = guide.sections
+    .map(
+      (sec) => `<section>
+      <h2>${escapeHtml(sec.heading)}</h2>
+      ${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
+      ${
+        Array.isArray(sec.bullets) && sec.bullets.length > 0
+          ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+          : ''
+      }
+    </section>`
+    )
+    .join('\n');
+
+  const relatedHtml = guide.relatedLinks
+    .map((lnk) => `<a href="${SITE_ORIGIN}${lnk.to}">${escapeHtml(lnk.label)}</a>`)
+    .join(' | ');
+
+  const faqHtml =
+    Array.isArray(guide.faqs) && guide.faqs.length > 0
+      ? `<section><h2>Frequently Asked Questions</h2>${guide.faqs
+          .map((f) => `<div><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`)
+          .join('')}</section>`
+      : '';
+
+  return `<!DOCTYPE html>
+<html lang="en">
+${headHtml}
+<body style="font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:0 auto;padding:24px;line-height:1.6;color:#0F172A;">
+  <header>
+    <nav aria-label="Breadcrumb">
+      <a href="${SITE_ORIGIN}/">Home</a> &gt;
+      <a href="${SITE_ORIGIN}/guides">Pharma Guides</a> &gt;
+      <span>${escapeHtml(guide.badge)}</span>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>${escapeHtml(guide.h1)}</h1>
+      <p>${escapeHtml(guide.intro)}</p>
+      ${sectionsHtml}
+      <nav aria-label="Related Products and Hubs">${relatedHtml}</nav>
+      ${faqHtml}
+    </article>
   </main>
 </body>
 </html>`;

@@ -89,6 +89,28 @@
       "destination": "/api/og?jobSlug=:jobSlug"
     },
     {
+      "source": "/guides/:guideSlug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(.*WhatsApp.*|.*facebookexternalhit.*|.*Facebot.*|.*Twitterbot.*|.*TelegramBot.*|.*LinkedInBot.*|.*SkypeUriPreview.*|.*Slackbot.*|.*Googlebot.*|.*googlebot.*|.*Google-InspectionTool.*|.*Storebot-Google.*|.*AdsBot-Google.*|.*Google-Extended.*|.*GoogleOther.*|.*Bingbot.*|.*bingbot.*|.*msnbot.*|.*Applebot.*|.*DuckDuckBot.*|.*YandexBot.*|.*OAI-SearchBot.*|.*ChatGPT-User.*|.*GPTBot.*|.*PerplexityBot.*|.*ClaudeBot.*)"
+        }
+      ],
+      "destination": "/api/og?guideSlug=:guideSlug"
+    },
+    {
+      "source": "/guides",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(.*WhatsApp.*|.*facebookexternalhit.*|.*Facebot.*|.*Twitterbot.*|.*TelegramBot.*|.*LinkedInBot.*|.*SkypeUriPreview.*|.*Slackbot.*|.*Googlebot.*|.*googlebot.*|.*Google-InspectionTool.*|.*Storebot-Google.*|.*AdsBot-Google.*|.*Google-Extended.*|.*GoogleOther.*|.*Bingbot.*|.*bingbot.*|.*msnbot.*|.*Applebot.*|.*DuckDuckBot.*|.*YandexBot.*|.*OAI-SearchBot.*|.*ChatGPT-User.*|.*GPTBot.*|.*PerplexityBot.*|.*ClaudeBot.*)"
+        }
+      ],
+      "destination": "/api/og?guidesHub=1"
+    },
+    {
       "source": "/",
       "has": [
         {

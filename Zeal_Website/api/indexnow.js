@@ -1,5 +1,6 @@
 import { API_BASE, fetchAllPublicJobs, fetchAllPublicProducts, fetchJson, SITE_ORIGIN, STATIC_ROUTES } from './_seoData.js';
 import { SEO_LANDING_PAGES } from '../src/utils/seoLandingCatalog.js';
+import { PHARMA_GUIDES } from '../src/utils/pharmaGuidesCatalog.js';
 
 const INDEXNOW_KEY = 'zeal9f3c7a21e4b84d91a5e2c8f7b0d6a3e1';
 
@@ -24,6 +25,10 @@ export default async function handler(_req, res) {
   }
   for (const landing of SEO_LANDING_PAGES) {
     urlSet.add(`${SITE_ORIGIN}${landing.routePath}`);
+  }
+  urlSet.add(`${SITE_ORIGIN}/guides`);
+  for (const guide of PHARMA_GUIDES) {
+    urlSet.add(`${SITE_ORIGIN}${guide.routePath}`);
   }
   if (Array.isArray(categories)) {
     for (const c of categories) {
