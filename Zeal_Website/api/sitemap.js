@@ -116,7 +116,8 @@ export default async function handler(_req, res) {
   }
 
   // Graceful fallback to bundled static product URLs if live API is cold-starting/unreachable
-  if (productEntries.length === 0) {
+  const usedFallbackProducts = productEntries.length === 0;
+  if (usedFallbackProducts) {
     for (const loc of loadFallbackProductLocs()) {
       if (seenUrls.has(loc)) continue;
       seenUrls.add(loc);
@@ -170,6 +171,11 @@ ${[...staticEntries, ...landingEntries, ...categoryEntries, ...productEntries, .
 </urlset>`;
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400');
+  res.setHeader(
+    'Cache-Control',
+    usedFallbackProducts
+      ? 'no-store, max-age=0'
+      : 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400'
+  );
   return res.status(200).send(xml);
 }

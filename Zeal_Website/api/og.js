@@ -11,6 +11,9 @@ import {
 } from './_seoData.js';
 import { findSeoLandingPage } from '../src/utils/seoLandingCatalog.js';
 
+const CACHE_PUBLIC_OK = 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400';
+const CACHE_NO_STORE = 'no-store, max-age=0';
+
 export default async function handler(req, res) {
   const { slug, route, category, landingKind, landingSlug, jobSlug } = req.query || {};
   const userAgent = String(req.headers?.['user-agent'] || '');
@@ -18,7 +21,7 @@ export default async function handler(req, res) {
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Vary', 'User-Agent');
-  res.setHeader('Cache-Control', 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', CACHE_NO_STORE);
 
   if (slug) {
     const encodedSlug = encodeURIComponent(String(slug));
@@ -35,10 +38,12 @@ export default async function handler(req, res) {
         : [];
 
     if (!product || !product.name) {
+      res.setHeader('Cache-Control', CACHE_NO_STORE);
       res.status(404);
       return res.send(buildStaticOrCatalogBotHtml('products', []));
     }
 
+    res.setHeader('Cache-Control', CACHE_PUBLIC_OK);
     return res.status(200).send(buildProductSeoHtml(product, String(slug), relatedList, socialBot));
   }
 
@@ -52,16 +57,19 @@ export default async function handler(req, res) {
     const matchedCat = Array.isArray(catList)
       ? catList.find((c) => String(c?.slug || '').toLowerCase() === catSlug)
       : null;
+    if (catProducts.length > 0) res.setHeader('Cache-Control', CACHE_PUBLIC_OK);
     return res.status(200).send(buildCategoryBotHtml(catSlug, matchedCat, catProducts));
   }
 
   if (landingKind && landingSlug) {
     const landing = findSeoLandingPage(landingKind, landingSlug);
     if (!landing) {
+      res.setHeader('Cache-Control', CACHE_NO_STORE);
       res.status(404);
       return res.send(buildStaticOrCatalogBotHtml('products', []));
     }
     const allProducts = await fetchAllPublicProducts('', 6, 6000);
+    if (allProducts.length > 0) res.setHeader('Cache-Control', CACHE_PUBLIC_OK);
     return res.status(200).send(buildSeoLandingBotHtml(landing, allProducts));
   }
 
@@ -69,9 +77,11 @@ export default async function handler(req, res) {
     const jobRes = await fetchJson(`${API_BASE}/careers/jobs/${encodeURIComponent(String(jobSlug))}`);
     const job = jobRes?.data || jobRes;
     if (!job || !job.title) {
+      res.setHeader('Cache-Control', CACHE_NO_STORE);
       res.status(404);
       return res.send(buildStaticOrCatalogBotHtml('career', []));
     }
+    res.setHeader('Cache-Control', CACHE_PUBLIC_OK);
     return res.status(200).send(buildJobPostingBotHtml(job, String(jobSlug)));
   }
 
@@ -80,6 +90,9 @@ export default async function handler(req, res) {
 
   if (routeKey === 'home' || routeKey === 'products') {
     products = await fetchAllPublicProducts('', 6, 6000);
+    if (products.length > 0) res.setHeader('Cache-Control', CACHE_PUBLIC_OK);
+  } else {
+    res.setHeader('Cache-Control', CACHE_PUBLIC_OK);
   }
 
   return res.status(200).send(buildStaticOrCatalogBotHtml(routeKey, products));
