@@ -24,6 +24,7 @@ export * from './WhatsAppIcon';
 export * from './QuickCallbackStrip';
 export * from './HighIntentComparisonNudge';
 export * from './BodyPortal';
+export * from './AppDialogHost';
 
 export * from './auth';
 export * from './forms';

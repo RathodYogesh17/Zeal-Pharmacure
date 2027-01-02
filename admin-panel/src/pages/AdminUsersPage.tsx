@@ -31,6 +31,7 @@ import {
   DEFAULT_ROLE_PERMISSIONS,
 } from '../store/slices/authSlice';
 import {
+  appConfirm,
   FormInput,
   FormSelect,
   Button,
@@ -330,7 +331,13 @@ export const AdminUsersPage: React.FC = () => {
 
   // Delete User
   const handleDeleteUser = async (userId: string, name: string) => {
-    if (!window.confirm(`Are you sure you want to remove ${name} from staff?`)) return;
+    const confirmed = await appConfirm({
+      title: 'Remove Staff Member',
+      message: `Are you sure you want to remove ${name} from staff?`,
+      confirmText: 'Remove',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       await deleteUserMutation.mutateAsync(userId);
       showFeedback(`User ${name} removed.`);

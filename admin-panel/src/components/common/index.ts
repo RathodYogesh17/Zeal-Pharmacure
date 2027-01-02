@@ -14,4 +14,5 @@ export * from './whatsapp';
 export * from './AdvancedWhatsAppModal';
 export * from './AdminNotificationBell';
 export * from './LiveEnquiryToastStack';
+export * from './AppDialogHost';
 

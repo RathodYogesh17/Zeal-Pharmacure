@@ -21,6 +21,7 @@ import { categoryService } from '../api/categoryService';
 import { galleryService } from '../api/galleryService';
 import { userService } from '../api/userService';
 import {
+  appConfirm,
   MediaGalleryModal,
   ThemeSelect,
   CustomThemeSelect,
@@ -543,7 +544,13 @@ export const AdminCategoriesPage: React.FC = () => {
   };
 
   const handleDeleteCategory = async (id: string, name: string) => {
-    if (!window.confirm(`Delete category "${name}"? Products in this category may be affected.`)) return;
+    const confirmed = await appConfirm({
+      title: 'Delete Category',
+      message: `Delete category "${name}"? Products in this category may be affected.`,
+      confirmText: 'Delete',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       await categoryService.deleteCategory(id);
       setCategories(prev => prev.filter(c => c._id !== id));
@@ -624,7 +631,13 @@ export const AdminCategoriesPage: React.FC = () => {
   };
 
   const handleDeleteSubCategory = async (id: string, name: string) => {
-    if (!window.confirm(`Delete subcategory "${name}"?`)) return;
+    const confirmed = await appConfirm({
+      title: 'Delete SubCategory',
+      message: `Delete subcategory "${name}"?`,
+      confirmText: 'Delete',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       await categoryService.deleteSubCategory(id);
       setSubCategories(prev => prev.filter(s => s._id !== id));

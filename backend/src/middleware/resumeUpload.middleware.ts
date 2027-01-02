@@ -106,7 +106,9 @@ const attachResumeMetadata = async (
           originalName: req.file.originalname,
         });
         finalUrl = cld.url;
-        console.log(`[CLOUDINARY] Resume uploaded to cloud: ${finalUrl}`);
+        if (process.env.NODE_ENV !== "production") {
+          console.log(`[CLOUDINARY] Resume uploaded to cloud: ${finalUrl}`);
+        }
         // Remove local temp file after successful cloud upload
         try {
           if (req.file.path && fs.existsSync(req.file.path)) {

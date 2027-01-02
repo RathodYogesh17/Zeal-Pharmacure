@@ -44,12 +44,24 @@ export const isSingleProductLead = (e: IEnquiry): boolean => {
   return true;
 };
 
+/** Returns true if lead has a follow-up scheduled for today or overdue and is still open. */
+export const isFollowUpDue = (e: IEnquiry): boolean => {
+  if (!e.nextFollowUpAt) return false;
+  if (e.status === 'APPROVED' || e.status === 'REJECTED') return false;
+  const dt = new Date(e.nextFollowUpAt);
+  if (Number.isNaN(dt.getTime())) return false;
+  const endOfToday = new Date();
+  endOfToday.setHours(23, 59, 59, 999);
+  return dt.getTime() <= endOfToday.getTime();
+};
+
 export interface EnquiryStats {
   total: number;
   franchiseTotal: number;
   productTotal: number;
   bulkTotal: number;
   careerTotal: number;
+  followUpsDue: number;
   newLeads: number;
   totalProducts: number;
   productNew: number;
@@ -67,6 +79,7 @@ export const computeEnquiryStats = (enquiries: IEnquiry[]): EnquiryStats => {
   const productTotal = enquiries.filter(isSingleProductLead).length;
   const bulkTotal = enquiries.filter(isBulkLead).length;
   const careerTotal = enquiries.filter(isCareerLead).length;
+  const followUpsDue = enquiries.filter(isFollowUpDue).length;
   const newLeads = enquiries.filter(e => e.status === 'NEW' || (e.status as any) === 'PENDING').length;
 
   const totalProducts = productTotal + bulkTotal;
@@ -100,6 +113,7 @@ export const computeEnquiryStats = (enquiries: IEnquiry[]): EnquiryStats => {
     productTotal,
     bulkTotal,
     careerTotal,
+    followUpsDue,
     newLeads,
     totalProducts,
     productNew,

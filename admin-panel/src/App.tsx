@@ -4,7 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { SiteSettingsProvider } from './context/SiteSettingsContext';
 import { RealtimeNotificationsProvider } from './context/RealtimeNotificationsContext';
 import { AdminLayout } from './pages/AdminLayout';
-import { ZealLoader } from './components/common';
+import { AppDialogHost, ZealLoader } from './components/common';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated, isAuthReady } = useAuth();
@@ -102,6 +102,7 @@ export const App: React.FC = () => {
             </Routes>
           </Suspense>
         </BrowserRouter>
+        <AppDialogHost />
         </RealtimeNotificationsProvider>
       </SiteSettingsProvider>
     </AuthProvider>

@@ -30,7 +30,7 @@ import { useAuth } from '../context/AuthContext';
 import { useAppDispatch, useAppSelector } from '../store';
 import { setCredentials, selectCurrentRole } from '../store/slices/authSlice';
 import { request } from '../api/apiClient';
-import { Button, FormInput, Badge, MediaGalleryModal, ThemeSelect, ZealLoader } from '../components/common';
+import { appToast, Button, FormInput, Badge, MediaGalleryModal, ThemeSelect, ZealLoader } from '../components/common';
 import { galleryService } from '../api/galleryService';
 import { settingsService, IAuditLogItem } from '../api/settingsService';
 
@@ -346,7 +346,7 @@ export const AdminSettingsPage: React.FC = () => {
     e.preventDefault();
     const clean = testNumber.replace(/\D/g, '');
     if (!clean) {
-      alert('Please enter a valid phone number with country code');
+      appToast.error('Please enter a valid phone number with country code.');
       return;
     }
     const target = clean.length === 10 ? `91${clean}` : clean;

@@ -47,10 +47,10 @@ const sendOtpNotification = async ({
   const hasMailConfig = Boolean(process.env.MAIL_HOST && process.env.MAIL_USER && process.env.MAIL_PASSWORD);
 
   if (!hasMailConfig) {
-    console.log(`\n==================================================`);
+    if (process.env.NODE_ENV !== "production") { console.log(`\n==================================================`);
     console.log(`[ZEAL SECURITY CONSOLE] ${purpose.toUpperCase()} OTP for ${to}: ${otp}`);
     console.log(`(Configure MAIL_HOST/MAIL_USER/MAIL_PASSWORD in .env for inbox delivery)`);
-    console.log(`==================================================\n`);
+    console.log(`==================================================\n`); } else { console.warn(`[MAIL] SMTP not configured; skipped ${purpose} OTP console output in production.`); }
     return { sent: false };
   }
 

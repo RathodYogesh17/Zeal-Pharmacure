@@ -55,7 +55,9 @@ const sendEmail = async ({
       subject,
       html,
     });
-    console.log(`[MAIL SUCCESS] 🚀 Email delivered to ${to} (MessageId: ${info.messageId})`);
+    if (process.env.NODE_ENV !== "production") {
+      console.log(`[MAIL SUCCESS] 🚀 Email delivered to ${to} (MessageId: ${info.messageId})`);
+    }
   } catch (err: any) {
     console.error(`[MAIL ERROR] ❌ Failed to send email to ${to}:`, err.message || err);
     throw err;

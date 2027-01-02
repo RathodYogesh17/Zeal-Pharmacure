@@ -1,5 +1,10 @@
 import type { Request, Response } from "express";
 
+const envAllowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || "")
+  .split(",")
+  .map((value) => value.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
 const staticAllowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
@@ -10,6 +15,7 @@ const staticAllowedOrigins = [
   "https://www.zealpharmacure.com",
   process.env.CLIENT_URL,
   process.env.ADMIN_URL,
+  ...envAllowedOrigins,
 ]
   .filter((value): value is string => Boolean(value && value.trim()))
   .map((value) => value.trim().replace(/\/+$/, ""));
@@ -17,7 +23,7 @@ const staticAllowedOrigins = [
 const ALLOWED_ORIGIN_PATTERNS = [
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
   /^https:\/\/([a-z0-9-]+\.)*zealpharmacure\.com$/i,
-  /^https:\/\/[a-z0-9-]+\.vercel\.app$/i,
+  /^https:\/\/zeal-[a-z0-9-]+\.vercel\.app$/i,
 ];
 
 export const isOriginAllowed = (origin?: string): boolean => {

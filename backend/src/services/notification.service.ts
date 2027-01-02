@@ -279,12 +279,13 @@ export const sendLeadWhatsAppNotification = async (
   const adminDirectWhatsAppUrl = buildAdminDirectWhatsAppUrl(lead, adminPhone);
   const salesManagerNotificationText = formatSalesAlertMessage(lead);
 
-  // Always log lead notification to console for live monitoring
-  console.log("=================================================");
-  console.log(`📢 [WHATSAPP LEAD ALERT TO RECIPIENTS: ${recipients.join(", ")}]`);
-  console.log(salesManagerNotificationText);
-  console.log(`🔗 Direct WhatsApp link to Admin: ${adminDirectWhatsAppUrl}`);
-  console.log("=================================================");
+  if (process.env.NODE_ENV !== "production") {
+    console.log("=================================================");
+    console.log(`📢 [WHATSAPP LEAD ALERT TO RECIPIENTS: ${recipients.join(", ")}]`);
+    console.log(salesManagerNotificationText);
+    console.log(`🔗 Direct WhatsApp link to Admin: ${adminDirectWhatsAppUrl}`);
+    console.log("=================================================");
+  }
 
 
 
@@ -429,10 +430,12 @@ export const sendCareerWhatsAppNotification = async (
 
   const alertText = formatCareerAlertMessage(applicant);
 
-  console.log("=================================================");
-  console.log(`💼 [CAREER APPLICATION ALERT TO HR: ${recipients.join(", ")}]`);
-  console.log(alertText);
-  console.log("=================================================");
+  if (process.env.NODE_ENV !== "production") {
+    console.log("=================================================");
+    console.log(`💼 [CAREER APPLICATION ALERT TO HR: ${recipients.join(", ")}]`);
+    console.log(alertText);
+    console.log("=================================================");
+  }
 
 
 

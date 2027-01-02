@@ -35,6 +35,8 @@ import type { IJobOpening, ICareerApplication, IEnquiry, EnquiryStatus } from '.
 import { CAREER_ROLE_PRESETS, ZEAL_SINGLE_LOCATION } from '../constants/careerPresets';
 import { AdminEnquiryDetailModal } from '../components/enquiries';
 import {
+  appConfirm,
+  appToast,
   ThemeSelect,
   CustomThemeSelect,
   DateFilterSelect,
@@ -291,7 +293,13 @@ export const AdminCareersPage: React.FC = () => {
   };
 
   const handleDeleteJob = async (id: string, title: string) => {
-    if (!window.confirm(`Are you sure you want to remove vacancy "${title}"?`)) return;
+    const confirmed = await appConfirm({
+      title: 'Remove Job Opening',
+      message: `Are you sure you want to remove vacancy "${title}"?`,
+      confirmText: 'Remove',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       await careerService.adminDeleteJob(id);
       setJobs((prev) => prev.filter((j) => j._id !== id));
@@ -341,7 +349,7 @@ export const AdminCareersPage: React.FC = () => {
     e.preventDefault();
     if (!interviewModalApp) return;
     if (!interviewDate) {
-      alert('Please select an interview date and time.');
+      appToast.error('Please select an interview date and time.');
       return;
     }
 
@@ -366,7 +374,7 @@ export const AdminCareersPage: React.FC = () => {
       setMeetingLink('');
       setTimeout(() => setFeedbackMsg(''), 4000);
     } catch (err: any) {
-      alert(err.message || 'Failed to schedule interview round.');
+      appToast.error(err.message || 'Failed to schedule interview round.');
     } finally {
       setInterviewSubmitting(false);
     }
@@ -387,14 +395,20 @@ export const AdminCareersPage: React.FC = () => {
       setCandidateNote('');
       setTimeout(() => setFeedbackMsg(''), 3000);
     } catch (err: any) {
-      alert(err.message || 'Failed to add recruiter note.');
+      appToast.error(err.message || 'Failed to add recruiter note.');
     } finally {
       setNoteSubmitting(false);
     }
   };
 
   const handleDeleteApplication = async (appId: string, candidateName: string) => {
-    if (!window.confirm(`Are you sure you want to permanently remove application for "${candidateName}"?`)) return;
+    const confirmed = await appConfirm({
+      title: 'Remove Candidate Application',
+      message: `Are you sure you want to permanently remove application for "${candidateName}"?`,
+      confirmText: 'Remove',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       await careerService.adminDeleteApplication(appId);
       setApplications((prev) => prev.filter((a) => a._id !== appId));
@@ -421,7 +435,13 @@ export const AdminCareersPage: React.FC = () => {
   };
 
   const handleDeleteReview = async (reviewId: string) => {
-    if (!window.confirm('Are you sure you want to permanently delete this user review?')) return;
+    const confirmed = await appConfirm({
+      title: 'Delete User Review',
+      message: 'Are you sure you want to permanently delete this user review?',
+      confirmText: 'Delete Review',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       await productService.adminDeleteReview(reviewId);
       setReviews((prev) => prev.filter((r) => r._id !== reviewId));

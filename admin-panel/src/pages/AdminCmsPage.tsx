@@ -35,7 +35,7 @@ import {
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { contentService } from '../api/contentService';
 import { galleryService } from '../api/galleryService';
-import { MediaGalleryModal, ThemeQuillEditor } from '../components/common';
+import { appConfirm, appToast, MediaGalleryModal, ThemeQuillEditor } from '../components/common';
 import type { ISiteSettings, IBannerItem, IAboutContent, IFaqItem, ICertificationItem } from '../types';
 
 export const AdminCmsPage: React.FC = () => {
@@ -139,12 +139,18 @@ export const AdminCmsPage: React.FC = () => {
   };
   const handleAddBannerSlide = handleAddNewBanner;
 
-  const handleDeleteBanner = (idx: number) => {
+  const handleDeleteBanner = async (idx: number) => {
     if (bannerList.length <= 1) {
-      alert('You must have at least one hero banner.');
+      appToast.info('You must have at least one hero banner.');
       return;
     }
-    if (!window.confirm('Are you sure you want to delete this hero banner?')) return;
+    const confirmed = await appConfirm({
+      title: 'Delete Hero Banner',
+      message: 'Are you sure you want to delete this hero banner?',
+      confirmText: 'Delete Banner',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     setBannerList((prev) => prev.filter((_, i) => i !== idx));
     setActiveBannerIdx(0);
   };
@@ -187,8 +193,14 @@ export const AdminCmsPage: React.FC = () => {
     setEditingFaq(null);
   };
 
-  const handleDeleteFaq = (id: string) => {
-    if (!window.confirm('Are you sure you want to remove this FAQ?')) return;
+  const handleDeleteFaq = async (id: string) => {
+    const confirmed = await appConfirm({
+      title: 'Remove FAQ',
+      message: 'Are you sure you want to remove this FAQ?',
+      confirmText: 'Remove',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     setFaqList((prev) => prev.filter((f) => f.id !== id));
   };
 
@@ -225,8 +237,14 @@ export const AdminCmsPage: React.FC = () => {
     setEditingCert(null);
   };
 
-  const handleDeleteCert = (id: string) => {
-    if (!window.confirm('Are you sure you want to delete this manufacturing certification?')) return;
+  const handleDeleteCert = async (id: string) => {
+    const confirmed = await appConfirm({
+      title: 'Delete Certification',
+      message: 'Are you sure you want to delete this manufacturing certification?',
+      confirmText: 'Delete',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     setCertList((prev) => prev.filter((c) => c.id !== id));
   };
 

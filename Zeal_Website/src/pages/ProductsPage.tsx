@@ -7,7 +7,7 @@ import type { IProduct, ICategory } from '../types';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { useAuth } from '../context/AuthContext';
 import { PreFooterBanner } from '../components/layout/PreFooterBanner';
-import { Pagination, SectionHeader, ProductGrid, ProductSkeletonGrid, QuickCallbackStrip } from '../components/common';
+import { appToast, Pagination, SectionHeader, ProductGrid, ProductSkeletonGrid, QuickCallbackStrip } from '../components/common';
 import { RecentlyViewedStrip } from '../components/common/RecentlyViewedStrip';
 import { CategoryQuickPillsBar } from '../components/products/CategoryQuickPillsBar';
 import { SingleProductEnquiryModal, BulkProductEnquiryModal, CatalogLeadModal } from '../components/modals';
@@ -73,7 +73,7 @@ export const ProductsPage: React.FC = () => {
       setIsDownloadingPdf(true);
       await productService.downloadCatalogPdf();
     } catch (err: any) {
-      alert(err.message || 'Failed to download catalog PDF. Please try again.');
+      appToast.error(err.message || 'Failed to download catalog PDF. Please try again.');
     } finally {
       setIsDownloadingPdf(false);
     }

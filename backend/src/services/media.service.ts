@@ -111,7 +111,9 @@ const registerUploadedMedia = async (
       storageProvider = "CLOUDINARY";
       if (cld.width) width = cld.width;
       if (cld.height) height = cld.height;
-      console.log(`[CLOUDINARY] Image successfully uploaded to cloud: ${url}`);
+      if (process.env.NODE_ENV !== "production") {
+        console.log(`[CLOUDINARY] Image successfully uploaded to cloud: ${url}`);
+      }
     } catch (cldErr) {
       console.warn("[CLOUDINARY] Upload failed, falling back to local file:", cldErr);
     }

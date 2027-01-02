@@ -7,7 +7,7 @@ import { TopBar } from './components/layout/TopBar';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { MobileAppBottomNav } from './components/layout/MobileAppBottomNav';
-import { PageLoader, HighIntentComparisonNudge } from './components/common';
+import { AppDialogHost, PageLoader, HighIntentComparisonNudge } from './components/common';
 import { useGlobalScrollReveal } from './utils/scrollReveal';
 import { initAnalytics, trackPageView } from './utils/analytics';
 
@@ -169,6 +169,7 @@ export const App: React.FC = () => {
             <Route path="/admin/*" element={<AdminPortalRedirect />} />
           </Routes>
             </Suspense>
+            <AppDialogHost />
           </EnquiryAuthProvider>
         </BrowserRouter>
       </SiteSettingsProvider>

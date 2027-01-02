@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, Pill, FileCheck2, Loader2, } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
-import { Breadcrumb, StatCard } from '../../components/common';
+import { appConfirm, Breadcrumb, StatCard } from '../../components/common';
 import { ProfileHero, ProfileSidebar, ProfileDetailsTab, ProfileEnquiriesTab, ProfileSecurityTab, type ProfileTabType, } from '../../components/profile';
 import { isStaffRole, cleanDesignationValue } from '../../utils/roleUtils';
 import { productService } from '../../api/productService';
@@ -125,7 +125,13 @@ export const UserProfilePage: React.FC = () => {
   };
 
   const handleRemoveSavedImage = async () => {
-    if (!window.confirm('Are you sure you want to remove your profile picture?')) return;
+    const confirmed = await appConfirm({
+      title: 'Remove Profile Photo',
+      message: 'Are you sure you want to remove your profile picture?',
+      confirmText: 'Remove',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       setIsUpdatingProfile(true);
       const isStaff = isStaffRole(user?.role);
@@ -230,8 +236,14 @@ export const UserProfilePage: React.FC = () => {
     }
   };
 
-  const handleLogout = () => {
-    if (window.confirm('Are you sure you want to sign out from Zeal Pharmacure?')) {
+  const handleLogout = async () => {
+    const confirmed = await appConfirm({
+      title: 'Sign Out',
+      message: 'Are you sure you want to sign out from Zeal Pharmacure?',
+      confirmText: 'Sign Out',
+      tone: 'danger',
+    });
+    if (confirmed) {
       logout();
       navigate('/login');
     }

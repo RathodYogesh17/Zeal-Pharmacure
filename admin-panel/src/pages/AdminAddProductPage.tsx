@@ -25,7 +25,7 @@ import {
 import { productService } from '../api/productService';
 import { categoryService } from '../api/categoryService';
 import { galleryService } from '../api/galleryService';
-import { MediaGalleryModal, ThemeSelect, ThemeQuillEditor, ZealLoader } from '../components/common';
+import { appConfirm, MediaGalleryModal, ThemeSelect, ThemeQuillEditor, ZealLoader } from '../components/common';
 import { useAppSelector } from '../store';
 import { selectEffectivePermissions, selectCurrentRole } from '../store/slices/authSlice';
 import type { ICategory, ISubCategory, IProduct } from '../types';
@@ -360,7 +360,13 @@ export const AdminAddProductPage: React.FC = () => {
 
   const handleDuplicate = async () => {
     if (!id) return;
-    if (!window.confirm(`Create a duplicated draft copy of "${formData.name}"?`)) return;
+    const confirmed = await appConfirm({
+      title: 'Duplicate Formulation',
+      message: `Create a duplicated draft copy of "${formData.name}"?`,
+      confirmText: 'Duplicate Draft',
+      tone: 'primary',
+    });
+    if (!confirmed) return;
 
     setLoading(true);
     setErrorMsg('');

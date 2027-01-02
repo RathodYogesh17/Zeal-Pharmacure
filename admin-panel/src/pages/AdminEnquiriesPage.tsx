@@ -3,8 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { Inbox, RefreshCw, Download, CheckCircle2, Building2, Briefcase, Layers, Pill, Phone, MapPin, Eye, Trash2 } from 'lucide-react';
 import { enquiryService } from '../api/enquiryService';
 import { careerService } from '../api/careerService';
-import { AdminEnquiryDetailModal, EnquiryStatsCards, EnquiryCategoryTabs, EnquiryFilterToolbar, EnquiryTableRow, StatusChangeConfirmModal, isCareerLead, isStockistLead, isBulkLead, isSingleProductLead, computeEnquiryStats, exportEnquiriesCSV, getStatusBadge, getTypeBadge } from '../components/enquiries';
-import { TablePagination, filterByDateRange, type DateFilterType, ZealLoader } from '../components/common';
+import { AdminEnquiryDetailModal, EnquiryStatsCards, EnquiryCategoryTabs, EnquiryFilterToolbar, EnquiryTableRow, StatusChangeConfirmModal, isCareerLead, isStockistLead, isBulkLead, isSingleProductLead, isFollowUpDue, computeEnquiryStats, exportEnquiriesCSV, getStatusBadge, getTypeBadge } from '../components/enquiries';
+import { appConfirm, TablePagination, filterByDateRange, type DateFilterType, ZealLoader } from '../components/common';
 import type { IEnquiry, EnquiryStatus } from '../types';
 import { useAdminEnquiriesQuery, useUpdateEnquiryStatusMutation } from '../hooks/queries/useEnquiriesQuery';
 
@@ -50,8 +50,22 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
     setCurrentPage(1);
   }, [pageMode]);
 
-  // Dynamic Global Stats computed via common utility
-  const stats = useMemo(() => computeEnquiryStats(enquiries), [enquiries]);
+  // Base scope based on pageMode
+  const scopedEnquiries = useMemo(() => {
+    if (pageMode === 'product') {
+      return enquiries.filter((e) => isSingleProductLead(e) || isBulkLead(e));
+    }
+    if (pageMode === 'franchise') {
+      return enquiries.filter(isStockistLead);
+    }
+    if (pageMode === 'career') {
+      return enquiries.filter(isCareerLead);
+    }
+    return enquiries;
+  }, [enquiries, pageMode]);
+
+  // Dynamic Global Stats computed within current pageMode scope
+  const stats = useMemo(() => computeEnquiryStats(scopedEnquiries), [scopedEnquiries]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -168,7 +182,13 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
   };
 
   const handleDeleteEnquiry = async (id: string, name: string) => {
-    if (!window.confirm(`Are you sure you want to delete lead enquiry from "${name}"? This action cannot be undone.`)) return;
+    const confirmed = await appConfirm({
+      title: 'Delete Lead Enquiry',
+      message: `Are you sure you want to delete lead enquiry from "${name}"? This action cannot be undone.`,
+      confirmText: 'Delete Lead',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       const target = enquiries.find((e) => e._id === id);
       if (target?.enquiryType === 'CAREER' || target?.enquiryCategory === 'CAREER') {
@@ -187,20 +207,6 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
     }
   };
 
-  // Base scope based on pageMode
-  const scopedEnquiries = useMemo(() => {
-    if (pageMode === 'product') {
-      return enquiries.filter((e) => isSingleProductLead(e) || isBulkLead(e));
-    }
-    if (pageMode === 'franchise') {
-      return enquiries.filter(isStockistLead);
-    }
-    if (pageMode === 'career') {
-      return enquiries.filter(isCareerLead);
-    }
-    return enquiries;
-  }, [enquiries, pageMode]);
-
   // Extract unique states for filter
   const uniqueStates = useMemo(() => {
     const set = new Set<string>();
@@ -214,7 +220,11 @@ export const AdminEnquiriesPage: React.FC<AdminEnquiriesPageProps> = ({ pageMode
   const filtered = useMemo(() => {
     let result = scopedEnquiries;
 
-    if (pageMode === 'product') {
+    if (activeCategoryTab === 'followups_due') {
+      result = [...result]
+        .filter(isFollowUpDue)
+        .sort((a, b) => new Date(a.nextFollowUpAt || 0).getTime() - new Date(b.nextFollowUpAt || 0).getTime());
+    } else if (pageMode === 'product') {
       if (activeCategoryTab === 'single') {
         result = result.filter(isSingleProductLead);
       } else if (activeCategoryTab === 'bulk') {

@@ -21,6 +21,7 @@ import { galleryService } from '../api/galleryService';
 import { useAppSelector } from '../store';
 import { selectEffectivePermissions, selectCurrentRole } from '../store/slices/authSlice';
 import {
+  appConfirm,
   ThemeSelect,
   DateFilterSelect,
   CombinedDateCell,
@@ -85,15 +86,15 @@ export const AdminProductsPage: React.FC = () => {
   const [dateFilter, setDateFilter] = useState<DateFilterType>('ALL');
   const [sortBy, setSortBy] = useState('name');
   const [viewMode, setViewMode] = useState<'table' | 'cards'>(() =>
-    typeof window !== 'undefined' && window.innerWidth <= 450 ? 'cards' : 'table'
+    typeof window !== 'undefined' && window.innerWidth <= 768 ? 'cards' : 'table'
   );
   const wasMobileViewportRef = React.useRef<boolean>(
-    typeof window !== 'undefined' ? window.innerWidth <= 450 : false
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
   );
 
   useEffect(() => {
     const handleViewportResize = () => {
-      const isSmallScreen = window.innerWidth <= 450;
+      const isSmallScreen = window.innerWidth <= 768;
       if (wasMobileViewportRef.current !== isSmallScreen) {
         wasMobileViewportRef.current = isSmallScreen;
         setViewMode(isSmallScreen ? 'cards' : 'table');
@@ -157,7 +158,13 @@ export const AdminProductsPage: React.FC = () => {
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!window.confirm(`Are you sure you want to delete "${name}" from the WHO-GMP catalog?`)) return;
+    const confirmed = await appConfirm({
+      title: 'Delete Formulation',
+      message: `Are you sure you want to delete "${name}" from the WHO-GMP catalog?`,
+      confirmText: 'Delete',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       await deleteMutation.mutateAsync(id);
       setProducts((prev) => prev.filter((p) => p._id !== id));

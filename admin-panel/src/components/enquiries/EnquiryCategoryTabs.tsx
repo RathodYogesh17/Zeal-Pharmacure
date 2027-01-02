@@ -8,6 +8,7 @@ import {
   Warehouse,
   Briefcase,
   GraduationCap,
+  Clock,
 } from 'lucide-react';
 import type { EnquiryStats } from './enquiryUtils';
 
@@ -30,6 +31,7 @@ export const EnquiryCategoryTabs: React.FC<EnquiryCategoryTabsProps> = ({
         { id: 'all', label: 'All Product Leads', count: stats.totalProducts, icon: <Layers size={15} />, color: '#059669' },
         { id: 'single', label: 'Single Formulations', count: stats.productTotal, icon: <Pill size={15} />, color: '#059669' },
         { id: 'bulk', label: 'Bulk Batch Orders', count: stats.bulkTotal, icon: <Package size={15} />, color: '#2563EB' },
+        { id: 'followups_due', label: "Today's Follow-ups", count: stats.followUpsDue, icon: <Clock size={15} />, color: '#D97706' },
       ];
     }
     if (pageMode === 'franchise') {
@@ -37,6 +39,7 @@ export const EnquiryCategoryTabs: React.FC<EnquiryCategoryTabsProps> = ({
         { id: 'all', label: 'All Territory Requests', count: stats.franchiseTotal, icon: <Building2 size={15} />, color: '#6828DC' },
         { id: 'dl_verified', label: 'DL Verified', count: stats.franchiseDlVerified, icon: <ShieldCheck size={15} />, color: '#6828DC' },
         { id: 'facility_ready', label: 'Logistics Ready', count: stats.franchiseLogisticsReady, icon: <Warehouse size={15} />, color: '#6828DC' },
+        { id: 'followups_due', label: "Today's Follow-ups", count: stats.followUpsDue, icon: <Clock size={15} />, color: '#D97706' },
       ];
     }
     if (pageMode === 'career') {
@@ -48,6 +51,7 @@ export const EnquiryCategoryTabs: React.FC<EnquiryCategoryTabsProps> = ({
     }
     return [
       { id: 'all', label: 'All Combined Leads', count: stats.total, icon: <Layers size={15} />, color: '#6828DC' },
+      { id: 'followups_due', label: "Today's Follow-ups", count: stats.followUpsDue, icon: <Clock size={15} />, color: '#D97706' },
       { id: 'franchise', label: 'Stockist Distribution', count: stats.franchiseTotal, icon: <Building2 size={15} />, color: '#6828DC' },
       { id: 'product', label: 'Single Products', count: stats.productTotal, icon: <Pill size={15} />, color: '#6828DC' },
       { id: 'bulk', label: 'Bulk Batch Orders', count: stats.bulkTotal, icon: <Package size={15} />, color: '#6828DC' },

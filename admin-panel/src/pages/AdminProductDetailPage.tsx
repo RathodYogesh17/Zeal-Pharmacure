@@ -38,7 +38,7 @@ import {
 } from 'lucide-react';
 import { productService } from '../api/productService';
 import { categoryService } from '../api/categoryService';
-import { ZealLoader } from '../components/common';
+import { appConfirm, appToast, ZealLoader } from '../components/common';
 import type { IProduct, ICategory } from '../types';
 
 export const AdminProductDetailPage: React.FC = () => {
@@ -87,12 +87,18 @@ export const AdminProductDetailPage: React.FC = () => {
 
   const handleDelete = async () => {
     if (!product) return;
-    if (!window.confirm(`Are you sure you want to delete formulation "${product.name}" from the database?`)) return;
+    const confirmed = await appConfirm({
+      title: 'Delete Formulation',
+      message: `Are you sure you want to delete formulation "${product.name}" from the database?`,
+      confirmText: 'Delete',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     try {
       await productService.adminDeleteProduct(product._id);
       navigate('/admin/products');
     } catch {
-      alert('Failed to delete formulation.');
+      appToast.error('Failed to delete formulation.');
     }
   };
 
@@ -106,7 +112,7 @@ export const AdminProductDetailPage: React.FC = () => {
         navigate(`/admin/products/edit/${duplicated._id}`);
       }, 1000);
     } catch (err: any) {
-      alert(err.message || 'Failed to duplicate product.');
+      appToast.error(err.message || 'Failed to duplicate product.');
     } finally {
       setDuplicateLoading(false);
     }
