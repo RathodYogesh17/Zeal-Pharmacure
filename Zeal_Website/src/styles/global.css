@@ -21,6 +21,61 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  overscroll-behavior-y: contain;
+}
+
+a, button, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Native Standalone Installed App Mode Polish (when launched from Phone Home Screen) */
+html.zp-standalone-app .zp-site-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+html.zp-standalone-app .zp-footer-grid {
+  display: none !important;
+}
+html.zp-standalone-app .zp-footer-root {
+  padding-top: 0 !important;
+  background: #F8FAFC !important;
+  color: #64748B !important;
+  border-top: 1px solid #E2E8F0 !important;
+}
+html.zp-standalone-app .zp-footer-bottom-bar {
+  color: #64748B !important;
+  padding: 14px 0 !important;
+}
+html.zp-standalone-app .zp-footer-bottom-bar strong {
+  color: #0F172A !important;
+}
+html.zp-standalone-app .zp-footer-bottom-bar a {
+  color: #64748B !important;
+}
+
+@media (display-mode: standalone) {
+  .zp-site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .zp-footer-grid {
+    display: none !important;
+  }
+  .zp-footer-root {
+    padding-top: 0 !important;
+    background: #F8FAFC !important;
+    color: #64748B !important;
+    border-top: 1px solid #E2E8F0 !important;
+  }
+  .zp-footer-bottom-bar {
+    color: #64748B !important;
+    padding: 14px 0 !important;
+  }
+  .zp-footer-bottom-bar strong {
+    color: #0F172A !important;
+  }
+  .zp-footer-bottom-bar a {
+    color: #64748B !important;
+  }
 }
 
 #root, .app-wrapper {

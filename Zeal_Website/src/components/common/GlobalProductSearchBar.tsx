@@ -4,7 +4,7 @@ import { Search, X, PhoneCall, ArrowRight, Pill, ChevronRight, Sparkles } from '
 import type { IProduct } from '../../types';
 import { productService } from '../../api/productService';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
-import { buildWhatsAppBusinessUrl, readTimedCache, writeTimedCache } from '../../utils/pharmaUtils';
+import { buildWhatsAppBusinessUrl, readOfflineCache, readTimedCache, writeTimedCache } from '../../utils/pharmaUtils';
 import { resolveProductIndicationMeta, scoreProductSearchMatch } from '../../utils/productSeoRules.js';
 import { getOptimizedProductImageUrl } from '../../utils/mediaUtils';
 
@@ -34,18 +34,31 @@ const renderHighlightedText = (text: string, query: string): React.ReactNode => 
   );
 };
 
+const QUICK_MOBILE_PILLS: Array<{ label: string; to: string; matchPath?: string; matchSearch?: string }> = [
+  { label: 'All Medicines', to: '/products', matchPath: '/products' },
+  { label: 'Fever & Cold', to: '/medicines/fever-and-cold', matchPath: '/medicines/fever-and-cold' },
+  { label: 'Cardiac & BP', to: '/medicines/cardiac-care', matchPath: '/medicines/cardiac-care' },
+  { label: 'Diabetic', to: '/medicines/diabetic-care', matchPath: '/medicines/diabetic-care' },
+  { label: 'Ortho & Pain', to: '/medicines/ortho-and-pain-relief', matchPath: '/medicines/ortho-and-pain-relief' },
+  { label: 'Derma', to: '/medicines/derma-care', matchPath: '/medicines/derma-care' },
+  { label: 'Gastro', to: '/medicines/gastro-care', matchPath: '/medicines/gastro-care' },
+  { label: 'Syrups', to: '/products?search=Syrup', matchSearch: 'syrup' },
+  { label: 'Tablets', to: '/products?search=Tablet', matchSearch: 'tablet' },
+];
+
 /**
- * Sticky mobile/tablet (<= 768px) instant medicine search bar with 1-tap call shortcut.
+ * Sticky mobile/tablet (<= 768px) instant medicine search bar with 1-tap call shortcut
+ * and swipeable 1-thumb quick therapy pills.
  * Hidden on desktop via .zp-global-search-bar CSS so desktop layout remains untouched.
  */
 export const GlobalProductSearchBar: React.FC = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const { settings } = useSiteSettings();
 
   const [query, setQuery] = useState('');
   const [products, setProducts] = useState<IProduct[]>(() => {
-    const cached = readTimedCache<IProduct[]>(PRODUCT_CACHE_KEY);
+    const cached = readTimedCache<IProduct[]>(PRODUCT_CACHE_KEY) || readOfflineCache<IProduct[]>(PRODUCT_CACHE_KEY);
     return Array.isArray(cached) ? cached : [];
   });
   const [isOpen, setIsOpen] = useState(false);
@@ -73,7 +86,12 @@ export const GlobalProductSearchBar: React.FC = () => {
         writeTimedCache(PRODUCT_CACHE_KEY, fresh);
       }
     } catch {
-      hasFetchedRef.current = false;
+      const offline = readOfflineCache<IProduct[]>(PRODUCT_CACHE_KEY);
+      if (Array.isArray(offline) && offline.length > 0 && offline[0]?._id !== 'prod-1') {
+        setProducts(offline);
+      } else {
+        hasFetchedRef.current = false;
+      }
     } finally {
       setIsLoading(false);
     }
@@ -132,6 +150,12 @@ export const GlobalProductSearchBar: React.FC = () => {
   };
 
   const showDropdown = isOpen && trimmedQuery.length >= 2;
+  const showQuickPills =
+    pathname === '/' ||
+    pathname === '/products' ||
+    pathname.startsWith('/products/category/') ||
+    pathname.startsWith('/medicines/');
+  const activeSearchLower = new URLSearchParams(search).get('search')?.toLowerCase().trim() || '';
 
   return (
     <div ref={containerRef} className="zp-global-search-bar" role="search" aria-label="Quick Medicine Search">
@@ -192,6 +216,33 @@ export const GlobalProductSearchBar: React.FC = () => {
           <span>Call</span>
         </a>
       </div>
+
+      {showQuickPills && (
+        <div className="container zp-quick-pills-strip" role="navigation" aria-label="Quick Categories">
+          <div className="zp-quick-pills-scroll">
+            {QUICK_MOBILE_PILLS.map((pill) => {
+              const isPillActive = pill.matchSearch
+                ? pathname === '/products' && activeSearchLower === pill.matchSearch
+                : pill.matchPath === '/products'
+                  ? pathname === '/products' && !activeSearchLower
+                  : pathname === pill.matchPath;
+              return (
+                <button
+                  key={pill.label}
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    navigate(pill.to);
+                  }}
+                  className={`zp-quick-strip-pill ${isPillActive ? 'is-active' : ''}`}
+                >
+                  {pill.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {showDropdown && (
         <div className="zp-global-search-dropdown" role="listbox" aria-label="Matching Medicines">

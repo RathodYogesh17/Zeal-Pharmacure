@@ -14,7 +14,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Zeal Pharma" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://zealpharmacure.com/" />
@@ -189,9 +189,17 @@
       rel="stylesheet"
     />
 
-    <!-- Early PWA install prompt capture & immediate Service Worker registration -->
+    <!-- Early PWA install prompt capture, standalone class & Service Worker registration -->
     <script>
       (function () {
+        try {
+          if (
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+            window.navigator.standalone === true
+          ) {
+            document.documentElement.classList.add('zp-standalone-app');
+          }
+        } catch (e) {}
         window.__zpDeferredPrompt = null;
         window.addEventListener('beforeinstallprompt', function (e) {
           e.preventDefault();

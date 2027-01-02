@@ -6,6 +6,9 @@ import { store } from './store';
 import { queryClient } from './queryClient';
 import './index.css';
 import App from './App';
+import { registerAdminPwaServiceWorker } from './utils/pwaInstall';
+
+registerAdminPwaServiceWorker();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

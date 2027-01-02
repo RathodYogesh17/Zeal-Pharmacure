@@ -15,6 +15,7 @@ import { getMediaUrl } from '../utils/mediaUtils';
 import { buildProductListSchema, usePageSeo } from '../utils/seoUtils';
 import {
   loadBulkSelectionState,
+  readOfflineCache,
   readTimedCache,
   resolvePopularFormulations,
   saveBulkSelectionState,
@@ -43,6 +44,7 @@ export const ProductsPage: React.FC = () => {
   const [categories, setCategories] = useState<ICategory[]>([]);
   const [products, setProducts] = useState<IProduct[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isOfflineFallback, setIsOfflineFallback] = useState(false);
 
   // Modals & Single/Bulk Enquiry State
   const initialBulk = useMemo(() => loadBulkSelectionState<IProduct>(), []);
@@ -142,18 +144,20 @@ export const ProductsPage: React.FC = () => {
   });
 
   useEffect(() => {
-    // Load categories: cache-first then refresh
+    // Load categories: cache-first then refresh (with offline fallback)
     const CAT_CACHE_KEY = 'zeal_home_categories';
-    const cachedCats = readTimedCache<ICategory[]>(CAT_CACHE_KEY);
+    const cachedCats = readTimedCache<ICategory[]>(CAT_CACHE_KEY) || readOfflineCache<ICategory[]>(CAT_CACHE_KEY);
     if (Array.isArray(cachedCats) && cachedCats.length > 0) {
       setCategories(cachedCats);
     }
-    categoryService.getCategories().then(cats => {
-      if (cats && cats.length > 0) {
-        setCategories(cats);
-        writeTimedCache(CAT_CACHE_KEY, cats);
-      }
-    });
+    categoryService.getCategories()
+      .then(cats => {
+        if (cats && cats.length > 0) {
+          setCategories(cats);
+          writeTimedCache(CAT_CACHE_KEY, cats);
+        }
+      })
+      .catch(() => {});
     fetchProducts();
   }, []);
 
@@ -204,14 +208,28 @@ export const ProductsPage: React.FC = () => {
           const fresh = res?.products || [];
           if (fresh.length > 0) {
             setProducts(fresh);
+            setIsOfflineFallback(false);
             writeTimedCache(PRODUCT_CACHE_KEY, fresh);
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (typeof navigator !== 'undefined' && !navigator.onLine) {
+            setIsOfflineFallback(true);
+          }
+        });
       return;
     }
 
-    setLoading(true);
+    const offlineSaved = readOfflineCache<IProduct[]>(PRODUCT_CACHE_KEY);
+    const hasOfflineSaved =
+      Array.isArray(offlineSaved) && offlineSaved.length > 6 && offlineSaved[0]?._id !== 'prod-1';
+    if (hasOfflineSaved && offlineSaved) {
+      setProducts(offlineSaved);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
     try {
       const res = await productService.getProducts({
         limit: 1000,
@@ -219,10 +237,14 @@ export const ProductsPage: React.FC = () => {
       });
       const prods = res?.products || [];
       setProducts(prods);
+      setIsOfflineFallback(false);
       // Cache the fresh result
       writeTimedCache(PRODUCT_CACHE_KEY, prods);
     } catch (err) {
       console.warn('Failed to fetch products', err);
+      if (hasOfflineSaved) {
+        setIsOfflineFallback(true);
+      }
     } finally {
       setLoading(false);
     }
@@ -766,6 +788,13 @@ export const ProductsPage: React.FC = () => {
           onViewModeChange={setViewMode}
           categories={categories}
         />
+
+        {/* OFFLINE SAVED CATALOG BANNER */}
+        {isOfflineFallback && products.length > 0 && (
+          <div className="zp-offline-catalog-banner" role="status">
+            <span>Offline Mode • Showing {products.length} saved formulations from device cache</span>
+          </div>
+        )}
 
         {/* PRODUCTS RENDER (RESPONSIVE GRID / LIST) */}
         {loading ? (

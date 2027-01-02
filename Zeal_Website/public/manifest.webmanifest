@@ -6,7 +6,9 @@
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
+  "prefer_related_applications": false,
   "theme_color": "#7C3AED",
   "background_color": "#FFFFFF",
   "categories": ["medical", "business", "shopping"],
@@ -44,22 +46,44 @@
   ],
   "shortcuts": [
     {
-      "name": "Browse Products",
+      "name": "Search Medicines",
       "short_name": "Products",
-      "description": "Search medicines, salts, and formulations",
-      "url": "/products"
+      "description": "Search 130+ formulations, salts, and symptoms",
+      "url": "/products?source=pwa-shortcut"
+    },
+    {
+      "name": "Stockist Enquiry",
+      "short_name": "Stockist",
+      "description": "Apply for wholesale distribution partnership",
+      "url": "/stockist-enquiry?source=pwa-shortcut"
     },
     {
       "name": "Contact & Support",
       "short_name": "Contact",
       "description": "Call, WhatsApp, or visit Surat headquarters",
-      "url": "/contact"
+      "url": "/contact?source=pwa-shortcut"
     },
     {
       "name": "About Zeal Pharmacure",
       "short_name": "About",
       "description": "Company quality standards and certifications",
-      "url": "/about"
+      "url": "/about?source=pwa-shortcut"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/mobile-app.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Zeal Pharmacure Mobile Catalog & 1-Tap Stockist App"
+    },
+    {
+      "src": "/screenshots/desktop-app.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Zeal Pharmacure Pharmaceutical Portfolio & Wholesale Portal"
     }
   ]
 }

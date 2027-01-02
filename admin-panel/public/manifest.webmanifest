@@ -1,0 +1,67 @@
+{
+  "id": "/admin",
+  "name": "Zeal Pharma — Enterprise Admin App",
+  "short_name": "Zeal Admin",
+  "description": "Manage formulations, live enquiries, stockist leads, visual aids, and recruitment on the go.",
+  "start_url": "/admin?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "theme_color": "#6828DC",
+  "background_color": "#F8FAFC",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard Overview",
+      "short_name": "Dashboard",
+      "description": "Live visitors, leads & system metrics",
+      "url": "/admin"
+    },
+    {
+      "name": "All Leads Pipeline",
+      "short_name": "Leads",
+      "description": "Track stockist, product & contact enquiries",
+      "url": "/admin/enquiries"
+    },
+    {
+      "name": "Product Formulations",
+      "short_name": "Products",
+      "description": "Browse & update 130+ medicines",
+      "url": "/admin/products"
+    },
+    {
+      "name": "Visual Aid Studio",
+      "short_name": "Visual Aid",
+      "description": "Generate A4 medical visual aids",
+      "url": "/admin/products/visual-aid"
+    }
+  ]
+}

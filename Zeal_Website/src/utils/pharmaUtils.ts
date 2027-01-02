@@ -91,6 +91,20 @@ export const readTimedCache = <T,>(key: string, ttlMs = DEFAULT_CACHE_TTL_MS): T
   return null;
 };
 
+/** Reads cached payload ignoring TTL expiry for offline / fallback rendering. */
+export const readOfflineCache = <T,>(key: string): T | null => {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed as T;
+    if (parsed && parsed.data) return parsed.data as T;
+  } catch {
+    // Ignore invalid/blocked storage
+  }
+  return null;
+};
+
 export const writeTimedCache = <T,>(key: string, data: T): void => {
   try {
     localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));

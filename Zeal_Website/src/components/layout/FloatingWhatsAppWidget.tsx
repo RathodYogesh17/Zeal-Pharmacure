@@ -97,7 +97,18 @@ export const FloatingWhatsAppWidget: React.FC = () => {
     const timer = setTimeout(() => {
       setShowTooltip(false);
     }, 8000);
-    return () => clearTimeout(timer);
+
+    const handleExternalOpen = () => {
+      setIsOpen(true);
+      setHasInteracted(true);
+      setShowTooltip(false);
+    };
+    window.addEventListener('zp-open-whatsapp-chat', handleExternalOpen);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('zp-open-whatsapp-chat', handleExternalOpen);
+    };
   }, []);
 
   const cleanNumber = (settings.whatsappNumber || '+91 99091 60190').replace(/[^0-9]/g, '');
@@ -718,6 +729,9 @@ export const FloatingWhatsAppWidget: React.FC = () => {
             background: rgba(15, 23, 42, 0.45);
             backdrop-filter: blur(3px);
             z-index: 1040;
+          }
+          .zp-whatsapp-fab:not(.is-open) {
+            display: none !important;
           }
           .zp-whatsapp-fab.is-open .zp-whatsapp-trigger-btn {
             display: none !important;

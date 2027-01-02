@@ -28,6 +28,7 @@ import { buildDirect1ClickWhatsAppMessage } from '../utils/whatsappMessageBuilde
 import {
   buildProductShareLines,
   loadBulkSelectionState,
+  readOfflineCache,
   recordRecentlyViewedProduct,
   resolveProductCategory,
   saveBulkSelectionState,
@@ -42,6 +43,7 @@ export const ProductDetailPage: React.FC = () => {
 
   const [product, setProduct] = useState<IProduct | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isOfflineCachedView, setIsOfflineCachedView] = useState(false);
   const [activeImage, setActiveImage] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'clinical' | 'commercial' | 'reviews'>('clinical');
   const [copiedLink, setCopiedLink] = useState(false);
@@ -132,34 +134,33 @@ export const ProductDetailPage: React.FC = () => {
 
   const loadProduct = async (productSlug: string) => {
     let hadCached = false;
+    setIsOfflineCachedView(false);
 
-    // 1. Instant Cache Look-up: check if product is already in localStorage catalog cache
+    // 1. Instant Cache Look-up: check v2 and legacy localStorage catalog caches (works offline too)
     try {
-      const rawCache = localStorage.getItem('zeal_products_cache');
-      if (rawCache) {
-        const parsed = JSON.parse(rawCache);
-        const list: IProduct[] = Array.isArray(parsed) ? parsed : parsed?.data;
-        if (Array.isArray(list) && list.length > 0) {
-          const found = list.find(
-            (p) =>
-              (p.slug && p.slug.toLowerCase() === productSlug.toLowerCase()) ||
-              p._id === productSlug
-          );
-          if (found) {
-            setProduct(found);
-            setActiveImage(found.featuredImage || '');
-            setLoading(false);
-            hadCached = true;
+      const list =
+        readOfflineCache<IProduct[]>('zeal_products_cache_v2') ||
+        readOfflineCache<IProduct[]>('zeal_products_cache');
+      if (Array.isArray(list) && list.length > 0) {
+        const found = list.find(
+          (p) =>
+            (p.slug && p.slug.toLowerCase() === productSlug.toLowerCase()) ||
+            p._id === productSlug
+        );
+        if (found) {
+          setProduct(found);
+          setActiveImage(found.featuredImage || '');
+          setLoading(false);
+          hadCached = true;
 
-            // Pre-populate sibling list for instant Prev / Next buttons
-            const catId = typeof found.category === 'object' && found.category ? (found.category as any)._id : found.category;
-            const sameCat = list.filter((p) => {
-              const pCatId = typeof p.category === 'object' && p.category ? (p.category as any)._id : p.category;
-              return pCatId && pCatId === catId;
-            });
-            if (sameCat.length > 1) {
-              setCategoryProducts(sameCat);
-            }
+          // Pre-populate sibling list for instant Prev / Next buttons & offline browsing
+          const catId = typeof found.category === 'object' && found.category ? (found.category as any)._id : found.category;
+          const sameCat = list.filter((p) => {
+            const pCatId = typeof p.category === 'object' && p.category ? (p.category as any)._id : p.category;
+            return pCatId && pCatId === catId;
+          });
+          if (sameCat.length > 1) {
+            setCategoryProducts(sameCat);
           }
         }
       }
@@ -175,6 +176,7 @@ export const ProductDetailPage: React.FC = () => {
       if (data) {
         setProduct((prev) => (prev ? { ...prev, ...data } : data));
         setActiveImage((prev) => prev || data.featuredImage || '');
+        setIsOfflineCachedView(false);
         setLoading(false);
 
         // 3. Fetch Related & Category siblings in parallel in the background (NON-BLOCKING)
@@ -202,7 +204,9 @@ export const ProductDetailPage: React.FC = () => {
       }
     } catch (err) {
       console.error('Failed to load product:', err);
-      if (!hadCached) {
+      if (hadCached) {
+        setIsOfflineCachedView(true);
+      } else {
         setLoading(false);
       }
     }
@@ -425,6 +429,11 @@ export const ProductDetailPage: React.FC = () => {
 
       {/* Main Page Layout Container */}
       <div className="zp-product-detail-container">
+        {isOfflineCachedView && (
+          <div className="zp-offline-catalog-banner" role="status">
+            <span>Offline Mode • Showing saved formulation details from your device</span>
+          </div>
+        )}
 
         {/* 2. Top Hero Stage: Balanced 2-Column Showcase (Gallery Left + Info Right) */}
         <div className="product-hero-2col">

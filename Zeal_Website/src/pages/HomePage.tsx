@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { buildHomeSeoStructuredData, usePageSeo, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../utils/seoUtils';
-import { readTimedCache, writeTimedCache } from '../utils/pharmaUtils';
+import { readOfflineCache, readTimedCache, writeTimedCache } from '../utils/pharmaUtils';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { fallbackFaqs } from '../api/contentService';
 import { productService } from '../api/productService';
@@ -130,8 +130,8 @@ export const HomePage: React.FC = () => {
       // ignore storage errors
     }
 
-    // Load categories (from cache first, then API)
-    const cachedCats = readTimedCache<ICategory[]>(CAT_CACHE_KEY);
+    // Load categories (from cache first, then API; offline preserves cache)
+    const cachedCats = readTimedCache<ICategory[]>(CAT_CACHE_KEY) || readOfflineCache<ICategory[]>(CAT_CACHE_KEY);
     if (cachedCats && cachedCats.length > 0) {
       if (isMounted) { setCategories(cachedCats); setCategoriesLoading(false); }
     }
@@ -143,10 +143,15 @@ export const HomePage: React.FC = () => {
           writeTimedCache(CAT_CACHE_KEY, data);
         }
       })
-      .catch(() => { if (isMounted) { setCategories([]); setCategoriesLoading(false); } });
+      .catch(() => {
+        if (isMounted) {
+          if (!cachedCats || cachedCats.length === 0) setCategories([]);
+          setCategoriesLoading(false);
+        }
+      });
 
-    // Load featured products (from cache first, then API)
-    const cachedProds = readTimedCache<IProduct[]>(PROD_CACHE_KEY);
+    // Load featured products (from cache first, then API; offline preserves cache)
+    const cachedProds = readTimedCache<IProduct[]>(PROD_CACHE_KEY) || readOfflineCache<IProduct[]>(PROD_CACHE_KEY);
     const hasValidProds = Array.isArray(cachedProds) && cachedProds.length > 0 && !String(cachedProds[0]?._id || '').startsWith('prod-');
     if (hasValidProds) {
       if (isMounted) { setRealProducts(cachedProds); setProductsLoading(false); }
@@ -160,7 +165,12 @@ export const HomePage: React.FC = () => {
           if (prods.length > 0) writeTimedCache(PROD_CACHE_KEY, prods);
         }
       })
-      .catch(() => { if (isMounted) { setRealProducts([]); setProductsLoading(false); } });
+      .catch(() => {
+        if (isMounted) {
+          if (!hasValidProds) setRealProducts([]);
+          setProductsLoading(false);
+        }
+      });
 
     return () => { isMounted = false; };
   }, []);

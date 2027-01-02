@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -21,12 +21,19 @@ import {
   Settings as SettingsIcon,
   FileText,
   ArrowRight,
+  ArrowLeft,
   Maximize,
   Pill,
   Building2,
+  Download,
+  WifiOff,
+  Share,
+  PlusSquare,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useRealtimeNotifications } from '../context/RealtimeNotificationsContext';
 import { galleryService } from '../api/galleryService';
+import { useAdminNetworkStatus, useAdminPwaInstall } from '../utils/pwaInstall';
 import { CustomRoleDropdown } from '../components/common/CustomRoleDropdown';
 import { AdminNotificationBell } from '../components/common/AdminNotificationBell';
 import { LiveEnquiryToastStack } from '../components/common/LiveEnquiryToastStack';
@@ -61,7 +68,55 @@ export const AdminLayout: React.FC = () => {
   const isMobileSidebarOpen = useAppSelector((state) => state.ui.isMobileSidebarOpen);
   const activeRole = useAppSelector(selectCurrentRole);
   const effectivePermissions = useAppSelector(selectEffectivePermissions);
+  const { unreadCount } = useRealtimeNotifications();
+  const isOnline = useAdminNetworkStatus();
+  const {
+    canPromptNative,
+    canShowIosGuide,
+    canInstallOrGuide,
+    promptInstall,
+  } = useAdminPwaInstall();
+  const [isIosGuideOpen, setIsIosGuideOpen] = useState(false);
   const [headerSearch, setHeaderSearch] = useState('');
+
+  const mobileDetailHeader = useMemo(() => {
+    const p = location.pathname;
+    if (p === '/admin/products/new') return { title: 'Add Formulation', fallback: '/admin/products' };
+    if (p === '/admin/products/visual-aid') return { title: 'Visual Aid Studio', fallback: '/admin/products' };
+    if (p.startsWith('/admin/products/') && p !== '/admin/products/') {
+      return { title: 'Product Details', fallback: '/admin/products' };
+    }
+    if (p === '/admin/categories') return { title: 'Categories & Divisions', fallback: '/admin/products' };
+    if (p === '/admin/product-enquiries') return { title: 'Product Enquiries', fallback: '/admin/enquiries' };
+    if (p === '/admin/stockist-enquiries') return { title: 'Stockist Enquiries', fallback: '/admin/enquiries' };
+    if (p === '/admin/career-enquiries') return { title: 'Career Enquiries', fallback: '/admin/enquiries' };
+    if (p === '/admin/gallery') return { title: 'Media Gallery', fallback: '/admin' };
+    if (p === '/admin/cms') return { title: 'Website Content', fallback: '/admin' };
+    if (p === '/admin/users') return { title: 'Users & Roles', fallback: '/admin' };
+    if (p === '/admin/settings') return { title: 'Account Settings', fallback: '/admin' };
+    return null;
+  }, [location.pathname]);
+
+  const handleMobileBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else if (mobileDetailHeader) {
+      navigate(mobileDetailHeader.fallback);
+    } else {
+      navigate('/admin');
+    }
+  };
+
+  const handleInstallAdminApp = () => {
+    dispatch(setMobileSidebarOpen(false));
+    if (canPromptNative) {
+      void promptInstall();
+      return;
+    }
+    if (canShowIosGuide) {
+      setIsIosGuideOpen(true);
+    }
+  };
 
   const handleHeaderSearchSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== 'Enter') return;
@@ -584,6 +639,20 @@ export const AdminLayout: React.FC = () => {
             </div>
           </div>
 
+          {/* Install Admin App (in Drawer when installable) */}
+          {canInstallOrGuide && (
+            <div style={{ padding: '0 12px 8px' }}>
+              <button
+                type="button"
+                onClick={handleInstallAdminApp}
+                className="admin-install-drawer-btn"
+              >
+                <Download size={16} />
+                <span>Install Zeal Admin App</span>
+              </button>
+            </div>
+          )}
+
           {/* Logout Button */}
           <div style={{ padding: '12px', borderTop: '1px solid #F1F5F9' }}>
             <button
@@ -614,51 +683,74 @@ export const AdminLayout: React.FC = () => {
 
       {/* 2. MAIN CONTENT AREA */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+        {!isOnline && (
+          <div className="admin-offline-pill" role="status" aria-live="polite">
+            <WifiOff size={13} />
+            <span>Offline Mode • Reconnect for live leads</span>
+          </div>
+        )}
+
         {/* Top Header Bar */}
         <header className="admin-header">
-          {/* Mobile Hamburger Menu & Mobile Brand Logo & Search */}
+          {/* Mobile Detail Back Header OR Hamburger + Logo + Search */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: 0 }}>
-            <button
-              onClick={() => dispatch(toggleMobileSidebar())}
-              className="mobile-only"
-              title="Open Navigation Menu"
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: '#334155',
-                cursor: 'pointer',
-                padding: '5px',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              {isMobileSidebarOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+            {mobileDetailHeader ? (
+              <div className="mobile-only admin-mobile-detail-wrap">
+                <button
+                  type="button"
+                  onClick={handleMobileBack}
+                  className="admin-mobile-back-btn"
+                  aria-label="Go Back"
+                >
+                  <ArrowLeft size={18} strokeWidth={2.3} />
+                </button>
+                <span className="admin-mobile-detail-title">{mobileDetailHeader.title}</span>
+              </div>
+            ) : (
+              <>
+                <button
+                  onClick={() => dispatch(toggleMobileSidebar())}
+                  className="mobile-only"
+                  title="Open Navigation Menu"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: '#334155',
+                    cursor: 'pointer',
+                    padding: '5px',
+                    borderRadius: '8px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  {isMobileSidebarOpen ? <X size={20} /> : <Menu size={20} />}
+                </button>
 
-            {/* Mobile Brand Logo */}
-            <Link
-              to="/admin"
-              className="mobile-only"
-              title="Zeal Pharma"
-              style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}
-            >
-              <img
-                src="/images/zeal-logo.png"
-                alt="Zeal"
-                style={{
-                  width: '28px',
-                  height: '28px',
-                  borderRadius: '50%',
-                  objectFit: 'contain',
-                }}
-              />
-            </Link>
+                {/* Mobile Brand Logo */}
+                <Link
+                  to="/admin"
+                  className="mobile-only"
+                  title="Zeal Pharma"
+                  style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}
+                >
+                  <img
+                    src="/images/zeal-logo.png"
+                    alt="Zeal"
+                    style={{
+                      width: '28px',
+                      height: '28px',
+                      borderRadius: '50%',
+                      objectFit: 'contain',
+                    }}
+                  />
+                </Link>
+              </>
+            )}
 
-            {/* Search Input */}
-            <div className="header-search-wrap">
+            {/* Search Input (desktop always; mobile on top tabs) */}
+            <div className={`header-search-wrap ${mobileDetailHeader ? 'desktop-only' : ''}`}>
               <Search
                 size={14}
                 style={{
@@ -681,8 +773,21 @@ export const AdminLayout: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Header: Role Simulator, Notification & Profile */}
+          {/* Right Header: Install App (mobile), Role Simulator, Notification & Profile */}
           <div className="header-right-group" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+            {canInstallOrGuide && !mobileDetailHeader && (
+              <button
+                type="button"
+                onClick={handleInstallAdminApp}
+                className="mobile-only admin-header-install-btn"
+                title="Install Zeal Admin App"
+                aria-label="Install Zeal Admin App"
+              >
+                <Download size={13} strokeWidth={2.4} />
+                <span className="admin-header-install-text">App</span>
+              </button>
+            )}
+
             {/* Super Admin Role Simulator Dropdown */}
             <CustomRoleDropdown />
 
@@ -800,41 +905,48 @@ export const AdminLayout: React.FC = () => {
           <Outlet />
         </main>
 
-        {/* Mobile App Bottom Navigation Dock (<= 450px) */}
+        {/* Mobile App Bottom Navigation Dock (<= 768px) */}
         <nav className="admin-mobile-bottom-nav" aria-label="Mobile Admin Navigation">
           {hasPerm('dashboard:view') && (
             <Link
               to="/admin"
               className={`admin-bottom-nav-item ${isCurrent('/admin', true) ? 'active' : ''}`}
             >
-              <LayoutDashboard size={17} />
+              <LayoutDashboard size={18} />
               <span>Home</span>
             </Link>
           )}
           {hasPerm(['product:view', 'product:create']) && (
             <Link
               to="/admin/products"
-              className={`admin-bottom-nav-item ${isCurrent('/admin/products') ? 'active' : ''}`}
+              className={`admin-bottom-nav-item ${isCurrent('/admin/products') || isCurrent('/admin/categories') ? 'active' : ''}`}
             >
-              <Package size={17} />
+              <Package size={18} />
               <span>Products</span>
             </Link>
           )}
           {hasPerm(['product_enquiry:view', 'stockist_enquiry:view', 'sales_enquiry:view']) && (
             <Link
               to="/admin/enquiries"
-              className={`admin-bottom-nav-item ${isCurrent('/admin/enquiries') || isCurrent('/admin/product-enquiries') || isCurrent('/admin/stockist-enquiries') ? 'active' : ''}`}
+              className={`admin-bottom-nav-item ${isCurrent('/admin/enquiries') || isCurrent('/admin/product-enquiries') || isCurrent('/admin/stockist-enquiries') || isCurrent('/admin/career-enquiries') ? 'active' : ''}`}
             >
-              <Inbox size={17} />
+              <span style={{ position: 'relative', display: 'inline-flex' }}>
+                <Inbox size={18} />
+                {unreadCount > 0 && (
+                  <span className="admin-bottom-nav-badge">
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
+              </span>
               <span>Leads</span>
             </Link>
           )}
           {hasPerm(['job:view', 'application:view', 'career:view', 'hr:view']) && (
             <Link
               to="/admin/careers"
-              className={`admin-bottom-nav-item ${isCurrent('/admin/careers') || isCurrent('/admin/career-enquiries') ? 'active' : ''}`}
+              className={`admin-bottom-nav-item ${isCurrent('/admin/careers') ? 'active' : ''}`}
             >
-              <Briefcase size={17} />
+              <Briefcase size={18} />
               <span>Careers</span>
             </Link>
           )}
@@ -843,11 +955,68 @@ export const AdminLayout: React.FC = () => {
             onClick={() => dispatch(toggleMobileSidebar())}
             className={`admin-bottom-nav-item ${isMobileSidebarOpen ? 'active' : ''}`}
           >
-            <Menu size={17} />
+            <Menu size={18} />
             <span>Menu</span>
           </button>
         </nav>
       </div>
+
+      {isIosGuideOpen && (
+        <div
+          className="admin-ios-backdrop"
+          role="presentation"
+          onClick={() => setIsIosGuideOpen(false)}
+        >
+          <div
+            className="admin-ios-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Install Zeal Admin on iPhone or iPad"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="admin-ios-handle" aria-hidden="true" />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <img
+                  src="/apple-touch-icon.png"
+                  alt="Zeal Admin"
+                  style={{ width: '38px', height: '38px', borderRadius: '10px', border: '1px solid #E2E8F0' }}
+                />
+                <div>
+                  <div style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>Install Zeal Admin App</div>
+                  <div style={{ fontSize: '11.5px', color: '#64748B' }}>iPhone / iPad Safari Guide</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsIosGuideOpen(false)}
+                style={{ width: '30px', height: '30px', borderRadius: '50%', background: '#F1F5F9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                aria-label="Close"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '14px' }}>
+              <div className="admin-ios-step">
+                <span className="admin-ios-num">1</span>
+                <span>Tap <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', color: '#6828DC' }}><Share size={13} /> Share</strong> in Safari&apos;s bottom bar</span>
+              </div>
+              <div className="admin-ios-step">
+                <span className="admin-ios-num">2</span>
+                <span>Tap <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', color: '#6828DC' }}><PlusSquare size={13} /> Add to Home Screen</strong></span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsIosGuideOpen(false)}
+              className="btn btn-primary"
+              style={{ width: '100%', padding: '11px', borderRadius: '12px', fontWeight: 700 }}
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      )}
 
       <LiveEnquiryToastStack />
     </div>

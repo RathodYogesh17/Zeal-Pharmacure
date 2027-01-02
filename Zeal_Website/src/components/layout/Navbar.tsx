@@ -1,21 +1,97 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Menu, X, User as UserIcon, LogOut, ChevronDown, ShieldCheck, ExternalLink, ChevronRight, Building2, MessageSquare, Phone, Home, Info, Pill, Briefcase, Send } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Share2, Download, Check, Menu, X, User as UserIcon, LogOut, ChevronDown, ShieldCheck, ExternalLink, ChevronRight, Building2, MessageSquare, Phone, Home, Info, Pill, Briefcase, Send } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { useAuth } from '../../context/AuthContext';
+import { usePwaInstall } from '../../utils/pwaInstall';
 import { UserAvatar } from '../common';
 import { GlobalProductSearchBar } from '../common/GlobalProductSearchBar';
 
 export const Navbar: React.FC = () => {
   const { settings, openFranchiseModal, productCount } = useSiteSettings();
   const { user, isAuthenticated, logout } = useAuth();
+  const { canPromptNative, canShowIosGuide, canInstallOrGuide, promptInstall } = usePwaInstall();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [enquiryChooserOpen, setEnquiryChooserOpen] = useState(false);
+  const [copiedShare, setCopiedShare] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
+
+  const mobileDetailHeader = useMemo(() => {
+    const p = location.pathname;
+    if (p.startsWith('/products/category/')) {
+      return { title: 'Medicine Category', fallback: '/products', canShare: true };
+    }
+    if (p.startsWith('/products/') && p !== '/products/') {
+      return { title: 'Formulation Details', fallback: '/products', canShare: true };
+    }
+    if (p.startsWith('/career/') && p !== '/career/') {
+      return { title: 'Opening Details', fallback: '/career', canShare: true };
+    }
+    if (p === '/guides' || p.startsWith('/guides/')) {
+      return { title: p === '/guides' ? 'Pharma Guides' : 'Medical Guide', fallback: '/', canShare: true };
+    }
+    if (p.startsWith('/stockist/')) {
+      return { title: 'Stockist Network', fallback: '/stockist-enquiry', canShare: true };
+    }
+    if (p.startsWith('/medicines/')) {
+      return { title: 'Therapy Portfolio', fallback: '/products', canShare: true };
+    }
+    if (p === '/stockist-enquiry') {
+      return { title: 'Stockist Enquiry', fallback: '/', canShare: false };
+    }
+    if (p === '/profile') {
+      return { title: 'My Account', fallback: '/', canShare: false };
+    }
+    if (p === '/login' || p === '/register' || p === '/forgot-password') {
+      return { title: p === '/register' ? 'Create Account' : p === '/forgot-password' ? 'Reset Password' : 'Sign In', fallback: '/', canShare: false };
+    }
+    return null;
+  }, [location.pathname]);
+
+  const handleMobileBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else if (mobileDetailHeader) {
+      navigate(mobileDetailHeader.fallback);
+    } else {
+      navigate('/');
+    }
+  };
+
+  const handleMobileShare = async () => {
+    const shareUrl = window.location.href;
+    const shareTitle = document.title || 'Zeal Pharmacure';
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, url: shareUrl });
+        return;
+      } catch {
+        // user cancelled share sheet
+        return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShare(true);
+      window.setTimeout(() => setCopiedShare(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const handleMobileInstallClick = () => {
+    if (canPromptNative) {
+      void promptInstall();
+      return;
+    }
+    if (canShowIosGuide) {
+      window.dispatchEvent(new Event('zp-open-ios-install-guide'));
+    }
+  };
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -73,14 +149,29 @@ export const Navbar: React.FC = () => {
         transition: 'box-shadow 0.25s ease, background-color 0.25s ease',
       }}
     >
-      <div className="container zp-navbar-inner" style={{
+      <div className={`container zp-navbar-inner ${mobileDetailHeader ? 'has-mobile-detail-bar' : ''}`} style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: '10px',
       }}>
+        {/* Native Mobile App Detail Back Bar (<= 768px on inner screens only) */}
+        {mobileDetailHeader && (
+          <div className="zp-mobile-detail-nav">
+            <button
+              type="button"
+              onClick={handleMobileBack}
+              className="zp-mobile-back-btn"
+              aria-label="Go Back"
+            >
+              <ArrowLeft size={19} strokeWidth={2.3} />
+            </button>
+            <div className="zp-mobile-detail-title">{mobileDetailHeader.title}</div>
+          </div>
+        )}
+
         {/* Brand Logo */}
-        <Link to="/" className="zp-navbar-brand" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', minWidth: 0 }}>
+        <Link to="/" className={`zp-navbar-brand ${mobileDetailHeader ? 'zp-hide-when-detail-mobile' : ''}`} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', minWidth: 0 }}>
           <div
             className="zp-navbar-logo-box"
             style={{
@@ -540,6 +631,31 @@ export const Navbar: React.FC = () => {
             <ArrowRight size={15} />
           </button>
 
+          {mobileDetailHeader?.canShare && (
+            <button
+              type="button"
+              onClick={() => { void handleMobileShare(); }}
+              className="zp-mobile-share-btn"
+              aria-label="Share page link"
+              title="Share"
+            >
+              {copiedShare ? <Check size={17} color="#059669" /> : <Share2 size={17} />}
+            </button>
+          )}
+
+          {canInstallOrGuide && !mobileDetailHeader && (
+            <button
+              type="button"
+              onClick={handleMobileInstallClick}
+              className="zp-mobile-getapp-btn"
+              aria-label="Install Zeal Pharma App"
+              title="Install App"
+            >
+              <Download size={14} strokeWidth={2.4} />
+              <span className="zp-mobile-getapp-label">App</span>
+            </button>
+          )}
+
           {/* Mobile Menu Button */}
           <button
             type="button"
@@ -893,6 +1009,83 @@ export const Navbar: React.FC = () => {
         .zp-navbar-actions { gap: 14px; }
         .zp-navbar-enquire-btn { padding: 11px 22px; font-size: 14.5px; }
         .zp-mobile-menu-btn { display: none; }
+        .zp-mobile-detail-nav,
+        .zp-mobile-share-btn,
+        .zp-mobile-getapp-btn { display: none; }
+
+        @media (max-width: 768px) {
+          .zp-mobile-detail-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1 1 auto;
+          }
+          .zp-hide-when-detail-mobile {
+            display: none !important;
+          }
+          .zp-mobile-back-btn,
+          .zp-mobile-share-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+            color: #0F172A;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.12s ease, background 0.15s ease;
+          }
+          .zp-mobile-back-btn:active,
+          .zp-mobile-share-btn:active {
+            transform: scale(0.92);
+            background: #EDE9FE;
+            color: #6D28D9;
+          }
+          .zp-mobile-detail-title {
+            font-family: var(--font-heading, 'Outfit', sans-serif);
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: -0.2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          .zp-mobile-getapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 36px;
+            padding: 0 11px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 800;
+            border: none;
+            box-shadow: 0 3px 10px rgba(109, 40, 217, 0.28);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.12s ease;
+          }
+          .zp-mobile-getapp-btn:active {
+            transform: scale(0.94);
+          }
+          .zp-navbar-inner.has-mobile-detail-bar {
+            height: 54px !important;
+          }
+          .zp-navbar-inner.has-mobile-detail-bar .zp-navbar-enquire-btn {
+            display: none !important;
+          }
+        }
+        @media (max-width: 360px) {
+          .zp-mobile-getapp-label { display: none; }
+          .zp-mobile-getapp-btn { padding: 0 10px; }
+        }
 
         .zp-mobile-drawer-backdrop {
           position: absolute;

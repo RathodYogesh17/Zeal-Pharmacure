@@ -11,6 +11,9 @@ declare global {
   }
 }
 
+const INSTALL_BANNER_DISMISS_KEY = 'zp_pwa_banner_dismissed_at';
+const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+
 const listeners = new Set<() => void>();
 
 const notifyListeners = () => {
@@ -22,7 +25,49 @@ const getActivePrompt = (): BeforeInstallPromptEvent | null => {
   return window.__zpDeferredPrompt || null;
 };
 
+export const isStandaloneMode = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (window.navigator as { standalone?: boolean }).standalone === true
+  );
+};
+
+export const isIosDevice = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  const ua = window.navigator.userAgent || '';
+  return /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+};
+
+export const readInstallBannerDismissed = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  try {
+    const raw = localStorage.getItem(INSTALL_BANNER_DISMISS_KEY);
+    if (!raw) return false;
+    const ts = Number(raw);
+    return Number.isFinite(ts) && Date.now() - ts < DISMISS_COOLDOWN_MS;
+  } catch {
+    return false;
+  }
+};
+
+export const markInstallBannerDismissed = (): void => {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(INSTALL_BANNER_DISMISS_KEY, String(Date.now()));
+  } catch {
+    // ignore storage errors
+  }
+};
+
+const syncStandaloneClass = (): void => {
+  if (typeof document === 'undefined') return;
+  document.documentElement.classList.toggle('zp-standalone-app', isStandaloneMode());
+};
+
 if (typeof window !== 'undefined') {
+  syncStandaloneClass();
+
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     window.__zpDeferredPrompt = event as BeforeInstallPromptEvent;
@@ -33,6 +78,7 @@ if (typeof window !== 'undefined') {
 
   window.addEventListener('appinstalled', () => {
     window.__zpDeferredPrompt = null;
+    syncStandaloneClass();
     notifyListeners();
   });
 }
@@ -43,12 +89,23 @@ export const registerPwaServiceWorker = (): void => {
   navigator.serviceWorker.register('/sw.js').catch(() => undefined);
 };
 
-const isStandaloneMode = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    (window.navigator as { standalone?: boolean }).standalone === true
+export const useNetworkStatus = (): boolean => {
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
   );
+
+  useEffect(() => {
+    const goOnline = () => setIsOnline(true);
+    const goOffline = () => setIsOnline(false);
+    window.addEventListener('online', goOnline);
+    window.addEventListener('offline', goOffline);
+    return () => {
+      window.removeEventListener('online', goOnline);
+      window.removeEventListener('offline', goOffline);
+    };
+  }, []);
+
+  return isOnline;
 };
 
 export const usePwaInstall = () => {
@@ -59,18 +116,23 @@ export const usePwaInstall = () => {
     const sync = () => {
       setHasPrompt(Boolean(getActivePrompt()));
       setIsInstalled(isStandaloneMode());
+      syncStandaloneClass();
     };
     sync();
     listeners.add(sync);
+
+    const mediaQuery = window.matchMedia?.('(display-mode: standalone)');
+    mediaQuery?.addEventListener?.('change', sync);
+
     return () => {
       listeners.delete(sync);
+      mediaQuery?.removeEventListener?.('change', sync);
     };
   }, []);
 
   const promptInstall = async (): Promise<'installed' | 'dismissed' | 'unavailable'> => {
     let promptEvent = getActivePrompt();
 
-    // If SW just finished activating, give Chrome a brief tick for beforeinstallprompt
     if (!promptEvent && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
       await Promise.race([
         navigator.serviceWorker.ready.then(() => undefined).catch(() => undefined),
@@ -94,8 +156,12 @@ export const usePwaInstall = () => {
     }
   };
 
+  const canShowIosGuide = !isInstalled && isIosDevice();
+
   return {
     canPromptNative: hasPrompt && !isInstalled,
+    canShowIosGuide,
+    canInstallOrGuide: !isInstalled && (hasPrompt || canShowIosGuide),
     isInstalled,
     promptInstall,
   };
