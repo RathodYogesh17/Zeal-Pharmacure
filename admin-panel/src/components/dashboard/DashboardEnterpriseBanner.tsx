@@ -156,8 +156,8 @@ export const DashboardEnterpriseBanner: React.FC<DashboardEnterpriseBannerProps>
             minWidth: '95px',
           }}
         >
-          <div style={{ fontSize: '22px', fontWeight: 900, color: '#FFFFFF' }}>{stats.activeProducts}</div>
-          <div style={{ fontSize: '11px', color: '#C4B5FD', fontWeight: 600, marginTop: '2px' }}>Live Formulations</div>
+          <div style={{ fontSize: '22px', fontWeight: 900, color: '#FFFFFF' }}>{stats.yearsInBusiness}+</div>
+          <div style={{ fontSize: '11px', color: '#C4B5FD', fontWeight: 600, marginTop: '2px' }}>Years Experience</div>
         </div>
 
         <div
@@ -170,8 +170,8 @@ export const DashboardEnterpriseBanner: React.FC<DashboardEnterpriseBannerProps>
             minWidth: '95px',
           }}
         >
-          <div style={{ fontSize: '22px', fontWeight: 900, color: '#FFFFFF' }}>{stats.totalCategories}</div>
-          <div style={{ fontSize: '11px', color: '#C4B5FD', fontWeight: 600, marginTop: '2px' }}>Categories</div>
+          <div style={{ fontSize: '22px', fontWeight: 900, color: '#FFFFFF' }}>{stats.totalProducts}+</div>
+          <div style={{ fontSize: '11px', color: '#C4B5FD', fontWeight: 600, marginTop: '2px' }}>Formulation Products</div>
         </div>
 
         <div
@@ -184,8 +184,8 @@ export const DashboardEnterpriseBanner: React.FC<DashboardEnterpriseBannerProps>
             minWidth: '95px',
           }}
         >
-          <div style={{ fontSize: '22px', fontWeight: 900, color: '#FFFFFF' }}>{stats.totalEnquiries}</div>
-          <div style={{ fontSize: '11px', color: '#C4B5FD', fontWeight: 600, marginTop: '2px' }}>Total Enquiries</div>
+          <div style={{ fontSize: '22px', fontWeight: 900, color: '#FFFFFF' }}>{stats.globalReach}+</div>
+          <div style={{ fontSize: '11px', color: '#C4B5FD', fontWeight: 600, marginTop: '2px' }}>States Covered</div>
         </div>
 
         <div
@@ -198,8 +198,8 @@ export const DashboardEnterpriseBanner: React.FC<DashboardEnterpriseBannerProps>
             minWidth: '95px',
           }}
         >
-          <div style={{ fontSize: '22px', fontWeight: 900, color: '#FFFFFF' }}>{stats.trends?.totalVisitors ?? 0}</div>
-          <div style={{ fontSize: '11px', color: '#C4B5FD', fontWeight: 600, marginTop: '2px' }}>Visitors (30d)</div>
+          <div style={{ fontSize: '22px', fontWeight: 900, color: '#FFFFFF' }}>{stats.happyClients}+</div>
+          <div style={{ fontSize: '11px', color: '#C4B5FD', fontWeight: 600, marginTop: '2px' }}>Happy Clients</div>
         </div>
       </div>
     </div>

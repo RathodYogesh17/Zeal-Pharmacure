@@ -30,6 +30,9 @@ export interface IDashboardStats {
   newApplications: number;
   shortlistedApplications: number;
   totalGalleryImages: number;
+  yearsInBusiness: number;
+  globalReach: number;
+  happyClients: number;
   enquiryBreakdowns?: {
     byStatus: Array<{ status: string; count: number }>;
     byType: Array<{ type: string; count: number }>;
@@ -80,6 +83,9 @@ export const dashboardService = {
         newApplications: Number(summary.newApplications ?? 0),
         shortlistedApplications: Number(summary.shortlistedApplications ?? 0),
         totalGalleryImages: Number(summary.totalGalleryImages ?? 0),
+        yearsInBusiness: Number(summary.yearsInBusiness ?? 33),
+        globalReach: Number(summary.globalReach ?? 28),
+        happyClients: Number(summary.happyClients ?? 850),
         enquiryBreakdowns: data?.enquiryBreakdowns,
         productBreakdowns: data?.productBreakdowns,
         trends: data?.trends,
@@ -109,6 +115,9 @@ export const dashboardService = {
         newApplications: 0,
         shortlistedApplications: 0,
         totalGalleryImages: 0,
+        yearsInBusiness: 33,
+        globalReach: 28,
+        happyClients: 850,
         enquiryBreakdowns: {
           byStatus: [],
           byType: [],

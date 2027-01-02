@@ -39,6 +39,9 @@ interface IDashboardOverview {
     totalReviews: number;
     averagePlatformRating: number;
     totalGalleryImages: number;
+    yearsInBusiness: number;
+    globalReach: number;
+    happyClients: number;
   };
   enquiryBreakdowns: {
     byStatus: Array<{ status: string; count: number }>;
@@ -492,6 +495,9 @@ const getDashboardOverview = async (): Promise<IDashboardOverview> => {
       totalReviews,
       averagePlatformRating,
       totalGalleryImages,
+      yearsInBusiness: 33,
+      globalReach: 28,
+      happyClients: 850,
     },
     enquiryBreakdowns: {
       byStatus: combinedEnquiriesByStatus,
