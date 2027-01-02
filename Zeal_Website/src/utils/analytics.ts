@@ -4,6 +4,8 @@
  * environment variables are configured in Vercel / .env.
  */
 
+import { API_BASE } from '../api/apiClient';
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -51,13 +53,50 @@ export const initAnalytics = (): void => {
   }
 };
 
+const VISITOR_STORAGE_KEY = 'zp_visitor_id';
+let lastTrackedPath = '';
+let lastTrackedAt = 0;
+
+const getOrCreateVisitorId = (): string => {
+  try {
+    const existing = localStorage.getItem(VISITOR_STORAGE_KEY);
+    if (existing && existing.length >= 12) return existing;
+    const nextId =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `zp_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
+    localStorage.setItem(VISITOR_STORAGE_KEY, nextId);
+    return nextId;
+  } catch {
+    return '';
+  }
+};
+
 export const trackPageView = (path: string): void => {
-  if (typeof window === 'undefined' || !GA_ID || typeof window.gtag !== 'function') return;
-  window.gtag('event', 'page_view', {
-    page_path: path,
-    page_location: window.location.href,
-    page_title: document.title,
-  });
+  if (typeof window === 'undefined') return;
+
+  if (GA_ID && typeof window.gtag === 'function') {
+    window.gtag('event', 'page_view', {
+      page_path: path,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  }
+
+  const now = Date.now();
+  if (path === lastTrackedPath && now - lastTrackedAt < 1500) return;
+  lastTrackedPath = path;
+  lastTrackedAt = now;
+
+  const visitorId = getOrCreateVisitorId();
+  if (!visitorId) return;
+
+  void fetch(`${API_BASE}/dashboard/visit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ path, visitorId }),
+    keepalive: true,
+  }).catch(() => undefined);
 };
 
 export const trackConversionEvent = (

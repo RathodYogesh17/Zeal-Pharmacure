@@ -9,5 +9,17 @@ const getDashboardStats = async (_req: Request, res: Response): Promise<void> =>
   sendSuccess(res, HTTP_STATUS.OK, MESSAGES.DASHBOARD_STATS_FETCHED, result);
 };
 
-export { getDashboardStats };
-export default { getDashboardStats };
+const trackWebsiteVisit = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const visitorId = typeof req.body?.visitorId === "string" ? req.body.visitorId : "";
+    const userAgent = String(req.headers["user-agent"] || "");
+    const ip = String(req.ip || req.socket?.remoteAddress || "");
+    const result = await dashboardService.recordWebsiteVisit({ visitorId, userAgent, ip });
+    sendSuccess(res, HTTP_STATUS.OK, "Visit recorded", result);
+  } catch {
+    sendSuccess(res, HTTP_STATUS.OK, "Visit acknowledged", { tracked: false });
+  }
+};
+
+export { getDashboardStats, trackWebsiteVisit };
+export default { getDashboardStats, trackWebsiteVisit };

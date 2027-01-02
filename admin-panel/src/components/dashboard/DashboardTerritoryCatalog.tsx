@@ -147,8 +147,10 @@ export const DashboardTerritoryCatalog: React.FC<DashboardTerritoryCatalogProps>
               <div style={{ fontSize: '12px', fontWeight: 800, color: '#059669', marginTop: '2px' }}>Active Allotment</div>
             </div>
             <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '8px 10px', textAlign: 'center' }}>
-              <div style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 600 }}>Logistics Reach</div>
-              <div style={{ fontSize: '12px', fontWeight: 800, color: '#6828DC', marginTop: '2px' }}>All 28 States</div>
+              <div style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 600 }}>States Reached</div>
+              <div style={{ fontSize: '12px', fontWeight: 800, color: '#6828DC', marginTop: '2px' }}>
+                {topStates.length} {topStates.length === 1 ? 'State' : 'States'}
+              </div>
             </div>
             <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '8px 10px', textAlign: 'center' }}>
               <div style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 600 }}>HQ Dispatch Hub</div>
@@ -170,7 +172,7 @@ export const DashboardTerritoryCatalog: React.FC<DashboardTerritoryCatalogProps>
               gap: '4px',
             }}
           >
-            <span>{stats.globalReach}+ Stockist Target Territories →</span>
+            <span>Manage Stockist Enquiries →</span>
           </Link>
         </div>
       </div>

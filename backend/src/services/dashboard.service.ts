@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import Product from "../models/product.model";
 import Category from "../models/category.model";
 import SubCategory from "../models/subCategory.model";
@@ -9,6 +10,7 @@ import JobOpening from "../models/jobOpening.model";
 import User from "../models/user.model";
 import Review from "../models/review.model";
 import Media from "../models/media.model";
+import { WebsiteVisitDaily, WebsiteVisitorPing } from "../models/websiteVisit.model";
 import { buildWhatsAppClickToChatUrl } from "./notification.service";
 
 interface IDashboardOverview {
@@ -37,9 +39,6 @@ interface IDashboardOverview {
     totalReviews: number;
     averagePlatformRating: number;
     totalGalleryImages: number;
-    yearsInBusiness: number;
-    globalReach: number;
-    happyClients: number;
   };
   enquiryBreakdowns: {
     byStatus: Array<{ status: string; count: number }>;
@@ -55,6 +54,7 @@ interface IDashboardOverview {
     visitorsLast30Days: Array<{ date: string; count: number }>;
     engagementLast30Days: Array<{ date: string; visitors: number; enquiries: number; inquiries?: number; total: number }>;
     totalVisitors: number;
+    totalPageViews: number;
     totalEnquiries: number;
   };
   recentActivities: {
@@ -274,26 +274,45 @@ const getDashboardOverview = async (): Promise<IDashboardOverview> => {
     .sort((a, b) => b.count - a.count)
     .slice(0, 7);
 
-  // 3. Trends: Enquiries & Dynamic Website Visitors over last 30 days
+  // 3. Trends: Real Enquiries & Real Tracked Website Visitors over last 30 days
   const enquiriesTrendMap = new Map<string, number>();
   for (const item of [...productTrendsAgg, ...franchiseTrendsAgg]) {
     enquiriesTrendMap.set(item._id, (enquiriesTrendMap.get(item._id) || 0) + item.count);
   }
 
+  const start30d = new Date();
+  start30d.setDate(start30d.getDate() - 29);
+  const start30dStr = start30d.toISOString().slice(0, 10);
+
+  const dailyVisitsDocs = await WebsiteVisitDaily.find({
+    date: { $gte: start30dStr },
+  })
+    .select("date uniqueVisitors pageViews")
+    .lean();
+
+  const visitsTrendMap = new Map<string, { uniqueVisitors: number; pageViews: number }>();
+  for (const doc of dailyVisitsDocs as Array<{ date: string; uniqueVisitors?: number; pageViews?: number }>) {
+    if (doc.date) {
+      visitsTrendMap.set(doc.date, {
+        uniqueVisitors: Number(doc.uniqueVisitors || 0),
+        pageViews: Number(doc.pageViews || 0),
+      });
+    }
+  }
+
   const filled30DaysEnquiries: Array<{ date: string; count: number }> = [];
   const filled30DaysVisitors: Array<{ date: string; count: number }> = [];
   const filled30DaysEngagement: Array<{ date: string; visitors: number; enquiries: number; inquiries: number; total: number }> = [];
+  let totalPageViews30d = 0;
 
   for (let i = 29; i >= 0; i--) {
     const d = new Date();
     d.setDate(d.getDate() - i);
     const dateStr = d.toISOString().slice(0, 10);
     const inqCount = enquiriesTrendMap.get(dateStr) || 0;
-
-    // Organic daily visitors deterministic model keyed by day
-    const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-    const pseudoRand = ((seed * 9301 + 49297) % 233280) / 233280;
-    const dayVisitors = 42 + Math.floor(pseudoRand * 58) + (inqCount * 18);
+    const visitMetrics = visitsTrendMap.get(dateStr);
+    const dayVisitors = visitMetrics?.uniqueVisitors || 0;
+    totalPageViews30d += visitMetrics?.pageViews || 0;
 
     filled30DaysEnquiries.push({ date: dateStr, count: inqCount });
     filled30DaysVisitors.push({ date: dateStr, count: dayVisitors });
@@ -473,9 +492,6 @@ const getDashboardOverview = async (): Promise<IDashboardOverview> => {
       totalReviews,
       averagePlatformRating,
       totalGalleryImages,
-      yearsInBusiness: 15,
-      globalReach: 50,
-      happyClients: 1000,
     },
     enquiryBreakdowns: {
       byStatus: combinedEnquiriesByStatus,
@@ -491,6 +507,7 @@ const getDashboardOverview = async (): Promise<IDashboardOverview> => {
       visitorsLast30Days: filled30DaysVisitors,
       engagementLast30Days: filled30DaysEngagement,
       totalVisitors: filled30DaysVisitors.reduce((a, b) => a + b.count, 0),
+      totalPageViews: totalPageViews30d,
       totalEnquiries: filled30DaysEnquiries.reduce((a, b) => a + b.count, 0),
     },
     recentActivities: {
@@ -502,5 +519,50 @@ const getDashboardOverview = async (): Promise<IDashboardOverview> => {
   };
 };
 
-export { getDashboardOverview };
-export default { getDashboardOverview };
+const BOT_UA_REGEX = /(bot|crawl|spider|slurp|googlebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|whatsapp|twitterbot|telegrambot|linkedinbot|headless|phantom|lighthouse|curl|wget)/i;
+
+const recordWebsiteVisit = async (params: {
+  visitorId?: string;
+  userAgent?: string;
+  ip?: string;
+}): Promise<{ tracked: boolean }> => {
+  const ua = String(params.userAgent || "");
+  if (BOT_UA_REGEX.test(ua)) {
+    return { tracked: false };
+  }
+
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const rawIdentity = (params.visitorId || "").trim() || `${params.ip || "anon"}:${ua}`;
+  const identityHash = crypto.createHash("sha256").update(rawIdentity).digest("hex").slice(0, 32);
+  const sessionKey = `${identityHash}:${todayStr}`;
+
+  let isNewDailyVisitor = false;
+  try {
+    await WebsiteVisitorPing.create({
+      sessionKey,
+      expiresAt: new Date(Date.now() + 48 * 60 * 60 * 1000),
+    });
+    isNewDailyVisitor = true;
+  } catch (err: any) {
+    // Duplicate key (E11000) means this visitor already visited today
+    if (err?.code !== 11000) {
+      throw err;
+    }
+  }
+
+  await WebsiteVisitDaily.findOneAndUpdate(
+    { date: todayStr },
+    {
+      $inc: {
+        pageViews: 1,
+        uniqueVisitors: isNewDailyVisitor ? 1 : 0,
+      },
+    },
+    { upsert: true, new: true }
+  );
+
+  return { tracked: true };
+};
+
+export { getDashboardOverview, recordWebsiteVisit };
+export default { getDashboardOverview, recordWebsiteVisit };

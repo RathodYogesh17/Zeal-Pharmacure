@@ -31,7 +31,8 @@ export const DashboardTrendChart: React.FC<DashboardTrendChartProps> = ({ stats 
     };
   });
 
-  const totalVisitors30d = stats.trends?.totalVisitors || processedData.reduce((acc, c) => acc + c.visitors, 0);
+  const totalVisitors30d = stats.trends?.totalVisitors ?? processedData.reduce((acc, c) => acc + c.visitors, 0);
+  const totalPageViews30d = stats.trends?.totalPageViews ?? 0;
   const totalInquiries30d = stats.trends?.totalEnquiries ?? processedData.reduce((acc, c) => acc + c.inquiries, 0);
   const conversionRate = totalVisitors30d > 0 ? ((totalInquiries30d / totalVisitors30d) * 100).toFixed(1) : '0.0';
 
@@ -201,8 +202,13 @@ export const DashboardTrendChart: React.FC<DashboardTrendChartProps> = ({ stats 
           {/* Quick Metrics Badges */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px', flexWrap: 'wrap' }}>
             <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', padding: '6px 12px', borderRadius: '8px' }}>
-              <span style={{ fontSize: '11px', color: '#1E40AF', fontWeight: 600 }}>Total Visitors (30d): </span>
+              <span style={{ fontSize: '11px', color: '#1E40AF', fontWeight: 600 }}>Real Visitors (30d): </span>
               <strong style={{ fontSize: '13px', color: '#1D4ED8' }}>{totalVisitors30d.toLocaleString()}</strong>
+              {totalPageViews30d > 0 && (
+                <span style={{ fontSize: '11px', color: '#3B82F6', fontWeight: 600 }}>
+                  {' '}• {totalPageViews30d.toLocaleString()} views
+                </span>
+              )}
             </div>
             <div style={{ background: '#FAF5FF', border: '1px solid #E9D5FF', padding: '6px 12px', borderRadius: '8px' }}>
               <span style={{ fontSize: '11px', color: '#6B21A8', fontWeight: 600 }}>Inquiries: </span>
