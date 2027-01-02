@@ -164,7 +164,7 @@ export const AdminLayout: React.FC = () => {
   };
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#F8FAFC' }}>
+    <div style={{ display: 'flex', minHeight: '100dvh', background: '#F8FAFC', width: '100%', overflowX: 'clip' }}>
       {/* Mobile Drawer Backdrop Overlay */}
       {isMobileSidebarOpen && (
         <div

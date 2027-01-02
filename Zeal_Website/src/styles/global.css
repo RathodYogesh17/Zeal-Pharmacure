@@ -21,7 +21,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  overscroll-behavior-y: contain;
+  touch-action: pan-y;
 }
 
 a, button, input, select, textarea {
