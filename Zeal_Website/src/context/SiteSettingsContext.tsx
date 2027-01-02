@@ -28,7 +28,7 @@ export const fallbackTestimonials: ITestimonialItem[] = [
     role: 'Consultant Gynecologist',
     clinic: 'Mothercare Maternity Hospital, Pune',
     rating: 5,
-    comment: 'Prescribing CAL-ZEAL 500 and ZEAL-FOLIC formulations regularly with good patient tolerability and consistent quality.',
+    comment: 'Prescribing ZEALCOVIT Tablet and ACEBROZ-AC formulations regularly with good patient tolerability and consistent quality.',
     verified: true,
   },
   {

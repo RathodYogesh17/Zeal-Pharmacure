@@ -19,28 +19,43 @@ export async function request<T = any>( endpoint: string, options: RequestInit =
     (headers as Record<string, string>)['Content-Type'] = 'application/json';
   }
 
-  try {
-    const response = await fetch(url, { ...options,  headers,});
-    const data = await response.json().catch(() => null);
+  const isGet = !options.method || options.method.toUpperCase() === 'GET';
+  const maxAttempts = isGet ? 2 : 1;
 
-    if (!response.ok) {
-      let errorMsg = data?.message || `Request failed with status ${response.status}`;
-      if (Array.isArray(data?.errors) && data.errors.length > 0) {
-        errorMsg = data.errors.map((e: any) => typeof e === 'string' ? e.replace(/['"]/g, '') : JSON.stringify(e)).join('. ');
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      const response = await fetch(url, { ...options, headers });
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        if (response.status >= 500 && attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 400));
+          continue;
+        }
+        let errorMsg = data?.message || `Request failed with status ${response.status}`;
+        if (Array.isArray(data?.errors) && data.errors.length > 0) {
+          errorMsg = data.errors.map((e: any) => typeof e === 'string' ? e.replace(/['"]/g, '') : JSON.stringify(e)).join('. ');
+        }
+        if (response.status === 401) {
+          localStorage.removeItem('zeal_token');
+          localStorage.removeItem('zeal_user');
+          localStorage.removeItem('zeal_login_time');
+        }
+        throw new Error(errorMsg);
       }
-      if (response.status === 401) {
-        localStorage.removeItem('zeal_token');
-        localStorage.removeItem('zeal_user');
-        localStorage.removeItem('zeal_login_time');
+
+      return data as ApiResponse<T>;
+    } catch (err: any) {
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 400));
+        continue;
       }
-      throw new Error(errorMsg);
+      console.warn(`API Error [${endpoint}]:`, err.message);
+      throw err;
     }
-
-    return data as ApiResponse<T>;
-  } catch (err: any) {
-    console.warn(`API Error [${endpoint}]:`, err.message);
-    throw err;
   }
+
+  throw new Error('Request failed');
 }
 
 export { API_BASE };

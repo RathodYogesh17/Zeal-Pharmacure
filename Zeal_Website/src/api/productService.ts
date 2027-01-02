@@ -18,110 +18,7 @@ import { ALL_19_CATEGORIES, categoryService } from './categoryService';
 
 export const fallbackCategories: ICategory[] = ALL_19_CATEGORIES;
 
-export const fallbackProducts: IProduct[] = [
-  {
-    _id: 'prod-1',
-    name: 'ZEAL-ORTHO OIL',
-    slug: 'zeal-ortho-oil',
-    genericName: 'Ayurvedic Pain Relief Oil with Gandhapura, Mahanarayan & Nilgiri Oil',
-    composition: 'Each 100ml contains: Gandhapura Tel 20%, Mahanarayan Tel 30%, Nilgiri Tel 10%, Kapur 5%, Pudina Satva 5%',
-    dosageForm: 'Oil',
-    packaging: '100ml Bottle with Carton',
-    category: 'Ayurvedic & Herbal',
-    indicationTags: ['Joint Pain', 'Rheumatoid Arthritis', 'Knee Pain', 'Back Pain', 'Morning Stiffness'],
-    prescriptionType: 'General',
-    averageRating: 5,
-    totalReviews: 2,
-    isFeatured: true,
-    isNewLaunch: true,
-    isActive: true,
-  },
-  {
-    _id: 'prod-2',
-    name: 'ZEAL-LIV DS SYRUP',
-    slug: 'zeal-liv-ds-syrup',
-    genericName: 'Double Strength Ayurvedic Liver Corrective Tonic',
-    composition: 'Each 10ml contains herbal extracts: Bhringraj 400mg, Kalmegh 200mg, Punarnava 300mg, Kasni 250mg, Giloy 150mg',
-    dosageForm: 'Syrup',
-    packaging: '200ml Amber PET Bottle with Carton',
-    category: 'Ayurvedic & Herbal',
-    indicationTags: ['Fatty Liver', 'Indigestion', 'Loss of Appetite', 'Sluggish Liver', 'Liver Care'],
-    prescriptionType: 'General',
-    averageRating: 4.8,
-    totalReviews: 12,
-    isFeatured: true,
-    isNewLaunch: true,
-    isActive: true,
-  },
-  {
-    _id: 'prod-3',
-    name: 'ZEAL-CEF 1GM',
-    slug: 'zeal-cef-1gm',
-    genericName: 'Ceftriaxone Injection IP 1000mg',
-    composition: 'Sterile Ceftriaxone Sodium IP equivalent to anhydrous Ceftriaxone 1000mg with Sterile Water for Injection IP 10ml',
-    dosageForm: 'Injection',
-    packaging: '10ml Vial with WFI in Mono Carton',
-    category: 'Injectables',
-    indicationTags: ['Severe Bacterial Infections', 'Septicemia', 'Surgical Prophylaxis', 'Meningitis'],
-    prescriptionType: 'Schedule H1',
-    averageRating: 4.9,
-    totalReviews: 8,
-    isFeatured: true,
-    isNewLaunch: false,
-    isActive: true,
-  },
-  {
-    _id: 'prod-4',
-    name: 'CAL-ZEAL 500 TABLETS',
-    slug: 'cal-zeal-500-tablets',
-    genericName: 'Calcium Carbonate with Vitamin D3 Tablets IP',
-    composition: 'Calcium Carbonate IP 1250mg (eq. to elemental Calcium 500mg) + Vitamin D3 250 IU',
-    dosageForm: 'Tablets',
-    packaging: '10 x 15 Blister Pack',
-    category: 'Tablets',
-    indicationTags: ['Osteoporosis', 'Calcium Deficiency', 'Pregnancy & Lactation', 'Bone Health'],
-    prescriptionType: 'General',
-    averageRating: 4.7,
-    totalReviews: 15,
-    isFeatured: true,
-    isNewLaunch: false,
-    isActive: true,
-  },
-  {
-    _id: 'prod-5',
-    name: 'ZEAL-PAN 40 DSR CAPSULES',
-    slug: 'zeal-pan-40-dsr-capsules',
-    genericName: 'Pantoprazole Gastro-resistant & Domperidone Prolonged-release Capsules IP',
-    composition: 'Pantoprazole Sodium IP eq. to Pantoprazole 40mg + Domperidone IP 30mg (SR)',
-    dosageForm: 'Capsules',
-    packaging: '10 x 10 Alu-Alu Pack',
-    category: 'Capsules',
-    indicationTags: ['GERD', 'Acidity', 'Heartburn', 'Dyspepsia', 'Nausea'],
-    prescriptionType: 'Schedule H',
-    averageRating: 4.9,
-    totalReviews: 24,
-    isFeatured: true,
-    isNewLaunch: false,
-    isActive: true,
-  },
-  {
-    _id: 'prod-6',
-    name: 'ZEAL-CLAV 625 TABLETS',
-    slug: 'zeal-clav-625-tablets',
-    genericName: 'Amoxycillin and Potassium Clavulanate Tablets IP',
-    composition: 'Amoxicillin Trihydrate IP eq. to Amoxicillin 500mg + Potassium Clavulanate Diluted IP eq. to Clavulanic Acid 125mg',
-    dosageForm: 'Tablets',
-    packaging: '10 x 1 x 10 Alu-Alu Strip',
-    category: 'Tablets',
-    indicationTags: ['Respiratory Tract Infections', 'ENT Infections', 'Skin Infections', 'Dental Infections'],
-    prescriptionType: 'Schedule H1',
-    averageRating: 5.0,
-    totalReviews: 31,
-    isFeatured: true,
-    isNewLaunch: true,
-    isActive: true,
-  },
-];
+export const fallbackProducts: IProduct[] = [];
 
 export const productService = {
   async getCategories(): Promise<ICategory[]> {
@@ -147,27 +44,12 @@ export const productService = {
       const anyRes = res as any;
       return (anyRes?.data?.products ? anyRes.data : (anyRes?.products ? anyRes : anyRes?.data)) as IProductsResponse;
     } catch {
-      // Filter fallback
-      let filtered = [...fallbackProducts];
-      if (params.search) {
-        const q = params.search.toLowerCase();
-        filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || (p.genericName ? p.genericName.toLowerCase().includes(q) : false) || p.composition.toLowerCase().includes(q));
-      }
-      if (params.dosageForm) {
-        filtered = filtered.filter(p => p.dosageForm.toLowerCase() === params.dosageForm?.toLowerCase());
-      }
-      if (params.letter && params.letter !== 'ALL') {
-        filtered = filtered.filter(p => p.name.toUpperCase().startsWith(params.letter!));
-      }
-      if (params.isFeatured) {
-        filtered = filtered.filter(p => p.isFeatured);
-      }
       return {
-        products: filtered,
-        total: filtered.length,
+        products: [],
+        total: 0,
         page: 1,
-        limit: 20,
-        totalPages: 1,
+        limit: params.limit || 20,
+        totalPages: 0,
       };
     }
   },
@@ -179,9 +61,9 @@ export const productService = {
       if (prod && (prod._id || prod.name)) {
         return prod as IProduct;
       }
-      return fallbackProducts.find(p => p.slug?.toLowerCase() === slug.toLowerCase() || p._id === slug) || null;
+      return null;
     } catch {
-      return fallbackProducts.find(p => p.slug?.toLowerCase() === slug.toLowerCase() || p._id === slug) || null;
+      return null;
     }
   },
 

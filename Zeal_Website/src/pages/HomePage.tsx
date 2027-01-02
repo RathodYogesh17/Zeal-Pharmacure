@@ -123,7 +123,12 @@ export const HomePage: React.FC = () => {
   useEffect(() => {
     let isMounted = true;
     const CAT_CACHE_KEY = 'zeal_home_categories';
-    const PROD_CACHE_KEY = 'zeal_home_featured';
+    const PROD_CACHE_KEY = 'zeal_home_featured_v2';
+    try {
+      localStorage.removeItem('zeal_home_featured');
+    } catch {
+      // ignore storage errors
+    }
 
     // Load categories (from cache first, then API)
     const cachedCats = readTimedCache<ICategory[]>(CAT_CACHE_KEY);
@@ -142,13 +147,13 @@ export const HomePage: React.FC = () => {
 
     // Load featured products (from cache first, then API)
     const cachedProds = readTimedCache<IProduct[]>(PROD_CACHE_KEY);
-    const isFake = Array.isArray(cachedProds) && (cachedProds.length <= 6 && cachedProds[0]?._id === 'prod-1');
-    if (cachedProds && cachedProds.length > 0 && !isFake) {
+    const hasValidProds = Array.isArray(cachedProds) && cachedProds.length > 0 && !String(cachedProds[0]?._id || '').startsWith('prod-');
+    if (hasValidProds) {
       if (isMounted) { setRealProducts(cachedProds); setProductsLoading(false); }
     }
     productService.getProducts({ limit: 4 })
       .then((res) => {
-        const prods = res?.products || [];
+        const prods = (res?.products || []).filter((p) => !String(p?._id || '').startsWith('prod-'));
         if (isMounted) {
           setRealProducts(prods);
           setProductsLoading(false);
