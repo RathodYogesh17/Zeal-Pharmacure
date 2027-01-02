@@ -249,7 +249,7 @@ export const AdminGalleryPage: React.FC = () => {
   const bannerCount = galleryData?.categoryCounts?.banner ?? allItems.filter(i => (i.tag || i.folder) === 'BANNER' || (i.tag || i.folder) === 'CMS' || (i.tag || i.folder) === 'HERO').length;
 
   return (
-    <div style={{ maxWidth: '100%', overflowX: 'hidden' }}>
+    <div style={{ maxWidth: '100%', overflowX: 'clip' }}>
       {/* Toast Feedback Notification Banner */}
       {toastMessage && (
         <div style={{

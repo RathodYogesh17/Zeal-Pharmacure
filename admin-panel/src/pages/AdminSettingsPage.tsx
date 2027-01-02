@@ -414,7 +414,7 @@ export const AdminSettingsPage: React.FC = () => {
   }, [activeTab, auditPage, auditModuleFilter, auditStatusFilter]);
 
   return (
-    <div style={{ maxWidth: '100%', overflowX: 'hidden' }}>
+    <div style={{ maxWidth: '100%', overflowX: 'clip' }}>
       {/* Top Header */}
       <div className="page-header">
         <div>

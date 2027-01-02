@@ -7,7 +7,6 @@
 }
 
 html {
-  overflow-x: clip;
   overscroll-behavior-y: auto;
 }
 
@@ -17,8 +16,6 @@ body {
   background-color: var(--slate-50);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-  touch-action: pan-y;
 }
 
 #root {
@@ -932,7 +929,8 @@ button {
 .zeal-admin-dashboard {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -3205,8 +3203,7 @@ button {
 }
 
 @media (max-width: 450px) {
-  html,
-  body {
+  #root {
     overflow-x: clip !important;
     max-width: 100% !important;
   }

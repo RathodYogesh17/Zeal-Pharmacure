@@ -462,7 +462,7 @@ export const AdminUsersPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: '1440px', margin: '0 auto', paddingBottom: '24px', overflowX: 'hidden' }}>
+    <div style={{ maxWidth: '1440px', margin: '0 auto', paddingBottom: '24px', overflowX: 'clip' }}>
       {/* Toast Messages */}
       {feedbackMsg && (
         <div

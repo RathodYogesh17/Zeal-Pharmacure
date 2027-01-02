@@ -318,7 +318,7 @@ export const AdminCmsPage: React.FC = () => {
   };
 
   return (
-    <div style={{ paddingBottom: '24px', maxWidth: '100%', overflowX: 'hidden' }}>
+    <div style={{ paddingBottom: '24px', maxWidth: '100%', overflowX: 'clip' }}>
       {/* Top Header */}
       <div className="page-header" style={{ marginBottom: '22px' }}>
         <div style={{ minWidth: 0 }}>

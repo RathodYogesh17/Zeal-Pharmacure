@@ -20,8 +20,6 @@ html, body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-  touch-action: pan-y;
 }
 
 a, button, input, select, textarea {

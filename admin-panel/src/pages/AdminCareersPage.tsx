@@ -509,7 +509,7 @@ export const AdminCareersPage: React.FC = () => {
   const paginatedReviews = dateFilteredReviews.slice((reviewPage - 1) * reviewPageSize, reviewPage * reviewPageSize);
 
   return (
-    <div style={{ maxWidth: '100%', overflowX: 'hidden' }}>
+    <div style={{ maxWidth: '100%', overflowX: 'clip' }}>
       {/* Top Header */}
       <div className="page-header">
         <div>

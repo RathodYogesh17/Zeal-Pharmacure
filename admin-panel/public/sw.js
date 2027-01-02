@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zp-admin-pwa-v1';
+const CACHE_NAME = 'zp-admin-pwa-v2';
 const CORE_SHELL_URLS = [
   '/',
   '/manifest.webmanifest',
@@ -63,10 +63,10 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/')) return;
 
-  // Always network-first for HTML navigations so latest admin builds deploy immediately
+  // Always network-first (no HTTP cache) for HTML navigations so latest admin builds deploy immediately
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
